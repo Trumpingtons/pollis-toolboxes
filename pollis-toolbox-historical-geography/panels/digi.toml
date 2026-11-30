@@ -1,35 +1,36 @@
-# Digi: the newspapers of Digi, the digitised newspapers of the National Library of Finland, searched by words and dates through its search interface, the pages found retrieved as a table, read in full with the words found marked, and saved as text files; with JSON.jl
+# Digi: the newspapers and magazines of Digi, digitised by the National Library of Finland, searched by words and dates through its search interface, the pages found retrieved as a table, read in full with the words found marked, and saved as text files; with JSON.jl
 
 [meta]
 title = "Digi"
 viewType = "pollis.digi"
 style = "timeArrow"
-intro = "Find pages in the newspapers of Digi, the National Library of Finland's digitised newspapers in Finnish, Swedish and other languages, from 1771 to 1925 for everyone: query them by words and dates, retrieve the pages found as a table, read a page in full with the words found marked, and save the texts. Digi's search finds the inflected forms of Finnish and Swedish words, and needs no key. A step first runs the steps before it that have not run in the Julia REPL as they are now."
+intro = "Find pages in the newspapers or magazines of Digi, the National Library of Finland's digitised newspapers and magazines in Finnish, Swedish and other languages, from 1771 to 1925 for everyone: query them by words and dates, retrieve the pages found as a table, read a page in full with the words found marked, and save the texts. Digi's search finds the inflected forms of Finnish and Swedish words, and needs no key. A step first runs the steps before it that have not run in the Julia REPL as they are now."
 
 [[packages]]
 name = "HistoricalGeography.jl"
 github = "https://github.com/Trumpingtons/HistoricalGeography.jl"
-minimum = "0.1.9"
+minimum = "0.1.17"
 
 [[steps]]
 id = "query"
 title = "Query"
-intro = "Count the pages that have the words between two dates, and how many there are each year (each decade, over more than 60 years), beside the pages of the newspapers searched, all of them. Words are joined by AND, OR and NOT, a phrase goes in quotes, and a word ending in * stands for all its endings. Digi divides most newspapers into pages, not articles, so a hit is a page."
+intro = "Count the pages that have the words between two dates, and how many there are each year (each decade, over more than 60 years), beside the pages of the newspapers or magazines searched, all of them. Words are joined by AND, OR and NOT, a phrase goes in quotes, and a word ending in * stands for all its endings. Digi divides most newspapers and magazines into pages, not articles, so a hit is a page."
 code = '''
 using HistoricalGeography, Dates
-# The query: the words, the dates between which the newspapers were published, and optionally the newspaper (its title as
-# Digi gives it) and the language of the newspapers
+# The query: the collection, newspapers or magazines, the words, the dates between which they were published, and
+# optionally the newspaper or magazine (its title as Digi gives it) and their language
+collection = "{{collection}}"
 words = strip(raw""" {{words}} """)
 from, to = Date("{{from}}"), Date("{{to}}")
 newspaper = strip(raw""" {{newspaper}} """)
 language = "{{language}}"
 # The search, as on digi.kansalliskirjasto.fi: the pages found, and those of each year
-found = digi_search(words, from, to; newspaper, language)
+found = digi_search(words, from, to; newspaper, language, collection)
 total = found.total
-println(total, " pages found for ", words, " from ", from, " to ", to,
-	isempty(newspaper) ? (language == "all" ? "" : " in the newspapers in " *
+println(total, " pages of ", collection, " found for ", words, " from ", from, " to ", to,
+	isempty(newspaper) ? (language == "all" ? "" : " in the " * collection * " in " *
 	Dict("fin" => "Finnish", "swe" => "Swedish", "rus" => "Russian", "ger" => "German")[language]) : " in " * newspaper)
-# The pages of each year, or of each decade over more than 60 years, with the words, and all the pages of the newspapers searched
+# The pages of each year, or of each decade over more than 60 years, with the words, and all the pages of the titles searched
 with_words = period_counts(Dict(y => c.found for (y, c) in found.years), year(from), year(to))
 of_all = period_counts(Dict(y => c.of for (y, c) in found.years), year(from), year(to))
 widest = max(maximum(last, with_words; init = 1), 1)
@@ -40,34 +41,49 @@ end
 '''
 
 [[steps.inputs]]
+id = "collection"
+label = "Collection"
+kind = "select"
+tooltip = "Newspapers: the pages of Digi's newspapers, from 1771. Magazines: the pages of Digi's magazines (aikakauslehdet, tidskrifter), weeklies, reviews and the journals of societies and trades, which treat their subjects at greater length."
+default = "newspapers"
+
+[[steps.inputs.options]]
+value = "newspapers"
+label = "Newspapers"
+
+[[steps.inputs.options]]
+value = "magazines"
+label = "Magazines"
+
+[[steps.inputs]]
 id = "words"
 label = "Words"
-tooltip = "The words to find, in the language of the newspapers: rautatie, or rautatie AND Helsinki, or (rautatie OR höyrylaiva) NOT Turku, or \"Helsingin rautatie\" for the words next to one another, or järnväg in the Swedish newspapers. Digi finds the inflected forms too: rautatie finds rautatien, rautatiellä and rautatiet. Capitals do not matter."
+tooltip = "The words to find, in the language of the newspapers or magazines: rautatie, or rautatie AND Helsinki, or (rautatie OR höyrylaiva) NOT Turku, or \"Helsingin rautatie\" for the words next to one another, or järnväg in the Swedish newspapers. Digi finds the inflected forms too: rautatie finds rautatien, rautatiellä and rautatiet. Capitals do not matter."
 default = "rautatie"
 
 [[steps.inputs]]
 id = "from"
 label = "From"
-tooltip = "The first day of publication, as year-month-day: 1863-01-01. Digi's newspapers start in 1771."
+tooltip = "The first day of publication, as year-month-day: 1863-01-01. Digi's newspapers start in 1771, its magazines soon after."
 default = "1863-01-01"
 
 [[steps.inputs]]
 id = "to"
 label = "To"
-tooltip = "The last day of publication, as year-month-day: 1865-12-31. Digi's search gives the newspapers to 1925 to everyone; the later ones only in the legal deposit libraries."
+tooltip = "The last day of publication, as year-month-day: 1865-12-31. Digi's search gives the newspapers and magazines to 1925 to everyone; the later ones only in the legal deposit libraries."
 default = "1865-12-31"
 
 [[steps.inputs]]
 id = "newspaper"
-label = "Newspaper"
-tooltip = "Empty for all the newspapers, or the title of one exactly as Digi gives it: Suometar, Helsingfors Tidningar, Uusi Suometar, Åbo Underrättelser, Hufvudstadsbladet. Step 2 shows the titles of the newspapers found."
+label = "Title"
+tooltip = "Empty for all the newspapers or magazines, or the title of one exactly as Digi gives it: newspapers such as Suometar, Helsingfors Tidningar, Uusi Suometar, Åbo Underrättelser; magazines such as Kyläkirjaston kuvalehti or Jernvägsmannabladet : tidning för Finlands jernvägskår. Step 2 shows the titles found."
 default = ""
 
 [[steps.inputs]]
 id = "language"
 label = "Language"
 kind = "select"
-tooltip = "The language of the newspapers searched, when no newspaper is named: all of them, or those Digi lists in Finnish, Swedish, Russian or German."
+tooltip = "The language of the newspapers or magazines searched, when no title is named: all of them, or those Digi lists in Finnish, Swedish, Russian or German."
 default = "all"
 
 [[steps.inputs.options]]
@@ -95,19 +111,20 @@ id = "search"
 label = "The Same Search on Digi"
 desc = "Open the same search on digi.kansalliskirjasto.fi in Pollis's browser, with the pages and their scans"
 code = '''
-Pollis.browse(digi_search_address(words, from, to; newspaper, language))
+Pollis.browse(digi_search_address(words, from, to; newspaper, language, collection))
 '''
 
 [[steps]]
 id = "retrieve"
 title = "Retrieve"
-intro = "Retrieve the pages found, up to a number, as a table: a row per page with its date, newspaper, issue, page number, place and language, the words found on it in the forms they have there, a passage around them, and its link on Digi. The search gives 1,000 pages a request, so 5,000 take five requests."
+intro = "Retrieve the pages found, up to a number, as a table: a row per page with its date, newspaper or magazine, issue, page number, place and language, the words found on it in the forms they have there, a passage around them, and its link on Digi. The search gives 1,000 pages a request, so 5,000 take five requests."
 code = '''
-total == 0 && error("Step 1 found no pages: change its words, dates, newspaper or language")
+total == 0 && error("Step 1 found no pages: change its words, dates, title or language")
 # The pages found, the most relevant first, or by date, 1,000 a request, half a second apart
-results = digi_pages(words, from, to; newspaper, language, at_most = {{atMost}}, order = "{{order}}")
+results = digi_pages(words, from, to; newspaper, language, collection, at_most = {{atMost}}, order = "{{order}}")
 println(length(results), " of ", total, " pages retrieved, from ", minimum(r -> r.date, results), " to ", maximum(r -> r.date, results))
-println("By newspaper: ", tallied([r.newspaper for r in results]; top = 10))
+{{?collection=newspapers}}println("By newspaper: ", tallied([r.newspaper for r in results]; top = 10))
+{{?collection=magazines}}println("By magazine: ", tallied([r.magazine for r in results]; top = 10))
 println("By language: ", tallied([r.language for r in results]))
 any(r -> r.restricted, results) && println(count(r -> r.restricted, results), " pages may have rights that restrict their use: column restricted")
 vscodedisplay(without(results, :text), "Digi: $words")
@@ -147,7 +164,8 @@ page = results[{{number}}]
 # The text of the page, as the National Library's OCR read it, with the words found on it marked where they stand as
 # whole words
 text = digi_text(page)
-title = "$(page.newspaper), $(Dates.format(page.date, "d U yyyy")), page $(page.page)"
+{{?collection=newspapers}}title = "$(page.newspaper), $(Dates.format(page.date, "d U yyyy")), page $(page.page)"
+{{?collection=magazines}}title = "$(page.magazine), $(Dates.format(page.date, "d U yyyy")), page $(page.page)"
 paragraphs = [strip(p) for p in split(text, r"\n\s*\n") if !isempty(strip(p))]
 html = reading_page(title, paragraphs; marks = literal_patterns(strip.(split(page.found, ","))), passages = false,
 	meta = "Issue $(page.issue), $(page.place), $(page.language)", link = "The page on Digi" => page.digi)
@@ -165,7 +183,7 @@ default = "1"
 [[steps.actions]]
 id = "scan"
 label = "The Page on Digi"
-desc = "Open the page on Digi in Pollis's browser: the scan of the newspaper, with the words found marked"
+desc = "Open the page on Digi in Pollis's browser: the scan of the newspaper or magazine, with the words found marked"
 code = '''
 Pollis.browse(page.digi)
 '''
@@ -173,13 +191,16 @@ Pollis.browse(page.digi)
 [[steps]]
 id = "save"
 title = "Save"
-intro = "Save the texts of the pages retrieved as text files, a file each with its newspaper, date, page and link above its text, and the table of Step 2 as a CSV file beside them. Files already saved are kept, so a save stopped halfway goes on where it stopped."
+intro = "Save the texts of the pages retrieved as text files, a file each with its newspaper or magazine, date, page and link above its text, and the table of Step 2 as a CSV file beside them. Files already saved are kept, so a save stopped halfway goes on where it stopped."
 code = '''
 # The texts, a file each, fetched a fifth of a second apart, and the table of the pages, in a folder named after the
 # words and the dates; the texts that did not come are saved by running the step again
-saved = save_texts(joinpath(expanduser(raw"{{folder}}"), "digi", plain_name(words) * "-$from-$to"), results; count = {{toSave}},
-	table = "pages.csv", name = r -> "$(r.date)-$(plain_name(r.newspaper, 40))-p$(r.page)", text = digi_text,
-	header = r -> ["$(r.newspaper), $(r.date), issue $(r.issue), page $(r.page)", r.digi], pause = 0.2)
+{{?collection=newspapers}}saved = save_texts(joinpath(expanduser(raw"{{folder}}"), "digi", plain_name(words) * "-$from-$to"), results; count = {{toSave}},
+{{?collection=newspapers}}	table = "pages.csv", name = r -> "$(r.date)-$(plain_name(r.newspaper, 40))-p$(r.page)", text = digi_text,
+{{?collection=newspapers}}	header = r -> ["$(r.newspaper), $(r.date), issue $(r.issue), page $(r.page)", r.digi], pause = 0.2)
+{{?collection=magazines}}saved = save_texts(joinpath(expanduser(raw"{{folder}}"), "digi", "magazines-" * plain_name(words) * "-$from-$to"), results;
+{{?collection=magazines}}	count = {{toSave}}, table = "pages.csv", name = r -> "$(r.date)-$(plain_name(r.magazine, 40))-p$(r.page)", text = digi_text,
+{{?collection=magazines}}	header = r -> ["$(r.magazine), $(r.date), issue $(r.issue), page $(r.page)", r.digi], pause = 0.2)
 println(saved.saved, " texts and the table of the ", length(results), " pages in ", saved.folder)
 isempty(saved.missed) || println("The texts of pages ", join(saved.missed, ", "), " did not come: run the step again to save them")
 '''
