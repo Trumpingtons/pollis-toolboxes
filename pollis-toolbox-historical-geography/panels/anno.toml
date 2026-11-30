@@ -1,0 +1,230 @@
+# ANNO: the newspapers and magazines of ANNO, AustriaN Newspapers Online, digitised by the Austrian National Library, searched by words and dates through the service of its search page, the issues found retrieved as a table, read with the words of the query marked (a newspaper's full text from ANNO's IIIF service, or the passages ANNO gives), and saved as text files; with JSON.jl and EzXML.jl
+
+[meta]
+title = "ANNO"
+viewType = "pollis.anno"
+style = "timeArrow"
+intro = "Find issues in ANNO, AustriaN Newspapers Online, the Austrian National Library's digitised newspapers and magazines from 1568 on, most in German, others in the languages of the Habsburg lands: query them by words and dates, retrieve what is found as a table, read an issue with the words of the query marked, and save the texts. ANNO's search needs no key. A step first runs the steps before it that have not run in the Julia REPL as they are now."
+
+[[packages]]
+name = "HistoricalGeography.jl"
+github = "https://github.com/Trumpingtons/HistoricalGeography.jl"
+minimum = "0.1.18"
+
+[[steps]]
+id = "query"
+title = "Query"
+intro = "Count the issues of the newspapers, of the magazines or of both that have the words between two dates, and how many there are each year (each decade, over more than 60 years). Words are joined by AND, OR and NOT, with brackets; a phrase goes in quotes, and a word ending in * stands for all its endings. ANNO finds issues, not articles."
+code = '''
+using HistoricalGeography, Dates
+# The query: the words, the dates between which the issues were published, and optionally the collection, words of
+# the title, the place of publication and the language
+words = strip(raw""" {{words}} """)
+from, to = Date("{{from}}"), Date("{{to}}")
+collection, language = "{{collection}}", "{{language}}"
+title = strip(raw""" {{title}} """)
+place = strip(raw""" {{place}} """)
+# The issues found, then those of each year, or of each decade over more than 60 years, a request each
+total = anno_count(words, from, to; collection, title, place, language)
+println(total, " issues found for ", words, " from ", from, " to ", to)
+print_bars(anno_periods(words, from, to; collection, title, place, language))
+'''
+
+[[steps.inputs]]
+id = "collection"
+label = "Collection"
+kind = "select"
+tooltip = "Newspapers: ANNO's Zeitungen, dailies and weeklies. Magazines: its Zeitschriften, reviews, journals and almanacs, read in full by their search but given as passages. All: both."
+default = "all"
+
+[[steps.inputs.options]]
+value = "all"
+label = "All"
+
+[[steps.inputs.options]]
+value = "newspapers"
+label = "Newspapers"
+
+[[steps.inputs.options]]
+value = "magazines"
+label = "Magazines"
+
+[[steps.inputs]]
+id = "words"
+label = "Words"
+tooltip = "The words to find, mostly in German: Eisenbahn, or Eisenbahn AND Triest, or (Eisenbahn OR Dampfwagen) NOT Wien, or \"Kaiser Ferdinands Nordbahn\" for the words next to one another, or Eisenbahn* for Eisenbahn, Eisenbahnen, Eisenbahnbau and the other words it starts. Capitals do not matter."
+default = "Eisenbahn"
+
+[[steps.inputs]]
+id = "from"
+label = "From"
+tooltip = "The first day of publication, as year-month-day: 1840-01-01. ANNO's issues run from 1568 to the 20th century, most of them from 1800 to 1950."
+default = "1840-01-01"
+
+[[steps.inputs]]
+id = "to"
+label = "To"
+tooltip = "The last day of publication, as year-month-day: 1845-12-31."
+default = "1845-12-31"
+
+[[steps.inputs]]
+id = "title"
+label = "Title"
+tooltip = "Empty for all the newspapers and magazines, or words of a title as ANNO gives it: Wiener Zeitung, Neue Freie Presse, Grazer Zeitung, Allgemeine Bauzeitung. anno_titles() lists them all."
+default = ""
+
+[[steps.inputs]]
+id = "place"
+label = "Place"
+tooltip = "Empty for all the places, or the place of publication, as ANNO writes it, in German: Wien, Prag, Graz, Linz, Triest, Brünn, Lemberg, Innsbruck."
+default = ""
+
+[[steps.inputs]]
+id = "language"
+label = "Language"
+kind = "select"
+tooltip = "The language of the newspaper or magazine: all, or one of the languages ANNO has most."
+default = "all"
+
+[[steps.inputs.options]]
+value = "all"
+label = "All"
+
+[[steps.inputs.options]]
+value = "ger"
+label = "German"
+
+[[steps.inputs.options]]
+value = "ita"
+label = "Italian"
+
+[[steps.inputs.options]]
+value = "cze"
+label = "Czech"
+
+[[steps.inputs.options]]
+value = "pol"
+label = "Polish"
+
+[[steps.inputs.options]]
+value = "hun"
+label = "Hungarian"
+
+[[steps.inputs.options]]
+value = "slv"
+label = "Slovene"
+
+[[steps.inputs.options]]
+value = "hrv"
+label = "Croatian"
+
+[[steps.inputs.options]]
+value = "ukr"
+label = "Ukrainian"
+
+[[steps.inputs.options]]
+value = "fre"
+label = "French"
+
+[[steps.inputs.options]]
+value = "eng"
+label = "English"
+
+[[steps]]
+id = "retrieve"
+title = "Retrieve"
+intro = "Retrieve the issues found, up to a number, as a table: a row per issue with its date (a magazine's year), title, kind, place, language, pages, the times the words are in it, and its link on ANNO. ANNO's search gives ten issues a request, so 200 take twenty requests."
+code = '''
+# The issues found, the most relevant first, or by date, ten a request, half a second apart
+results = anno_issues(words, from, to; collection, title, place, language, at_most = {{atMost}}, order = "{{order}}")
+isempty(results) && error("Step 1 found no issues: change its words, dates or filters")
+println(length(results), " of ", total, " issues retrieved, from ", minimum(r -> r.year, results), " to ", maximum(r -> r.year, results))
+println("By kind: ", tallied([r.kind for r in results]))
+println("By place: ", tallied([r.place for r in results]; top = 10))
+vscodedisplay(results, "ANNO: $words")
+'''
+
+[[steps.inputs]]
+id = "atMost"
+label = "At Most"
+tooltip = "The number of issues to retrieve at most: 200 by default. ANNO's search gives ten a request, with a pause of half a second between requests."
+default = "200"
+
+[[steps.inputs]]
+id = "order"
+label = "Order"
+kind = "select"
+tooltip = "Most Relevant First: the issues in which the words count most, as ANNO ranks them. Oldest First and Newest First: by date of publication."
+default = "relevance"
+
+[[steps.inputs.options]]
+value = "relevance"
+label = "Most Relevant First"
+
+[[steps.inputs.options]]
+value = "oldest"
+label = "Oldest First"
+
+[[steps.inputs.options]]
+value = "newest"
+label = "Newest First"
+
+[[steps]]
+id = "read"
+title = "Read"
+intro = "Read an issue, by its number in the table of Step 2: its text opens in Pollis's browser, page by page, with the words of the query marked, and the link to the issue on ANNO, where the scans are. A newspaper whose pages ANNO's IIIF service gives is read in full; for the others, ANNO gives the passages that have the words."
+code = '''
+issue = results[{{number}}]
+# The text of each page, as ANNO's OCR read it, or the passages with the words, with those words marked where a word
+# starts with them
+text = anno_text(issue, words)
+isempty(text.pages) && error("ANNO gives no text for this issue: open it on ANNO with The Issue on ANNO")
+page = reading_page(text.title, text.pages; marks = query_patterns(words; prefix = true),
+	meta = "$(issue.place), $(issue.pages) pages, $(text.full ? "the full text" : "the passages ANNO gives with the words")",
+	link = "The issue on ANNO" => issue.anno)
+Pollis.browse(page.file)
+println(text.title, ": ", length(text.pages), " pages", text.full ? "" : " with passages")
+'''
+
+[[steps.inputs]]
+id = "number"
+label = "Issue"
+tooltip = "The number of the issue, in the column number of the table of Step 2."
+default = "1"
+
+[[steps.actions]]
+id = "scan"
+label = "The Issue on ANNO"
+desc = "Open the issue on ANNO in Pollis's browser: the scans of its pages, the words of the query marked on them"
+code = '''
+Pollis.browse(issue.anno)
+'''
+
+[[steps]]
+id = "save"
+title = "Save"
+intro = "Save the texts of the issues retrieved as text files, a file each with its title, kind, place and link above the text of its pages, or the passages ANNO gives, and the table of Step 2 as a CSV file beside them. Files already saved are kept, so a save stopped halfway goes on where it stopped."
+code = '''
+# The texts of the issues, a file each with their pages, and the table of the issues, in a folder named after the words
+# and the dates; the texts that did not come are saved by running the step again
+saved = save_texts(joinpath(expanduser(raw"{{folder}}"), "anno", plain_name(words) * "-$from-$to"), results; count = {{toSave}},
+	table = "issues.csv", name = r -> "$(coalesce(r.date, r.year))-$(plain_name(r.title, 40))",
+	text = r -> join(("== $(first(p))\n\n$(join(last(p), "\n\n"))\n" for p in anno_text(r, words).pages), "\n"),
+	header = r -> [r.title, "$(r.kind), $(r.place), $(r.pages) pages", r.anno], pause = 0.2)
+println(saved.saved, " texts and the table of the ", length(results), " issues in ", saved.folder)
+isempty(saved.missed) || println("The texts of issues ", join(saved.missed, ", "), " did not come: run the step again, or open them on ANNO")
+'''
+
+[[steps.inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The texts go into anno, in a folder named after the words and dates."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[steps.inputs]]
+id = "toSave"
+label = "Issues to Save"
+tooltip = "The number of issues whose texts are saved, the first in the table of Step 2: 20 by default. A newspaper read in full is a request for each of its pages, with a pause of a fifth of a second."
+default = "20"

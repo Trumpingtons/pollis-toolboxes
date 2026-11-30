@@ -1,0 +1,149 @@
+# Modernist Journals Project: the magazines of the Modernist Journals Project, Brown University and the University of Tulsa, searched in full text by words and dates through the search service of the Brown Digital Repository, the issues found retrieved as a table, read from their TEI with the words of the query marked, and saved as text files; with JSON.jl and EzXML.jl
+
+[meta]
+title = "Modernist Journals Project"
+viewType = "pollis.mjp"
+style = "timeArrow"
+intro = "Find issues of the magazines of the Modernist Journals Project, about 2,000 issues of 57 English and American magazines from 1890 to 1922, The New Age, Poetry, The Crisis, The Egoist, The Little Review and Blast among them: query them by words and dates, retrieve what is found as a table, read an issue with the words of the query marked, and save the texts. The Brown Digital Repository's search needs no key; the issues are in the public domain in the United States. A step first runs the steps before it that have not run in the Julia REPL as they are now."
+
+[[packages]]
+name = "HistoricalGeography.jl"
+github = "https://github.com/Trumpingtons/HistoricalGeography.jl"
+minimum = "0.1.18"
+
+[[steps]]
+id = "query"
+title = "Query"
+intro = "Count the issues that have the words between two dates, in all the magazines or one, and how many there are each year. Words are joined by AND, OR and NOT, in capitals, with brackets; a phrase goes in quotes, and a word ending in * stands for all its endings. The search reads the full text of every issue."
+code = '''
+using HistoricalGeography, Dates
+# The query: the words, the dates between which the issues were published, and optionally the magazine
+words = strip(raw""" {{words}} """)
+from, to = Date("{{from}}"), Date("{{to}}")
+magazine = strip(raw""" {{magazine}} """)
+# The query of the Brown Digital Repository's search, the issues it finds, and those of each year, in one request
+query = mjp_query(words, from, to; magazine)
+total = mjp_count(query)
+println(total, " issues found for ", query)
+print_bars(period_counts(mjp_years(query), year(from), year(to)))
+'''
+
+[[steps.inputs]]
+id = "words"
+label = "Words"
+tooltip = "The words to find: vortex, or vortex AND Pound, or (vorticism OR vorticist) NOT Lewis, or \"Ezra Pound\" for the words next to one another, or vorticis* for vorticism, vorticist and the other words it starts. AND, OR and NOT in capitals; other capitals do not matter."
+default = "vorticism OR vorticist OR vortex"
+
+[[steps.inputs]]
+id = "from"
+label = "From"
+tooltip = "The first day of publication, as year-month-day: 1912-01-01. The magazines run from 1890 to 1922."
+default = "1912-01-01"
+
+[[steps.inputs]]
+id = "to"
+label = "To"
+tooltip = "The last day of publication, as year-month-day: 1922-12-31."
+default = "1922-12-31"
+
+[[steps.inputs]]
+id = "magazine"
+label = "Magazine"
+tooltip = "Empty for all the magazines, or the title of one as the project gives it: New Age, Poetry, Crisis, Egoist, Little Review, Blast, Masses, Smart Set, Scribner's Magazine, McClure's Magazine, Camera Work, Freewoman. mjp_magazines() lists all 57 with their numbers of issues."
+default = ""
+
+[[steps]]
+id = "retrieve"
+title = "Retrieve"
+intro = "Retrieve the issues found, up to a number, as a table: a row per issue with its date, magazine, title with its volume and number, place, publisher, editors and rights, and its link in the Brown Digital Repository. The search gives 100 a request."
+code = '''
+# The issues found, the most relevant first, or by date, 100 a request, half a second apart
+results = mjp_issues(query; at_most = {{atMost}}, order = "{{order}}")
+isempty(results) && error("Step 1 found no issues: change its words, dates or magazine")
+println(length(results), " of ", total, " issues retrieved, from ", minimum(r -> r.date, results), " to ", maximum(r -> r.date, results))
+println("By magazine: ", tallied([r.magazine for r in results]; top = 10))
+vscodedisplay(results, "Modernist Journals Project: $words")
+'''
+
+[[steps.inputs]]
+id = "atMost"
+label = "At Most"
+tooltip = "The number of issues to retrieve at most: 1,000 by default. The search gives 100 a request, with a pause of half a second between requests."
+default = "1000"
+
+[[steps.inputs]]
+id = "order"
+label = "Order"
+kind = "select"
+tooltip = "Most Relevant First: the issues in which the words count most, as the search ranks them. Oldest First and Newest First: by date of publication."
+default = "relevance"
+
+[[steps.inputs.options]]
+value = "relevance"
+label = "Most Relevant First"
+
+[[steps.inputs.options]]
+value = "oldest"
+label = "Oldest First"
+
+[[steps.inputs.options]]
+value = "newest"
+label = "Newest First"
+
+[[steps]]
+id = "read"
+title = "Read"
+intro = "Read an issue in full, by its number in the table of Step 2: its text, as the project encoded it in TEI, opens in Pollis's browser with the words of the query marked and links to the passages that have them, and the link to the issue in the Brown Digital Repository, where the scans are."
+code = '''
+issue = results[{{number}}]
+# The text of the issue, a paragraph for each heading, paragraph and stanza, with the words of the query marked where a
+# word starts with them
+paragraphs = mjp_text(issue)
+page = reading_page(issue.title, paragraphs; marks = query_patterns(words; prefix = true),
+	meta = "$(issue.place), $(Dates.format(issue.date, "d U yyyy")), $(issue.rights)",
+	link = "The issue in the Brown Digital Repository" => issue.bdr)
+Pollis.browse(page.file)
+println(issue.title, ", ", issue.date, ": ", length(paragraphs), " paragraphs, ", length(page.passages), " with the words")
+'''
+
+[[steps.inputs]]
+id = "number"
+label = "Issue"
+tooltip = "The number of the issue, in the column number of the table of Step 2."
+default = "1"
+
+[[steps.actions]]
+id = "scan"
+label = "The Issue in the Repository"
+desc = "Open the issue in the Brown Digital Repository in Pollis's browser: the scans of its pages, and its record"
+code = '''
+Pollis.browse(issue.bdr)
+'''
+
+[[steps]]
+id = "save"
+title = "Save"
+intro = "Save the texts of the issues retrieved as text files, a file each with its title, magazine, date, place and link above its text, and the table of Step 2 as a CSV file beside them. Files already saved are kept, so a save stopped halfway goes on where it stopped."
+code = '''
+# The texts, a file each, fetched half a second apart, and the table of the issues, in a folder named after the words
+# and the dates; the texts that did not come are saved by running the step again
+saved = save_texts(joinpath(expanduser(raw"{{folder}}"), "mjp", plain_name(words) * "-$from-$to"), results; count = {{toSave}},
+	table = "issues.csv", name = r -> "$(coalesce(r.date, ""))-$(plain_name(r.magazine, 40))", text = r -> join(mjp_text(r), "\n\n"),
+	header = r -> [r.title, "$(r.magazine), $(coalesce(r.date, "")), $(r.place)", r.bdr], pause = 0.5)
+println(saved.saved, " texts and the table of the ", length(results), " issues in ", saved.folder)
+isempty(saved.missed) || println("The texts of issues ", join(saved.missed, ", "), " did not come: run the step again to save them")
+'''
+
+[[steps.inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The texts go into mjp, in a folder named after the words and dates."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[steps.inputs]]
+id = "toSave"
+label = "Issues to Save"
+tooltip = "The number of issues whose texts are saved, the first in the table of Step 2: 100 by default. Each issue is a request, with a pause of half a second."
+default = "100"
