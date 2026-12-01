@@ -1,10 +1,10 @@
 # Historical Borders — Cliopatria
 
-Cliopatria is an open geospatial database of political entities of the world from 3400 BCE to 2024, part of the Seshat Global History Databank ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)).
+Cliopatria is an open geospatial database of political entities of the world from 3400 BCE to 2024, part of the Seshat Global History Databank ([Bennett et al. (2025)](#ref-BMTCB...2025a)).
 
 ## What Does Cliopatria Record for Each Polity?
 
-Cliopatria is one GeoJSON file in longitude and latitude, with one or more rows for each entity. A row holds the name, the polygons, the area, the type, and a range of years from FromYear to ToYear, both included, in which the row applies. Years are whole numbers, negative for BCE. Rows can also link to a Wikipedia page, a Wikidata identifier and a Seshat polity. The polities of any year are the rows whose range holds that year, which is how the Historical Borders panel fills its year slider ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)).
+Cliopatria is one GeoJSON file in longitude and latitude, with one or more rows for each entity. A row holds the name, the polygons, the area, the type, and a range of years from FromYear to ToYear, both included, in which the row applies. Years are whole numbers, negative for BCE. Rows can also link to a Wikipedia page, a Wikidata identifier and a Seshat polity. The polities of any year are the rows whose range holds that year, which is how the Historical Borders panel fills its year slider ([Bennett et al. (2025)](#ref-BMTCB...2025a)).
 
 ## How Does Cliopatria Represent Kingdoms Made of Several Parts?
 
@@ -16,7 +16,7 @@ Cliopatria distinguishes rows of type POLITY from rows of type RELATION. A relat
 
 ## How Precise Are the Years and Borders of Cliopatria?
 
-Cliopatria samples polities at varying time steps and spatial scales, and its authors discuss the limits that follow for construction and use ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)). Borders change in the file at frame years, the years sampled, so an event between two frames can show at one of them and not in the year it happened. The maintainers publish numbered releases that add polities and correct names, years and shapes, and ask for errors to be reported. The Historical Borders panel reads release 0.2.1, so that a map can be repeated.
+Cliopatria samples polities at varying time steps and spatial scales, and its authors discuss the limits that follow for construction and use ([Bennett et al. (2025)](#ref-BMTCB...2025a)). Borders change in the file at frame years, the years sampled, so an event between two frames can show at one of them and not in the year it happened. The maintainers publish numbered releases that add polities and correct names, years and shapes, and ask for errors to be reported. The Historical Borders panel reads release 0.2.1, so that a map can be repeated.
 
 ## References
 

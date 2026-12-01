@@ -30,7 +30,7 @@ Computers hold about 16 significant decimal digits. Stable algorithms, such as L
 
 ## In Julia
 
-Julia's `LinearAlgebra` makes the structure of a matrix part of its type. `Symmetric(A)`, `Diagonal(d)` or `UpperTriangular(A)` send each operation to the method for that structure, and `A \ b` inspects a plain matrix to choose one ([Bezanson, Edelman, Karpinski and Shah (2017)](#ref-BEKS2017a)).
+Julia's `LinearAlgebra` makes the structure of a matrix part of its type. `Symmetric(A)`, `Diagonal(d)` or `UpperTriangular(A)` send each operation to the method for that structure, and `A \ b` inspects a plain matrix to choose one ([Bezanson et al. (2017)](#ref-BEKS2017a)).
 
 ## References
 

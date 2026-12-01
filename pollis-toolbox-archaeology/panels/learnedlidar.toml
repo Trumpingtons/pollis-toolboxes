@@ -1,4 +1,4 @@
-# Learned Detection in Lidar: trained neural networks applied to lidar terrain models to find archaeological features: the published models of ADAF (HRNet segmentation and Faster R-CNN object detection of all archaeology, barrows, enclosures and ringforts) and the YOLOv3 tumulus detector of Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021), with its Sentinel-2 soil mask, run in Julia with ArchaeologicalDetection.jl, NNlib.jl and Pickle.jl, and SmartRegions.jl for their outlines and the scheduled monuments
+# Learned Detection in Lidar: trained neural networks applied to lidar terrain models to find archaeological features: the published models of ADAF (HRNet segmentation and Faster R-CNN object detection of all archaeology, barrows, enclosures and ringforts) and the YOLOv3 tumulus detector of Berganzo-Besga et al. (2021), with its Sentinel-2 soil mask, run in Julia with ArchaeologicalDetection.jl, NNlib.jl and Pickle.jl, and SmartRegions.jl for their outlines and the scheduled monuments
 
 [meta]
 title = "Learned Detection in Lidar"
@@ -214,7 +214,7 @@ wiki = "ADAF Models"
 [[faq]]
 question = "Is the Julia tumulus detector the same as the authors' Darknet model?"
 answer = '''
-The Tumuli model of Learned Detection in Lidar is the YOLOv3 network of Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021), rewritten in Julia in ArchaeologicalDetection.jl with NNlib.jl and loaded with the authors' own weights and configuration. On the authors' 30 validation images, 15 of Galicia and 15 of Laboreiro in Portugal, it finds the same 72 tumuli as their Darknet. 71 have the same centre and size to the cell and the same similarity to the percent that Darknet prints; the last has a similarity of 95.5%, which Darknet prints as 95% and Julia rounds to 96%. On the authors' own terrain model of a square kilometre of Calvos de Randín, it finds 59 of the 60 tumuli they published there, a median of 0.75 m from their positions.
+The Tumuli model of Learned Detection in Lidar is the YOLOv3 network of Berganzo-Besga et al. (2021), rewritten in Julia in ArchaeologicalDetection.jl with NNlib.jl and loaded with the authors' own weights and configuration. On the authors' 30 validation images, 15 of Galicia and 15 of Laboreiro in Portugal, it finds the same 72 tumuli as their Darknet. 71 have the same centre and size to the cell and the same similarity to the percent that Darknet prints; the last has a similarity of 95.5%, which Darknet prints as 95% and Julia rounds to 96%. On the authors' own terrain model of a square kilometre of Calvos de Randín, it finds 59 of the 60 tumuli they published there, a median of 0.75 m from their positions.
 '''
 wiki = "Tumuli Model"
 
@@ -280,7 +280,7 @@ default = "wandlebury-dtm.tif"
 [[steps]]
 id = "network"
 title = "Trained Network Model"
-intro = "Choose a trained model. ADAF's are four HRNet segmentation models and four Faster R-CNN object detection models, each for one class: all archaeology, barrows, enclosures or ringforts. The Tumuli model is the YOLOv3 object detector of burial mounds of Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021)."
+intro = "Choose a trained model. ADAF's are four HRNet segmentation models and four Faster R-CNN object detection models, each for one class: all archaeology, barrows, enclosures or ringforts. The Tumuli model is the YOLOv3 object detector of burial mounds of Berganzo-Besga et al. (2021)."
 code = '''
 {{?feature=all|barrow|enclosure|ringfort}}model = adaf_model(adaf_weights(folder; feature = :{{feature}}));  # ADAF's trained HRNet model, downloaded once (about 860 MB)
 {{?feature=fasterrcnn-all}}model = adaf_model(adaf_weights(folder; feature = :all, network = :fasterrcnn));  # ADAF's trained Faster R-CNN model, downloaded once (about 520 MB)
@@ -294,7 +294,7 @@ code = '''
 id = "feature"
 label = "Trained Network Model"
 kind = "select"
-tooltip = "Each of ADAF's models was trained by its authors on lidar of Ireland to find one class: All Archaeology is any of barrows, enclosures and ringforts. An HRNet model is about 860 MB and a Faster R-CNN model about 520 MB. The Tumuli model was trained by Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021) on tumuli of Galicia and northern Portugal, and is about 250 MB. Each is downloaded once."
+tooltip = "Each of ADAF's models was trained by its authors on lidar of Ireland to find one class: All Archaeology is any of barrows, enclosures and ringforts. An HRNet model is about 860 MB and a Faster R-CNN model about 520 MB. The Tumuli model was trained by Berganzo-Besga et al. (2021) on tumuli of Galicia and northern Portugal, and is about 250 MB. Each is downloaded once."
 default = "all"
 
 [[steps.inputs.options]]

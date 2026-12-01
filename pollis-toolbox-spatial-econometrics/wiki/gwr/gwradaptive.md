@@ -2,7 +2,7 @@
 
 ## What the GWR, Adaptive Tab Fits
 
-The GWR, Adaptive tab fits geographically weighted regression with a bandwidth that is a number of nearest areas: the local regression at each area reaches as far as its nearest neighbours, so it is wide where areas are sparse and narrow where they are dense. It calls `fit_gwr` of SpatialEconometrics.jl, with `AdaptiveBandwidth(k)` for a given number of areas, or with no bandwidth, in which case the package selects the number by the corrected Akaike information criterion ([Randsley (2026)](#ref-Ran2026a)). The adaptive bisquare kernel chosen by AICc is the default of mgwr ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)).
+The GWR, Adaptive tab fits geographically weighted regression with a bandwidth that is a number of nearest areas: the local regression at each area reaches as far as its nearest neighbours, so it is wide where areas are sparse and narrow where they are dense. It calls `fit_gwr` of SpatialEconometrics.jl, with `AdaptiveBandwidth(k)` for a given number of areas, or with no bandwidth, in which case the package selects the number by the corrected Akaike information criterion ([Randsley (2026)](#ref-Ran2026a)). The adaptive bisquare kernel chosen by AICc is the default of mgwr ([Oshan et al. (2019)](#ref-OLKWF2019a)).
 
 ## Reading the Adaptive Bandwidth
 
@@ -10,7 +10,7 @@ The adaptive bandwidth is printed as a number of nearest areas. A number close t
 
 ## When an Adaptive Bandwidth Suits the Data
 
-Administrative areas such as counties, municipalities or census tracts are usually small and many in cities and large and few elsewhere. A fixed bandwidth chosen for the dense parts leaves the sparse parts with local regressions on too few areas, and one chosen for the sparse parts smooths away variation in the dense parts. An adaptive bandwidth gives every local regression the same number of observations, and handles irregularly shaped study areas and uneven densities better ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a); [Gollini, Lu, Charlton, Brunsdon and Harris (2015)](#ref-GLCBH2015a)).
+Administrative areas such as counties, municipalities or census tracts are usually small and many in cities and large and few elsewhere. A fixed bandwidth chosen for the dense parts leaves the sparse parts with local regressions on too few areas, and one chosen for the sparse parts smooths away variation in the dense parts. An adaptive bandwidth gives every local regression the same number of observations, and handles irregularly shaped study areas and uneven densities better ([Oshan et al. (2019)](#ref-OLKWF2019a); [Gollini et al. (2015)](#ref-GLCBH2015a)).
 
 ## References
 

@@ -2,7 +2,7 @@
 
 ## What the OpenTopography Catalogue Lists
 
-The catalogue of OpenTopography lists the topography datasets it hosts whose extent meets a bounding box or a polygon, point clouds and rasters, and can include the datasets of other catalogues it searches, such as that of the USGS 3D Elevation Program ([OpenTopography (2026)](#ref-Ope2026a)). It needs no API key. The datasets OpenTopography hosts range from global elevation models to lidar surveys of a valley or a fault, collected for Earth science research ([Krishnan and 6 coauthors (2011)](#ref-KCNPC...2011a)).
+The catalogue of OpenTopography lists the topography datasets it hosts whose extent meets a bounding box or a polygon, point clouds and rasters, and can include the datasets of other catalogues it searches, such as that of the USGS 3D Elevation Program ([OpenTopography (2026)](#ref-Ope2026a)). It needs no API key. The datasets OpenTopography hosts range from global elevation models to lidar surveys of a valley or a fault, collected for Earth science research ([Krishnan et al. (2011)](#ref-KCNPC...2011a)).
 
 ## How Find Datasets Searches the Catalogue
 

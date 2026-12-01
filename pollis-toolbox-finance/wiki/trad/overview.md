@@ -24,7 +24,7 @@ The weights $g_{1i}, g_{2i}, n_i$ are drawn once per agent from exponential dist
 
 ## Limit Order Book: Zero Intelligence
 
-Smith, Farmer, Gillemot and Krishnamurthy (2003) strip out the traders entirely. Orders arrive as independent Poisson processes:
+Smith et al. (2003) strip out the traders entirely. Orders arrive as independent Poisson processes:
 
 | Event | Rate | Price |
 |---|---|---|
@@ -45,7 +45,7 @@ Real markets share a few robust statistical regularities (Cont 2001), and a mark
 1. **Fat tails**: returns have positive excess kurtosis.
 2. **No linear predictability**: return autocorrelation is close to zero beyond very short lags (where the bid-ask bounce makes it negative).
 3. **Volatility clustering**: absolute returns are positively autocorrelated for a long time.
-4. **Persistent order flow and positive impact**: buys follow buys, and a buy moves the price up (Bouchaud, Gefen, Potters and Wyart 2004).
+4. **Persistent order flow and positive impact**: buys follow buys, and a buy moves the price up (Bouchaud et al. 2004).
 
 ## See Also
 - [Factsheet](factsheet.md) · [Assumptions](assumptions.md) · [Diagnostics](diagnostics.md) · [Interpretation](interpretation.md) · [Decision Guide](decision-guide.md)

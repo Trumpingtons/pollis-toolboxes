@@ -14,7 +14,7 @@ The latency rate is informed by the gaps between the onset of a likely source an
 
 ## Comparing an SEIR Fit with an SIR Fit
 
-Next Steps > Model Comparison fits the other model to the same data and compares the epidemic curves and parameters. A wider posterior for the removal rate is the common sign that latency is being confused with infectiousness. [Gelman, Carlin, Stern, Dunson, Vehtari and Rubin (2013)](#ref-GCSDV...2013a) give the general tools for such a comparison. Fit quality is not everything: the choice should also follow what is known of the disease.
+Next Steps > Model Comparison fits the other model to the same data and compares the epidemic curves and parameters. A wider posterior for the removal rate is the common sign that latency is being confused with infectiousness. [Gelman et al. (2013)](#ref-GCSDV...2013a) give the general tools for such a comparison. Fit quality is not everything: the choice should also follow what is known of the disease.
 
 ## References
 

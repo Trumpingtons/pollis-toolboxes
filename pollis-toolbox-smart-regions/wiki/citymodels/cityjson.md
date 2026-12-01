@@ -2,7 +2,7 @@
 
 ## What Is CityJSON?
 
-CityJSON is a JSON-based exchange format for the CityGML data model, designed with programmers in mind so that software supporting it can be built quickly ([Ledoux, Arroyo Ohori, Kumar, Dukai, Labetski and Vitalis (2019)](#ref-LAKDL...2019a)). Its authors argue that the XML encoding of CityGML makes parsers hard to write, and designed CityJSON to be compact, with a compression factor of around six on real-world datasets, and friendly for web and mobile development. The CityJSON Specifications 2.0.1 of 2024 implement a subset of the CityGML 3.0 data model, with an extension mechanism of their own ([Ledoux and Dukai (2024)](#ref-LD2024a)). A file holding one CityJSON object may have the extension .city.json.
+CityJSON is a JSON-based exchange format for the CityGML data model, designed with programmers in mind so that software supporting it can be built quickly ([Ledoux et al. (2019)](#ref-LAKDL...2019a)). Its authors argue that the XML encoding of CityGML makes parsers hard to write, and designed CityJSON to be compact, with a compression factor of around six on real-world datasets, and friendly for web and mobile development. The CityJSON Specifications 2.0.1 of 2024 implement a subset of the CityGML 3.0 data model, with an extension mechanism of their own ([Ledoux and Dukai (2024)](#ref-LD2024a)). A file holding one CityJSON object may have the extension .city.json.
 
 ## Vertices and the Transform
 

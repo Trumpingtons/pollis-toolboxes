@@ -4,7 +4,7 @@ The **DA-RNN** tab focuses on one target with several drivers, and it reveals wh
 
 ## How the Dual-Stage Attention Works
 
-[Qin, Song, Chen, Cheng, Jiang and Cottrell (2017)](#ref-QSCCJ...2017a) use two attention stages. The encoder has **encoder size** units, and at each step, input attention assigns a weight to each driving series based on the previous encoder state, so that irrelevant series are downweighted. The decoder has **decoder size** units, and temporal attention assigns a weight to each encoder state across the window, so that relevant past steps count more. A prediction then combines the decoder state with its attention context. The architecture is close to the encoder-decoder design used in translation.
+[Qin et al. (2017)](#ref-QSCCJ...2017a) use two attention stages. The encoder has **encoder size** units, and at each step, input attention assigns a weight to each driving series based on the previous encoder state, so that irrelevant series are downweighted. The decoder has **decoder size** units, and temporal attention assigns a weight to each encoder state across the window, so that relevant past steps count more. A prediction then combines the decoder state with its attention context. The architecture is close to the encoder-decoder design used in translation.
 
 ## Choosing Inputs for DA-RNN
 

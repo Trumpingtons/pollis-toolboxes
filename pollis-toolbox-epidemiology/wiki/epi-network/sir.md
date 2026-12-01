@@ -14,7 +14,7 @@ Hubs are soon infected and then removed, which disconnects the rest of the netwo
 
 ## Comparing Vaccination Strategies on a Network
 
-Next Steps > Compare Vaccination Strategies removes one person in five, either at random or those with the most contacts first. The difference depends on how unequal contacts are: on a regular network there is none, and on a scale-free network it is large. Other measures of a person's importance, including how central in the network core they are, can give better targets than the number of contacts ([Kitsak, Gallos, Havlin, Liljeros, Muchnik, Stanley and Makse (2010)](#ref-KGHLM...2010a)).
+Next Steps > Compare Vaccination Strategies removes one person in five, either at random or those with the most contacts first. The difference depends on how unequal contacts are: on a regular network there is none, and on a scale-free network it is large. Other measures of a person's importance, including how central in the network core they are, can give better targets than the number of contacts ([Kitsak et al. (2010)](#ref-KGHLM...2010a)).
 
 ## References
 

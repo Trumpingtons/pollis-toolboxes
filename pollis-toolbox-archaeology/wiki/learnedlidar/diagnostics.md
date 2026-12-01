@@ -2,7 +2,7 @@
 
 ## No Features, or Very Few
 
-A probability map with no cell at the Threshold means that nothing in the terrain model resembles what the model learned, or that the input does not look like its training data. Features and Scheduled Monuments shows whether known monuments of the area were missed. If they were, three causes are common. The monuments may be of kinds the model never saw. The terrain model may be coarser than the 0.5 m of training, so that small features cover too few cells ([Čož, Corns, Curran, Kocev and Kokalj (2026)](#ref-CCCKK2026a)). Or the input may not be a bare-earth terrain model. Lowering the Threshold shows whether the model responds weakly at the monuments or not at all. The map Probability of a Feature, in Zoom and Pan, shows the same over the whole area.
+A probability map with no cell at the Threshold means that nothing in the terrain model resembles what the model learned, or that the input does not look like its training data. Features and Scheduled Monuments shows whether known monuments of the area were missed. If they were, three causes are common. The monuments may be of kinds the model never saw. The terrain model may be coarser than the 0.5 m of training, so that small features cover too few cells ([Čož, Corns et al. (2026)](#ref-CCCKK2026a)). Or the input may not be a bare-earth terrain model. Lowering the Threshold shows whether the model responds weakly at the monuments or not at all. The map Probability of a Feature, in Zoom and Pan, shows the same over the whole area.
 
 ## Too Many Features
 
@@ -10,7 +10,7 @@ Many small features scattered over the area are the usual output of a model appl
 
 ## Features Cut Along Straight Lines
 
-The probability map is computed on tiles of 1024 by 1024 cells, counted from the north-west corner of the terrain model, and for an HRNet model ADAF leaves out the 8 cells along each edge of a tile when it draws features ([Čož, Corns, Curran, Kocev and Kokalj (2026)](#ref-CCCKK2026a)). A feature crossing the edge of a tile is therefore cut along a straight line, or split into two features, each smaller and less round than the whole. Compute the Features does the same, so that its features match ADAF's. The probability map has no such gaps. A terrain model whose area of interest lies away from the edges of the tiles avoids the problem, as does thresholding the saved probability map in a GIS.
+The probability map is computed on tiles of 1024 by 1024 cells, counted from the north-west corner of the terrain model, and for an HRNet model ADAF leaves out the 8 cells along each edge of a tile when it draws features ([Čož, Corns et al. (2026)](#ref-CCCKK2026a)). A feature crossing the edge of a tile is therefore cut along a straight line, or split into two features, each smaller and less round than the whole. Compute the Features does the same, so that its features match ADAF's. The probability map has no such gaps. A terrain model whose area of interest lies away from the edges of the tiles avoids the problem, as does thresholding the saved probability map in a GIS.
 
 ## Features Near the Edge or a Gap of the Terrain Model
 
@@ -18,11 +18,11 @@ The local relief model needs heights within 10 m or 10 cells of each cell. Close
 
 ## Features That Are Not Archaeological
 
-A trained model gives a probability of resemblance, not of archaeology ([Čož, Corns, Curran, Kocev and Kokalj (2026)](#ref-CCCKK2026a)). Natural forms such as glacial mounds, sinkholes and the scars of springs, and modern ones such as reservoirs, roundabouts, landscaped mounds and the bunkers of golf courses, can resemble barrows and ringforts closely. These false alarms are expected, and each feature is a place to check. In England, Features and Scheduled Monuments sets the features beside the recorded monuments ([Historic England (2026)](#ref-HE2026a)). Older maps, aerial photographs and visits to the ground decide the rest.
+A trained model gives a probability of resemblance, not of archaeology ([Čož, Corns et al. (2026)](#ref-CCCKK2026a)). Natural forms such as glacial mounds, sinkholes and the scars of springs, and modern ones such as reservoirs, roundabouts, landscaped mounds and the bunkers of golf courses, can resemble barrows and ringforts closely. These false alarms are expected, and each feature is a place to check. In England, Features and Scheduled Monuments sets the features beside the recorded monuments ([Historic England (2026)](#ref-HE2026a)). Older maps, aerial photographs and visits to the ground decide the rest.
 
 ## Few Tumuli on Another Terrain Model
 
-The Tumuli model learned tumuli as they appear in the Multi-Scale Relief Model of one terrain model: the Xunta de Galicia's 1 m model, made from the lidar flights of 2015 and 2016, its points classified by hand ([Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021)](#ref-BOLCF...2021a); [Xunta de Galicia (2026)](#ref-XG2026a)).
+The Tumuli model learned tumuli as they appear in the Multi-Scale Relief Model of one terrain model: the Xunta de Galicia's 1 m model, made from the lidar flights of 2015 and 2016, its points classified by hand ([Berganzo-Besga et al. (2021)](#ref-BOLCF...2021a); [Xunta de Galicia (2026)](#ref-XG2026a)).
 
 The same square kilometre of Calvos de Randín was read from two terrain models:
 - On the Xunta's model of the authors' tile 41722, the model finds 59 of the 60 tumuli the authors list there.
@@ -32,11 +32,11 @@ In those models, the highest local relief within 2 m of half of the authors' tum
 
 ## Tumuli Removed by the Soil Mask
 
-The soil mask sets the image to 0 on land where its random forest finds no tumuli can be, and no tumulus is found there. The authors' mask removed 24 of their known tumuli from the training data ([Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021)](#ref-BOLCF...2021a)). The classes are of cells of 10 m, the cells of Sentinel-2, so a tumulus of 15 to 20 m covers few of them. Input Image, Step 3, prints the share of cells on land where tumuli can be found. Running it again with the Soil Mask set to None, and the steps after it, shows which tumuli the mask removed.
+The soil mask sets the image to 0 on land where its random forest finds no tumuli can be, and no tumulus is found there. The authors' mask removed 24 of their known tumuli from the training data ([Berganzo-Besga et al. (2021)](#ref-BOLCF...2021a)). The classes are of cells of 10 m, the cells of Sentinel-2, so a tumulus of 15 to 20 m covers few of them. Input Image, Step 3, prints the share of cells on land where tumuli can be found. Running it again with the Soil Mask set to None, and the steps after it, shows which tumuli the mask removed.
 
 ## Rock Outcrops, Roofs and Pools Found as Tumuli
 
-Tumular forms that are not tumuli are the usual false detections of mound detectors. The authors' soil mask removed all urban areas and road infrastructure in Galicia, roundabouts among them, but not every false detection ([Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021)](#ref-BOLCF...2021a)). Of 3,086 detections they checked on aerial imagery, 324 were not tumuli: 225 rock outcrops, 33 roofs of isolated houses, 9 swimming pools and 57 other mound-shaped features. Some, such as mounds on golf courses, were told apart only by where they lay. The imagery beside the maps in Zoom and Pan, Look at the Features, shows the land at each tumulus found.
+Tumular forms that are not tumuli are the usual false detections of mound detectors. The authors' soil mask removed all urban areas and road infrastructure in Galicia, roundabouts among them, but not every false detection ([Berganzo-Besga et al. (2021)](#ref-BOLCF...2021a)). Of 3,086 detections they checked on aerial imagery, 324 were not tumuli: 225 rock outcrops, 33 roofs of isolated houses, 9 swimming pools and 57 other mound-shaped features. Some, such as mounds on golf courses, were told apart only by where they lay. The imagery beside the maps in Zoom and Pan, Look at the Features, shows the land at each tumulus found.
 
 ## References
 

@@ -191,9 +191,9 @@ model = "*"
 code = '''
 using EconPDEs, SparseArrays, LinearAlgebra
 
-{{?model=huggett}}# Huggett (1993) economy in continuous time (Achdou, Han, Lasry, Lions and Moll 2022):
+{{?model=huggett}}# Huggett (1993) economy in continuous time (Achdou et al. 2022):
 {{?model=huggett}}# income y follows an Ornstein-Uhlenbeck process around ybar = 1, the bond a pays r, and a >= amin = phi (phi < 0 allows borrowing)
-{{?model=aiyagari}}# Aiyagari (1994) economy in continuous time (Achdou, Han, Lasry, Lions and Moll 2022):
+{{?model=aiyagari}}# Aiyagari (1994) economy in continuous time (Achdou et al. 2022):
 {{?model=aiyagari}}# households earn w * y, with labour efficiency y an Ornstein-Uhlenbeck process around ybar = 1, and save in capital a >= amin = phi at rate r;
 {{?model=aiyagari}}# a Cobb-Douglas firm rents capital at r + delta, and aggregate labour is ybar = 1 (the mean of the stationary income distribution)
 util(c, gamma) = gamma == 1 ? log(c) : c^(1 - gamma) / (1 - gamma)

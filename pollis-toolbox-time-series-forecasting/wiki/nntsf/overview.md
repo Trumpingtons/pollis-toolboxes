@@ -4,11 +4,11 @@ All four tabs train with the same recipe. Each turns the series into overlapping
 
 ## The LSTnet Tab
 
-The **LSTnet** tab builds `LSTnet(inputsize, conv filters, recur size, pool length, skip length)`, the design of [Lai, Chang, Yang and Liu (2018)](#ref-LCYL2018a). A convolution finds short local patterns across the series. A GRU summarises them over time, and a second recurrent component with a **skip length** jumps across whole seasonal cycles, so that very long dependencies do not have to pass through many steps. A linear autoregressive term is added to the output, which keeps forecasts on the right scale when the series shifts in level.
+The **LSTnet** tab builds `LSTnet(inputsize, conv filters, recur size, pool length, skip length)`, the design of [Lai et al. (2018)](#ref-LCYL2018a). A convolution finds short local patterns across the series. A GRU summarises them over time, and a second recurrent component with a **skip length** jumps across whole seasonal cycles, so that very long dependencies do not have to pass through many steps. A linear autoregressive term is added to the output, which keeps forecasts on the right scale when the series shifts in level.
 
 ## The DA-RNN Tab
 
-The **DA-RNN** tab builds `DARNN(inputsize, encoder size, decoder size, pool length, 1)`, in which 1 marks the target series. The dual-stage architecture of [Qin, Song, Chen, Cheng, Jiang and Cottrell (2017)](#ref-QSCCJ...2017a) applies attention twice. An input attention stage weighs the driving series at each step before encoding, and a temporal attention stage in the decoder weighs the encoder states across the time steps of the window. The design fits a setting with one clear target and several candidate drivers, where both variable selection and lag selection matter.
+The **DA-RNN** tab builds `DARNN(inputsize, encoder size, decoder size, pool length, 1)`, in which 1 marks the target series. The dual-stage architecture of [Qin et al. (2017)](#ref-QSCCJ...2017a) applies attention twice. An input attention stage weighs the driving series at each step before encoding, and a temporal attention stage in the decoder weighs the encoder states across the time steps of the window. The design fits a setting with one clear target and several candidate drivers, where both variable selection and lag selection matter.
 
 ## The TPA-LSTM Tab
 
@@ -16,7 +16,7 @@ The **TPA-LSTM** tab builds `TPALSTM(inputsize, hidden size, pool length, layers
 
 ## The DSANet Tab
 
-The **DSANet** tab builds `DSANet(inputsize, pool length, local length, kernels, d-model, 1, 1, 1, 1)`, following [Huang, Wang, Wu and Tang (2019)](#ref-HWWT2019a). Each series first passes through two parallel convolutions, a global one covering the entire window and a local one of **local length** steps. Self-attention then relates the series to each other, and an autoregressive component handles scale. The architecture has no recurrence, so it can be parallelised. The panel fixes the remaining arguments at a hidden size of 1, one layer, one attention head and one output series, keeping the model small.
+The **DSANet** tab builds `DSANet(inputsize, pool length, local length, kernels, d-model, 1, 1, 1, 1)`, following [Huang et al. (2019)](#ref-HWWT2019a). Each series first passes through two parallel convolutions, a global one covering the entire window and a local one of **local length** steps. Self-attention then relates the series to each other, and an autoregressive component handles scale. The architecture has no recurrence, so it can be parallelised. The panel fixes the remaining arguments at a hidden size of 1, one layer, one attention head and one output series, keeping the model small.
 
 ## Common Workflow for Training a Neural Forecaster
 

@@ -4,7 +4,7 @@
 
 | Format | Structure | Layers | Coordinate system | Specification |
 |---|---|---|---|---|
-| GeoJSON | JSON text | One | Always WGS 84 longitude and latitude | [Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a) |
+| GeoJSON | JSON text | One | Always WGS 84 longitude and latitude | [Butler et al. (2016)](#ref-BDDGH...2016a) |
 | GeoPackage | SQLite database | Many | One per layer | [Open Geospatial Consortium (2026)](#ref-OGC2026a) |
 | Shapefile | A .shp, .shx and .dbf file, and others beside them | One | In a .prj file, if there is one | [Environmental Systems Research Institute (1998)](#ref-ESRI1998a) |
 | GeoParquet | Parquet columns, geometries as binary | One | In the file's geo metadata | [Open Geospatial Consortium (2026)](#ref-OGC2026b) |
@@ -14,7 +14,7 @@
 
 ## Text Formats and Binary Formats for Geospatial Vector Data
 
-GeoJSON, KML and GPX are text: a text editor opens them, and a version control system shows what changed. Each coordinate is written out in decimal digits, so text files grow large and are slow to read when the features are many. GeoJSON recommends six decimal places of a degree, about ten centimetres, as enough for most uses ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). GeoPackage, Shapefile, GeoParquet and FlatGeobuf store coordinates as binary numbers, which take less space and are read without parsing text. GeoParquet adds column-by-column compression, as any Parquet file does ([Apache Software Foundation (2026)](#ref-ASF2026a)). The File Formats Side by Side action of the Geospatial Vector Files panel writes the same features in each format and shows the size and read time of each.
+GeoJSON, KML and GPX are text: a text editor opens them, and a version control system shows what changed. Each coordinate is written out in decimal digits, so text files grow large and are slow to read when the features are many. GeoJSON recommends six decimal places of a degree, about ten centimetres, as enough for most uses ([Butler et al. (2016)](#ref-BDDGH...2016a)). GeoPackage, Shapefile, GeoParquet and FlatGeobuf store coordinates as binary numbers, which take less space and are read without parsing text. GeoParquet adds column-by-column compression, as any Parquet file does ([Apache Software Foundation (2026)](#ref-ASF2026a)). The File Formats Side by Side action of the Geospatial Vector Files panel writes the same features in each format and shows the size and read time of each.
 
 ## Spatial Indexes in Geospatial Vector Files
 

@@ -13,7 +13,7 @@ Point Cloud, Step 1, prints the number of points of each class, which shows whet
 
 ## Zhang's Filter or Pingel's Filter
 
-Zhang's Filter, the progressive morphological filter, opens the surface with windows growing to the Window and keeps the cells within a height that grows with the Slope from the Initial Height to the Maximum Height ([Zhang, Chen, Whitman, Shyu, Yan and Zhang (2003)](#ref-ZCWSY...2003a)). Pingel's Filter, the simple morphological filter, takes the Window and the Slope alone ([Pingel, Clarke and McBride (2013)](#ref-PCM2013a)), and takes longer on the same area. Zhang's Filter has more settings to adjust, and Pingel's fewer. Both work on the same lowest surface in Terrain Model from Point Cloud, so running one and then the other on the same area, and comparing the shaded reliefs in Zoom and Pan, shows where they differ.
+Zhang's Filter, the progressive morphological filter, opens the surface with windows growing to the Window and keeps the cells within a height that grows with the Slope from the Initial Height to the Maximum Height ([Zhang et al. (2003)](#ref-ZCWSY...2003a)). Pingel's Filter, the simple morphological filter, takes the Window and the Slope alone ([Pingel, Clarke and McBride (2013)](#ref-PCM2013a)), and takes longer on the same area. Zhang's Filter has more settings to adjust, and Pingel's fewer. Both work on the same lowest surface in Terrain Model from Point Cloud, so running one and then the other on the same area, and comparing the shaded reliefs in Zoom and Pan, shows where they differ.
 
 ## The Window and the Slope of a Ground Filter
 

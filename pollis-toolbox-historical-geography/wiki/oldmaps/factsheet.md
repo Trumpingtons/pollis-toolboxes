@@ -28,7 +28,7 @@
 
 ## What Is in the Table of Maps of Georeferenced Maps?
 
-The Georeferenced Maps tab of the Historical Maps panel writes the table `maps` in DuckDB, one row for each map of Allmaps that covers the Place. The columns are `id`, the map's identifier in Allmaps; `title`, the label of its IIIF manifest; `year`, the year its manifest gives, or missing; `library`, the institution that provides the image; `km2`, the area the map covers; `tiles`, the address of the map's tiles from the Allmaps Tile Server; `image` and `manifest`, its IIIF image and manifest; `editor`, its page in Allmaps Editor; and `geom`, the outline of the map on today's coordinates ([Allmaps (2026)](#ref-All2026a); [Appleby, Crane, Sanderson, Stroop and Warner (2020)](#ref-ACSSW2020a)).
+The Georeferenced Maps tab of the Historical Maps panel writes the table `maps` in DuckDB, one row for each map of Allmaps that covers the Place. The columns are `id`, the map's identifier in Allmaps; `title`, the label of its IIIF manifest; `year`, the year its manifest gives, or missing; `library`, the institution that provides the image; `km2`, the area the map covers; `tiles`, the address of the map's tiles from the Allmaps Tile Server; `image` and `manifest`, its IIIF image and manifest; `editor`, its page in Allmaps Editor; and `geom`, the outline of the map on today's coordinates ([Allmaps (2026)](#ref-All2026a); [Appleby et al. (2020)](#ref-ACSSW2020a)).
 
 ## Which Functions of HistoricalGeography.jl Does Historical Maps Call?
 

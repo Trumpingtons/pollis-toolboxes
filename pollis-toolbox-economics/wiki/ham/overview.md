@@ -12,7 +12,7 @@ The **Aiyagari** tab solves the production economy of [Aiyagari (1994)](#ref-Aiy
 
 ## How the Household Problem Is Solved
 
-`household_hjb` writes the residual of the Hamilton-Jacobi-Bellman equation in the form EconPDEs.jl expects, and the solver returns a value function on a grid of income and wealth, with **N (grid points)** points for wealth and 15 for income. Consumption follows from the first-order condition. [Achdou, Han, Lasry, Lions and Moll (2022)](#ref-AHLLM2022a) note that the borrowing limit enters only as a boundary condition, and that continuous time makes the first-order condition static, which avoids the root-finding step of discrete-time methods. Saving is upwinded: forward differences where saving is positive, backward where saving is negative.
+`household_hjb` writes the residual of the Hamilton-Jacobi-Bellman equation in the form EconPDEs.jl expects, and the solver returns a value function on a grid of income and wealth, with **N (grid points)** points for wealth and 15 for income. Consumption follows from the first-order condition. [Achdou et al. (2022)](#ref-AHLLM2022a) note that the borrowing limit enters only as a boundary condition, and that continuous time makes the first-order condition static, which avoids the root-finding step of discrete-time methods. Saving is upwinded: forward differences where saving is positive, backward where saving is negative.
 
 ## How the Distribution Is Computed
 

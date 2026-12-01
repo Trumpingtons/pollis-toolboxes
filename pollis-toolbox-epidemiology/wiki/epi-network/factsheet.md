@@ -13,7 +13,7 @@ Network epidemic models make each person a node and each contact an edge, and pa
 
 ## When to Use a Network Epidemic Model
 
-A network model suits questions where who meets whom is the point: vaccination aimed at people with many contacts, the effect of hubs on the threshold, or a difference between random and clustered contacts. Reviews of the field are in [Keeling and Eames (2005)](#ref-KE2005a) and [Pastor-Satorras, Castellano, Van Mieghem and Vespignani (2015)](#ref-PCMV2015a), and the textbook treatment is [Kiss, Miller and Simon (2017)](#ref-KMS2017a).
+A network model suits questions where who meets whom is the point: vaccination aimed at people with many contacts, the effect of hubs on the threshold, or a difference between random and clustered contacts. Reviews of the field are in [Keeling and Eames (2005)](#ref-KE2005a) and [Pastor-Satorras et al. (2015)](#ref-PCMV2015a), and the textbook treatment is [Kiss, Miller and Simon (2017)](#ref-KMS2017a).
 
 ## What a Network Epidemic Model Is Not
 

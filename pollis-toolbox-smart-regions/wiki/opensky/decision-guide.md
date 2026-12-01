@@ -12,7 +12,7 @@ Live Aircraft answers what is in the air now: the number of aircraft over a city
 
 ## Which Example Area of Live Aircraft to Choose
 
-A city's Example Area shows the aircraft arriving at and leaving its airports, many of them low and slow, and costs the fewest credits. A country's Example Area shows its whole airspace and the aircraft passing over it, many at cruising altitude, in a box that also takes in its neighbours, and costs the most. The Custom Box takes any other area. Where the OpenSky Network has few receivers, the aircraft over an area are fewer than those in the air, so a small count may come from the coverage rather than the traffic ([Strohmeier, Olive, Lübbe, Schäfer and Lenders (2021)](#ref-SOLSL2021a)).
+A city's Example Area shows the aircraft arriving at and leaving its airports, many of them low and slow, and costs the fewest credits. A country's Example Area shows its whole airspace and the aircraft passing over it, many at cruising altitude, in a box that also takes in its neighbours, and costs the most. The Custom Box takes any other area. Where the OpenSky Network has few receivers, the aircraft over an area are fewer than those in the air, so a small count may come from the coverage rather than the traffic ([Strohmeier et al. (2021)](#ref-SOLSL2021a)).
 
 ## When an OpenSky API Client Is Needed
 

@@ -2,7 +2,7 @@
 
 ## The OpenSky Network and Its Receivers
 
-The OpenSky Network is a network of ground receivers that collect the ADS-B and other Mode S messages aircraft broadcast, from which it stores the position, velocity and identity of the aircraft within reach, for research ([Schäfer, Strohmeier, Lenders, Martinovic and Wilhelm (2014)](#ref-SSLMW2014a)). Its receivers are hosted by its members, so what it sees depends on where they have placed them and changes as receivers are added or switched off ([Strohmeier, Olive, Lübbe, Schäfer and Lenders (2021)](#ref-SOLSL2021a)). Air Traffic, the panel, reads what the network serves through its REST API ([The OpenSky Network (2026)](#ref-OSN2026a)); what the network did not receive, the panel cannot show.
+The OpenSky Network is a network of ground receivers that collect the ADS-B and other Mode S messages aircraft broadcast, from which it stores the position, velocity and identity of the aircraft within reach, for research ([Schäfer et al. (2014)](#ref-SSLMW2014a)). Its receivers are hosted by its members, so what it sees depends on where they have placed them and changes as receivers are added or switched off ([Strohmeier et al. (2021)](#ref-SOLSL2021a)). Air Traffic, the panel, reads what the network serves through its REST API ([The OpenSky Network (2026)](#ref-OSN2026a)); what the network did not receive, the panel cannot show.
 
 ## Three Kinds of Data in the OpenSky REST API
 

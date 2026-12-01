@@ -6,7 +6,7 @@ With Network From set to Overpass API, the panel asks the public Overpass API, a
 
 ## From OpenStreetMap Ways to a Graph
 
-An OpenStreetMap way is a list of nodes, with tags describing it: a tag is a key and a value, such as `highway=residential` ([OpenStreetMap Wiki contributors (2026)](#ref-OSMWC2026c)). The panel cuts each way into segments between consecutive nodes, keeps the segments whose two nodes lie inside the Area, and measures each segment's length in metres on the WGS 84 ellipsoid with DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). The segments a Mode may use become the edges of a directed graph of Graphs.jl ([Fairbanks, Besançon, Schölly, Hoffimann, Eubank and Karpinski (2021)](#ref-FBSHE...2021a)), one edge for each direction of travel, weighted by its travel time in seconds. Every node of the ways stays a node of the graph, so a node may be a bend in a street as well as an intersection.
+An OpenStreetMap way is a list of nodes, with tags describing it: a tag is a key and a value, such as `highway=residential` ([OpenStreetMap Wiki contributors (2026)](#ref-OSMWC2026c)). The panel cuts each way into segments between consecutive nodes, keeps the segments whose two nodes lie inside the Area, and measures each segment's length in metres on the WGS 84 ellipsoid with DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). The segments a Mode may use become the edges of a directed graph of Graphs.jl ([Fairbanks et al. (2021)](#ref-FBSHE...2021a)), one edge for each direction of travel, weighted by its travel time in seconds. Every node of the ways stays a node of the graph, so a node may be a bend in a street as well as an intersection.
 
 ## Which Streets Each Mode Uses
 

@@ -14,13 +14,13 @@ Find Datasets needs no key, so it is the place to see what covers an area before
 
 | Elevation Model | Kind | What it comes from |
 |---|---|---|
-| Copernicus DEM, 30 m and 90 m | Surface | The TanDEM-X radar mission ([European Space Agency and Airbus (2022)](#ref-ESAA2022a); [Rizzoli and 13 coauthors (2017)](#ref-RMGWB...2017a)) |
-| SRTM, 30 m and 90 m | Surface | The Shuttle Radar Topography Mission of February 2000 ([Farr and 17 coauthors (2007)](#ref-FRCCD...2007a)) |
-| NASADEM, 30 m | Surface | The SRTM data reprocessed ([Crippen and 14 coauthors (2016)](#ref-CBABG...2016a)) |
-| ALOS World 3D, 30 m | Surface | Optical stereo images of ALOS PRISM ([Tadono, Ishida, Oda, Naito, Minakawa and Iwamoto (2014)](#ref-TIONM...2014a)) |
-| GEDTM30, 30 m | Terrain | Surface models and spaceborne lidar combined ([Ho and 6 coauthors (2025)](#ref-HGLRP...2025a)) |
-| EU DTM, 30 m | Terrain | The same approach, for continental Europe ([Hengl, Parente, Križan and Bonannella (2020)](#ref-HPKB2020a)) |
-| SRTM15+ and GEBCO, 500 m | Land and sea floor | Land models with ocean depths ([Tozer, Sandwell, Smith, Olson, Beale and Wessel (2019)](#ref-TSSOB...2019a); [Mayer and 8 coauthors (2018)](#ref-MJADF...2018a)) |
+| Copernicus DEM, 30 m and 90 m | Surface | The TanDEM-X radar mission ([European Space Agency and Airbus (2022)](#ref-ESAA2022a); [Rizzoli et al. (2017)](#ref-RMGWB...2017a)) |
+| SRTM, 30 m and 90 m | Surface | The Shuttle Radar Topography Mission of February 2000 ([Farr et al. (2007)](#ref-FRCCD...2007a)) |
+| NASADEM, 30 m | Surface | The SRTM data reprocessed ([Crippen et al. (2016)](#ref-CBABG...2016a)) |
+| ALOS World 3D, 30 m | Surface | Optical stereo images of ALOS PRISM ([Tadono et al. (2014)](#ref-TIONM...2014a)) |
+| GEDTM30, 30 m | Terrain | Surface models and spaceborne lidar combined ([Ho et al. (2025)](#ref-HGLRP...2025a)) |
+| EU DTM, 30 m | Terrain | The same approach, for continental Europe ([Hengl et al. (2020)](#ref-HPKB2020a)) |
+| SRTM15+ and GEBCO, 500 m | Land and sea floor | Land models with ocean depths ([Tozer et al. (2019)](#ref-TSSOB...2019a); [Mayer et al. (2018)](#ref-MJADF...2018a)) |
 
 The Global Elevation Models page describes each.
 
@@ -30,7 +30,7 @@ USGS 3DEP offers the elevation at 1 arc-second (about 30 m), 1/3 arc-second (abo
 
 ## Which Model to Compare With
 
-Two Models Side by Side sets the elevation downloaded beside a global model at 30 m chosen in Compare With. Comparing a surface model with a terrain model, such as the Copernicus DEM with GEDTM30, shows where buildings and trees raise the surface above the ground, which a terrain model removes ([Ho and 6 coauthors (2025)](#ref-HGLRP...2025a)). Comparing two surface models, such as the Copernicus DEM with SRTM, shows how the two missions differ over the area. Comparing USGS 3DEP with a global model shows the global model's differences from a lidar elevation where 3DEP has one.
+Two Models Side by Side sets the elevation downloaded beside a global model at 30 m chosen in Compare With. Comparing a surface model with a terrain model, such as the Copernicus DEM with GEDTM30, shows where buildings and trees raise the surface above the ground, which a terrain model removes ([Ho et al. (2025)](#ref-HGLRP...2025a)). Comparing two surface models, such as the Copernicus DEM with SRTM, shows how the two missions differ over the area. Comparing USGS 3DEP with a global model shows the global model's differences from a lidar elevation where 3DEP has one.
 
 ## References
 

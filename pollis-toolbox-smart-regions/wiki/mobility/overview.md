@@ -6,7 +6,7 @@ A flow is a number of people, vehicles or flights going from one place, the orig
 
 ## Five Kinds of Mobility Data in Mobility and Flows
 
-Each tab of Mobility and Flows reads one kind of open data. **Commuting Flows** reads censuses and registers of jobs, which count the people who live in one zone and work in another at a given date. **Trips** reads records of individual journeys over a month, from bike sharing, taxis or tap-ins on buses, and counts them between zones and by hour. **Spatial Interaction** fits gravity models to commuting flows or bus trips. **Traffic Counts** reads the vehicles counted at points on the roads, which say how busy a road is but not where its traffic comes from or goes. **Air Routes** reads the flights seen by the receivers of the OpenSky Network between airports ([Strohmeier, Olive, Lübbe, Schäfer and Lenders (2021)](#ref-SOLSL2021a)).
+Each tab of Mobility and Flows reads one kind of open data. **Commuting Flows** reads censuses and registers of jobs, which count the people who live in one zone and work in another at a given date. **Trips** reads records of individual journeys over a month, from bike sharing, taxis or tap-ins on buses, and counts them between zones and by hour. **Spatial Interaction** fits gravity models to commuting flows or bus trips. **Traffic Counts** reads the vehicles counted at points on the roads, which say how busy a road is but not where its traffic comes from or goes. **Air Routes** reads the flights seen by the receivers of the OpenSky Network between airports ([Strohmeier et al. (2021)](#ref-SOLSL2021a)).
 
 ## Zones, Centroids and Distances in Mobility and Flows
 

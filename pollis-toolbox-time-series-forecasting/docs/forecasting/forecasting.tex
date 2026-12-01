@@ -35,17 +35,17 @@ Four architectures from \package{FluxArchitectures}{https://github.com/sdobber/F
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{22mm}>{\raggedright\arraybackslash}p{58mm}X@{}}
 \toprule
 \textbf{Model} & \textbf{Structure} & \textbf{Use it for} \\\midrule
-LSTnet & CNN, GRU, skip connections and AR (\nmcite{lai2018}{Lai, Chang, Yang and Liu 2018}) & Short local patterns mixed with long seasonal cycles \\
-DA-RNN & Dual-stage attention (\nmcite{qin2017}{Qin, Song, Chen, Cheng, Jiang and Cottrell 2017}) & Attention over both the driving series and the time steps \\
+LSTnet & CNN, GRU, skip connections and AR (\nmcite{lai2018}{Lai et al. 2018}) & Short local patterns mixed with long seasonal cycles \\
+DA-RNN & Dual-stage attention (\nmcite{qin2017}{Qin et al. 2017}) & Attention over both the driving series and the time steps \\
 TPA-LSTM & LSTM with temporal pattern attention (\nmcite{shih2019}{Shih, Sun and Lee 2019}) & Many variables with different periodicities \\
-DSANet & Global and local self-attention (\nmcite{huang2019}{Huang, Wang, Wu and Tang 2019}) & Many correlated series, in parallel and with no recurrence \\\bottomrule
+DSANet & Global and local self-attention (\nmcite{huang2019}{Huang et al. 2019}) & Many correlated series, in parallel and with no recurrence \\\bottomrule
 \end{tabularx}}
 
 \medskip
 Run the Naive Baseline action first: a network that does not beat it adds nothing.
 
 \nmsection{Automatic Time-Series Forecasting}
-\package{Durbyn}{https://github.com/taf-society/Durbyn.jl} chooses the model for you. Auto ARIMA sets the differencing by unit-root tests and the orders by a stepwise search, as in \nmcite{hyndman2008}{Hyndman and Khandakar (2008)}. Auto ETS chooses the form of exponential smoothing by information criterion (\nmcite{hyndman2002}{Hyndman, Koehler, Snyder and Grose 2002}). Auto ARARMA applies the memory-shortening filter of \nmcite{parzen1982}{Parzen (1982)} and then a short ARMA, and suits slowly decaying series with no clear seasonal period. Model Race fits them all and keeps the one most accurate on the last observations. Selection Stability shows whether the chosen model changes as the sample does, and Rolling-Origin Accuracy gives a fairer score than a single holdout.
+\package{Durbyn}{https://github.com/taf-society/Durbyn.jl} chooses the model for you. Auto ARIMA sets the differencing by unit-root tests and the orders by a stepwise search, as in \nmcite{hyndman2008}{Hyndman and Khandakar (2008)}. Auto ETS chooses the form of exponential smoothing by information criterion (\nmcite{hyndman2002}{Hyndman et al. 2002}). Auto ARARMA applies the memory-shortening filter of \nmcite{parzen1982}{Parzen (1982)} and then a short ARMA, and suits slowly decaying series with no clear seasonal period. Model Race fits them all and keeps the one most accurate on the last observations. Selection Stability shows whether the chosen model changes as the sample does, and Rolling-Origin Accuracy gives a fairer score than a single holdout.
 
 \nmsection{References}
 {\footnotesize\sloppy

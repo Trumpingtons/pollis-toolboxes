@@ -10,7 +10,7 @@ Overture tags each release with its date, yyyy-mm-dd.x, and with the version of 
 
 ## Columns Without Values
 
-Column Completeness in the Overture Maps Data panel gives, for each column of the features read, the share of features that have a value. Many columns are optional, and Gabrielli, Sulis, Thabit and Minghini found low and spatially uneven completeness of height, floors and other building attributes in OpenStreetMap and Overture Maps across the European Union ([Gabrielli, Sulis, Thabit and Minghini (2026)](#ref-GSTM2026a)). A measure computed from a column that few features have, such as the median height of buildings, describes those features, not the area.
+Column Completeness in the Overture Maps Data panel gives, for each column of the features read, the share of features that have a value. Many columns are optional, and Gabrielli, Sulis, Thabit and Minghini found low and spatially uneven completeness of height, floors and other building attributes in OpenStreetMap and Overture Maps across the European Union ([Gabrielli et al. (2026)](#ref-GSTM2026a)). A measure computed from a column that few features have, such as the median height of buildings, describes those features, not the area.
 
 ## Places That May Not Exist
 

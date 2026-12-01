@@ -15,7 +15,7 @@ Prices in modern stock markets are set in a **limit order book**: traders post b
 | Model | Who trades | What it isolates | Reference |
 |---|---|---|---|
 | Trading Agents | $N$ agents mixing fundamentalist, chartist and noise forecasts | How beliefs drive volatility, fat tails and mispricing | Chiarella and Iori (2002) |
-| Limit Order Book | Nobody: Poisson limit orders, market orders and cancellations | What the book mechanics alone do to spread, depth and impact | Smith, Farmer, Gillemot and Krishnamurthy (2003) |
+| Limit Order Book | Nobody: Poisson limit orders, market orders and cancellations | What the book mechanics alone do to spread, depth and impact | Smith et al. (2003) |
 | Market Microstructure | TradingAgents.jl fundamental traders, liquidity takers and a market maker on a Brokerage.jl exchange | An end-to-end exchange with accounts, cash and shares, in wall-clock time | Wheeler and Varner (2023) |
 
 ## Minimal Example

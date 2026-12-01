@@ -22,7 +22,7 @@ Areas and volumes are computed in the coordinates of the file, so they are squar
 
 ## Uses of Building Measures
 
-Footprints, heights and volumes are among the measures that 3D city models serve, beyond visualisation, in the use cases and applications that Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin inventoried: at least 29 use cases, part of more than 100 applications ([Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin (2015)](#ref-BSLZC2015a)). Save Footprints as GeoPackage writes footprints with height and area for other tools, and the Geospatial Vector Files panel of the Smart Regions Toolbox can then join them with census areas or parcels. Measures from LoD2 differ from those of LoD1 for the same building, so measures compared across a model should come from one level of detail.
+Footprints, heights and volumes are among the measures that 3D city models serve, beyond visualisation, in the use cases and applications that Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin inventoried: at least 29 use cases, part of more than 100 applications ([Biljecki et al. (2015)](#ref-BSLZC2015a)). Save Footprints as GeoPackage writes footprints with height and area for other tools, and the Geospatial Vector Files panel of the Smart Regions Toolbox can then join them with census areas or parcels. Measures from LoD2 differ from those of LoD1 for the same building, so measures compared across a model should come from one level of detail.
 
 ## References
 

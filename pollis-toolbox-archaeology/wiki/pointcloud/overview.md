@@ -14,7 +14,7 @@ The ground filter, the cell size and the filling of gaps decide which small form
 
 ## Lidar Under Forest in Archaeology
 
-Lidar reaches the ground through gaps in a forest canopy, which aerial photography cannot. Surveys of the Maya lowlands have mapped natural terrain and archaeological features beneath tropical forest over large areas, revealing interconnected settlement and landscapes with extensive infrastructure ([Canuto and 17 coauthors (2018)](#ref-CEGHA...2018a)). An airborne lidar survey and excavations brought to light the site of Aguada Fénix, in Tabasco, Mexico, with an artificial plateau 1,400 m long and 10 to 15 m high and causeways radiating out from it ([Inomata and 10 coauthors (2020)](#ref-ITLFO...2020a)). Under forest, fewer pulses reach the ground, so the terrain model there rests on fewer points, which the Terrain Model from Point Cloud panel shows in Check the Terrain Model.
+Lidar reaches the ground through gaps in a forest canopy, which aerial photography cannot. Surveys of the Maya lowlands have mapped natural terrain and archaeological features beneath tropical forest over large areas, revealing interconnected settlement and landscapes with extensive infrastructure ([Canuto et al. (2018)](#ref-CEGHA...2018a)). An airborne lidar survey and excavations brought to light the site of Aguada Fénix, in Tabasco, Mexico, with an artificial plateau 1,400 m long and 10 to 15 m high and causeways radiating out from it ([Inomata et al. (2020)](#ref-ITLFO...2020a)). Under forest, fewer pulses reach the ground, so the terrain model there rests on fewer points, which the Terrain Model from Point Cloud panel shows in Check the Terrain Model.
 
 ## Terrain Model from Point Cloud Beside the Other Panels of Archaeological Prospection
 

@@ -1,6 +1,6 @@
 # ARIMA Models — Factsheet
 
-The ARIMA Models panel fits one time series as a function of its own past values and past shocks, adds a seasonal structure where the data repeat at a fixed period, and regresses the series on other variables with ARIMA errors. The approach goes back to [Box, Jenkins, Reinsel and Ljung (2015)](#ref-BJRL2015a).
+The ARIMA Models panel fits one time series as a function of its own past values and past shocks, adds a seasonal structure where the data repeat at a fixed period, and regresses the series on other variables with ARIMA errors. The approach goes back to [Box et al. (2015)](#ref-BJRL2015a).
 
 | | |
 |---|---|

@@ -33,7 +33,7 @@
 
 ## How the Terrain and Elevation Analysis Panel Was Checked Against R
 
-Each tab of the Terrain and Elevation Analysis panel has a Replicate step that recomputes its measures on the example elevation model and prints them beside the values of an R package for the same file. Slope, aspect, hillshade and the relief indices are set beside terra's `terrain` and `shade` ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). Curvature is set beside `Qfit` of MultiscaleDTM, in windows of 3 by 3 and 5 by 5 cells ([Ilich, Misiuk, Lecours and Murawski (2023)](#ref-IMLM2023a)). The upslope area and the wetness index are set beside WhiteboxTools, run through the whitebox package on the same filled surface ([Lindsay (2016)](#ref-Lin2016a); [Wu and Brown (2019)](#ref-WB2019a)). Each step names the version its values come from, and appears only while the example file is the input.
+Each tab of the Terrain and Elevation Analysis panel has a Replicate step that recomputes its measures on the example elevation model and prints them beside the values of an R package for the same file. Slope, aspect, hillshade and the relief indices are set beside terra's `terrain` and `shade` ([Hijmans et al. (2020)](#ref-HBBCD2020a)). Curvature is set beside `Qfit` of MultiscaleDTM, in windows of 3 by 3 and 5 by 5 cells ([Ilich et al. (2023)](#ref-IMLM2023a)). The upslope area and the wetness index are set beside WhiteboxTools, run through the whitebox package on the same filled surface ([Lindsay (2016)](#ref-Lin2016a); [Wu and Brown (2019)](#ref-WB2019a)). Each step names the version its values come from, and appears only while the example file is the input.
 
 ## References
 

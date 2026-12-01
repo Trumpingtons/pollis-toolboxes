@@ -18,7 +18,7 @@ For analysis, a format that keeps types, records its coordinate system and reads
 
 ## Choosing a Format for Sharing
 
-For sharing, the format the receiver reads matters more than speed. GeoJSON is the common format of the web, and its fixed WGS 84 coordinates leave no doubt about the coordinate system ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). A Shapefile is still what many agencies publish and many tools expect, but its field names, file size and single geometry type are limited ([Environmental Systems Research Institute (1998)](#ref-ESRI1998a)). GeoPackage is an open standard of the Open Geospatial Consortium that keeps several layers and their systems in one file, and suits sending a project's data whole ([Open Geospatial Consortium (2026)](#ref-OGC2026a)). KML suits people who will look at the data in Google Earth rather than analyse it ([Wilson (2008)](#ref-Wil2008a)).
+For sharing, the format the receiver reads matters more than speed. GeoJSON is the common format of the web, and its fixed WGS 84 coordinates leave no doubt about the coordinate system ([Butler et al. (2016)](#ref-BDDGH...2016a)). A Shapefile is still what many agencies publish and many tools expect, but its field names, file size and single geometry type are limited ([Environmental Systems Research Institute (1998)](#ref-ESRI1998a)). GeoPackage is an open standard of the Open Geospatial Consortium that keeps several layers and their systems in one file, and suits sending a project's data whole ([Open Geospatial Consortium (2026)](#ref-OGC2026a)). KML suits people who will look at the data in Google Earth rather than analyse it ([Wilson (2008)](#ref-Wil2008a)).
 
 ## Which Tab of the Geospatial Vector Files Panel to Use
 

@@ -2,11 +2,11 @@
 
 ## Why Do Many Places of Pleiades Sit on the Same Point?
 
-Pleiades gives each place a representative point, and marks each place precise or rough. A rough place has only the bounds within which it should be sought or might lie, and its representative point may be no more than the centre of a large box: Pleiades' own guidance is not to assume that the point of a rough place is accurate ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a)). Places of a city known only from texts, such as districts, gardens or lost temples, are often rough within the bounds of the city, and their points fall together. Precise and Rough Places colours the two apart, and Sites Near the Place lists such places at the same distance.
+Pleiades gives each place a representative point, and marks each place precise or rough. A rough place has only the bounds within which it should be sought or might lie, and its representative point may be no more than the centre of a large box: Pleiades' own guidance is not to assume that the point of a rough place is accurate ([Elliott et al. (2025)](#ref-ETBBB...2025a)). Places of a city known only from texts, such as districts, gardens or lost temples, are often rough within the bounds of the city, and their points fall together. Precise and Rough Places colours the two apart, and Sites Near the Place lists such places at the same distance.
 
 ## Why Does the Ancient World Tab Keep Places Outside From and Until?
 
-The Ancient World tab of Sites and Monuments keeps every place without years, whatever From and Until are, since a place without years in Pleiades may be of any period. The years of a place are those of its locations: the earliest year after which and the latest year before which a location is dated ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a)). A place with a modern location, such as the hill on which a city stood, may have years up to 2100 beside its ancient ones. Places by Century counts only the places with years, and says how many those are.
+The Ancient World tab of Sites and Monuments keeps every place without years, whatever From and Until are, since a place without years in Pleiades may be of any period. The years of a place are those of its locations: the earliest year after which and the latest year before which a location is dated ([Elliott et al. (2025)](#ref-ETBBB...2025a)). A place with a modern location, such as the hill on which a city stood, may have years up to 2100 beside its ancient ones. Places by Century counts only the places with years, and says how many those are.
 
 ## Why Is the Map of Sites and Monuments Empty or Grey?
 

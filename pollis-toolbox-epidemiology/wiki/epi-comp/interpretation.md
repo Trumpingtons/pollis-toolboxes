@@ -18,7 +18,7 @@ Peak height decides the load on hospitals, and final size decides the total burd
 
 ## How Far a Model Result Can Be Taken as a Forecast
 
-A compartmental run is a statement about its assumptions, and not a forecast. Reported results are best kept as comparisons between scenarios under the same assumptions: the differences are more stable than the levels. An operational forecast needs data and a way to update parameters from them, as in [Ghostine, Gharamti, Hassrouny and Hoteit (2021)](#ref-GGHH2021a), who combine an extended SEIR model with an ensemble Kalman filter.
+A compartmental run is a statement about its assumptions, and not a forecast. Reported results are best kept as comparisons between scenarios under the same assumptions: the differences are more stable than the levels. An operational forecast needs data and a way to update parameters from them, as in [Ghostine et al. (2021)](#ref-GGHH2021a), who combine an extended SEIR model with an ensemble Kalman filter.
 
 ## References
 

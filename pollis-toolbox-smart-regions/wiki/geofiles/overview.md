@@ -2,7 +2,7 @@
 
 ## What Is Geospatial Vector Data?
 
-Geospatial vector data describes the world as features. A feature is one thing on the map, such as a school, a road or a watershed, with a geometry that says where it is and attributes that say what it is. The geometry is a point, a line, a polygon, or a collection of them, given by coordinates in a coordinate reference system. GeoJSON names the same seven geometry types that most vector formats share: Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and GeometryCollection ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). Vector data differs from raster data, such as satellite images and elevation grids, which divide the ground into cells with one value each.
+Geospatial vector data describes the world as features. A feature is one thing on the map, such as a school, a road or a watershed, with a geometry that says where it is and attributes that say what it is. The geometry is a point, a line, a polygon, or a collection of them, given by coordinates in a coordinate reference system. GeoJSON names the same seven geometry types that most vector formats share: Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and GeometryCollection ([Butler et al. (2016)](#ref-BDDGH...2016a)). Vector data differs from raster data, such as satellite images and elevation grids, which divide the ground into cells with one value each.
 
 ## What Is a Layer in a Geospatial Vector File?
 

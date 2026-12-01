@@ -17,7 +17,7 @@
 
 ## When a Coinfection Simulation Is the Wrong Tool
 
-Move to the Compartmental Models panel if one infection is at stake and an average is enough. Move to the Epidemics on Networks panel if who meets whom is at stake, as this panel has no contact structure. Strains with cross-immunity from shared antigens have their own literature, in which the state of each host is usually simplified ([Castillo-Chavez, Hethcote, Andreasen, Levin and Liu (1989)](#ref-CHALL1989a), [Gog and Swinton (2002)](#ref-GS2002a)).
+Move to the Compartmental Models panel if one infection is at stake and an average is enough. Move to the Epidemics on Networks panel if who meets whom is at stake, as this panel has no contact structure. Strains with cross-immunity from shared antigens have their own literature, in which the state of each host is usually simplified ([Castillo-Chavez et al. (1989)](#ref-CHALL1989a), [Gog and Swinton (2002)](#ref-GS2002a)).
 
 ## Rules of Thumb for Coinfection Runs
 

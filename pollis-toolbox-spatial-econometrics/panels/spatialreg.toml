@@ -420,7 +420,7 @@ end
 {{?model=ols}} end
 {{?model=ols}} mi, z = moran_residuals(y, Xi, W)
 {{?model=ols}} println("\nMoran's I of the residuals: ", round(mi, digits = 4), ", z = ", round(z, digits = 2), abs(z) > 1.96 ? ", beyond 1.96: spatial autocorrelation at the 5% level" : ", within 1.96")
-{{?model=ols}} tests = lm_tests(y, Xi, W)  # the Lagrange multiplier tests of Anselin, Bera, Florax and Yoon (1996)
+{{?model=ols}} tests = lm_tests(y, Xi, W)  # the Lagrange multiplier tests of Anselin et al. (1996)
 {{?model=ols}} foreach(print, tests)
 {{?model=sar}} m = fit_spatial(SAR(), W, X, y; varnames = xnames)  # maximum likelihood, with the intercept added
 {{?model=sem}} m = fit_spatial_error(W, X, y; varnames = xnames)  # maximum likelihood, with the intercept added

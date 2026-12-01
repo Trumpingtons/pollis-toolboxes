@@ -18,7 +18,7 @@ The two Brownian motions have correlation rho. Variance is pulled towards theta 
 
 ## How the SABR Model Works
 
-The SABR model of [Hagan, Kumar, Lesniewski and Woodward (2002)](#ref-HKLW2002a) describes a forward F and its volatility sig:
+The SABR model of [Hagan et al. (2002)](#ref-HKLW2002a) describes a forward F and its volatility sig:
 
 dF = sig F^beta dW₁
 

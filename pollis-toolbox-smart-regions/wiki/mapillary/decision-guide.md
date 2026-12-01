@@ -20,7 +20,7 @@ Captured From and Captured To keep the images captured between two days, which l
 
 ## Reading Mapillary Coverage with Care
 
-Mapillary images are contributed by volunteers, which shapes what they cover. Compared with Google Street View in selected areas of the United States and northern Europe, Mapillary's coverage was generally lower on almost all road categories, with exceptions for pedestrian and cycle paths in some cities ([Juhász and Hochmair (2016)](#ref-JH2016a)). In four metropolitan areas of the United States, a few users contributed most of the data ([Mahabir, Schuchard, Crooks, Croitoru and Stefanidis (2020)](#ref-MSCCS2020a)). Contributors shows how many people captured the images of the Area, and Newest Image per Cell how old the coverage of each part of it is.
+Mapillary images are contributed by volunteers, which shapes what they cover. Compared with Google Street View in selected areas of the United States and northern Europe, Mapillary's coverage was generally lower on almost all road categories, with exceptions for pedestrian and cycle paths in some cities ([Juhász and Hochmair (2016)](#ref-JH2016a)). In four metropolitan areas of the United States, a few users contributed most of the data ([Mahabir et al. (2020)](#ref-MSCCS2020a)). Contributors shows how many people captured the images of the Area, and Newest Image per Cell how old the coverage of each part of it is.
 
 ## References
 

@@ -17,7 +17,7 @@ A latent period slows a wave and flattens it. The early growth rate r solves (r 
 
 ## Why the Same Growth Rate Implies a Different R0
 
-Fitting early exponential growth with a model that has no latent period makes the generation time too short, and gives too low an R0. Adding the latent period raises the R0 implied by the same growth rate. This is one reason that [Roda, Varughese, Han and Li (2020)](#ref-RVHL2020a) found SIR and SEIR fits to differ so much in their forecasts. The generation time, the sum of the latent and infectious periods in the mean, is what must be right.
+Fitting early exponential growth with a model that has no latent period makes the generation time too short, and gives too low an R0. Adding the latent period raises the R0 implied by the same growth rate. This is one reason that [Roda et al. (2020)](#ref-RVHL2020a) found SIR and SEIR fits to differ so much in their forecasts. The generation time, the sum of the latent and infectious periods in the mean, is what must be right.
 
 ## When the Latent Period Can Be Left Out
 

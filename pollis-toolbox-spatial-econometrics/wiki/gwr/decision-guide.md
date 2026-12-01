@@ -15,7 +15,7 @@ GWR and the spatial lag and error models answer different questions. GWR asks wh
 
 ## From GWR to Multiscale GWR
 
-Fotheringham, Yang and Kang (2017) argue that a single bandwidth forces every relationship to the same scale, and that the scale chosen for GWR is a compromise between the scales of its coefficients ([Fotheringham, Yang and Kang (2017)](#ref-FYK2017a)). When the AICc of Multiscale GWR is clearly smaller than that of GWR, or its bandwidths differ widely between coefficients, the coefficients vary at different scales. When the bandwidths are similar, GWR and MGWR give similar surfaces and similar tests ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)).
+Fotheringham, Yang and Kang (2017) argue that a single bandwidth forces every relationship to the same scale, and that the scale chosen for GWR is a compromise between the scales of its coefficients ([Fotheringham, Yang and Kang (2017)](#ref-FYK2017a)). When the AICc of Multiscale GWR is clearly smaller than that of GWR, or its bandwidths differ widely between coefficients, the coefficients vary at different scales. When the bandwidths are similar, GWR and MGWR give similar surfaces and similar tests ([Oshan et al. (2019)](#ref-OLKWF2019a)).
 
 ## Reading the Maps With Care
 

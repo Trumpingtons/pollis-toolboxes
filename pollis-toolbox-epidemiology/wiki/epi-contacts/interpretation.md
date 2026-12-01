@@ -14,7 +14,7 @@ A test today says more about the recent past than about the distant past, since 
 
 ## Which Tests Do the Most
 
-Next Steps > Whom to Test First orders untested people by their risk. Testing people at high risk finds cases and confirms contacts, while the most informative person to test may be someone close to even odds. Testing many people on the same few contacts yields less than the number suggests, which Compare Testing Effort explores. [Baker, Biazzo, Braunstein, Catania, Dall'Asta, Ingrosso, Krzakala, Mazza, Mézard, Muntoni, Refinetti, Sarao Mannelli and Zdeborová (2021)](#ref-BBBCD...2021a) use estimated risks in this way to decide who is tested and who is quarantined.
+Next Steps > Whom to Test First orders untested people by their risk. Testing people at high risk finds cases and confirms contacts, while the most informative person to test may be someone close to even odds. Testing many people on the same few contacts yields less than the number suggests, which Compare Testing Effort explores. [Baker et al. (2021)](#ref-BBBCD...2021a) use estimated risks in this way to decide who is tested and who is quarantined.
 
 ## What a Risk Estimate Should Not Be Used For
 

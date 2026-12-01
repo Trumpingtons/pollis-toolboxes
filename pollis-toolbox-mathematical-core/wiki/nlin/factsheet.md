@@ -1,6 +1,6 @@
 # Nonlinear Systems — Factsheet
 
-The Nonlinear Systems panel finds values that make one equation, or several equations at once, equal to zero. Root finding underlies market equilibria, first-order conditions, implied volatilities and steady states, as [Judd (1998)](#ref-Jud1998a) shows for economic models. NonlinearSolve.jl, described in [Pal, Holtorf, Larsson, Loman, Utkarsh, Schaefer, Qu, Edelman and Rackauckas (2024)](#ref-PHLLU...2024a), supplies the algorithms, with one interface for all of them.
+The Nonlinear Systems panel finds values that make one equation, or several equations at once, equal to zero. Root finding underlies market equilibria, first-order conditions, implied volatilities and steady states, as [Judd (1998)](#ref-Jud1998a) shows for economic models. NonlinearSolve.jl, described in [Pal et al. (2024)](#ref-PHLLU...2024a), supplies the algorithms, with one interface for all of them.
 
 | | |
 |---|---|

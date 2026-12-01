@@ -4,7 +4,7 @@ Goodness of fit for a point process comes from one result: a correct intensity t
 
 ## What the Time-Rescaling Theorem Says
 
-Let Lam be the compensator of a point process on [0, T]. The theorem says that the rescaled gaps tau_i = Lam(t_(i-1), t_i) are independent Exp(1) under the true model. Then z_i = 1 - exp(-tau_i) is uniform on (0, 1). The theorem reduces any model to one reference distribution, whatever its intensity looks like. [Ogata (1988)](#ref-Oga1988a) used this kind of transformed time as residual analysis for earthquake models. The article by [Brown, Barbieri, Ventura, Kass and Frank (2002)](#ref-BBVKF2002a) gives the theorem with a proof and shows the test on spike trains.
+Let Lam be the compensator of a point process on [0, T]. The theorem says that the rescaled gaps tau_i = Lam(t_(i-1), t_i) are independent Exp(1) under the true model. Then z_i = 1 - exp(-tau_i) is uniform on (0, 1). The theorem reduces any model to one reference distribution, whatever its intensity looks like. [Ogata (1988)](#ref-Oga1988a) used this kind of transformed time as residual analysis for earthquake models. The article by [Brown et al. (2002)](#ref-BBVKF2002a) gives the theorem with a proof and shows the test on spike trains.
 
 ## How the Point Processes Panel Tests the Rescaled Gaps
 

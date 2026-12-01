@@ -12,7 +12,7 @@ BATS keeps one seasonal state for every point of the cycle, so a period of 168 m
 
 ## What the Theta Method Assumes About Trend and Seasonality
 
-The static variants STM and OTM fit one straight trend line over the whole sample, so they assume a trend that does not turn. The dynamic variants DSTM and DOTM update that line each period, and allow a trend that changes slowly. All four are close to simple exponential smoothing with drift, and so they assume no structure beyond a level, a drift and one seasonal pattern ([Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a)).
+The static variants STM and OTM fit one straight trend line over the whole sample, so they assume a trend that does not turn. The dynamic variants DSTM and DOTM update that line each period, and allow a trend that changes slowly. All four are close to simple exponential smoothing with drift, and so they assume no structure beyond a level, a drift and one seasonal pattern ([Fiorucci et al. (2016)](#ref-FPLPK2016a)).
 
 ## Which Theta Function Adjusts for Seasonality
 

@@ -2,7 +2,7 @@
 
 ## The Radar of Sentinel-1
 
-Sentinel-1 carries a synthetic aperture radar in the C band, which sends its own microwave pulses and records their echo, so it images the surface by day and night and through clouds ([Torres and 20 coauthors (2012)](#ref-TSGBD...2012a)). Over land it works mostly in the Interferometric Wide swath mode, IW, with two polarisations: VV, sent and received vertically, and VH, sent vertically and received horizontally. Its Ground Range Detected products, GRD, are in the geometry of the radar, and need calibration and terrain correction before their cells can be set on a map.
+Sentinel-1 carries a synthetic aperture radar in the C band, which sends its own microwave pulses and records their echo, so it images the surface by day and night and through clouds ([Torres et al. (2012)](#ref-TSGBD...2012a)). Over land it works mostly in the Interferometric Wide swath mode, IW, with two polarisations: VV, sent and received vertically, and VH, sent vertically and received horizontally. Its Ground Range Detected products, GRD, are in the geometry of the radar, and need calibration and terrain correction before their cells can be set on a map.
 
 ## How the Sentinel-1 Monthly Mosaics Are Made
 

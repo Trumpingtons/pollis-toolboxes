@@ -16,7 +16,7 @@ Real noise can break both parts. Consecutive errors can be correlated, because q
 
 Asynchrony is handled on the premise that when an asset trades tells you nothing about where its efficient price is going. In practice trading tends to cluster when prices move, so the premise holds only approximately.
 
-Refresh-time sampling makes its own demand. Each refresh point is the first moment at which every asset has traded since the last one, so the number of points cannot exceed the tick count of the least active asset ([Barndorff-Nielsen, Hansen, Lunde and Shephard (2011)](#ref-BHLS2011a)). One thinly traded asset therefore throws away most of the ticks of the liquid ones. **Trading Activity** shows the risk before you fit.
+Refresh-time sampling makes its own demand. Each refresh point is the first moment at which every asset has traded since the last one, so the number of points cannot exceed the tick count of the least active asset ([Barndorff-Nielsen et al. (2011)](#ref-BHLS2011a)). One thinly traded asset therefore throws away most of the ticks of the liquid ones. **Trading Activity** shows the risk before you fit.
 
 ## Clean, correctly formed ticks
 

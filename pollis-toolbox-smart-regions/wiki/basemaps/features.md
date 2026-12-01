@@ -6,7 +6,7 @@ The Features tab of the OpenStreetMap Base Maps panel shows the features of a fi
 
 ## Moving Features Into Longitude and Latitude for a Web Map
 
-A web map takes its layers in longitude and latitude on WGS 84, the coordinates GeoJSON requires ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). Files in a projected system, such as a national grid in metres, are moved there with `ST_Transform(geom, 'EPSG:xxxx', 'EPSG:4326')`, the first code given by the File Coordinate System input ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). The Example Code sets `geometry_always_xy`, so longitude comes first whatever the axis order of EPSG:4326. When the File Coordinate System input does not match the file, the features land in the wrong place, or get coordinates beyond longitude and latitude; Coordinates in Range counts them.
+A web map takes its layers in longitude and latitude on WGS 84, the coordinates GeoJSON requires ([Butler et al. (2016)](#ref-BDDGH...2016a)). Files in a projected system, such as a national grid in metres, are moved there with `ST_Transform(geom, 'EPSG:xxxx', 'EPSG:4326')`, the first code given by the File Coordinate System input ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). The Example Code sets `geometry_always_xy`, so longitude comes first whatever the axis order of EPSG:4326. When the File Coordinate System input does not match the file, the features land in the wrong place, or get coordinates beyond longitude and latitude; Coordinates in Range counts them.
 
 ## How the Map Fits the Features
 
@@ -14,7 +14,7 @@ Without a centre and a zoom, `Pollis.webmap` fits the map to its layers: it find
 
 ## The Size of a Map Layer
 
-The page of a map holds each of its layers as GeoJSON text, every coordinate written out in decimal degrees ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). A few thousand points make a small layer; boundaries surveyed in detail, with many vertices each, can make one of many megabytes, slow to send and to draw. Layer Size prints the kilobytes of the layer and its features and vertices by geometry type, and Simplified and Original shows the effect of `ST_SimplifyPreserveTopology` on the vertices, the size and the shapes ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Save the Map Layer writes the layer as map-layer.geojson, for use in other software.
+The page of a map holds each of its layers as GeoJSON text, every coordinate written out in decimal degrees ([Butler et al. (2016)](#ref-BDDGH...2016a)). A few thousand points make a small layer; boundaries surveyed in detail, with many vertices each, can make one of many megabytes, slow to send and to draw. Layer Size prints the kilobytes of the layer and its features and vertices by geometry type, and Simplified and Original shows the effect of `ST_SimplifyPreserveTopology` on the vertices, the size and the shapes ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Save the Map Layer writes the layer as map-layer.geojson, for use in other software.
 
 ## References
 

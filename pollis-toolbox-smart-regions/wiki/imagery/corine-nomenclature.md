@@ -2,7 +2,7 @@
 
 ## The Three Levels of the CORINE Nomenclature
 
-CORINE Land Cover sorts land into 44 classes in a hierarchical nomenclature of three levels ([European Environment Agency (2019)](#ref-EEA2019a); [Feranec, Soukup, Hazeu and Jaffrain (2016)](#ref-FSHJ2016a)). The first digit of a class's code is its level 1 group, the first two digits its level 2 group, and the three digits its level 3 class: 112, Discontinuous urban fabric, lies in 11, Urban fabric, which lies in 1, Artificial surfaces. The five groups of level 1 are Artificial surfaces (1), Agricultural areas (2), Forest and semi-natural areas (3), Wetlands (4) and Water bodies (5). The services of the European Environment Agency label each class with its code and its name, such as `112: Discontinuous urban fabric`, and every year of CORINE Land Cover uses the same classes and colours.
+CORINE Land Cover sorts land into 44 classes in a hierarchical nomenclature of three levels ([European Environment Agency (2019)](#ref-EEA2019a); [Feranec et al. (2016)](#ref-FSHJ2016a)). The first digit of a class's code is its level 1 group, the first two digits its level 2 group, and the three digits its level 3 class: 112, Discontinuous urban fabric, lies in 11, Urban fabric, which lies in 1, Artificial surfaces. The five groups of level 1 are Artificial surfaces (1), Agricultural areas (2), Forest and semi-natural areas (3), Wetlands (4) and Water bodies (5). The services of the European Environment Agency label each class with its code and its name, such as `112: Discontinuous urban fabric`, and every year of CORINE Land Cover uses the same classes and colours.
 
 ## CORINE Classes of Artificial Surfaces and Agricultural Areas
 
@@ -31,7 +31,7 @@ The 22 classes above are the Artificial surfaces and Agricultural areas of CORIN
 | 51 Inland waters | 511 Water courses; 512 Water bodies |
 | 52 Marine waters | 521 Coastal lagoons; 522 Estuaries; 523 Sea and ocean |
 
-The 22 classes above are the Forest and semi-natural areas, Wetlands and Water bodies of CORINE Land Cover ([European Environment Agency (2019)](#ref-EEA2019a); [Feranec, Soukup, Hazeu and Jaffrain (2016)](#ref-FSHJ2016a)).
+The 22 classes above are the Forest and semi-natural areas, Wetlands and Water bodies of CORINE Land Cover ([European Environment Agency (2019)](#ref-EEA2019a); [Feranec et al. (2016)](#ref-FSHJ2016a)).
 
 ## Minimum Mapping Unit and Minimum Width
 
@@ -39,7 +39,7 @@ CORINE Land Cover maps land in polygons no smaller than its minimum mapping unit
 
 ## The CORINE Change Layers
 
-The change layers of CORINE Land Cover map the changes of class between two years, with a minimum mapping unit of 5 hectares, finer than that of the status layers ([European Environment Agency (2019)](#ref-EEA2019a)). Each change polygon keeps its class in both years, such as `Code_12` and `Code_18` for the changes from 2012 to 2018, so a change reads as one class turning into another. Change layers exist for 1990 to 2000, 2000 to 2006, 2006 to 2012 and 2012 to 2018 ([Feranec, Soukup, Hazeu and Jaffrain (2016)](#ref-FSHJ2016a); [European Environment Agency (2019)](#ref-EEA2019a)). Since a change can be smaller than the minimum mapping unit of the status layers, comparing two status years is no substitute for the change layer of the same years.
+The change layers of CORINE Land Cover map the changes of class between two years, with a minimum mapping unit of 5 hectares, finer than that of the status layers ([European Environment Agency (2019)](#ref-EEA2019a)). Each change polygon keeps its class in both years, such as `Code_12` and `Code_18` for the changes from 2012 to 2018, so a change reads as one class turning into another. Change layers exist for 1990 to 2000, 2000 to 2006, 2006 to 2012 and 2012 to 2018 ([Feranec et al. (2016)](#ref-FSHJ2016a); [European Environment Agency (2019)](#ref-EEA2019a)). Since a change can be smaller than the minimum mapping unit of the status layers, comparing two status years is no substitute for the change layer of the same years.
 
 ## References
 

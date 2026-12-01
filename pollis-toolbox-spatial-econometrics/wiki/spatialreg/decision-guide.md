@@ -2,7 +2,7 @@
 
 ## Choosing a Spatial Model from the LM Tests
 
-The specific-to-general route starts from least squares on the OLS and LM Tests tab of the Spatial Lag and Error Models panel ([Anselin (1988)](#ref-Ans1988a); [Anselin, Bera, Florax and Yoon (1996)](#ref-ABFY1996a)):
+The specific-to-general route starts from least squares on the OLS and LM Tests tab of the Spatial Lag and Error Models panel ([Anselin (1988)](#ref-Ans1988a); [Anselin et al. (1996)](#ref-ABFY1996a)):
 
 | LM lag | LM error | Robust tests | Model the tests point to |
 |---|---|---|---|

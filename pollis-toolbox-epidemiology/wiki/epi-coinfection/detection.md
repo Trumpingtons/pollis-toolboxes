@@ -10,7 +10,7 @@ A small error per test becomes a large one for a survey. With n hosts tested for
 
 ## Sampling Against Test Quality
 
-A strain is missed either because no infected host was sampled or because the test failed. At low prevalence, the first is the larger problem, and sampling more does more than a better test. Occupancy models treat the same question in ecology, by separating whether a species is present from whether it is detected ([MacKenzie, Nichols, Lachman, Droege, Royle and Langtimm (2002)](#ref-MNLDR...2002a)). Next Steps > Compare Sampling Effort and Compare Test Errors show each one separately.
+A strain is missed either because no infected host was sampled or because the test failed. At low prevalence, the first is the larger problem, and sampling more does more than a better test. Occupancy models treat the same question in ecology, by separating whether a species is present from whether it is detected ([MacKenzie et al. (2002)](#ref-MNLDR...2002a)). Next Steps > Compare Sampling Effort and Compare Test Errors show each one separately.
 
 ## Correcting a Prevalence for Test Errors
 

@@ -24,7 +24,7 @@ Every tab then calls `forecast(model; h=h)` with the **Horizon** input, and read
 
 ## How the Advanced Forecasting Methods Differ in One Line Each
 
-BATS and TBATS combine a Box-Cox transformation, ARMA errors, a damped trend and several seasonal cycles in one state space model ([De Livera, Hyndman and Snyder (2011)](#ref-LHS2011a)). The Theta method splits a series into a long-run line and a short-run line, which behaves like simple exponential smoothing with drift ([Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a)). Croston's method smooths the size of each demand and the gap between demands separately ([Croston (1972)](#ref-Cro1972a)).
+BATS and TBATS combine a Box-Cox transformation, ARMA errors, a damped trend and several seasonal cycles in one state space model ([De Livera, Hyndman and Snyder (2011)](#ref-LHS2011a)). The Theta method splits a series into a long-run line and a short-run line, which behaves like simple exponential smoothing with drift ([Fiorucci et al. (2016)](#ref-FPLPK2016a)). Croston's method smooths the size of each demand and the gap between demands separately ([Croston (1972)](#ref-Cro1972a)).
 
 ## References
 

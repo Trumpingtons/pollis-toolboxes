@@ -10,7 +10,7 @@ SEIRD adds a compartment for those who die of the disease:
 - dR/dt = gamma I
 - dD/dt = mu I
 
-The mean infectious period is now 1 / (gamma + mu), which makes R0 = beta / (gamma + mu), since a person who dies stops transmitting. Models of this family, with vaccination added, have been used in forecasting ([Ghostine, Gharamti, Hassrouny and Hoteit (2021)](#ref-GGHH2021a)).
+The mean infectious period is now 1 / (gamma + mu), which makes R0 = beta / (gamma + mu), since a person who dies stops transmitting. Models of this family, with vaccination added, have been used in forecasting ([Ghostine et al. (2021)](#ref-GGHH2021a)).
 
 ## How Deaths Relate to Infections in SEIRD
 

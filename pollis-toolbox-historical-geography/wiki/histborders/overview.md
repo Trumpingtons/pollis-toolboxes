@@ -12,7 +12,7 @@ Moving the slider, or pressing Play, shows the shapes whose years include the ye
 
 ## Where Do the Borders of Historical Borders Come From?
 
-Cliopatria is a database of political entities of the world from 3400 BCE to 2024, each shape with a range of years ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)). Historical Basemaps, from the historical-basemaps project, is a collection of world maps at chosen years ([Ourednik (2026)](#ref-Our2026b)). CShapes 2.0 maps independent states and dependent territories from 1886 to 2019 with the dates of their changes ([Schvitz, Girardin, Rüegger, Weidmann, Cederman and Gleditsch (2022)](#ref-SGRWC...2022a)). The three datasets were compiled separately, with their own definitions of a state, names and levels of detail, so the same year can differ from one tab to another.
+Cliopatria is a database of political entities of the world from 3400 BCE to 2024, each shape with a range of years ([Bennett et al. (2025)](#ref-BMTCB...2025a)). Historical Basemaps, from the historical-basemaps project, is a collection of world maps at chosen years ([Ourednik (2026)](#ref-Our2026b)). CShapes 2.0 maps independent states and dependent territories from 1886 to 2019 with the dates of their changes ([Schvitz et al. (2022)](#ref-SGRWC...2022a)). The three datasets were compiled separately, with their own definitions of a state, names and levels of detail, so the same year can differ from one tab to another.
 
 ## What Is a Border Before Modern States?
 

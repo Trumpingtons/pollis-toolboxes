@@ -22,7 +22,7 @@ The tiles of IGN and of Allmaps are drawn as the services send them ([Institut n
 
 ## Where Do the Maps of the Historical Maps Panel Come From?
 
-The old maps of the Historical Maps panel stay on the servers of those who publish them, and the panel reads them as it draws. IGN's Géoplateforme serves the maps of France as tiles of the WMTS standard ([Institut national de l'information géographique et forestière (2026)](#ref-IGN2026a)). Allmaps keeps the ground control points of maps that libraries, archives and museums share through IIIF, and its tile server warps each map onto web map tiles ([Allmaps (2026)](#ref-All2026a)). The images of the famous maps come from the IIIF image servers of three libraries, which return an image of the size asked for, and from Wikimedia Commons for the others ([Appleby, Crane, Sanderson, Stroop and Warner (2020)](#ref-ACSSW2020b)).
+The old maps of the Historical Maps panel stay on the servers of those who publish them, and the panel reads them as it draws. IGN's Géoplateforme serves the maps of France as tiles of the WMTS standard ([Institut national de l'information géographique et forestière (2026)](#ref-IGN2026a)). Allmaps keeps the ground control points of maps that libraries, archives and museums share through IIIF, and its tile server warps each map onto web map tiles ([Allmaps (2026)](#ref-All2026a)). The images of the famous maps come from the IIIF image servers of three libraries, which return an image of the size asked for, and from Wikimedia Commons for the others ([Appleby et al. (2020)](#ref-ACSSW2020b)).
 
 ## References
 

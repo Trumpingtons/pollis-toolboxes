@@ -12,7 +12,7 @@ The Georeferenced Maps tab of the Historical Maps panel asks the Allmaps API, th
 
 ## Where Do the Titles and Years of Georeferenced Maps Come From?
 
-The title of a map in the Georeferenced Maps tab is the label of the IIIF manifest the map belongs to: the short text a person reads to tell one object from another ([Appleby, Crane, Sanderson, Stroop and Warner (2020)](#ref-ACSSW2020a)). A map in several manifests takes the label least shared with the other maps found. The year is read from the manifest, once, into the Folder: the year of its `navDate`, a date for navigation in a timeline, or else the first year in a metadata entry whose label names a date. Metadata are for display, with no defined meaning, so the year found is the one the manifest gives, which may not be the year of the map itself. A manifest without a date, or one that cannot be read, leaves the year missing.
+The title of a map in the Georeferenced Maps tab is the label of the IIIF manifest the map belongs to: the short text a person reads to tell one object from another ([Appleby et al. (2020)](#ref-ACSSW2020a)). A map in several manifests takes the label least shared with the other maps found. The year is read from the manifest, once, into the Folder: the year of its `navDate`, a date for navigation in a timeline, or else the first year in a metadata entry whose label names a date. Metadata are for display, with no defined meaning, so the year found is the one the manifest gives, which may not be the year of the map itself. A manifest without a date, or one that cannot be read, leaves the year missing.
 
 ## How Is a Map of Allmaps Drawn on Today's Map?
 

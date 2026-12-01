@@ -1,6 +1,6 @@
 # Route and Network Analysis — Factsheet
 
-**Route and Network Analysis** turns the streets of an area in OpenStreetMap into a graph, whose nodes are the points of the streets and whose edges are the segments between them, and finds paths and measures on it ([Haklay and Weber (2008)](#ref-HW2008a); [Porta, Crucitti and Latora (2006)](#ref-PCL2006a)). The panel of the Smart Regions Toolbox reads the streets from the Overpass API or from a PBF extract with DuckDB.jl and DuckDB's spatial extension, and computes fastest paths and betweenness with Graphs.jl ([Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b); [Fairbanks, Besançon, Schölly, Hoffimann, Eubank and Karpinski (2021)](#ref-FBSHE...2021a)).
+**Route and Network Analysis** turns the streets of an area in OpenStreetMap into a graph, whose nodes are the points of the streets and whose edges are the segments between them, and finds paths and measures on it ([Haklay and Weber (2008)](#ref-HW2008a); [Porta, Crucitti and Latora (2006)](#ref-PCL2006a)). The panel of the Smart Regions Toolbox reads the streets from the Overpass API or from a PBF extract with DuckDB.jl and DuckDB's spatial extension, and computes fastest paths and betweenness with Graphs.jl ([Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b); [Fairbanks et al. (2021)](#ref-FBSHE...2021a)).
 
 | Item | Route and Network Analysis panel |
 |---|---|

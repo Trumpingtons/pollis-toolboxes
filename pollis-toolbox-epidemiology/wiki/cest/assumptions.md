@@ -2,7 +2,7 @@
 
 ## What the Renewal Equation Assumes About Case Counts
 
-The renewal equation of Rt Estimation assumes that the daily counts are the infections of interest, shifted by a fixed delay at most. Reported counts in practice come late, by a spread of days, and with a share that changes over time. A delay left in the data moves the estimate later in time, and a change in testing looks like a change in transmission, a warning made at length by [Gostic, McGough, Baskerville, Abbott, Joshi, Tedijanto, Kahn, Niehus, Hay, De Salazar, Hellewell, Meakin, Munday, Bosse, Sherrat, Thompson, White, Huisman, Scire, Bonhoeffer, Stadler, Wallinga, Funk, Lipsitch and Cobey (2020)](#ref-GMBAJ...2020a).
+The renewal equation of Rt Estimation assumes that the daily counts are the infections of interest, shifted by a fixed delay at most. Reported counts in practice come late, by a spread of days, and with a share that changes over time. A delay left in the data moves the estimate later in time, and a change in testing looks like a change in transmission, a warning made at length by [Gostic et al. (2020)](#ref-GMBAJ...2020a).
 
 ## Why the Serial Interval Must Be Right
 

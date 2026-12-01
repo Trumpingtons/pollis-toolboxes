@@ -17,11 +17,11 @@ OpenTopography limits each request by the size of its area ([OpenTopography (202
 
 ## USGS 3DEP Returns No Data
 
-The 3D Elevation Program covers the United States ([Sugarbaker and 6 coauthors (2014)](#ref-SCHJL...2014a)). For an Area outside it, the API answers with no content, and USGS 3DEP stops with a message that says so. An Area that crosses a border or a coast returns the part with data, and Cells Without Data shows how much of the Area has none and where.
+The 3D Elevation Program covers the United States ([Sugarbaker et al. (2014)](#ref-SCHJL...2014a)). For an Area outside it, the API answers with no content, and USGS 3DEP stops with a message that says so. An Area that crosses a border or a coast returns the part with data, and Cells Without Data shows how much of the Area has none and where.
 
 ## Cells Without Data in the Elevation
 
-Cells Without Data counts the cells of the elevation that have no value, gives the longitudes and latitudes between which they lie, and sets the extent of the grid beside the Area. A global model may leave cells without data where its sources had gaps, such as the voids of the original SRTM data, which NASADEM reduces ([Crippen and 14 coauthors (2016)](#ref-CBABG...2016a)). Two Models Side by Side and the summaries of the Interpret group use only the cells that have a value.
+Cells Without Data counts the cells of the elevation that have no value, gives the longitudes and latitudes between which they lie, and sets the extent of the grid beside the Area. A global model may leave cells without data where its sources had gaps, such as the voids of the original SRTM data, which NASADEM reduces ([Crippen et al. (2016)](#ref-CBABG...2016a)). Two Models Side by Side and the summaries of the Interpret group use only the cells that have a value.
 
 ## References
 

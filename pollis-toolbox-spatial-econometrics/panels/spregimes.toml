@@ -378,7 +378,7 @@ Wsym = W + sparse(transpose(W))  # SKATER's tree joins neighbours in both direct
 # The regimes: regime 1, 2, ... of each area
 if source == "skater"
 	Z = reduce(hcat, column.(zvars))
-	labels = skater_regimes(Wsym, Z, {{regions}}; min_size = {{minSize}}).labels  # SKATER, after Assuncao, Neves, Camara and Freitas (2006)
+	labels = skater_regimes(Wsym, Z, {{regions}}; min_size = {{minSize}}).labels  # SKATER, after Assuncao et al. (2006)
 	regime_names = ["Region $r" for r in 1:maximum(labels)]
 else
 	raw = String.(Tables.columntable(DBInterface.execute(con, "SELECT \"{{regimeColumn}}\"::VARCHAR AS v FROM areas ORDER BY i")).v)

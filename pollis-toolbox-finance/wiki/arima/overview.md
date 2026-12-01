@@ -1,6 +1,6 @@
 # ARIMA Models — Overview
 
-The panel writes an ARIMA model as three orders: p lags of the differenced series, d differences, and q lagged shocks. In lag-operator form, phi(L) (1 - L)^d y(t) = c + theta(L) e(t), where e(t) is white noise. [Box, Jenkins, Reinsel and Ljung (2015)](#ref-BJRL2015a) set out the identify, estimate and check cycle that the panel's actions follow.
+The panel writes an ARIMA model as three orders: p lags of the differenced series, d differences, and q lagged shocks. In lag-operator form, phi(L) (1 - L)^d y(t) = c + theta(L) e(t), where e(t) is white noise. [Box et al. (2015)](#ref-BJRL2015a) set out the identify, estimate and check cycle that the panel's actions follow.
 
 ## The ARIMA Tab
 

@@ -12,7 +12,7 @@ Forward mode carries a derivative alongside each value through the program: one 
 
 ## Pushforwards and Pullbacks: What One Pass Computes
 
-One pass of forward mode computes a pushforward, the Jacobian-vector product J dx: the change of every output along the direction dx of the inputs. One pass of reverse mode computes a pullback, the vector-Jacobian product transpose(J) dy: the gradient of the weighted sum of the outputs, with weights dy. Neither forms the Jacobian. A gradient is the pullback of a function with one value and dy = 1, and backpropagation in a neural network is the pullback of its loss ([Baydin, Pearlmutter, Radul and Siskind (2018)](#ref-BPRS2018a)). DifferentiationInterface.jl calls the two products `pushforward` and `pullback`, and builds `gradient`, `jacobian` and the other operators from them ([Dalle and Hill (2026)](#ref-DH2026a)).
+One pass of forward mode computes a pushforward, the Jacobian-vector product J dx: the change of every output along the direction dx of the inputs. One pass of reverse mode computes a pullback, the vector-Jacobian product transpose(J) dy: the gradient of the weighted sum of the outputs, with weights dy. Neither forms the Jacobian. A gradient is the pullback of a function with one value and dy = 1, and backpropagation in a neural network is the pullback of its loss ([Baydin et al. (2018)](#ref-BPRS2018a)). DifferentiationInterface.jl calls the two products `pushforward` and `pullback`, and builds `gradient`, `jacobian` and the other operators from them ([Dalle and Hill (2026)](#ref-DH2026a)).
 
 ## How the Derivatives Tab Works
 

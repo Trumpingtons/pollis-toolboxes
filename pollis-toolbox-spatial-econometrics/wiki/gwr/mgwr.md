@@ -10,11 +10,11 @@ MGWR is estimated by back-fitting, an algorithm for additive models: starting fr
 
 ## Reading the Bandwidths of Multiscale GWR
 
-Each bandwidth of MGWR is the scale at which its relationship varies: a small number of nearest areas means a local process, a number close to the number of areas a relationship that is nearly the same everywhere. Fotheringham, Yang and Kang (2017) recommend standardising the variables, as their bandwidths are otherwise affected by the scales of the variables and cannot be compared ([Fotheringham, Yang and Kang (2017)](#ref-FYK2017a); [Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). Set Standardise Variables to Yes for that comparison.
+Each bandwidth of MGWR is the scale at which its relationship varies: a small number of nearest areas means a local process, a number close to the number of areas a relationship that is nearly the same everywhere. Fotheringham, Yang and Kang (2017) recommend standardising the variables, as their bandwidths are otherwise affected by the scales of the variables and cannot be compared ([Fotheringham, Yang and Kang (2017)](#ref-FYK2017a); [Oshan et al. (2019)](#ref-OLKWF2019a)). Set Standardise Variables to Yes for that comparison.
 
 ## Effective Number of Parameters per Coefficient in MGWR
 
-In MGWR each coefficient's surface has its own effective number of parameters, the trace of the part of the hat matrix that belongs to it, and their sum is the effective number of parameters of the model. Yu, Fotheringham, Li, Oshan, Kang and Wolf (2020) derived these and use them for coefficient-specific adjustments of the local tests ([Yu, Fotheringham, Li, Oshan, Kang and Wolf (2020)](#ref-YFLOK...2020a)). A coefficient with a large bandwidth has an effective number of parameters close to one, as a global coefficient has.
+In MGWR each coefficient's surface has its own effective number of parameters, the trace of the part of the hat matrix that belongs to it, and their sum is the effective number of parameters of the model. Yu et al. (2020) derived these and use them for coefficient-specific adjustments of the local tests ([Yu et al. (2020)](#ref-YFLOK...2020a)). A coefficient with a large bandwidth has an effective number of parameters close to one, as a global coefficient has.
 
 ## References
 

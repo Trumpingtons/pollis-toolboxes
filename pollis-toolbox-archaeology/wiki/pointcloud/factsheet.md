@@ -1,6 +1,6 @@
 # Terrain Model from Point Cloud — Factsheet
 
-**A terrain model from a point cloud** is a grid of the height of the bare ground, made from the points a lidar survey measured. The Terrain Model from Point Cloud panel of the Archaeology Toolbox makes one in Julia, in five steps. PDAL reads and gathers the points ([Butler, Chambers, Hartzell and Glennie (2021)](#ref-BCHG2021a)), LazIO.jl reads them into Julia ([Pronk (2026b)](#ref-Pro2026b)), Geomorphometry.jl finds the ground again ([Pronk and Schouten (2026)](#ref-PS2026a)), NearestNeighbors.jl fills the gaps ([Carlsson (2026)](#ref-Car2026a)), and Rasters.jl and ArchGDAL.jl write the result ([Schouten (2026a)](#ref-Sch2026a); [Ng (2026)](#ref-Ng2026a)).
+**A terrain model from a point cloud** is a grid of the height of the bare ground, made from the points a lidar survey measured. The Terrain Model from Point Cloud panel of the Archaeology Toolbox makes one in Julia, in five steps. PDAL reads and gathers the points ([Butler et al. (2021)](#ref-BCHG2021a)), LazIO.jl reads them into Julia ([Pronk (2026b)](#ref-Pro2026b)), Geomorphometry.jl finds the ground again ([Pronk and Schouten (2026)](#ref-PS2026a)), NearestNeighbors.jl fills the gaps ([Carlsson (2026)](#ref-Car2026a)), and Rasters.jl and ArchGDAL.jl write the result ([Schouten (2026a)](#ref-Sch2026a); [Ng (2026)](#ref-Ng2026a)).
 
 | Item | Terrain Model from Point Cloud panel |
 |---|---|
@@ -36,7 +36,7 @@ A LAS or LAZ file on the computer is read where it is. A LAS or LAZ file on the 
 
 ## Where the Example Data of Terrain Model from Point Cloud Comes From
 
-Both examples are lidar surveys published by OpenTopography under CC BY 4.0 ([Krishnan and 6 coauthors (2011)](#ref-KCNPC...2011a)). Aguada Fénix, Mexico, reads tiles of the lidar survey of the Middle Usumacinta region, made for the Middle Usumacinta Archaeological Project, picked from the survey's tile index ([OpenTopography (2022)](#ref-Ope2022a)). Quiriguá, Guatemala, reads part of a COPC file of a drone lidar survey of Museo Quiriguá of January 2024, collected at the request of the curators of the archaeological site ([Maurer (2026)](#ref-Mau2026a)). Each is read once into the Folder.
+Both examples are lidar surveys published by OpenTopography under CC BY 4.0 ([Krishnan et al. (2011)](#ref-KCNPC...2011a)). Aguada Fénix, Mexico, reads tiles of the lidar survey of the Middle Usumacinta region, made for the Middle Usumacinta Archaeological Project, picked from the survey's tile index ([OpenTopography (2022)](#ref-Ope2022a)). Quiriguá, Guatemala, reads part of a COPC file of a drone lidar survey of Museo Quiriguá of January 2024, collected at the request of the curators of the archaeological site ([Maurer (2026)](#ref-Mau2026a)). Each is read once into the Folder.
 
 ## References
 

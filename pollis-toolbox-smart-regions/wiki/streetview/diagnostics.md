@@ -2,7 +2,7 @@
 
 ## No Image Within the Search Radius
 
-A tab stops with a message when the image search finds no image, or no panorama, within the Search Radius of the point. The images of Mapillary lie along the routes its contributors took, mostly roads and paths ([Mahabir, Schuchard, Crooks, Croitoru and Stefanidis (2020)](#ref-MSCCS2020a)), so a point inside a block, a park or water may have none near it. Make the Search Radius larger, up to 500 m, or move the point onto a street; Images by Distance shows how the images found spread out from the point. Nearest Panorama finds fewer images than Nearest Image, as panoramas are a part of Mapillary's images.
+A tab stops with a message when the image search finds no image, or no panorama, within the Search Radius of the point. The images of Mapillary lie along the routes its contributors took, mostly roads and paths ([Mahabir et al. (2020)](#ref-MSCCS2020a)), so a point inside a block, a park or water may have none near it. Make the Search Radius larger, up to 500 m, or move the point onto a street; Images by Distance shows how the images found spread out from the point. Nearest Panorama finds fewer images than Nearest Image, as panoramas are a part of Mapillary's images.
 
 ## More Than 2,000 Images in the Box
 

@@ -14,7 +14,7 @@
 
 ## How Does the OpenStreetMap Base Maps Panel Draw a Map?
 
-The Example Code of the OpenStreetMap Base Maps panel puts the features in a DuckDB table named `features`: the place as a point on the Place tab, or the features of a file read with `ST_Read` of DuckDB's spatial extension on the other two tabs ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). `ST_Transform` moves them from the File Coordinate System input into longitude and latitude on WGS 84, which GeoJSON and web maps use ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). The table is written as a GeoJSON layer, and `Pollis.webmap` puts the layer and the style on a page in Pollis's browser, where MapLibre GL JS draws the base map and the layer on it ([MapLibre Contributors (2026)](#ref-MLC2026a)).
+The Example Code of the OpenStreetMap Base Maps panel puts the features in a DuckDB table named `features`: the place as a point on the Place tab, or the features of a file read with `ST_Read` of DuckDB's spatial extension on the other two tabs ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). `ST_Transform` moves them from the File Coordinate System input into longitude and latitude on WGS 84, which GeoJSON and web maps use ([Butler et al. (2016)](#ref-BDDGH...2016a)). The table is written as a GeoJSON layer, and `Pollis.webmap` puts the layer and the style on a page in Pollis's browser, where MapLibre GL JS draws the base map and the layer on it ([MapLibre Contributors (2026)](#ref-MLC2026a)).
 
 ## Pollis.webmap and Pollis.layer
 

@@ -201,7 +201,7 @@ hidden = true
 [[faq]]
 question = "Which software are the panel's results checked against?"
 answer = '''
-GWR4, from its outputs for the Georgia counties kept in libpysal, and mgwr in Python, from the values printed in Oshan, Li, Kang, Wolf and Fotheringham (2019) for the same counties. The Replicate steps print Julia's values beside them.
+GWR4, from its outputs for the Georgia counties kept in libpysal, and mgwr in Python, from the values printed in Oshan et al. (2019) for the same counties. The Replicate steps print Julia's values beside them.
 '''
 wiki = "Replications"
 hidden = true
@@ -606,7 +606,7 @@ end
 [[actionGroups.actions]]
 id = "replicate-article"
 label = "Oshan and Coauthors (2019)"
-desc = "Section 3 and 4.5.1 of Oshan, Li, Kang, Wolf and Fotheringham (2019): GWR of the percentage with a bachelor's degree in Georgia's 159 counties on the percentages foreign-born, African American and rural, with an adaptive bisquare kernel, and multiscale GWR on the standardised variables, beside the values the article prints from mgwr"
+desc = "Section 3 and 4.5.1 of Oshan et al. (2019): GWR of the percentage with a bachelor's degree in Georgia's 159 counties on the percentages foreign-born, African American and rural, with an adaptive bisquare kernel, and multiscale GWR on the standardised variables, beside the values the article prints from mgwr"
 code = '''
 using PollisDatasets
 

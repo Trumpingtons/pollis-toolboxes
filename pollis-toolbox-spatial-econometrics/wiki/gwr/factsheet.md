@@ -32,7 +32,7 @@ The areas are read, and their centroids found and projected, with SQL ([DuckDB L
 | Diagnose | Moran's I of the residuals; local t-values against a multiple-testing critical value |
 | Compare | Bandwidth Search by AICc; GWR against global least squares; GWR against MGWR |
 | Interpret | A Monte Carlo test of whether a coefficient varies over the map |
-| Replicate | GWR4 on the Georgia counties; Oshan, Li, Kang, Wolf and Fotheringham (2019) |
+| Replicate | GWR4 on the Georgia counties; Oshan et al. (2019) |
 
 ## References
 

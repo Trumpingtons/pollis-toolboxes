@@ -10,11 +10,11 @@ Offspring numbers of different cases are independent draws from one distribution
 
 ## What the Negative Binomial Assumes About Superspreading
 
-The negative binomial arises when each case has its own Gamma-distributed individual reproduction number, with Poisson offspring around that number ([Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a)). It fits many outbreaks, while the true shape of the tail is hard to test with the data usually available. A few extreme events carry much of the information about k, so that estimates depend strongly on whether those events were seen.
+The negative binomial arises when each case has its own Gamma-distributed individual reproduction number, with Poisson offspring around that number ([Lloyd-Smith et al. (2005)](#ref-LSKG2005a)). It fits many outbreaks, while the true shape of the tail is hard to test with the data usually available. A few extreme events carry much of the information about k, so that estimates depend strongly on whether those events were seen.
 
 ## Why Delay Distributions Decide What Measures Can Do
 
-Generation time and incubation period together fix how much transmission happens before symptoms. When the generation time is short compared with the incubation period, much transmission comes before any case can be isolated, and isolating at onset has little effect ([Fraser, Riley, Anderson and Ferguson (2004)](#ref-FRAF2004a)). Results for containment therefore depend at least as much on these distributions as on R, and they should be varied rather than assumed.
+Generation time and incubation period together fix how much transmission happens before symptoms. When the generation time is short compared with the incubation period, much transmission comes before any case can be isolated, and isolating at onset has little effect ([Fraser et al. (2004)](#ref-FRAF2004a)). Results for containment therefore depend at least as much on these distributions as on R, and they should be varied rather than assumed.
 
 ## What the Measures Assume About Tracing
 

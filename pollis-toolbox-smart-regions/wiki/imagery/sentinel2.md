@@ -2,7 +2,7 @@
 
 ## What Is the Sentinel-2 Cloudless Mosaic?
 
-The Sentinel-2 cloudless mosaics of EOX IT Services, known as EOxCloudless, are global, cloud-free satellite imagery derived from Copernicus Sentinel-2 data and processed each year ([EOX IT Services GmbH (2026)](#ref-EOX2026a)). Sentinel-2 images the land every few days at 10 m in its visible bands ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)); a mosaic of one year combines the images of that year so that each place shows ground rather than cloud. The Sentinel-2 Mosaic tab of the Copernicus Imagery Layers panel draws the mosaic of the year chosen in the Year input, from 2016 on, on an OpenStreetMap base map whose labels stay above it. The attribution the service asks for names the Sentinel-2 data of the year.
+The Sentinel-2 cloudless mosaics of EOX IT Services, known as EOxCloudless, are global, cloud-free satellite imagery derived from Copernicus Sentinel-2 data and processed each year ([EOX IT Services GmbH (2026)](#ref-EOX2026a)). Sentinel-2 images the land every few days at 10 m in its visible bands ([Drusch et al. (2012)](#ref-DDCCF...2012a)); a mosaic of one year combines the images of that year so that each place shows ground rather than cloud. The Sentinel-2 Mosaic tab of the Copernicus Imagery Layers panel draws the mosaic of the year chosen in the Year input, from 2016 on, on an OpenStreetMap base map whose labels stay above it. The attribution the service asks for names the Sentinel-2 data of the year.
 
 ## Inputs of the Sentinel-2 Mosaic Tab
 
@@ -18,7 +18,7 @@ The mosaics have tiles to zoom 17; beyond it the map enlarges them. Service Desc
 
 ## Pixel Size and Zoom on the Sentinel-2 Mosaic
 
-A pixel of Sentinel-2's visible bands covers 10 m of ground ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)). A screen pixel of a web map covers less ground at each zoom level up, half as much per level, and less at higher latitudes, since Web Mercator stretches the map away from the equator ([MapLibre Contributors (2026)](#ref-MLC2026a)). At the zoom where the two match, each pixel of the mosaic fills one pixel of the screen; further in, the map only enlarges the pixels, and no further detail appears. Pixel Size and Zoom prints the ground a screen pixel covers at the place's latitude and zoom, and the zoom at which it equals 10 m.
+A pixel of Sentinel-2's visible bands covers 10 m of ground ([Drusch et al. (2012)](#ref-DDCCF...2012a)). A screen pixel of a web map covers less ground at each zoom level up, half as much per level, and less at higher latitudes, since Web Mercator stretches the map away from the equator ([MapLibre Contributors (2026)](#ref-MLC2026a)). At the zoom where the two match, each pixel of the mosaic fills one pixel of the screen; further in, the map only enlarges the pixels, and no further detail appears. Pixel Size and Zoom prints the ground a screen pixel covers at the place's latitude and zoom, and the zoom at which it equals 10 m.
 
 ## Saving the Sentinel-2 Mosaic as a GeoTIFF
 

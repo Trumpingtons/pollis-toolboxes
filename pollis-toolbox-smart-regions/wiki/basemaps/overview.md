@@ -18,7 +18,7 @@ The base maps of the OpenStreetMap Base Maps panel come from OpenFreeMap, an ope
 
 ## Features From Files on a Base Map
 
-The Features and Colour by Column tabs of the OpenStreetMap Base Maps panel read a file with `ST_Read` of DuckDB's spatial extension, which reads GeoJSON, GeoPackage, Shapefile, FlatGeobuf, KML and GPX through GDAL ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). A Filter input in SQL keeps only some features as the file is read. Web maps take coordinates as longitude and latitude on WGS 84, as GeoJSON does, so `ST_Transform` moves the features there from the File Coordinate System input before they are written as the map's GeoJSON layer ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). The Geospatial Vector Files panel reads the same formats with a tab for each, and its Show on a Map Next Step opens the features on a base map.
+The Features and Colour by Column tabs of the OpenStreetMap Base Maps panel read a file with `ST_Read` of DuckDB's spatial extension, which reads GeoJSON, GeoPackage, Shapefile, FlatGeobuf, KML and GPX through GDAL ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). A Filter input in SQL keeps only some features as the file is read. Web maps take coordinates as longitude and latitude on WGS 84, as GeoJSON does, so `ST_Transform` moves the features there from the File Coordinate System input before they are written as the map's GeoJSON layer ([Butler et al. (2016)](#ref-BDDGH...2016a)). The Geospatial Vector Files panel reads the same formats with a tab for each, and its Show on a Map Next Step opens the features on a base map.
 
 ## References
 

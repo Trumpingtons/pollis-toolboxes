@@ -6,14 +6,14 @@
 |---|---|---|
 | What the archive holds for an area and a period | Find Scenes | Lists the scenes of any of its collections, without an account |
 | Reflectance in visible and infrared bands | Sentinel-2 Bands | Level-2A surface reflectance at 10, 20 and 60 m |
-| An image whatever the clouds | Sentinel-1 Radar | Radar observes through clouds and by night ([Torres and 20 coauthors (2012)](#ref-TSGBD...2012a)) |
+| An image whatever the clouds | Sentinel-1 Radar | Radar observes through clouds and by night ([Torres et al. (2012)](#ref-TSGBD...2012a)) |
 | One image for a month | Sentinel-1 Radar | A monthly mosaic composites the month's observations ([Copernicus Data Space Ecosystem (2026)](#ref-CDSE2026c)) |
 
 ## Choosing the Collection of Find Scenes
 
 | Collection | What its scenes hold |
 |---|---|
-| Sentinel-2 Level-2A | Surface reflectance, corrected for the atmosphere, with a scene classification ([Main-Knorn, Pflug, Louis, Debaecker, Müller-Wilm and Gascon (2017)](#ref-MPLDM...2017a)) |
+| Sentinel-2 Level-2A | Surface reflectance, corrected for the atmosphere, with a scene classification ([Main-Knorn et al. (2017)](#ref-MPLDM...2017a)) |
 | Sentinel-2 Level-1C | Reflectance at the top of the atmosphere, before that correction |
 | Sentinel-1 GRD | Radar scenes in the geometry of the radar, before terrain correction |
 | Sentinel-1 Monthly Mosaics | Backscatter composited over a month, terrain-flattened and geocoded |
@@ -31,7 +31,7 @@ The From and To dates bound the scenes searched, and the Most Cloud keeps the sc
 |---|---|
 | `B04_10m`, `B08_10m` | Red and near infrared, for NDVI over the Area ([Tucker (1979)](#ref-Tuc1979a)) |
 | `B02_10m`, `B03_10m`, `B04_10m` | Blue, green and red, for a picture in natural colour |
-| `B11_20m`, `B12_20m` | The two shortwave infrared bands, for telling snow, ice and cloud apart ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)) |
+| `B11_20m`, `B12_20m` | The two shortwave infrared bands, for telling snow, ice and cloud apart ([Drusch et al. (2012)](#ref-DDCCF...2012a)) |
 | `SCL_20m` | The scene classification, to leave clouds, their shadows and snow out |
 
 Each band is a file of the whole tile, so every band added is another download.

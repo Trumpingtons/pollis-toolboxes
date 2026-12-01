@@ -12,7 +12,7 @@ Both tabs give the same table, `features`, with one row per city object, its att
 
 ## Should a City Model Be Kept in CityGML or CityJSON?
 
-CityJSON and CityGML carry the same data model, so a model can move between them; software exists to convert between the JSON and GML encodings automatically ([Ledoux, Arroyo Ohori, Kumar, Dukai, Labetski and Vitalis (2019)](#ref-LAKDL...2019a)). CityJSON files are around six times smaller on real-world datasets, and simpler to read and write, which suits web applications and programs. CityGML is the encoding the Open Geospatial Consortium standardised ([Open Geospatial Consortium (2012)](#ref-OGC2012a)), and its data model is used by several cities, companies and governments. CityJSON 2.0 implements a subset of the CityGML 3.0 data model, not every extension module ([Ledoux and Dukai (2024)](#ref-LD2024a)), so a model using a module CityJSON lacks stays in CityGML.
+CityJSON and CityGML carry the same data model, so a model can move between them; software exists to convert between the JSON and GML encodings automatically ([Ledoux et al. (2019)](#ref-LAKDL...2019a)). CityJSON files are around six times smaller on real-world datasets, and simpler to read and write, which suits web applications and programs. CityGML is the encoding the Open Geospatial Consortium standardised ([Open Geospatial Consortium (2012)](#ref-OGC2012a)), and its data model is used by several cities, companies and governments. CityJSON 2.0 implements a subset of the CityGML 3.0 data model, not every extension module ([Ledoux and Dukai (2024)](#ref-LD2024a)), so a model using a module CityJSON lacks stays in CityGML.
 
 ## Which Level of Detail to Keep
 

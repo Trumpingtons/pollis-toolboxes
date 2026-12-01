@@ -1,6 +1,6 @@
 # Overview
 
-The four tabs of the Branching Processes panel share one offspring distribution, the negative binomial with mean R and dispersion k of [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a). They differ in what they do with it, and all rest on EpiBranch.jl.
+The four tabs of the Branching Processes panel share one offspring distribution, the negative binomial with mean R and dispersion k of [Lloyd-Smith et al. (2005)](#ref-LSKG2005a). They differ in what they do with it, and all rest on EpiBranch.jl.
 
 ## Simulating Control in the Containment Tab
 

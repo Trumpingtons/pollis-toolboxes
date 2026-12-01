@@ -14,7 +14,7 @@ The Features and Colour by Column tabs read any file `ST_Read` reads: GeoJSON, G
 
 ## A Web Map or a Chart?
 
-A web map on a base map shows features among streets, names and land, at any zoom, which suits questions of where: which streets a route takes, which neighbourhoods a set of points falls in. It needs the internet for its tiles, draws in Web Mercator, and enlarges areas away from the equator ([Battersby, Finn, Usery and Yamamoto (2014)](#ref-BFUY2014a)). A chart of the features alone, such as the Plot the Features action of the Geospatial Vector Files panel, draws them without a base map, offline, in longitude and latitude, and suits questions of shape and pattern, or a figure for print. Neither is a place to measure from: areas and lengths are measured in a projected coordinate system.
+A web map on a base map shows features among streets, names and land, at any zoom, which suits questions of where: which streets a route takes, which neighbourhoods a set of points falls in. It needs the internet for its tiles, draws in Web Mercator, and enlarges areas away from the equator ([Battersby et al. (2014)](#ref-BFUY2014a)). A chart of the features alone, such as the Plot the Features action of the Geospatial Vector Files panel, draws them without a base map, offline, in longitude and latitude, and suits questions of shape and pattern, or a figure for print. Neither is a place to measure from: areas and lengths are measured in a projected coordinate system.
 
 ## Which Base Map Style to Choose
 
@@ -22,7 +22,7 @@ For data on top, Positron, light grey, or Dark, near black: their muted colours 
 
 ## When to Simplify Features Before Showing Them on a Map
 
-Every vertex of a layer goes into the page of the map as GeoJSON text, and MapLibre GL JS draws them all ([MapLibre Contributors (2026)](#ref-MLC2026a); [Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). Boundaries surveyed in detail, such as those of municipalities or parcels, hold many more vertices than a map of a region can show, and make the layer large and slow to draw. `ST_SimplifyPreserveTopology` of DuckDB's spatial extension drops vertices closer than a tolerance to the simplified line, without making polygons invalid ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Layer Size prints the size and vertices of the layer, and Simplified and Original shows both versions on one map, so the effect on the shapes can be judged before measuring or sharing.
+Every vertex of a layer goes into the page of the map as GeoJSON text, and MapLibre GL JS draws them all ([MapLibre Contributors (2026)](#ref-MLC2026a); [Butler et al. (2016)](#ref-BDDGH...2016a)). Boundaries surveyed in detail, such as those of municipalities or parcels, hold many more vertices than a map of a region can show, and make the layer large and slow to draw. `ST_SimplifyPreserveTopology` of DuckDB's spatial extension drops vertices closer than a tolerance to the simplified line, without making polygons invalid ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Layer Size prints the size and vertices of the layer, and Simplified and Original shows both versions on one map, so the effect on the shapes can be judged before measuring or sharing.
 
 ## References
 

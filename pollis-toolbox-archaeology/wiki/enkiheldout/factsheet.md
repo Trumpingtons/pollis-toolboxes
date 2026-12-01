@@ -45,7 +45,7 @@ Both services are open and need no key.
 
 | Result | Source |
 |---|---|
-| Features move from general to specific through a network's layers, and transferred features help even after fine-tuning | [Yosinski, Clune, Bengio and Lipson (2014)](#ref-YCBL2014a) |
+| Features move from general to specific through a network's layers, and transferred features help even after fine-tuning | [Yosinski et al. (2014)](#ref-YCBL2014a) |
 | EfficientNet-B0, the network beneath Enki's head | [Tan and Le (2019)](#ref-TL2019a) |
 | Enki, its head, its two stages of training and its threshold of 99% | [Rosati (2025b)](#ref-Ros2025b) |
 | Enki's training images of tells and other ground | [Rosati (2025a)](#ref-Ros2025a) |

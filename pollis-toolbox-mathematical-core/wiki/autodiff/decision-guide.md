@@ -26,7 +26,7 @@ When the best backend is unclear, the **Compare Backends** action runs all of th
 
 ## Forward or Reverse Mode for a Jacobian
 
-A full Jacobian of a function with n inputs and m outputs costs about n forward passes or m reverse passes, so forward mode suits functions with fewer inputs than outputs and reverse mode suits functions with fewer outputs than inputs ([Griewank and Walther (2008)](#ref-GW2008a)). A gradient, with m = 1, is the case for which reverse mode is made, and the reason it trains neural networks with millions of parameters ([Baydin, Pearlmutter, Radul and Siskind (2018)](#ref-BPRS2018a)). The **Forward vs Reverse Mode** action shows the two costs on one test function as n grows.
+A full Jacobian of a function with n inputs and m outputs costs about n forward passes or m reverse passes, so forward mode suits functions with fewer inputs than outputs and reverse mode suits functions with fewer outputs than inputs ([Griewank and Walther (2008)](#ref-GW2008a)). A gradient, with m = 1, is the case for which reverse mode is made, and the reason it trains neural networks with millions of parameters ([Baydin et al. (2018)](#ref-BPRS2018a)). The **Forward vs Reverse Mode** action shows the two costs on one test function as n grows.
 
 ## Related Panels of the Core Mathematics Toolbox
 

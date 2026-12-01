@@ -1,6 +1,6 @@
 # Air Traffic — Factsheet
 
-**Air Traffic** reads the REST API of the OpenSky Network, a network of receivers that collect the messages aircraft broadcast ([Schäfer, Strohmeier, Lenders, Martinovic and Wilhelm (2014)](#ref-SSLMW2014a)): the aircraft over an area now, the flights that arrived at and departed from an airport on a day, and the track of one aircraft ([The OpenSky Network (2026)](#ref-OSN2026a)). The panel of the Smart Regions Toolbox reads every answer with DuckDB.jl and draws its maps with DuckDB's spatial extension ([Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
+**Air Traffic** reads the REST API of the OpenSky Network, a network of receivers that collect the messages aircraft broadcast ([Schäfer et al. (2014)](#ref-SSLMW2014a)): the aircraft over an area now, the flights that arrived at and departed from an airport on a day, and the track of one aircraft ([The OpenSky Network (2026)](#ref-OSN2026a)). The panel of the Smart Regions Toolbox reads every answer with DuckDB.jl and draws its maps with DuckDB's spatial extension ([Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
 
 | Item | Air Traffic panel |
 |---|---|

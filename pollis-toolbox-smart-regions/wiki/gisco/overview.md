@@ -26,7 +26,7 @@ GISCO's countries theme holds the countries of the world, each with its code, it
 
 ## Other Tools for GISCO and Eurostat
 
-In R, the giscoR package downloads GISCO's spatial data, such as country boundaries, NUTS regions and administrative units ([Hernangómez (2026)](#ref-Her2026a)), and the eurostat package queries, downloads, manipulates and visualises the data of Eurostat's open data service ([Lahti, Huovari, Kainu and Biecek (2017)](#ref-LHKB2017a)). The Eurostat GISCO panel does both in Julia with DuckDB, reading GISCO's files and Eurostat's tables with SQL ([Raasveldt and Mühleisen (2026)](#ref-RM2026a)).
+In R, the giscoR package downloads GISCO's spatial data, such as country boundaries, NUTS regions and administrative units ([Hernangómez (2026)](#ref-Her2026a)), and the eurostat package queries, downloads, manipulates and visualises the data of Eurostat's open data service ([Lahti et al. (2017)](#ref-LHKB2017a)). The Eurostat GISCO panel does both in Julia with DuckDB, reading GISCO's files and Eurostat's tables with SQL ([Raasveldt and Mühleisen (2026)](#ref-RM2026a)).
 
 ## References
 

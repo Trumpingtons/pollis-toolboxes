@@ -17,7 +17,7 @@
 
 ## Message Passing, Sampling and Neural Alternatives
 
-Other methods address the same question. Belief propagation on the dynamics ([Altarelli, Braunstein, Dall'Asta, Lage-Castellanos and Zecchina (2014)](#ref-ABDLZ2014a)) is more exact but costlier, and dynamic message passing has been used for the origin of an epidemic ([Lokhov, Mézard, Ohta and Zdeborová (2014)](#ref-LMOZ2014a), built on [Karrer and Newman (2010)](#ref-KN2010a)). Sampling with a generative neural network gives samples of whole histories, and not just marginals ([Biazzo, Braunstein, Dall'Asta and Mazza (2022)](#ref-BBDM2022a)). The small-coupling method is a mean-field trade of accuracy for speed. Compare methods on simulations close to the real setting, when more than one is available.
+Other methods address the same question. Belief propagation on the dynamics ([Altarelli et al. (2014)](#ref-ABDLZ2014a)) is more exact but costlier, and dynamic message passing has been used for the origin of an epidemic ([Lokhov et al. (2014)](#ref-LMOZ2014a), built on [Karrer and Newman (2010)](#ref-KN2010a)). Sampling with a generative neural network gives samples of whole histories, and not just marginals ([Biazzo et al. (2022)](#ref-BBDM2022a)). The small-coupling method is a mean-field trade of accuracy for speed. Compare methods on simulations close to the real setting, when more than one is available.
 
 ## When a Contact-Network Method Is the Wrong Tool
 

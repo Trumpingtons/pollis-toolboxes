@@ -2,7 +2,7 @@
 
 ## The Bands of a Sentinel-2 Level-2A Product
 
-The multispectral instrument of Sentinel-2 records 13 spectral bands, four at 10 m (blue, green, red and near infrared), six at 20 m (red edge, narrow near infrared and shortwave infrared) and three at 60 m for the atmosphere, over a swath of 290 km ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)). A Level-2A product holds the surface reflectance of a tile of 110 by 110 km, corrected for the atmosphere by the processor Sen2Cor, with each band also resampled to the coarser resolutions, and a scene classification ([Main-Knorn, Pflug, Louis, Debaecker, Müller-Wilm and Gascon (2017)](#ref-MPLDM...2017a)). The STAC catalogue names each band by its number and resolution, such as `B04_10m`, the input the Bands of Sentinel-2 Bands takes.
+The multispectral instrument of Sentinel-2 records 13 spectral bands, four at 10 m (blue, green, red and near infrared), six at 20 m (red edge, narrow near infrared and shortwave infrared) and three at 60 m for the atmosphere, over a swath of 290 km ([Drusch et al. (2012)](#ref-DDCCF...2012a)). A Level-2A product holds the surface reflectance of a tile of 110 by 110 km, corrected for the atmosphere by the processor Sen2Cor, with each band also resampled to the coarser resolutions, and a scene classification ([Main-Knorn et al. (2017)](#ref-MPLDM...2017a)). The STAC catalogue names each band by its number and resolution, such as `B04_10m`, the input the Bands of Sentinel-2 Bands takes.
 
 ## How Sentinel-2 Bands Picks and Downloads a Scene
 
@@ -14,7 +14,7 @@ A band of a Level-2A product stores integers, which turn into surface reflectanc
 
 ## The Scene Classification Band of Sentinel-2
 
-The band SCL of a Level-2A product classes each cell of 20 m as no data, saturated or defective, dark area or topographic shadow, cloud shadow, vegetation, not vegetated, water, unclassified, cloud of medium or high probability, thin cirrus, or snow ([Main-Knorn, Pflug, Louis, Debaecker, Müller-Wilm and Gascon (2017)](#ref-MPLDM...2017a)). Scene Classes over the Area counts these classes over the area, which the cloud cover of the whole scene does not give. NDVI over the Area leaves out the cells classed as cloud shadow, cloud, cirrus or snow when SCL_20m is among the Bands.
+The band SCL of a Level-2A product classes each cell of 20 m as no data, saturated or defective, dark area or topographic shadow, cloud shadow, vegetation, not vegetated, water, unclassified, cloud of medium or high probability, thin cirrus, or snow ([Main-Knorn et al. (2017)](#ref-MPLDM...2017a)). Scene Classes over the Area counts these classes over the area, which the cloud cover of the whole scene does not give. NDVI over the Area leaves out the cells classed as cloud shadow, cloud, cirrus or snow when SCL_20m is among the Bands.
 
 ## NDVI From the Red and Near-Infrared Bands of Sentinel-2
 

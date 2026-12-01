@@ -1,6 +1,6 @@
 # Linear Algebra — Factsheet
 
-Linear algebra is the arithmetic of many quantities at once. Systems of equations, regressions, input-output tables, Markov chains and the curvature of a function of several variables are all matrix problems. This panel uses Julia's standard library **LinearAlgebra**, which calls the LAPACK and BLAS routines of [Anderson, Bai, Bischof, Blackford, Demmel, Dongarra, Du Croz, Greenbaum, Hammarling, McKenney and Sorensen (1999)](#ref-ABBBD...1999a) and needs no installation. For large sparse systems it adds the Krylov methods of **Krylov.jl** ([Montoison and Orban (2023)](#ref-MO2023a)).
+Linear algebra is the arithmetic of many quantities at once. Systems of equations, regressions, input-output tables, Markov chains and the curvature of a function of several variables are all matrix problems. This panel uses Julia's standard library **LinearAlgebra**, which calls the LAPACK and BLAS routines of [Anderson et al. (1999)](#ref-ABBBD...1999a) and needs no installation. For large sparse systems it adds the Krylov methods of **Krylov.jl** ([Montoison and Orban (2023)](#ref-MO2023a)).
 
 | | |
 |---|---|

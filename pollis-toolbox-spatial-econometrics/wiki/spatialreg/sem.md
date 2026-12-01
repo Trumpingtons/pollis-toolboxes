@@ -6,7 +6,7 @@ The Spatial Error (SEM) tab of the Spatial Lag and Error Models panel fits the s
 
 ## When the Spatial Error Model Fits
 
-The spatial error model fits data in which neighbouring areas share influences the explanatory variables do not capture: soils, climate, local institutions, or boundaries that cut through a single market. The dependence lies in the error term, so the coefficients keep the meaning they have in least squares, and a change in an explanatory variable in one area changes the expected outcome of that area alone ([Anselin (1988)](#ref-Ans1988a)). Least squares stays unbiased under spatially dependent errors, but its standard errors are wrong and its estimates are not efficient; the spatial error model corrects both. The LM error test and its robust form point to this model ([Anselin, Bera, Florax and Yoon (1996)](#ref-ABFY1996a)).
+The spatial error model fits data in which neighbouring areas share influences the explanatory variables do not capture: soils, climate, local institutions, or boundaries that cut through a single market. The dependence lies in the error term, so the coefficients keep the meaning they have in least squares, and a change in an explanatory variable in one area changes the expected outcome of that area alone ([Anselin (1988)](#ref-Ans1988a)). Least squares stays unbiased under spatially dependent errors, but its standard errors are wrong and its estimates are not efficient; the spatial error model corrects both. The LM error test and its robust form point to this model ([Anselin et al. (1996)](#ref-ABFY1996a)).
 
 ## The Spatial Error Model as a Restricted Spatial Durbin Model
 

@@ -6,11 +6,11 @@ Individual Risk gives, for each person and each day, the probability of being in
 
 ## How Messages Work on a Contact Network
 
-Each person sends each neighbour a message that summarises what the rest of the network says about that person, leaving out the neighbour's own part. Messages are updated in rounds until they stop changing. Cavity methods of this kind are exact on trees, and work well on networks with few short cycles. Message passing for general epidemic models goes back to [Karrer and Newman (2010)](#ref-KN2010a), and its inference form to [Altarelli, Braunstein, Dall'Asta, Lage-Castellanos and Zecchina (2014)](#ref-ABDLZ2014a).
+Each person sends each neighbour a message that summarises what the rest of the network says about that person, leaving out the neighbour's own part. Messages are updated in rounds until they stop changing. Cavity methods of this kind are exact on trees, and work well on networks with few short cycles. Message passing for general epidemic models goes back to [Karrer and Newman (2010)](#ref-KN2010a), and its inference form to [Altarelli et al. (2014)](#ref-ABDLZ2014a).
 
 ## What the Small-Coupling Expansion Does
 
-Belief propagation on full histories is costly because a message depends on a person's whole infection time. The small-coupling dynamic cavity expands the messages for weak contacts ([Braunstein, Catania, Dall'Asta, Mariani, Mazza and Tarabolo (2025)](#ref-BCDMM...2025a)), keeping only low-order terms, so that the update can be carried out on the individual marginals at far lower cost. The method therefore belongs to the family of mean-field approximations. Its cost in memory grows with the square of People times the number of days in the current implementation.
+Belief propagation on full histories is costly because a message depends on a person's whole infection time. The small-coupling dynamic cavity expands the messages for weak contacts ([Braunstein et al. (2025)](#ref-BCDMM...2025a)), keeping only low-order terms, so that the update can be carried out on the individual marginals at far lower cost. The method therefore belongs to the family of mean-field approximations. Its cost in memory grows with the square of People times the number of days in the current implementation.
 
 ## How Tests Enter the Inference
 

@@ -20,7 +20,7 @@ On flat ground the slope is small everywhere, and a visualisation needs strong c
 
 ## Choosing the Trend Radius of the Local Relief Model
 
-The trend radius sets which forms count as trend and which as local relief. A form much wider than the window becomes part of the trend and disappears; a form much narrower stays whole. A radius should therefore be larger than half the width of the widest feature sought. RVT allows radii from 10 to 50 cells ([ZRC SAZU and University of Ljubljana (UL FGG) (2025)](#ref-ZRCUL2025a)). A radius of 10 m keeps barrows and narrow ditches and removes almost everything else, as in the training of the ADAF tool ([Čož, Corns, Curran, Kocev and Kokalj (2026)](#ref-CCCKK2026a)); 20 m suits most earthworks; 40 m keeps large enclosures and hillforts but lets more of the landform through.
+The trend radius sets which forms count as trend and which as local relief. A form much wider than the window becomes part of the trend and disappears; a form much narrower stays whole. A radius should therefore be larger than half the width of the widest feature sought. RVT allows radii from 10 to 50 cells ([ZRC SAZU and University of Ljubljana (UL FGG) (2025)](#ref-ZRCUL2025a)). A radius of 10 m keeps barrows and narrow ditches and removes almost everything else, as in the training of the ADAF tool ([Čož, Corns et al. (2026)](#ref-CCCKK2026a)); 20 m suits most earthworks; 40 m keeps large enclosures and hillforts but lets more of the landform through.
 
 ## Choosing the Search Radius and the Number of Directions
 

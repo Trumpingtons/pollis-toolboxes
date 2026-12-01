@@ -2,7 +2,7 @@
 
 ## Why Web Maps Are Cut Into Tiles
 
-A web map of the whole world, down to single streets, is far too large to send at once. Web maps therefore cut it into square tiles at a series of zoom levels: at zoom 0 one tile shows the whole world, and each level up splits every tile into four, so a tile covers half the width of the one before ([Battersby, Finn, Usery and Yamamoto (2014)](#ref-BFUY2014a)). A tile is named by its zoom and its column and row, and the browser fetches only the tiles of the area and zoom on screen. Tiles that do not change can be made once and served as plain files, which is what lets a service such as OpenFreeMap serve maps for free ([Ero (2026)](#ref-Ero2026a)).
+A web map of the whole world, down to single streets, is far too large to send at once. Web maps therefore cut it into square tiles at a series of zoom levels: at zoom 0 one tile shows the whole world, and each level up splits every tile into four, so a tile covers half the width of the one before ([Battersby et al. (2014)](#ref-BFUY2014a)). A tile is named by its zoom and its column and row, and the browser fetches only the tiles of the area and zoom on screen. Tiles that do not change can be made once and served as plain files, which is what lets a service such as OpenFreeMap serve maps for free ([Ero (2026)](#ref-Ero2026a)).
 
 ## What Is a Raster Tile?
 

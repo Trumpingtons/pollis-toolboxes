@@ -6,7 +6,7 @@ A Shapefile is a vector format of the Environmental Systems Research Institute (
 
 ## Shape Types and Rings in a Shapefile
 
-All the shapes of a Shapefile that are not null are of one shape type: Point, MultiPoint, PolyLine or Polygon, each also with a measure (M) or with elevation and measure (Z), and MultiPatch for 3D surfaces ([Environmental Systems Research Institute (1998)](#ref-ESRI1998a)). So points and polygons go in separate Shapefiles. A Polygon is one or more rings; the vertices of an outer ring run clockwise and those of a hole counterclockwise, the opposite of the recommendation of GeoJSON ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). GDAL turns rings into polygons and multipolygons by their order and nesting when it reads them, so `ST_Read` returns Simple Features geometries ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)).
+All the shapes of a Shapefile that are not null are of one shape type: Point, MultiPoint, PolyLine or Polygon, each also with a measure (M) or with elevation and measure (Z), and MultiPatch for 3D surfaces ([Environmental Systems Research Institute (1998)](#ref-ESRI1998a)). So points and polygons go in separate Shapefiles. A Polygon is one or more rings; the vertices of an outer ring run clockwise and those of a hole counterclockwise, the opposite of the recommendation of GeoJSON ([Butler et al. (2016)](#ref-BDDGH...2016a)). GDAL turns rings into polygons and multipolygons by their order and nesting when it reads them, so `ST_Read` returns Simple Features geometries ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)).
 
 ## Limits of the Shapefile Format
 

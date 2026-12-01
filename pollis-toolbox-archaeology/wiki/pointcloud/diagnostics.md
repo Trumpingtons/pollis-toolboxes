@@ -22,7 +22,7 @@ Straight lines, steps or strips of different texture across the terrain model of
 
 ## Point Clouds That Cannot Be Read
 
-Point Cloud, Step 1, stops with a message in three cases. When PDAL cannot read a source, the message gives PDAL's own report, which names the file and the reason, such as a file that is not there, an address that does not answer or a file that is not LAS or LAZ ([Butler, Chambers, Hartzell and Glennie (2021)](#ref-BCHG2021a)). When the point cloud has no coordinate system, or one that is not projected, the cells and distances in metres cannot be set; the survey's documentation gives its system. When a tile index gives no tile, the Area does not cross it, or is in other coordinates than the index.
+Point Cloud, Step 1, stops with a message in three cases. When PDAL cannot read a source, the message gives PDAL's own report, which names the file and the reason, such as a file that is not there, an address that does not answer or a file that is not LAS or LAZ ([Butler et al. (2021)](#ref-BCHG2021a)). When the point cloud has no coordinate system, or one that is not projected, the cells and distances in metres cannot be set; the survey's documentation gives its system. When a tile index gives no tile, the Area does not cross it, or is in other coordinates than the index.
 
 ## A Terrain Model Already Saved
 

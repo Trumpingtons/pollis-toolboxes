@@ -6,7 +6,7 @@ Two rasters share a grid when they have the same coordinate system, the same cel
 
 ## Cells as Points and Cells as Areas
 
-A GeoTIFF records whether its values stand for areas, each value covering a cell, or for points at the cells' corners or centres; elevation models are often recorded as points ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)). The Grid Calculations panel sets GDAL's configuration option `GTIFF_POINT_GEO_IGNORE` before reading, so that GDAL gives the coordinates of the points themselves, and then treats each point as the centre of a cell, as GDAL's own tools and terra do ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). A grid read in the other way is shifted by half a cell, which changes every value interpolated from it. Grids Side by Side prints the sampling as Intervals for cells taken as areas.
+A GeoTIFF records whether its values stand for areas, each value covering a cell, or for points at the cells' corners or centres; elevation models are often recorded as points ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)). The Grid Calculations panel sets GDAL's configuration option `GTIFF_POINT_GEO_IGNORE` before reading, so that GDAL gives the coordinates of the points themselves, and then treats each point as the centre of a cell, as GDAL's own tools and terra do ([Hijmans et al. (2020)](#ref-HBBCD2020a)). A grid read in the other way is shifted by half a cell, which changes every value interpolated from it. Grids Side by Side prints the sampling as Intervals for cells taken as areas.
 
 ## Missing Cells in a Result
 

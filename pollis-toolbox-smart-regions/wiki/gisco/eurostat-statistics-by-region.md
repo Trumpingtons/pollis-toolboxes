@@ -22,7 +22,7 @@ Eurostat's urban statistics, such as `urb_cpop1`, the population of cities on 1 
 
 ## Eurostat From R
 
-The eurostat package for R provides tools to query, download, manipulate and visualise the data of Eurostat's open data service in a reproducible manner, and documents the analysis of these spatio-temporal data with examples ([Lahti, Huovari, Kainu and Biecek (2017)](#ref-LHKB2017a)). The Eurostat GISCO panel does the same in SQL with DuckDB, joining the tables with GISCO's boundaries in one database.
+The eurostat package for R provides tools to query, download, manipulate and visualise the data of Eurostat's open data service in a reproducible manner, and documents the analysis of these spatio-temporal data with examples ([Lahti et al. (2017)](#ref-LHKB2017a)). The Eurostat GISCO panel does the same in SQL with DuckDB, joining the tables with GISCO's boundaries in one database.
 
 ## Data at Different Levels
 

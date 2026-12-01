@@ -6,7 +6,7 @@ Rasterizing writes vector features, such as polygons, lines or points, onto a gr
 
 ## Value at the Cell Centre
 
-With the Value at the Cell Centre method, the Rasterize tab gives each cell the value, from the Value Column, of the area in which the cell's centre lies, and leaves missing the cells whose centre lies in no area. This is the rule of terra's `rasterize` with a field, and of GDAL's rasterizer by default ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a); [GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)). Where areas overlap, a reducing function decides: `last` keeps the value of the area that comes last, and `sum` or `mean` combine them. An area smaller than a cell can hold no cell centre and then leaves no trace on the grid.
+With the Value at the Cell Centre method, the Rasterize tab gives each cell the value, from the Value Column, of the area in which the cell's centre lies, and leaves missing the cells whose centre lies in no area. This is the rule of terra's `rasterize` with a field, and of GDAL's rasterizer by default ([Hijmans et al. (2020)](#ref-HBBCD2020a); [GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)). Where areas overlap, a reducing function decides: `last` keeps the value of the area that comes last, and `sum` or `mean` combine them. An area smaller than a cell can hold no cell centre and then leaves no trace on the grid.
 
 ## Share Covered
 

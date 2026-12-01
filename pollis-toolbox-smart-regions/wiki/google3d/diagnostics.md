@@ -18,7 +18,7 @@ Your Features and Values as Columns read Overture Maps over HTTPS with DuckDB's 
 
 ## Shapes That Do Not Show on the 3D Map
 
-The page reads the features as GeoJSON, whose coordinates are longitude and latitude on WGS 84, in that order, with an optional third coordinate for the altitude ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). A table of your own in a projected system, in metres, puts its shapes far from the place; `ST_Transform` of DuckDB's spatial extension moves them into longitude and latitude first ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). In Your Features, a polygon whose height column is missing or zero lies flat on the ground and may hide under Google's buildings. In Flights in 3D, a line without altitudes is drawn at sea level, below the ground of most places.
+The page reads the features as GeoJSON, whose coordinates are longitude and latitude on WGS 84, in that order, with an optional third coordinate for the altitude ([Butler et al. (2016)](#ref-BDDGH...2016a)). A table of your own in a projected system, in metres, puts its shapes far from the place; `ST_Transform` of DuckDB's spatial extension moves them into longitude and latitude first ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). In Your Features, a polygon whose height column is missing or zero lies flat on the ground and may hide under Google's buildings. In Flights in 3D, a line without altitudes is drawn at sea level, below the ground of most places.
 
 ## References
 

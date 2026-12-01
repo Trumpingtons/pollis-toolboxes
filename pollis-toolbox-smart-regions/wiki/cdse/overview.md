@@ -6,7 +6,7 @@ The Copernicus Data Space Ecosystem is the platform through which the data of th
 
 ## The Copernicus Sentinel Missions
 
-Copernicus is the Earth observation programme of the European Union, and its Sentinel missions each observe the Earth for one family of uses. Sentinel-1 carries a C-band synthetic aperture radar, which images the surface by day and night and through clouds ([Torres and 20 coauthors (2012)](#ref-TSGBD...2012a)). Sentinel-2 carries a multispectral imager of 13 bands, from the visible to the shortwave infrared, at 10, 20 and 60 m, for land monitoring ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)). Sentinel-3 observes the colour and temperature of land and sea, and Sentinel-5P the trace gases of the atmosphere. The Collection input of Find Scenes chooses among collections of these four missions.
+Copernicus is the Earth observation programme of the European Union, and its Sentinel missions each observe the Earth for one family of uses. Sentinel-1 carries a C-band synthetic aperture radar, which images the surface by day and night and through clouds ([Torres et al. (2012)](#ref-TSGBD...2012a)). Sentinel-2 carries a multispectral imager of 13 bands, from the visible to the shortwave infrared, at 10, 20 and 60 m, for land monitoring ([Drusch et al. (2012)](#ref-DDCCF...2012a)). Sentinel-3 observes the colour and temperature of land and sea, and Sentinel-5P the trace gases of the atmosphere. The Collection input of Find Scenes chooses among collections of these four missions.
 
 ## The Terms of Use of Sentinel Data
 

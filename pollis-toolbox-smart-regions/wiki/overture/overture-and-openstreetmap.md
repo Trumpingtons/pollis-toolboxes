@@ -10,7 +10,7 @@ Overture adds sources to OpenStreetMap's and publishes them in one schema ([Over
 
 ## How the Two Differ in Use
 
-Overture's schema gives each feature type fixed columns, such as subtype and class, with the values the schema defines ([Overture Maps Foundation (2026)](#ref-OMF2026a)). Its transportation theme splits roads where their class changes and gives each segment its connectors with a linear reference, from 0 at the start of the segment to 1 at its end; the ways of an OpenStreetMap extract, as the Transport Network Files panel reads them, are joined by the nodes they share. Gabrielli, Sulis, Thabit and Minghini found both datasets to have rich building schemas, with low and uneven completeness of attributes ([Gabrielli, Sulis, Thabit and Minghini (2026)](#ref-GSTM2026a)).
+Overture's schema gives each feature type fixed columns, such as subtype and class, with the values the schema defines ([Overture Maps Foundation (2026)](#ref-OMF2026a)). Its transportation theme splits roads where their class changes and gives each segment its connectors with a linear reference, from 0 at the start of the segment to 1 at its end; the ways of an OpenStreetMap extract, as the Transport Network Files panel reads them, are joined by the nodes they share. Gabrielli, Sulis, Thabit and Minghini found both datasets to have rich building schemas, with low and uneven completeness of attributes ([Gabrielli et al. (2026)](#ref-GSTM2026a)).
 
 ## Data Not From OpenStreetMap
 

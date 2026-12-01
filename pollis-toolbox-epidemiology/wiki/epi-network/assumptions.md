@@ -18,7 +18,7 @@ Every edge carries the same chance of infection per day. Real contacts differ wi
 
 ## What Is Assumed About Infectiousness
 
-Infectiousness is the same for all in most tabs, and drawn from a Gamma distribution in the Unequal option of SEIR. In the Unequal option, this is a property of each person and not of each contact, the same form as in [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a). Contacts and infectiousness are drawn independently of one another, although in reality the two may be linked.
+Infectiousness is the same for all in most tabs, and drawn from a Gamma distribution in the Unequal option of SEIR. In the Unequal option, this is a property of each person and not of each contact, the same form as in [Lloyd-Smith et al. (2005)](#ref-LSKG2005a). Contacts and infectiousness are drawn independently of one another, although in reality the two may be linked.
 
 ## References
 

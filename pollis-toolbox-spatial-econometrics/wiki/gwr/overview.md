@@ -6,7 +6,7 @@ Geographically weighted regression (GWR) fits a separate regression at every loc
 
 ## Kernels and Bandwidths in GWR
 
-The weight that an observation receives in a local regression is given by a kernel, a function that falls with distance, and by a bandwidth, which sets how quickly it falls. A small bandwidth gives local regressions on few nearby observations, with estimates that vary a great deal over the map; a large bandwidth approaches the global regression. The bandwidth is either a distance, the same everywhere (fixed), or a number of nearest neighbours (adaptive), and is usually chosen by the corrected Akaike information criterion ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)).
+The weight that an observation receives in a local regression is given by a kernel, a function that falls with distance, and by a bandwidth, which sets how quickly it falls. A small bandwidth gives local regressions on few nearby observations, with estimates that vary a great deal over the map; a large bandwidth approaches the global regression. The bandwidth is either a distance, the same everywhere (fixed), or a number of nearest neighbours (adaptive), and is usually chosen by the corrected Akaike information criterion ([Oshan et al. (2019)](#ref-OLKWF2019a)).
 
 ## Multiscale Geographically Weighted Regression
 

@@ -14,7 +14,7 @@ The choices of the Historical Borders panel are the source, the level of the uni
 
 ## Should I Choose Realms or Their Parts?
 
-Realms, in the Cliopatria tab, draws the polities that are inside no other: a kingdom, empire or independent state once, as a whole, standing for the duchies, counties and other members Cliopatria places within it. Realms suits a map of Europe, a count of states and the areas of great powers. Their Parts leaves out those wholes and draws the members, so that a county or house with lands of its own is seen separately. Their Parts suits the history of a region inside a composite monarchy or empire, where Cliopatria maps such members. Where a polity has no members in the dataset, both levels draw it alike ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)).
+Realms, in the Cliopatria tab, draws the polities that are inside no other: a kingdom, empire or independent state once, as a whole, standing for the duchies, counties and other members Cliopatria places within it. Realms suits a map of Europe, a count of states and the areas of great powers. Their Parts leaves out those wholes and draws the members, so that a county or house with lands of its own is seen separately. Their Parts suits the history of a region inside a composite monarchy or empire, where Cliopatria maps such members. Where a polity has no members in the dataset, both levels draw it alike ([Bennett et al. (2025)](#ref-BMTCB...2025a)).
 
 ## Which Box and Years Should I Choose for a Local History?
 
@@ -22,7 +22,7 @@ For the history of a town or region, set Place to its longitude and latitude, an
 
 ## How Should I Cite a Map Made With Historical Borders?
 
-A map made with Historical Borders should name the dataset, its version and the year shown. The Cliopatria tab reads version 0.2.1 of Cliopatria, whose paper is the work to cite ([Bennett and 12 coauthors (2025)](#ref-BMTCB...2025a)). The Historical Basemaps tab reads a fixed commit of the historical-basemaps repository, named in the documentation of `historical_basemaps` in HistoricalGeography.jl ([Ourednik (2026)](#ref-Our2026b)). The CShapes 2.0 tab reads the file CShapes-2.0 from ETH Zurich, described in the paper of its authors ([Schvitz, Girardin, Rüegger, Weidmann, Cederman and Gleditsch (2022)](#ref-SGRWC...2022a)). The map's attribution also names OpenFreeMap and OpenStreetMap for the land beneath. Saying whether Realms or Their Parts was chosen lets a reader repeat the map.
+A map made with Historical Borders should name the dataset, its version and the year shown. The Cliopatria tab reads version 0.2.1 of Cliopatria, whose paper is the work to cite ([Bennett et al. (2025)](#ref-BMTCB...2025a)). The Historical Basemaps tab reads a fixed commit of the historical-basemaps repository, named in the documentation of `historical_basemaps` in HistoricalGeography.jl ([Ourednik (2026)](#ref-Our2026b)). The CShapes 2.0 tab reads the file CShapes-2.0 from ETH Zurich, described in the paper of its authors ([Schvitz et al. (2022)](#ref-SGRWC...2022a)). The map's attribution also names OpenFreeMap and OpenStreetMap for the land beneath. Saying whether Realms or Their Parts was chosen lets a reader repeat the map.
 
 ## References
 

@@ -6,7 +6,7 @@ First Cases gives the probability that each person was infected on the first day
 
 ## Earlier Methods of Finding the Origin of an Epidemic
 
-Rumor centrality takes the person from whom the infected group could have spread in the most orders ([Shah and Zaman (2011)](#ref-SZ2011a)), using only the network and who is infected. Dynamic message passing sums over times of infection ([Lokhov, Mézard, Ohta and Zdeborová (2014)](#ref-LMOZ2014a)). These methods take in the final state at once, and they differ in how much they need to know about the rates and how much they cost.
+Rumor centrality takes the person from whom the infected group could have spread in the most orders ([Shah and Zaman (2011)](#ref-SZ2011a)), using only the network and who is infected. Dynamic message passing sums over times of infection ([Lokhov et al. (2014)](#ref-LMOZ2014a)). These methods take in the final state at once, and they differ in how much they need to know about the rates and how much they cost.
 
 ## Why Waiting Makes the Origin Harder to Find
 

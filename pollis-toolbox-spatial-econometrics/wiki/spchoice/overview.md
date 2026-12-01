@@ -6,7 +6,7 @@ Spatial discrete choice models explain outcomes that are choices or categories, 
 
 ## The Spatial Lag Probit Model
 
-The spatial lag probit, or spatial autoregressive probit, lets each location's latent propensity depend on a weighted average of its neighbours' propensities, with a parameter, rho, measuring the strength of that dependence; with rho equal to zero it is the ordinary probit ([LeSage and Pace (2009)](#ref-LP2009a)). A change in an explanatory variable at one location then moves the probabilities of its neighbours, and of their neighbours in turn. LeSage, Pace, Lam, Campanella and Liu (2011) summarise these changes as average direct, indirect and total effects on the probability, and note that the coefficients themselves are not effects on the probability ([LeSage, Pace, Lam, Campanella and Liu (2011)](#ref-LPLCL2011a)).
+The spatial lag probit, or spatial autoregressive probit, lets each location's latent propensity depend on a weighted average of its neighbours' propensities, with a parameter, rho, measuring the strength of that dependence; with rho equal to zero it is the ordinary probit ([LeSage and Pace (2009)](#ref-LP2009a)). A change in an explanatory variable at one location then moves the probabilities of its neighbours, and of their neighbours in turn. LeSage et al. (2011) summarise these changes as average direct, indirect and total effects on the probability, and note that the coefficients themselves are not effects on the probability ([LeSage et al. (2011)](#ref-LPLCL2011a)).
 
 ## Estimating the Spatial Lag Probit
 

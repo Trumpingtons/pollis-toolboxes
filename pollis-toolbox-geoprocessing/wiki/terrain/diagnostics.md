@@ -6,7 +6,7 @@ Slope divides a rise by a distance, so heights and cell sizes must be in the sam
 
 ## The Sea, Missing Cells and the Edge of the Grid
 
-An elevation model of a coast records the sea in its own way: the Copernicus DEM gives the sea a height of 0 ([European Space Agency and Airbus (2022)](#ref-ESAA2022a)). The Sea at or Below input of the Terrain and Elevation Analysis panel leaves such cells out of the results, which would otherwise count the flat sea among the land. Cells on the edge of the grid are left out too, since the three by three cells around them reach past the grid, as terra also leaves them without a value ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). Land, Sea and Missing Cells prints how many cells of each kind there are.
+An elevation model of a coast records the sea in its own way: the Copernicus DEM gives the sea a height of 0 ([European Space Agency and Airbus (2022)](#ref-ESAA2022a)). The Sea at or Below input of the Terrain and Elevation Analysis panel leaves such cells out of the results, which would otherwise count the flat sea among the land. Cells on the edge of the grid are left out too, since the three by three cells around them reach past the grid, as terra also leaves them without a value ([Hijmans et al. (2020)](#ref-HBBCD2020a)). Land, Sea and Missing Cells prints how many cells of each kind there are.
 
 ## Noise of a Surface Model
 

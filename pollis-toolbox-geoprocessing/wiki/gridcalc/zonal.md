@@ -6,7 +6,7 @@ A zonal operation computes one value for each zone from all the cells that belon
 
 ## Which Cells Belong to an Area
 
-A cell along the boundary of an area lies partly inside it, and a rule decides whether the cell counts. Rasters.jl and terra count a cell as inside an area when the cell's centre is, by default, so that each cell belongs to at most one of the areas that share a boundary ([Schouten (2026)](#ref-Sch2026a); [Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). The `boundary = :touches` option of Rasters.jl counts every cell the area touches instead, so boundary cells count for every area they touch. Centres and Touching Cells computes the Elevation Statistic of each area both ways and lists the areas where the two differ most: small areas, and areas with long, convoluted boundaries.
+A cell along the boundary of an area lies partly inside it, and a rule decides whether the cell counts. Rasters.jl and terra count a cell as inside an area when the cell's centre is, by default, so that each cell belongs to at most one of the areas that share a boundary ([Schouten (2026)](#ref-Sch2026a); [Hijmans et al. (2020)](#ref-HBBCD2020a)). The `boundary = :touches` option of Rasters.jl counts every cell the area touches instead, so boundary cells count for every area they touch. Centres and Touching Cells computes the Elevation Statistic of each area both ways and lists the areas where the two differ most: small areas, and areas with long, convoluted boundaries.
 
 ## Zonal Statistics of a Raster of Classes
 

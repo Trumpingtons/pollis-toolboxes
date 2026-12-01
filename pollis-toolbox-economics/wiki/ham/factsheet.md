@@ -1,6 +1,6 @@
 # Heterogeneous-Agent Models — Factsheet
 
-The Heterogeneous-Agent Models panel solves economies in which households face uninsurable income risk, save or borrow to smooth consumption, and end up with a distribution of wealth. The Huggett and Aiyagari economies are written in continuous time, following [Achdou, Han, Lasry, Lions and Moll (2022)](#ref-AHLLM2022a). EconPDEs.jl solves the household problem, and a sparse linear system gives the distribution.
+The Heterogeneous-Agent Models panel solves economies in which households face uninsurable income risk, save or borrow to smooth consumption, and end up with a distribution of wealth. The Huggett and Aiyagari economies are written in continuous time, following [Achdou et al. (2022)](#ref-AHLLM2022a). EconPDEs.jl solves the household problem, and a sparse linear system gives the distribution.
 
 | | |
 |---|---|

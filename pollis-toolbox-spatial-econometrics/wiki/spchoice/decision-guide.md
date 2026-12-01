@@ -15,7 +15,7 @@ The two estimators of the spatial lag probit trade speed against precision. The 
 
 ## A Spatial Lag Probit or a Logit With a Spatial Filter
 
-A spatial lag probit models the dependence between choices: a location's propensity responds to its neighbours', so a change at one location reaches the others, and the model gives direct and indirect effects on the probability ([LeSage, Pace, Lam, Campanella and Liu (2011)](#ref-LPLCL2011a)). A logistic regression with a spatial filter models no such dependence; the filter takes up the spatial pattern that the explanatory variables leave in the choices ([Griffith (2003)](#ref-Gri2003a)). When the spillover between choices is the question, as when one business's reopening draws customers back for its neighbours, the spatial lag probit answers it; when the spatial pattern is only in the way of the coefficients, the filter is simpler. The Lag Probit Against a Filter step compares the two.
+A spatial lag probit models the dependence between choices: a location's propensity responds to its neighbours', so a change at one location reaches the others, and the model gives direct and indirect effects on the probability ([LeSage et al. (2011)](#ref-LPLCL2011a)). A logistic regression with a spatial filter models no such dependence; the filter takes up the spatial pattern that the explanatory variables leave in the choices ([Griffith (2003)](#ref-Gri2003a)). When the spillover between choices is the question, as when one business's reopening draws customers back for its neighbours, the spatial lag probit answers it; when the spatial pattern is only in the way of the coefficients, the filter is simpler. The Lag Probit Against a Filter step compares the two.
 
 ## A Binary or an Ordered Spatial Probit
 
@@ -23,7 +23,7 @@ When the outcome has more than two categories in a natural order, such as low, m
 
 ## Choosing the Neighbours of a Spatial Probit
 
-The spatial weights decide whose choices count as a location's neighbours. LeSage, Pace, Lam, Campanella and Liu (2011), modelling the reopening of businesses along streets, compared models with different numbers of nearest neighbours by the deviance information criterion, and chose 11 neighbours for the first three months after the hurricane and 15 for the longer horizons; the effects they estimated with 8 to 14 neighbours stayed within the credible intervals of their chosen model ([LeSage, Pace, Lam, Campanella and Liu (2011)](#ref-LPLCL2011a)). The Neighbours and k inputs of the panel set contiguity or the number of nearest neighbours.
+The spatial weights decide whose choices count as a location's neighbours. LeSage et al. (2011), modelling the reopening of businesses along streets, compared models with different numbers of nearest neighbours by the deviance information criterion, and chose 11 neighbours for the first three months after the hurricane and 15 for the longer horizons; the effects they estimated with 8 to 14 neighbours stayed within the credible intervals of their chosen model ([LeSage et al. (2011)](#ref-LPLCL2011a)). The Neighbours and k inputs of the panel set contiguity or the number of nearest neighbours.
 
 ## References
 

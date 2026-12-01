@@ -2,7 +2,7 @@
 
 ## Reading R-hat and Effective Sample Size for an Epidemic Model
 
-R-hat compares variation between chains with variation within them, and should be near 1. Values above about 1.01 mean that chains disagree ([Vehtari, Gelman, Simpson, Carpenter and Bürkner (2021)](#ref-VGSCB2021a)). Effective sample size counts how many independent draws the correlated chain is worth. In Rt Estimation, the random-walk step size and the first log Rt are the hard parameters to check; in the SIR and SEIR models, the sparks and the distance kernel mix slowly because each update also moves event times.
+R-hat compares variation between chains with variation within them, and should be near 1. Values above about 1.01 mean that chains disagree ([Vehtari et al. (2021)](#ref-VGSCB2021a)). Effective sample size counts how many independent draws the correlated chain is worth. In Rt Estimation, the random-walk step size and the first log Rt are the hard parameters to check; in the SIR and SEIR models, the sparks and the distance kernel mix slowly because each update also moves event times.
 
 ## What Divergent Transitions Mean in Rt Estimation
 
@@ -14,7 +14,7 @@ A healthy trace is a stationary band with no slow drift. In Pathogen.jl, the fir
 
 ## Checking the Fit Against the Data
 
-A converged chain can still describe the wrong model. The Epidemic Curve action of Rt Estimation draws the observed cases against the band of the one-day-ahead predictions; roughly nine in ten counts should fall inside a 90% band. Counts beyond the band on many days point to overdispersion, which a Poisson likelihood ignores, as [Gabry, Simpson, Vehtari, Betancourt and Gelman (2019)](#ref-GSVBG2019a) discuss for such checks in general.
+A converged chain can still describe the wrong model. The Epidemic Curve action of Rt Estimation draws the observed cases against the band of the one-day-ahead predictions; roughly nine in ten counts should fall inside a 90% band. Counts beyond the band on many days point to overdispersion, which a Poisson likelihood ignores, as [Gabry et al. (2019)](#ref-GSVBG2019a) discuss for such checks in general.
 
 ## Recovering the Truth on Simulated Data
 

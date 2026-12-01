@@ -10,7 +10,7 @@
 
 ## Choosing Between Offspring Counts and Chain Sizes
 
-Offspring counts need to know who infected whom, from contact tracing or genomic data, and they say the most about both R and k. Chain sizes need only the final number of cases per cluster, which are easier to collect, and identify both parameters for R below 1 ([Blumberg and Lloyd-Smith (2013)](#ref-BL2013a)). For R above 1, only the small outbreaks are finished chains, and an analysis conditioned on extinction is needed ([Nishiura, Yan, Sleeman and Mode (2012)](#ref-NYSM2012a)). A cluster still growing must be left out or dealt with explicitly.
+Offspring counts need to know who infected whom, from contact tracing or genomic data, and they say the most about both R and k. Chain sizes need only the final number of cases per cluster, which are easier to collect, and identify both parameters for R below 1 ([Blumberg and Lloyd-Smith (2013)](#ref-BL2013a)). For R above 1, only the small outbreaks are finished chains, and an analysis conditioned on extinction is needed ([Nishiura et al. (2012)](#ref-NYSM2012a)). A cluster still growing must be left out or dealt with explicitly.
 
 ## When a Branching Process Is the Wrong Tool
 

@@ -2,11 +2,11 @@
 
 ## How a Containment Simulation Works
 
-Each simulated case draws its offspring from the negative binomial, with infection dates from the generation time and symptom onset from the incubation period. Measures then remove some of those infections, depending on the dates. The structure follows [Hellewell, Abbott, Gimma, Bosse, Jarvis, Russell, Munday, Kucharski, Edmunds, Sun, Flasche, Quilty, Davies, Liu, Clifford, Klepac, Jit, Diamond, Gibbs, van Zandvoort, Funk and Eggo (2020)](#ref-HAGBJ...2020a), who simulated isolation and contact tracing in the same way. An outbreak counts as contained if it ends before the Case Cap.
+Each simulated case draws its offspring from the negative binomial, with infection dates from the generation time and symptom onset from the incubation period. Measures then remove some of those infections, depending on the dates. The structure follows [Hellewell et al. (2020)](#ref-HAGBJ...2020a), who simulated isolation and contact tracing in the same way. An outbreak counts as contained if it ends before the Case Cap.
 
 ## What Isolation Does in a Branching Process
 
-Isolation begins after symptom onset, by a delay drawn from an exponential distribution, and stops further transmission from that case until it is released. Infections before that date are unaffected. A case released while still infectious can transmit again. [Fraser, Riley, Anderson and Ferguson (2004)](#ref-FRAF2004a) show that the share of transmission before symptoms, taken with R, decides whether isolation alone can stop an outbreak.
+Isolation begins after symptom onset, by a delay drawn from an exponential distribution, and stops further transmission from that case until it is released. Infections before that date are unaffected. A case released while still infectious can transmit again. [Fraser et al. (2004)](#ref-FRAF2004a) show that the share of transmission before symptoms, taken with R, decides whether isolation alone can stop an outbreak.
 
 ## What Contact Tracing Adds to Isolation
 
@@ -18,7 +18,7 @@ A dose given to a traced contact before symptom onset stops the infection with t
 
 ## How Dispersion Changes Control
 
-For the same R, a smaller k makes outbreaks easier to contain under control, and many end with no measures at all. Measures that reach most contacts of a case are also more effective against the rare large events, since those events account for much of transmission. [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a) compare control aimed at everyone with control aimed at the most infectious cases, which is more effective when k is small.
+For the same R, a smaller k makes outbreaks easier to contain under control, and many end with no measures at all. Measures that reach most contacts of a case are also more effective against the rare large events, since those events account for much of transmission. [Lloyd-Smith et al. (2005)](#ref-LSKG2005a) compare control aimed at everyone with control aimed at the most infectious cases, which is more effective when k is small.
 
 ## References
 

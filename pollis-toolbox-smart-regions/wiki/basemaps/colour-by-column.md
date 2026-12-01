@@ -14,7 +14,7 @@ When the column holds text, or a mix of text and numbers, each value is a catego
 
 ## Polygons, Lines and Points Coloured by a Column
 
-The same colour of a feature fills a polygon, draws a line, and fills the circle of a point; polygons also get an outline in the same colour, drawn opaque so the edge shows through a translucent fill, and points a thin white ring ([MapLibre Contributors (2026)](#ref-MLC2026a)). Polygons coloured by a column, such as the districts of a region, make a choropleth map: the eye reads larger polygons as more important, whatever their value, and Web Mercator enlarges polygons far from the equator, so a map of values on areas is read with care ([Battersby, Finn, Usery and Yamamoto (2014)](#ref-BFUY2014a)). Points coloured by a column, such as sensors, avoid that, but hide one another where they are dense.
+The same colour of a feature fills a polygon, draws a line, and fills the circle of a point; polygons also get an outline in the same colour, drawn opaque so the edge shows through a translucent fill, and points a thin white ring ([MapLibre Contributors (2026)](#ref-MLC2026a)). Polygons coloured by a column, such as the districts of a region, make a choropleth map: the eye reads larger polygons as more important, whatever their value, and Web Mercator enlarges polygons far from the equator, so a map of values on areas is read with care ([Battersby et al. (2014)](#ref-BFUY2014a)). Points coloured by a column, such as sensors, avoid that, but hide one another where they are dense.
 
 ## References
 

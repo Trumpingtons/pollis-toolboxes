@@ -2,19 +2,19 @@
 
 ## Software the Geographically Weighted Regression Panel Is Checked Against
 
-The panel's results are compared with three implementations of GWR. GWR4 is the stand-alone software of the GWR development team, whose outputs for a standard dataset are kept as test files in libpysal, the core library of PySAL ([Rey and Anselin (2007)](#ref-RA2007a)). mgwr is the Python implementation of GWR and multiscale GWR described by Oshan, Li, Kang, Wolf and Fotheringham (2019) ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). GWmodel is the R package of Gollini, Lu, Charlton, Brunsdon and Harris (2015), with basic and robust GWR, bandwidth selection and Monte Carlo tests ([Gollini, Lu, Charlton, Brunsdon and Harris (2015)](#ref-GLCBH2015a)).
+The panel's results are compared with three implementations of GWR. GWR4 is the stand-alone software of the GWR development team, whose outputs for a standard dataset are kept as test files in libpysal, the core library of PySAL ([Rey and Anselin (2007)](#ref-RA2007a)). mgwr is the Python implementation of GWR and multiscale GWR described by Oshan et al. (2019) ([Oshan et al. (2019)](#ref-OLKWF2019a)). GWmodel is the R package of Gollini et al. (2015), with basic and robust GWR, bandwidth selection and Monte Carlo tests ([Gollini et al. (2015)](#ref-GLCBH2015a)).
 
 ## The Georgia Counties Dataset
 
-The Georgia dataset records socio-demographic characteristics of the 159 counties of the state of Georgia from the 1990 US census, with the coordinates of the county centroids in UTM metres. It is the example of Oshan, Li, Kang, Wolf and Fotheringham (2019), who model the percentage of the population with a bachelor's degree on the percentages born abroad, African American and rural ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). It is distributed with libpysal under the BSD licence, as a table with the county centroids and as a shapefile of the counties.
+The Georgia dataset records socio-demographic characteristics of the 159 counties of the state of Georgia from the 1990 US census, with the coordinates of the county centroids in UTM metres. It is the example of Oshan et al. (2019), who model the percentage of the population with a bachelor's degree on the percentages born abroad, African American and rural ([Oshan et al. (2019)](#ref-OLKWF2019a)). It is distributed with libpysal under the BSD licence, as a table with the county centroids and as a shapefile of the counties.
 
 ## Replicating GWR4 on the Georgia Counties
 
 The GWR4 test files in libpysal hold GWR fits of the percentage with a bachelor's degree on the percentages rural, in poverty and African American, with bisquare and Gaussian kernels and fixed and adaptive bandwidths. The panel's Georgia step refits the fixed-bandwidth models at GWR4's own bandwidths and prints, beside GWR4's values, the residual sum of squares, the effective number of parameters, the AICc, the R-squared and the mean, minimum and maximum of each local coefficient.
 
-## Replicating Oshan, Li, Kang, Wolf and Fotheringham (2019)
+## Replicating Oshan et al. (2019)
 
-The article fits GWR with an adaptive bisquare kernel chosen by AICc, and reports the bandwidth, the residual sum of squares, the AIC, the AICc and the R-squared. It then fits multiscale GWR to the standardised variables and reports one bandwidth per coefficient ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). The article searches each multiscale bandwidth from two nearest counties upwards. The panel's article step does the same, with the golden section search of SpatialEconometrics.jl, and prints each value beside Julia's ([Randsley (2026)](#ref-Ran2026a)).
+The article fits GWR with an adaptive bisquare kernel chosen by AICc, and reports the bandwidth, the residual sum of squares, the AIC, the AICc and the R-squared. It then fits multiscale GWR to the standardised variables and reports one bandwidth per coefficient ([Oshan et al. (2019)](#ref-OLKWF2019a)). The article searches each multiscale bandwidth from two nearest counties upwards. The panel's article step does the same, with the golden section search of SpatialEconometrics.jl, and prints each value beside Julia's ([Randsley (2026)](#ref-Ran2026a)).
 
 ## References
 

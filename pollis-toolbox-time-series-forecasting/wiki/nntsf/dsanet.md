@@ -4,7 +4,7 @@ The **DSANet** tab replaces recurrence entirely with convolution and self-attent
 
 ## How the Dual Self-Attention Network Works
 
-[Huang, Wang, Wu and Tang (2019)](#ref-HWWT2019a) process each series through two paths. A global temporal convolution covers the whole window and produces one feature vector per series. A local temporal convolution with a short kernel of **local length** captures recent patterns and pools them. Each path then has self-attention across the series, which learns how the variables depend on each other. The outputs combine through a dense layer, and an autoregressive component is added to keep the output scale responsive to the input scale.
+[Huang et al. (2019)](#ref-HWWT2019a) process each series through two paths. A global temporal convolution covers the whole window and produces one feature vector per series. A local temporal convolution with a short kernel of **local length** captures recent patterns and pools them. Each path then has self-attention across the series, which learns how the variables depend on each other. The outputs combine through a dense layer, and an autoregressive component is added to keep the output scale responsive to the input scale.
 
 ## Choosing Inputs for DSANet
 

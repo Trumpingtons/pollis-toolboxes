@@ -10,7 +10,7 @@ With Bandwidth set to AICc, the tab searches for the distance with the smallest 
 
 ## When a Fixed Bandwidth Suits the Data
 
-A fixed bandwidth gives every local regression the same reach, which makes the scale of variation easy to state: relationships are averaged over a circle of the same radius everywhere. It suits areas of similar size, spread evenly over the map, such as the cells of a regular grid. Where areas are sparse, a fixed distance can leave too few observations in a local regression, and with the bisquare kernel some areas may have none beyond themselves; the adaptive bandwidth avoids this ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)).
+A fixed bandwidth gives every local regression the same reach, which makes the scale of variation easy to state: relationships are averaged over a circle of the same radius everywhere. It suits areas of similar size, spread evenly over the map, such as the cells of a regular grid. Where areas are sparse, a fixed distance can leave too few observations in a local regression, and with the bisquare kernel some areas may have none beyond themselves; the adaptive bandwidth avoids this ([Oshan et al. (2019)](#ref-OLKWF2019a)).
 
 ## References
 

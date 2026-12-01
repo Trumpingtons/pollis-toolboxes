@@ -2,7 +2,7 @@
 
 ## How the OpenSky Network Derives Flights
 
-The OpenSky Network computes flights from the state vectors it received, in the same processing step as the tracks, by a batch process at night, so the flights of a day are available from the next day ([The OpenSky Network (2026)](#ref-OSN2026a)). A flight has the address of the aircraft, its callsign, the times it was first and last seen, and the airports of departure and arrival as estimated from its first and last positions. The flight list the network published for research was derived the same way ([Strohmeier, Olive, Lübbe, Schäfer and Lenders (2021)](#ref-SOLSL2021a)). A flight the receivers saw only in part has a later first time or an earlier last time than the real departure and arrival.
+The OpenSky Network computes flights from the state vectors it received, in the same processing step as the tracks, by a batch process at night, so the flights of a day are available from the next day ([The OpenSky Network (2026)](#ref-OSN2026a)). A flight has the address of the aircraft, its callsign, the times it was first and last seen, and the airports of departure and arrival as estimated from its first and last positions. The flight list the network published for research was derived the same way ([Strohmeier et al. (2021)](#ref-SOLSL2021a)). A flight the receivers saw only in part has a later first time or an earlier last time than the real departure and arrival.
 
 ## Estimated Airports of Departure and Arrival
 

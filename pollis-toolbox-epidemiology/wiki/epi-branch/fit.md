@@ -2,11 +2,11 @@
 
 ## Estimating from Offspring Counts
 
-Offspring counts are the number of secondary cases of each case, and their likelihood is the negative binomial, evaluated directly. [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a) fitted these to case studies of several infections, and [Althaus (2015)](#ref-Alt2015a) to Ebola. Zero counts need care: cases that infected nobody are easy to miss, and reporting only people known to have transmitted biases both R and k upwards. The count of cases that infected nobody says the most about k.
+Offspring counts are the number of secondary cases of each case, and their likelihood is the negative binomial, evaluated directly. [Lloyd-Smith et al. (2005)](#ref-LSKG2005a) fitted these to case studies of several infections, and [Althaus (2015)](#ref-Alt2015a) to Ebola. Zero counts need care: cases that infected nobody are easy to miss, and reporting only people known to have transmitted biases both R and k upwards. The count of cases that infected nobody says the most about k.
 
 ## Estimating from Chain Sizes
 
-Chain sizes need only the final number of cases in each cluster. The likelihood is the exact chain size distribution of [Blumberg and Lloyd-Smith (2013)](#ref-BL2013a), which assumes that R is below 1 and that every chain is complete. For an infection able to grow, the same likelihood conditioned on extinction is the approach of [Nishiura, Yan, Sleeman and Mode (2012)](#ref-NYSM2012a), and [Endo, CMMID COVID-19 Working Group, Abbott, Kucharski and Funk (2020)](#ref-ECAKF2020a) estimated k for COVID-19 from the sizes of outbreaks in a similar way. Missing small clusters, or truncating them at reporting, biases R up and needs its own correction.
+Chain sizes need only the final number of cases in each cluster. The likelihood is the exact chain size distribution of [Blumberg and Lloyd-Smith (2013)](#ref-BL2013a), which assumes that R is below 1 and that every chain is complete. For an infection able to grow, the same likelihood conditioned on extinction is the approach of [Nishiura et al. (2012)](#ref-NYSM2012a), and [Endo et al. (2020)](#ref-ECAKF2020a) estimated k for COVID-19 from the sizes of outbreaks in a similar way. Missing small clusters, or truncating them at reporting, biases R up and needs its own correction.
 
 ## Maximum Likelihood and NUTS on the Same Likelihood
 

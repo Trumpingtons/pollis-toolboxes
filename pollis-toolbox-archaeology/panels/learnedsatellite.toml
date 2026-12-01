@@ -1,4 +1,4 @@
-# Learned Detection in Satellite Images: a random forest trained on known sites in a multitemporal Sentinel-2 composite, after Orengo and 6 coauthors (2020), or Enki, an EfficientNet-B0 classifier of 1 m RGB imagery for tells (Rosati 2025), as published or with its head trained again on known sites; run in Julia with ArchaeologicalDetection.jl, DecisionTree.jl and NNlib.jl, the scenes and the imagery read with ArchGDAL.jl and Rasters.jl, and SmartRegions.jl for the outlines and the scheduled monuments
+# Learned Detection in Satellite Images: a random forest trained on known sites in a multitemporal Sentinel-2 composite, after Orengo et al. (2020), or Enki, an EfficientNet-B0 classifier of 1 m RGB imagery for tells (Rosati 2025), as published or with its head trained again on known sites; run in Julia with ArchaeologicalDetection.jl, DecisionTree.jl and NNlib.jl, the scenes and the imagery read with ArchGDAL.jl and Rasters.jl, and SmartRegions.jl for the outlines and the scheduled monuments
 
 [meta]
 title = "Learned Detection in Satellite Images"
@@ -149,14 +149,14 @@ wiki = "Factsheet"
 [[faq]]
 question = "What kind of sites can a Sentinel-2 composite show?"
 answer = '''
-A Sentinel-2 composite has cells of 10 m, so a site must be large, covering many cells, as the mounds of Orengo and 6 coauthors (2020) in Cholistan did, from under 5 ha to over 30 ha, or as hillforts do. The random forest sees no form at all: it learns the reflectance of the ground of the known sites, their soil, moisture and vegetation over the years. It finds ground like theirs, which may be a site or may be a field, a quarry or a village.
+A Sentinel-2 composite has cells of 10 m, so a site must be large, covering many cells, as the mounds of Orengo et al. (2020) in Cholistan did, from under 5 ha to over 30 ha, or as hillforts do. The random forest sees no form at all: it learns the reflectance of the ground of the known sites, their soil, moisture and vegetation over the years. It finds ground like theirs, which may be a site or may be a field, a quarry or a village.
 '''
 wiki = "Overview"
 
 [[faq]]
 question = "Does Learned Detection in Satellite Images use a model trained by someone else?"
 answer = '''
-The random forest is not: it is trained each time on the known sites of Step 3, in the area of Step 1, as Orengo and 6 coauthors (2020) trained theirs on the mounds already known in Cholistan. Enki is: its author trained it on more than 21,500 images of Google and Bing imagery, centred on tells of the Ancient Near East or on other ground. Enki as Published uses those weights unchanged; Enki Fine-Tuned on Known Sites keeps its network and trains its last two layers again on the known sites of the area.
+The random forest is not: it is trained each time on the known sites of Step 3, in the area of Step 1, as Orengo et al. (2020) trained theirs on the mounds already known in Cholistan. Enki is: its author trained it on more than 21,500 images of Google and Bing imagery, centred on tells of the Ancient Near East or on other ground. Enki as Published uses those weights unchanged; Enki Fine-Tuned on Known Sites keeps its network and trains its last two layers again on the known sites of the area.
 '''
 wiki = "Overview"
 
@@ -217,7 +217,7 @@ folder = mkpath(expanduser(raw"{{folder}}"))  # the folder of the files
 id = "method"
 label = "Model"
 kind = "select"
-tooltip = "Random Forest on Sentinel-2 trains a random forest on the known sites, in a composite of Sentinel-2 at 10 m, after Orengo and 6 coauthors (2020). Enki as Published classifies cells of 350 m of an image of 1 m for tells with Enki's own weights (Rosati 2025). Enki Fine-Tuned on Known Sites trains Enki's last two layers again on the known sites first."
+tooltip = "Random Forest on Sentinel-2 trains a random forest on the known sites, in a composite of Sentinel-2 at 10 m, after Orengo et al. (2020). Enki as Published classifies cells of 350 m of an image of 1 m for tells with Enki's own weights (Rosati 2025). Enki Fine-Tuned on Known Sites trains Enki's last two layers again on the known sites first."
 default = "forest"
 
 [[steps.inputs.options]]
@@ -393,7 +393,7 @@ default = "tell-brak-tells.gpkg"
 [[steps]]
 id = "train"
 title = "Train the Model"
-intro = "Train the model. The random forest of 128 trees, as Orengo and 6 coauthors (2020) did, on the cells of the known sites and on cells drawn at random away from them. Enki's network reads every cell of 350 m of the image once, the longest part, a quarter of a second a cell; Enki Fine-Tuned on Known Sites then trains its last two layers again on images centred on the known sites and on cells away from them."
+intro = "Train the model. The random forest of 128 trees, as Orengo et al. (2020) did, on the cells of the known sites and on cells drawn at random away from them. Enki's network reads every cell of 350 m of the image once, the longest part, a quarter of a second a cell; Enki Fine-Tuned on Known Sites then trains its last two layers again on images centred on the known sites and on cells away from them."
 code = '''
 {{?method=forest}}model = forest_model(composite, sites; trees = {{trees}}, negatives = {{negatives}}, distance = {{distance}})
 {{?method=forest}}println("Trained on ", model.positives, " cells of known sites and ", model.negatives, " cells at least {{distance}} m from them")
@@ -409,7 +409,7 @@ code = '''
 id = "trees"
 label = "Trees"
 when = "method=forest"
-tooltip = "The number of trees of the random forest: 128 in Orengo and 6 coauthors (2020). More trees give smoother probabilities and take longer."
+tooltip = "The number of trees of the random forest: 128 in Orengo et al. (2020). More trees give smoother probabilities and take longer."
 default = "128"
 
 [[steps.inputs]]
@@ -501,7 +501,7 @@ candidates[1:min(15, end)]  # the first 15
 id = "threshold"
 label = "Threshold"
 when = "method=forest"
-tooltip = "The probability, from 0 to 1, a cell must reach to belong to a feature: 0.55 in Orengo and 6 coauthors (2020), as a compromise between finding small or partly covered sites and leaving out scattered cells."
+tooltip = "The probability, from 0 to 1, a cell must reach to belong to a feature: 0.55 in Orengo et al. (2020), as a compromise between finding small or partly covered sites and leaving out scattered cells."
 default = "0.55"
 
 [[steps.inputs]]

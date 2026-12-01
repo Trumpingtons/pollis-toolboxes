@@ -22,7 +22,7 @@ Coverage stops before downloading when the Area needs more than 400 tiles of zoo
 
 ## No Images over the Area
 
-When Mapillary has no images over the Area, or none that match the filters of Images, the tab stops with a message saying so. Crowdsourced coverage is uneven: contributions concentrate along local roads and in populated areas, and vary from one place to another ([Mahabir, Schuchard, Crooks, Croitoru and Stefanidis (2020)](#ref-MSCCS2020a)). Widening the Area, removing the filters of Captured From, Captured To and Panoramas, or reading Coverage, which has no filters, shows whether the Area has images at all.
+When Mapillary has no images over the Area, or none that match the filters of Images, the tab stops with a message saying so. Crowdsourced coverage is uneven: contributions concentrate along local roads and in populated areas, and vary from one place to another ([Mahabir et al. (2020)](#ref-MSCCS2020a)). Widening the Area, removing the filters of Captured From, Captured To and Panoramas, or reading Coverage, which has no filters, shows whether the Area has images at all.
 
 ## Images Without a Quality Score
 

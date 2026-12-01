@@ -14,7 +14,7 @@ The bands of a Sentinel-2 scene and the polarisations of a Sentinel-1 mosaic are
 
 ## Cells Without Data in a Sentinel Band
 
-Each asset of the STAC catalogue records its no-data value, and the code leaves those cells out. A Sentinel-2 tile has cells without data where the satellite's swath ends inside the tile ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)); a Sentinel-1 monthly mosaic has them where the month brought no observation, and in radar shadows, which its compositing leaves out ([Copernicus Data Space Ecosystem (2026)](#ref-CDSE2026c)). An area at the edge of a tile may be covered better by a scene of the neighbouring tile, which Find Scenes lists with its share of the area.
+Each asset of the STAC catalogue records its no-data value, and the code leaves those cells out. A Sentinel-2 tile has cells without data where the satellite's swath ends inside the tile ([Drusch et al. (2012)](#ref-DDCCF...2012a)); a Sentinel-1 monthly mosaic has them where the month brought no observation, and in radar shadows, which its compositing leaves out ([Copernicus Data Space Ecosystem (2026)](#ref-CDSE2026c)). An area at the edge of a tile may be covered better by a scene of the neighbouring tile, which Find Scenes lists with its share of the area.
 
 ## References
 

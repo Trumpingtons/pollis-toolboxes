@@ -16,7 +16,7 @@ European Cities covers Europe only ([Buringh (2020)](#ref-Bur2020a)). World Citi
 
 ## Cities or the Grid of HYDE 3.5?
 
-The city tabs of the Historical Populations panel give the population of named places, which suits questions about a city, its rank among others, and urban growth. They leave out everyone living outside the cities that the source lists. The HYDE 3.5 tab gives everyone, but by cell rather than by place: a city is part of the people of its cell, together with the countryside around it, and HYDE's cells are allocations of the estimates of countries and regions ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)). For the population of a region over time, HYDE 3.5 is the measure; for the history of one town, a city tab, with History of a Place.
+The city tabs of the Historical Populations panel give the population of named places, which suits questions about a city, its rank among others, and urban growth. They leave out everyone living outside the cities that the source lists. The HYDE 3.5 tab gives everyone, but by cell rather than by place: a city is part of the people of its cell, together with the countryside around it, and HYDE's cells are allocations of the estimates of countries and regions ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)). For the population of a region over time, HYDE 3.5 is the measure; for the history of one town, a city tab, with History of a Place.
 
 ## Which Years Shown for European Cities and World Cities?
 

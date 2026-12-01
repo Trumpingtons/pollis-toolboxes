@@ -12,7 +12,7 @@ The interpretation actions read an identified system, so each result depends on 
 
 ## Reading Transmission Channels
 
-**Transmission Channels** splits the response of variable 2 to the last shock into a part going through variable 1 and a direct part, using TransmissionChannelAnalysis.jl, which implements the method of [Wegner, Lieb, Smeekes and Wilms (2024)](#ref-WLSW2024a). The table shows the total, through and direct parts by quarter, in the **VAR** and **SVAR** tabs only. Under **Sign Restrictions**, the entries are medians over accepted rotations. A transmission order puts the shock's variable first, then the channel, then the outcome, and this ordering is itself a modelling choice. A large share through the channel implies that the channel's response matters for the outcome in the fitted dynamics.
+**Transmission Channels** splits the response of variable 2 to the last shock into a part going through variable 1 and a direct part, using TransmissionChannelAnalysis.jl, which implements the method of [Wegner et al. (2024)](#ref-WLSW2024a). The table shows the total, through and direct parts by quarter, in the **VAR** and **SVAR** tabs only. Under **Sign Restrictions**, the entries are medians over accepted rotations. A transmission order puts the shock's variable first, then the channel, then the outcome, and this ordering is itself a modelling choice. A large share through the channel implies that the channel's response matters for the outcome in the fitted dynamics.
 
 ## Reading Granger Causality and Forecasts
 

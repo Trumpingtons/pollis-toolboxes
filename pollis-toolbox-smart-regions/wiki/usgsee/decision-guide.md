@@ -19,7 +19,7 @@ Find Scenes downloads no file, only the pages of the search, so it is the place 
 | `landsat_etm_c2_l2` | Landsat 7, Level-2 |
 | `landsat_tm_c2_l2` | Landsat 4 and Landsat 5, Level-2 |
 
-Collection 2 holds the whole Landsat archive processed consistently ([Crawford and 34 coauthors (2023)](#ref-CRABV...2023a)), so the older satellites extend a series back in time. The Dataset input of Find Scenes takes any dataset name of the M2M API ([U.S. Geological Survey (2026)](#ref-USGS2026a)); Landsat Download reads `landsat_ot_c2_l2` only.
+Collection 2 holds the whole Landsat archive processed consistently ([Crawford et al. (2023)](#ref-CRABV...2023a)), so the older satellites extend a series back in time. The Dataset input of Find Scenes takes any dataset name of the M2M API ([U.S. Geological Survey (2026)](#ref-USGS2026a)); Landsat Download reads `landsat_ot_c2_l2` only.
 
 ## Which Bands to Download From a Landsat Scene
 
@@ -35,11 +35,11 @@ Each band of a scene is a file of its own, so downloading only the bands needed 
 
 ## Which SRTM Elevation Product to Read
 
-SRTM 1 Arc-Second Global gives the elevation at about 30 m between 60 degrees north and 56 degrees south ([Earth Resources Observation and Science (EROS) Center (2017)](#ref-EROSC2017a)), the finer of the two products. SRTM Void Filled has the gaps of the original data filled, at a coarser resolution outside the United States. Both measure the height of the surface that returns the radar's echo, including canopy and buildings, not the bare ground ([Farr and 17 coauthors (2007)](#ref-FRCCD...2007a)).
+SRTM 1 Arc-Second Global gives the elevation at about 30 m between 60 degrees north and 56 degrees south ([Earth Resources Observation and Science (EROS) Center (2017)](#ref-EROSC2017a)), the finer of the two products. SRTM Void Filled has the gaps of the original data filled, at a coarser resolution outside the United States. Both measure the height of the surface that returns the radar's echo, including canopy and buildings, not the bare ground ([Farr et al. (2007)](#ref-FRCCD...2007a)).
 
 ## The USGS EarthExplorer Panel Beside the Copernicus Data Space Panel
 
-The Copernicus Data Space panel of the Smart Regions Toolbox reads Sentinel-2, with bands at 10 m and a scene classification, and Sentinel-1 radar, which sees through clouds. The USGS EarthExplorer panel reads Landsat, at 30 m, with a thermal band for surface temperature and a record going back to 1972 ([Masek and 6 coauthors (2020)](#ref-MWMMC...2020a)), and the SRTM elevation. An area can be studied with both panels.
+The Copernicus Data Space panel of the Smart Regions Toolbox reads Sentinel-2, with bands at 10 m and a scene classification, and Sentinel-1 radar, which sees through clouds. The USGS EarthExplorer panel reads Landsat, at 30 m, with a thermal band for surface temperature and a record going back to 1972 ([Masek et al. (2020)](#ref-MWMMC...2020a)), and the SRTM elevation. An area can be studied with both panels.
 
 ## References
 

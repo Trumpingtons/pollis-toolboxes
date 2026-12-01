@@ -2,11 +2,11 @@
 
 ## The Method of Orengo and Coauthors for Archaeological Mounds
 
-[Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) mapped the mounded settlements of the Indus Civilisation in the Cholistan Desert of Pakistan, from about 3300 to 1500 BC, with a random forest in Google Earth Engine. Their composite had 14 bands: four of Sentinel-1 radar, the median of about 1,500 scenes from 2014 to 2020, and ten of Sentinel-2, the mean of 3,112 scenes from 2015 to 2020. Of 25 mounds recorded by earlier surveys and clearly identified, 5 were outlined by hand in Earth Engine to train a random forest of 128 trees, in probability mode, and 20 were kept to test it. After three rounds of training, the clusters of cells above a probability of 0.55 were turned into outlines, checked on high-resolution imagery, and became the map of mounds, hundreds of them new.
+[Orengo et al. (2020)](#ref-OCGLG...2020a) mapped the mounded settlements of the Indus Civilisation in the Cholistan Desert of Pakistan, from about 3300 to 1500 BC, with a random forest in Google Earth Engine. Their composite had 14 bands: four of Sentinel-1 radar, the median of about 1,500 scenes from 2014 to 2020, and ten of Sentinel-2, the mean of 3,112 scenes from 2015 to 2020. Of 25 mounds recorded by earlier surveys and clearly identified, 5 were outlined by hand in Earth Engine to train a random forest of 128 trees, in probability mode, and 20 were kept to test it. After three rounds of training, the clusters of cells above a probability of 0.55 were turned into outlines, checked on high-resolution imagery, and became the map of mounds, hundreds of them new.
 
 ## The Ten Bands of the Sentinel-2 Composite
 
-The composite of Learned Detection in Satellite Images has the ten bands that [Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) took from Sentinel-2, leaving out the three bands of 60 m that record the atmosphere ([Drusch and 14 coauthors (2012)](#ref-DDCCF...2012a)).
+The composite of Learned Detection in Satellite Images has the ten bands that [Orengo et al. (2020)](#ref-OCGLG...2020a) took from Sentinel-2, leaving out the three bands of 60 m that record the atmosphere ([Drusch et al. (2012)](#ref-DDCCF...2012a)).
 
 | Band | Name in Earth Search | Centre (nm) | Cell |
 |---|---|---|---|
@@ -25,11 +25,11 @@ Each cell of 10 m takes, in the bands of 20 m, the value of the nearest cell of 
 
 ## How the Sentinel-2 Composite Leaves Out Clouds
 
-[Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) averaged each band over all scenes, leaving out the cells that the QA60 mask of Level-1C flags as opaque cloud or cirrus. The composite of Learned Detection in Satellite Images is made from Level-2A, which comes with a scene classification at 20 m. A cell of a scene is left out of the mean when the classification marks it as no data, saturated or defective, cloud shadow, cloud of medium or high probability, or thin cirrus, or when a band has no value there. The scene classification thus also leaves out the shadows of clouds, which the QA60 mask does not mark. Step 1 leaves out, besides, the scenes with more clouds over the whole scene than the Maximum Cloud.
+[Orengo et al. (2020)](#ref-OCGLG...2020a) averaged each band over all scenes, leaving out the cells that the QA60 mask of Level-1C flags as opaque cloud or cirrus. The composite of Learned Detection in Satellite Images is made from Level-2A, which comes with a scene classification at 20 m. A cell of a scene is left out of the mean when the classification marks it as no data, saturated or defective, cloud shadow, cloud of medium or high probability, or thin cirrus, or when a band has no value there. The scene classification thus also leaves out the shadows of clouds, which the QA60 mask does not mark. Step 1 leaves out, besides, the scenes with more clouds over the whole scene than the Maximum Cloud.
 
 ## Level-2A Surface Reflectance and Level-1C Top of Atmosphere
 
-[Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) used Level-1C, the reflectance at the top of the atmosphere, for its longer span of years in Earth Engine. Learned Detection in Satellite Images uses Level-2A, the reflectance at the surface after correction for the atmosphere, because Earth Search serves it as Cloud-Optimised GeoTIFFs without an account, so only the cells of the area are read ([Element 84 (2026)](#ref-E2026a)). Earth Search's Level-1C is kept where an account is needed. The random forest is trained on the same composite it classifies, so either level serves it; Level-2A also makes composites of different areas and years more alike.
+[Orengo et al. (2020)](#ref-OCGLG...2020a) used Level-1C, the reflectance at the top of the atmosphere, for its longer span of years in Earth Engine. Learned Detection in Satellite Images uses Level-2A, the reflectance at the surface after correction for the atmosphere, because Earth Search serves it as Cloud-Optimised GeoTIFFs without an account, so only the cells of the area are read ([Element 84 (2026)](#ref-E2026a)). Earth Search's Level-1C is kept where an account is needed. The random forest is trained on the same composite it classifies, so either level serves it; Level-2A also makes composites of different areas and years more alike.
 
 ## How the Random Forest of Learned Detection in Satellite Images Is Trained
 
@@ -37,11 +37,11 @@ A random forest is a set of decision trees, each grown on a random sample of the
 
 ## The Probability of a Site at Each Cell
 
-In probability mode, the random forest gives at each cell the share of its trees that vote for a site, from 0 when none does to 1 when all do. With 128 trees, the probability moves in steps of 1/128. [Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) chose the threshold of 0.55 after looking at the training data on high-resolution imagery: a higher threshold outlined large and clear mounds better but lost small or partly buried ones, and 0.55 kept those while admitting mostly scattered, isolated cells as false positives. The features of Learned Detection in Satellite Images are the cells at or above the Threshold, joined through their sides.
+In probability mode, the random forest gives at each cell the share of its trees that vote for a site, from 0 when none does to 1 when all do. With 128 trees, the probability moves in steps of 1/128. [Orengo et al. (2020)](#ref-OCGLG...2020a) chose the threshold of 0.55 after looking at the training data on high-resolution imagery: a higher threshold outlined large and clear mounds better but lost small or partly buried ones, and 0.55 kept those while admitting mostly scattered, isolated cells as false positives. The features of Learned Detection in Satellite Images are the cells at or above the Threshold, joined through their sides.
 
 ## What Learned Detection in Satellite Images Leaves Out of the Method
 
-Learned Detection in Satellite Images makes the Sentinel-2 part of the composite of [Orengo and 6 coauthors (2020)](#ref-OCGLG...2020a) and not its Sentinel-1 part. Radar adds the roughness and moisture of the ground, and sees through cloud. Their training data were drawn by hand in Earth Engine and refined over three rounds of training; here the examples of ground that is not a site are cells drawn at random away from the known sites, in one round. A second round can be made by changing the known sites, the Negatives per Site Cell or the Distance from Sites, and training again.
+Learned Detection in Satellite Images makes the Sentinel-2 part of the composite of [Orengo et al. (2020)](#ref-OCGLG...2020a) and not its Sentinel-1 part. Radar adds the roughness and moisture of the ground, and sees through cloud. Their training data were drawn by hand in Earth Engine and refined over three rounds of training; here the examples of ground that is not a site are cells drawn at random away from the known sites, in one round. A second round can be made by changing the known sites, the Negatives per Site Cell or the Distance from Sites, and training again.
 
 ## References
 

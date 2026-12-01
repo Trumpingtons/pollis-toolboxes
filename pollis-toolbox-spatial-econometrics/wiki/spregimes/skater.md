@@ -2,7 +2,7 @@
 
 ## What the SKATER Regions Tab Does
 
-The SKATER Regions tab groups the areas of the file into Number of Regions contiguous regions, each alike inside in the SKATER Variables, with `skater_regimes` of SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)). It follows SKATER, the method of Assunção, Neves, Câmara and Freitas (2006), which cuts a minimum spanning tree of neighbouring areas into connected parts ([Assunção, Neves, Câmara and Freitas (2006)](#ref-ANCF2006a)). The tab prints the number of regions found, the share of the spread of the standardised SKATER Variables that lies between the regions, and each region's number of areas and means. It fits no regression: the regions it builds are what the Regimes From SKATER option of the regime tabs uses.
+The SKATER Regions tab groups the areas of the file into Number of Regions contiguous regions, each alike inside in the SKATER Variables, with `skater_regimes` of SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)). It follows SKATER, the method of Assunção et al. (2006), which cuts a minimum spanning tree of neighbouring areas into connected parts ([Assunção et al. (2006)](#ref-ANCF2006a)). The tab prints the number of regions found, the share of the spread of the standardised SKATER Variables that lies between the regions, and each region's number of areas and means. It fits no regression: the regions it builds are what the Regimes From SKATER option of the regime tabs uses.
 
 ## The Tree and the Cuts of SKATER in SpatialEconometrics.jl
 

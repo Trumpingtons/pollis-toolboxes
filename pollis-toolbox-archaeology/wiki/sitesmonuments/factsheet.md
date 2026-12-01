@@ -1,6 +1,6 @@
 # Sites and Monuments — Factsheet
 
-**Sites and monuments** are the places where people of the past lived, built, worshipped and were buried, as registers of ancient places record them. The Sites and Monuments panel of the Archaeology Toolbox reads two registers that are not bound to one country, Pleiades and the Ancient Near East site placemarks, with DuckDB's spatial extension, draws the sites of an area on Google's maps, Esri's imagery or a free map, and saves them for Google Earth, Google My Maps and any GIS ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a); [Pedersen (2007)](#ref-Ped2007a); [Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
+**Sites and monuments** are the places where people of the past lived, built, worshipped and were buried, as registers of ancient places record them. The Sites and Monuments panel of the Archaeology Toolbox reads two registers that are not bound to one country, Pleiades and the Ancient Near East site placemarks, with DuckDB's spatial extension, draws the sites of an area on Google's maps, Esri's imagery or a free map, and saves them for Google Earth, Google My Maps and any GIS ([Elliott et al. (2025)](#ref-ETBBB...2025a); [Pedersen (2007)](#ref-Ped2007a); [Raasveldt and Mühleisen (2026)](#ref-RM2026a); [DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
 
 | Item | Sites and Monuments panel |
 |---|---|
@@ -48,11 +48,11 @@ The keys are set with the keys on the Powered by line ([Ero (2026)](#ref-Ero2026
 
 ## What Do the Next Steps of Sites and Monuments Do?
 
-Visualise draws the places of Pleiades coloured by precise or rough, the sites on Google's roadmap and satellite map side by side, and the sites within the Distance of the Place in Google's Photorealistic 3D Maps ([Google (2026b)](#ref-Goo2026b)). Interpret counts the sites by kind, counts the places of Pleiades in use in each century, and lists the sites within the Distance of the Place, the nearest first. Export saves the sites of the Box as KML, for Google Earth and Google My Maps; as a GeoPackage, for any GIS and for the Known Sites of the detection panels; as GeoJSON; and as CSV with longitude and latitude ([Google (2026h)](#ref-Goo2026h); [Google (2026i)](#ref-Goo2026i); [Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a); [GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)).
+Visualise draws the places of Pleiades coloured by precise or rough, the sites on Google's roadmap and satellite map side by side, and the sites within the Distance of the Place in Google's Photorealistic 3D Maps ([Google (2026b)](#ref-Goo2026b)). Interpret counts the sites by kind, counts the places of Pleiades in use in each century, and lists the sites within the Distance of the Place, the nearest first. Export saves the sites of the Box as KML, for Google Earth and Google My Maps; as a GeoPackage, for any GIS and for the Known Sites of the detection panels; as GeoJSON; and as CSV with longitude and latitude ([Google (2026h)](#ref-Goo2026h); [Google (2026i)](#ref-Goo2026i); [Butler et al. (2016)](#ref-BDDGH...2016a); [GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a)).
 
 ## Where Does the Example Data of Sites and Monuments Come From?
 
-For Ancient World, the default Box is the centre of Rome, and the Place the Forum: the places come from the data of Pleiades for GIS, downloaded once into the Folder and kept there as `pleiades-places.parquet` ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a)). For Ancient Near East, the default Box is the Khabur basin around Tell Brak, in north-eastern Syria, and the Place Tell Brak, ancient Nagar: the sites come from `ANE.kmz`, downloaded once from Zenodo into the Folder ([Pedersen (2007)](#ref-Ped2007a)).
+For Ancient World, the default Box is the centre of Rome, and the Place the Forum: the places come from the data of Pleiades for GIS, downloaded once into the Folder and kept there as `pleiades-places.parquet` ([Elliott et al. (2025)](#ref-ETBBB...2025a)). For Ancient Near East, the default Box is the Khabur basin around Tell Brak, in north-eastern Syria, and the Place Tell Brak, ancient Nagar: the sites come from `ANE.kmz`, downloaded once from Zenodo into the Folder ([Pedersen (2007)](#ref-Ped2007a)).
 
 ## References
 

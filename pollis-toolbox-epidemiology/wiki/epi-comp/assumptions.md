@@ -22,7 +22,7 @@ The models here have no births, no deaths from other causes and no migration, wh
 
 ## Whether Rates Can Be Recovered from a Curve
 
-An epidemic's early growth fixes only a combination of the rates, and different pairs give nearly the same curve. Models with more states can fit well without saying more, a problem of identifiability ([Raue, Kreutz, Maiwald, Bachmann, Schilling, Klingmüller and Timmer (2009)](#ref-RKMBS...2009a)). [Roda, Varughese, Han and Li (2020)](#ref-RVHL2020a) show that SIR and SEIR fits to the same early COVID-19 data can give very different forecasts.
+An epidemic's early growth fixes only a combination of the rates, and different pairs give nearly the same curve. Models with more states can fit well without saying more, a problem of identifiability ([Raue et al. (2009)](#ref-RKMBS...2009a)). [Roda et al. (2020)](#ref-RVHL2020a) show that SIR and SEIR fits to the same early COVID-19 data can give very different forecasts.
 
 ## References
 

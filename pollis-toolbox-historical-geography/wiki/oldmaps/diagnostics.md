@@ -12,11 +12,11 @@ An old map of France in the Maps of France tab of the Historical Maps panel cove
 
 ## Why Do Some Maps of Georeferenced Maps Have No Title or No Year?
 
-The title and year of a map in the Georeferenced Maps tab of the Historical Maps panel come from its IIIF manifest. A map whose image belongs to no manifest in Allmaps has no title, and a manifest with neither a `navDate` nor a metadata entry named as a date gives no year; a manifest whose server refuses the request gives none either ([Appleby, Crane, Sanderson, Stroop and Warner (2020)](#ref-ACSSW2020a)). Missing Titles and Years counts them library by library. The maps without a year come last in the list, and Map Outlines draws them in grey.
+The title and year of a map in the Georeferenced Maps tab of the Historical Maps panel come from its IIIF manifest. A map whose image belongs to no manifest in Allmaps has no title, and a manifest with neither a `navDate` nor a metadata entry named as a date gives no year; a manifest whose server refuses the request gives none either ([Appleby et al. (2020)](#ref-ACSSW2020a)). Missing Titles and Years counts them library by library. The maps without a year come last in the list, and Map Outlines draws them in grey.
 
 ## Why Is the Year of a Map of Georeferenced Maps Sometimes Later Than the Map?
 
-The Georeferenced Maps tab of the Historical Maps panel takes the first year it finds in the manifest: the year of `navDate`, or the first year in a metadata entry whose label names a date. Metadata are for display, with no meaning defined for machines, so an entry named Date may give the year the map was digitised rather than drawn ([Appleby, Crane, Sanderson, Stroop and Warner (2020)](#ref-ACSSW2020a)). Check the year of a map against its title, or against the page of its manifest, before reading the map as of that year.
+The Georeferenced Maps tab of the Historical Maps panel takes the first year it finds in the manifest: the year of `navDate`, or the first year in a metadata entry whose label names a date. Metadata are for display, with no meaning defined for machines, so an entry named Date may give the year the map was digitised rather than drawn ([Appleby et al. (2020)](#ref-ACSSW2020a)). Check the year of a map against its title, or against the page of its manifest, before reading the map as of that year.
 
 ## How Exact Is the Region of a Famous Map?
 

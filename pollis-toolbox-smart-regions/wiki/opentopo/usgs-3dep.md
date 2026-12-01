@@ -2,7 +2,7 @@
 
 ## What the 3D Elevation Program Is
 
-The 3D Elevation Program (3DEP) of the U.S. Geological Survey began in 2012 to collect high-quality lidar data for the conterminous United States, Hawaii and the U.S. territories, and interferometric radar data for Alaska, with many federal, state, tribal and local partners, and to refresh the National Elevation Dataset with the new data ([Sugarbaker and 6 coauthors (2014)](#ref-SCHJL...2014a)). Its data are collected at different times by different producers, under a common lidar base specification, and integrated into seamless digital elevation models ([Stoker and Miller (2022)](#ref-SM2022a)).
+The 3D Elevation Program (3DEP) of the U.S. Geological Survey began in 2012 to collect high-quality lidar data for the conterminous United States, Hawaii and the U.S. territories, and interferometric radar data for Alaska, with many federal, state, tribal and local partners, and to refresh the National Elevation Dataset with the new data ([Sugarbaker et al. (2014)](#ref-SCHJL...2014a)). Its data are collected at different times by different producers, under a common lidar base specification, and integrated into seamless digital elevation models ([Stoker and Miller (2022)](#ref-SM2022a)).
 
 ## The 3DEP Elevation Rasters USGS 3DEP Downloads
 

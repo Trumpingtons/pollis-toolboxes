@@ -6,7 +6,7 @@ Enki on Held-Out Ground takes Enki, a classifier of RGB images trained by [Rosat
 
 ## What Transfer from a Trained Network Means for Enki
 
-[Yosinski, Clune, Bengio and Lipson (2014)](#ref-YCBL2014a) found that the first layers of networks trained on natural images learn general features, applicable to many datasets and tasks, while the features of the last layers become specific to the original task. Enki's network is EfficientNet-B0 of [Tan and Le (2019)](#ref-TL2019a), started from weights trained on ImageNet and trained further on Enki's images of tells ([Rosati (2025a)](#ref-Ros2025a)), with a head of two dense layers on top. Enki on Held-Out Ground keeps the network beneath the head as it is in every tab and changes only what sits on top of its 1,280 channels, so that the few known sites of a region train few weights.
+[Yosinski et al. (2014)](#ref-YCBL2014a) found that the first layers of networks trained on natural images learn general features, applicable to many datasets and tasks, while the features of the last layers become specific to the original task. Enki's network is EfficientNet-B0 of [Tan and Le (2019)](#ref-TL2019a), started from weights trained on ImageNet and trained further on Enki's images of tells ([Rosati (2025a)](#ref-Ros2025a)), with a head of two dense layers on top. Enki on Held-Out Ground keeps the network beneath the head as it is in every tab and changes only what sits on top of its 1,280 channels, so that the few known sites of a region train few weights.
 
 ## What the Three Tabs of Enki on Held-Out Ground Train
 

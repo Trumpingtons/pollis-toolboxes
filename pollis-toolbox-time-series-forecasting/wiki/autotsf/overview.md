@@ -4,11 +4,11 @@ Each tab of the panel runs one automatic procedure on the **Data variable**, wit
 
 ## The Auto ARIMA Tab
 
-The **Auto ARIMA** tab follows the algorithm of [Hyndman and Khandakar (2008)](#ref-HK2008a): unit-root and seasonal-strength tests set d and D, then a search over p, q, P and Q minimises the chosen **Criterion**. With the **Search** input set to stepwise, `auto_arima` starts from a few simple models and moves to their neighbours while the criterion improves. Exhaustive search, `stepwise=false`, fits every model within the order limits and takes much longer, usually for a small gain. The differencing test is the one of [Kwiatkowski, Phillips, Schmidt and Shin (1992)](#ref-KPSS1992a), whose null hypothesis is stationarity.
+The **Auto ARIMA** tab follows the algorithm of [Hyndman and Khandakar (2008)](#ref-HK2008a): unit-root and seasonal-strength tests set d and D, then a search over p, q, P and Q minimises the chosen **Criterion**. With the **Search** input set to stepwise, `auto_arima` starts from a few simple models and moves to their neighbours while the criterion improves. Exhaustive search, `stepwise=false`, fits every model within the order limits and takes much longer, usually for a small gain. The differencing test is the one of [Kwiatkowski et al. (1992)](#ref-KPSS1992a), whose null hypothesis is stationarity.
 
 ## The Auto ETS Tab
 
-The **Auto ETS** tab fits exponential smoothing as a state-space model and uses `ets(y, m, "ZZZ")`, where each Z asks for the error, trend and seasonal component to be chosen automatically. The framework of [Hyndman, Koehler, Snyder and Grose (2002)](#ref-HKSG2002a) gives each form a likelihood, so that an information criterion can compare them. Components can be additive or multiplicative, and the trend may be damped. **Damped Trend** restricts the search, and **Box-Cox** applies a variance-stabilising transformation first. A multiplicative seasonal form is the right shape when seasonal swings grow with the level.
+The **Auto ETS** tab fits exponential smoothing as a state-space model and uses `ets(y, m, "ZZZ")`, where each Z asks for the error, trend and seasonal component to be chosen automatically. The framework of [Hyndman et al. (2002)](#ref-HKSG2002a) gives each form a likelihood, so that an information criterion can compare them. Components can be additive or multiplicative, and the trend may be damped. **Damped Trend** restricts the search, and **Box-Cox** applies a variance-stabilising transformation first. A multiplicative seasonal form is the right shape when seasonal swings grow with the level.
 
 ## The Auto ARARMA Tab
 
@@ -16,7 +16,7 @@ The **Auto ARARMA** tab applies the approach of [Parzen (1982)](#ref-Par1982a). 
 
 ## The Model Race Tab
 
-The **Model Race** tab scores auto ARIMA, auto ETS, auto theta and auto ARARMA on the last h observations, capped at a fifth of the series, and refits the winner on all the data. Accuracy is measured with MASE, the scaled error of [Hyndman and Koehler (2006)](#ref-HK2006a). Auto theta, based on the model of [Assimakopoulos and Nikolopoulos (2000)](#ref-AN2000a) with the optimised forms of [Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a), appears only in the race. Selecting by holdout targets forecasting skill directly, which an in-sample criterion only approximates. The cost is that one short holdout is a noisy judge.
+The **Model Race** tab scores auto ARIMA, auto ETS, auto theta and auto ARARMA on the last h observations, capped at a fifth of the series, and refits the winner on all the data. Accuracy is measured with MASE, the scaled error of [Hyndman and Koehler (2006)](#ref-HK2006a). Auto theta, based on the model of [Assimakopoulos and Nikolopoulos (2000)](#ref-AN2000a) with the optimised forms of [Fiorucci et al. (2016)](#ref-FPLPK2016a), appears only in the race. Selecting by holdout targets forecasting skill directly, which an in-sample criterion only approximates. The cost is that one short holdout is a noisy judge.
 
 ## Common Workflow for Automatic Forecasting
 

@@ -161,7 +161,7 @@ detail = "Chiarella-Iori (2002) market: each period one agent mixes a fundamenta
 
 [[bullets]]
 text = "Limit Order Book"
-detail = "zero-intelligence order flow (Smith, Farmer, Gillemot and Krishnamurthy 2003): Poisson limit orders, market orders and cancellations on the same LimitOrderBook.jl book, so spread, depth and impact come from the order flow alone"
+detail = "zero-intelligence order flow (Smith et al. 2003): Poisson limit orders, market orders and cancellations on the same LimitOrderBook.jl book, so spread, depth and impact come from the order flow alone"
 
 [[bullets]]
 text = "Market Microstructure"
@@ -316,7 +316,7 @@ function hit!(ob, live, side, tp, sgn)
     push!(sgn, side == BUY_ORDER ? 1 : -1)
 end
 
-# Zero-intelligence order flow (Smith, Farmer, Gillemot and Krishnamurthy 2003): each event is a limit order,
+# Zero-intelligence order flow (Smith et al. 2003): each event is a limit order,
 # a market order or a cancellation, drawn in proportion to its Poisson rate
 function simulate(; alpha = 0.5, mu = 2.0, delta = 0.02, seed = 1)  # limit rate per price level, market-order rate, cancel rate per order
     rng = Xoshiro(seed)

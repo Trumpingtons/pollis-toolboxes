@@ -15,7 +15,7 @@ Davis, Lipo and Sanger (2019) compared inverse depression analysis, template mat
 
 ## Local Relief Model or Terrain Model as the Surface
 
-The Surface input of the Mounds and Pits and Hollows tabs chooses the surface whose depressions are filled. Local Relief Model removes the landform first, so that a mound on a hilltop or a ridge, and a pit on a slope, keep their own height and depth ([Hesse (2010)](#ref-Hes2010a)). Terrain Model fills the heights themselves, as Freeland, Heung, Burley, Clark and Knudby (2016) did on Tongatapu ([Freeland, Heung, Burley, Clark and Knudby (2016)](#ref-FHBCK2016a)). On level ground the two give similar candidates, and the terrain model gives heights from the true foot of each mound. On rolling ground the terrain model merges mounds into the hills they stand on and finds natural hollows as pits. There, Local Relief Model is the better choice.
+The Surface input of the Mounds and Pits and Hollows tabs chooses the surface whose depressions are filled. Local Relief Model removes the landform first, so that a mound on a hilltop or a ridge, and a pit on a slope, keep their own height and depth ([Hesse (2010)](#ref-Hes2010a)). Terrain Model fills the heights themselves, as Freeland et al. (2016) did on Tongatapu ([Freeland et al. (2016)](#ref-FHBCK2016a)). On level ground the two give similar candidates, and the terrain model gives heights from the true foot of each mound. On rolling ground the terrain model merges mounds into the hills they stand on and finds natural hollows as pits. There, Local Relief Model is the better choice.
 
 ## Setting the Trend Radius for Candidate Features
 

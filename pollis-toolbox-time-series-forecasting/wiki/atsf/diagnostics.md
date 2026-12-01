@@ -16,7 +16,7 @@ The residuals of `croston_classic`, `croston_sba` and `croston_sbj` compare a fl
 
 ## How to Use Compare Methods as a Benchmark
 
-**Compare Methods** scores TBATS, Theta OTM, Croston SBA, a naive forecast and a seasonal naive forecast on the same holdout. A complex model that does not beat the seasonal naive forecast is not earning its parameters on that series. Theta often serves as the benchmark to beat, because it is cheap and did well in the M3 forecasting competition ([Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a)). Compare several cuts of the data before trusting a small difference.
+**Compare Methods** scores TBATS, Theta OTM, Croston SBA, a naive forecast and a seasonal naive forecast on the same holdout. A complex model that does not beat the seasonal naive forecast is not earning its parameters on that series. Theta often serves as the benchmark to beat, because it is cheap and did well in the M3 forecasting competition ([Fiorucci et al. (2016)](#ref-FPLPK2016a)). Compare several cuts of the data before trusting a small difference.
 
 ## Which Warning Signs to Check for BATS and TBATS
 

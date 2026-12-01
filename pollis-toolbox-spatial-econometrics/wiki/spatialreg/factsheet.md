@@ -2,7 +2,7 @@
 
 ## What the Spatial Lag and Error Models Panel Does
 
-The Spatial Lag and Error Models panel fits regression models to data on areas (municipalities, parishes, census tracts or grid cells) in which the outcome of an area may depend on its neighbours. The OLS and LM Tests tab fits least squares and tests its residuals for spatial dependence ([Cliff and Ord (1972)](#ref-CO1972a); [Anselin, Bera, Florax and Yoon (1996)](#ref-ABFY1996a)). The Spatial Lag (SAR), Spatial Error (SEM), Lag of X (SLX) and Spatial Durbin (SDM) tabs fit the four spatial models ([LeSage and Pace (2009)](#ref-LP2009a); [Elhorst (2014)](#ref-Elh2014a)). The models come from SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)). The areas are read, and their neighbours found, with SQL through DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
+The Spatial Lag and Error Models panel fits regression models to data on areas (municipalities, parishes, census tracts or grid cells) in which the outcome of an area may depend on its neighbours. The OLS and LM Tests tab fits least squares and tests its residuals for spatial dependence ([Cliff and Ord (1972)](#ref-CO1972a); [Anselin et al. (1996)](#ref-ABFY1996a)). The Spatial Lag (SAR), Spatial Error (SEM), Lag of X (SLX) and Spatial Durbin (SDM) tabs fit the four spatial models ([LeSage and Pace (2009)](#ref-LP2009a); [Elhorst (2014)](#ref-Elh2014a)). The models come from SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)). The areas are read, and their neighbours found, with SQL through DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)).
 
 ## The Inputs of the Spatial Lag and Error Models Panel
 

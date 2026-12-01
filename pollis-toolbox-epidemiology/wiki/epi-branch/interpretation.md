@@ -2,11 +2,11 @@
 
 ## What Dispersion k Measures
 
-Dispersion k describes how unequal cases are. Variance of the offspring is R (1 + R / k), so that a small k means many cases infecting nobody and a few infecting many, and a very large k approaches a Poisson distribution with variance R. Values well below 1 are common among respiratory infections and were estimated for Ebola by [Althaus (2015)](#ref-Alt2015a) and for COVID-19 by [Endo, CMMID COVID-19 Working Group, Abbott, Kucharski and Funk (2020)](#ref-ECAKF2020a).
+Dispersion k describes how unequal cases are. Variance of the offspring is R (1 + R / k), so that a small k means many cases infecting nobody and a few infecting many, and a very large k approaches a Poisson distribution with variance R. Values well below 1 are common among respiratory infections and were estimated for Ebola by [Althaus (2015)](#ref-Alt2015a) and for COVID-19 by [Endo et al. (2020)](#ref-ECAKF2020a).
 
 ## Why the Same R Can Mean Very Different Risks
 
-Two infections with equal R can differ greatly in how often an introduction takes off. With small k, most introductions fail, while those that succeed grow fast at first thanks to superspreading events. Outbreaks are therefore rarer and more explosive, as [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a) showed. This is why R alone cannot give the chance of an epidemic from one case, and it also explains why repeated introductions can fail for a long time before one succeeds.
+Two infections with equal R can differ greatly in how often an introduction takes off. With small k, most introductions fail, while those that succeed grow fast at first thanks to superspreading events. Outbreaks are therefore rarer and more explosive, as [Lloyd-Smith et al. (2005)](#ref-LSKG2005a) showed. This is why R alone cannot give the chance of an epidemic from one case, and it also explains why repeated introductions can fail for a long time before one succeeds.
 
 ## Reading Containment Probability
 

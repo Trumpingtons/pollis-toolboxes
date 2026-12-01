@@ -2,7 +2,7 @@
 
 ## Dijkstra's Algorithm
 
-Dijkstra described, in 1959, a method to find the path of minimum total length between two given nodes of a graph whose branches have non-negative lengths ([Dijkstra (1959)](#ref-Dij1959a)). Graphs.jl implements it as `dijkstra_shortest_paths`, which from a source node gives the distance to every node and the predecessor of each on its shortest path, from which `enumerate_paths` recovers the path itself ([Fairbanks, Besançon, Schölly, Hoffimann, Eubank and Karpinski (2021)](#ref-FBSHE...2021a)). Route and Network Analysis uses the travel time in seconds of each edge as its length, so the paths found are the fastest, not the shortest in metres.
+Dijkstra described, in 1959, a method to find the path of minimum total length between two given nodes of a graph whose branches have non-negative lengths ([Dijkstra (1959)](#ref-Dij1959a)). Graphs.jl implements it as `dijkstra_shortest_paths`, which from a source node gives the distance to every node and the predecessor of each on its shortest path, from which `enumerate_paths` recovers the path itself ([Fairbanks et al. (2021)](#ref-FBSHE...2021a)). Route and Network Analysis uses the travel time in seconds of each edge as its length, so the paths found are the fastest, not the shortest in metres.
 
 ## How Shortest Route Finds the Fastest Path
 

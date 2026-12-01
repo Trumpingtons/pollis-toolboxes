@@ -24,7 +24,7 @@ VaR = u + (sigma / xi) × ((alpha × n / Nu)^(−xi) − 1)
 
 ES = (VaR + sigma − xi × u) / (1 − xi)
 
-[McNeil and Frey (2000)](#ref-MF2000a) use these tail formulas on the residuals of a volatility model, to obtain conditional risk measures. The tab applies them to the raw series, so its figures are unconditional. ES is the average loss beyond VaR, and belongs to the coherent risk measures that [Artzner, Delbaen, Eber and Heath (1999)](#ref-ADEH1999a) defined, as [Acerbi and Tasche (2002)](#ref-AT2002a) showed in general. VaR does not always belong, since it can fail subadditivity.
+[McNeil and Frey (2000)](#ref-MF2000a) use these tail formulas on the residuals of a volatility model, to obtain conditional risk measures. The tab applies them to the raw series, so its figures are unconditional. ES is the average loss beyond VaR, and belongs to the coherent risk measures that [Artzner et al. (1999)](#ref-ADEH1999a) defined, as [Acerbi and Tasche (2002)](#ref-AT2002a) showed in general. VaR does not always belong, since it can fail subadditivity.
 
 ## How the Extreme Value Risk Measures Panel Relates to the Diagnostics Panel
 

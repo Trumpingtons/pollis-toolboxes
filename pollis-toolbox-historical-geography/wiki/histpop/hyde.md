@@ -8,7 +8,7 @@ HYDE, the History Database of the Global Environment, is an internally consisten
 
 ## How Does HYDE Place People on the Grid?
 
-HYDE combines historical population estimates with allocation algorithms and time-dependent weighting maps ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)). The estimates for countries and regions are spread over the cells of the grid with maps that weight where people lived in each period, so a cell's population is an allocation of a larger estimate rather than a count for that cell. Klein Goldewijk, Beusen, Doelman and Stehfest estimate that the population of the world grew from 4.4 million in 10,000 BCE, within a range up to 8.9 million, to 7.257 billion in 2015, and its density from 0.03 to almost 56 people per km² ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)).
+HYDE combines historical population estimates with allocation algorithms and time-dependent weighting maps ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)). The estimates for countries and regions are spread over the cells of the grid with maps that weight where people lived in each period, so a cell's population is an allocation of a larger estimate rather than a count for that cell. Klein Goldewijk, Beusen, Doelman and Stehfest estimate that the population of the world grew from 4.4 million in 10,000 BCE, within a range up to 8.9 million, to 7.257 billion in 2015, and its density from 0.03 to almost 56 people per km² ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)).
 
 ## Which Years Does HYDE 3.5 Have?
 

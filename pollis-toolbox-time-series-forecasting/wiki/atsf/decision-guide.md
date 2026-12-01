@@ -25,7 +25,7 @@ Choose TBATS through the **Model** input in most cases: non-integer periods, lon
 | DSTM | Fixed at 2 | Updated each period | The trend changes slowly and the series is short |
 | DOTM | Estimated | Updated each period | The trend changes and the series is long |
 
-`auto_theta(y, period)` chooses among the four by in-sample mean squared error and adjusts for seasonality when a test finds it, so it is the better call on a seasonal series. The variants were set out by [Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a).
+`auto_theta(y, period)` chooses among the four by in-sample mean squared error and adjusts for seasonality when a test finds it, so it is the better call on a seasonal series. The variants were set out by [Fiorucci et al. (2016)](#ref-FPLPK2016a).
 
 ## How to Tell Whether Demand Is Intermittent
 

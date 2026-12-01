@@ -14,7 +14,7 @@ Points of interest that are global, open and of good quality are scarce, despite
 
 ## Buildings from Several Sources
 
-Open building datasets for Europe include OpenStreetMap, EUBUCCO, Microsoft's Global ML Building Footprints, Overture Maps, GHS-OBAT and the Digital Building Stock Model ([Gabrielli, Sulis, Thabit and Minghini (2026)](#ref-GSTM2026a)). Comparing their attributes over the 27 member states of the European Union, Gabrielli, Sulis, Thabit and Minghini found that community-driven and conflated datasets, OpenStreetMap and Overture Maps, have richer and more detailed schemas than those derived from remote sensing, but low and spatially uneven completeness of height, typology, age, floors and material. The Buildings tab of the Overture Maps Data panel shows that completeness for an area with Column Completeness.
+Open building datasets for Europe include OpenStreetMap, EUBUCCO, Microsoft's Global ML Building Footprints, Overture Maps, GHS-OBAT and the Digital Building Stock Model ([Gabrielli et al. (2026)](#ref-GSTM2026a)). Comparing their attributes over the 27 member states of the European Union, Gabrielli, Sulis, Thabit and Minghini found that community-driven and conflated datasets, OpenStreetMap and Overture Maps, have richer and more detailed schemas than those derived from remote sensing, but low and spatially uneven completeness of height, typology, age, floors and material. The Buildings tab of the Overture Maps Data panel shows that completeness for an area with Column Completeness.
 
 ## How the Overture Maps Data Panel Uses the Releases
 

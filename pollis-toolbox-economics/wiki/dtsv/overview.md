@@ -4,7 +4,7 @@ Each tab fits y(t) = exp(h(t) / 2) e(t), with h(t) = mu + phi (h(t-1) - mu) + si
 
 ## The Basic Tab
 
-The **Basic** tab calls `estimate_sv` with Gaussian shocks. Taking logs of squared returns gives a linear state-space model with non-Gaussian noise. [Kim, Shepherd and Chib (1998)](#ref-KSC1998a) approximate the noise with a mixture of normals and draw the whole volatility path at once, which improves on earlier samplers that moved one step at a time, such as [Jacquier, Polson and Rossi (1994)](#ref-JPR1994a). The package uses the 10-component mixture of [Omori, Chib, Shephard and Nakajima (2007)](#ref-OCSN2007a). Three parameters result: mu sets the level, phi the persistence, and sigma_eta the size of the shocks to log-variance.
+The **Basic** tab calls `estimate_sv` with Gaussian shocks. Taking logs of squared returns gives a linear state-space model with non-Gaussian noise. [Kim, Shepherd and Chib (1998)](#ref-KSC1998a) approximate the noise with a mixture of normals and draw the whole volatility path at once, which improves on earlier samplers that moved one step at a time, such as [Jacquier, Polson and Rossi (1994)](#ref-JPR1994a). The package uses the 10-component mixture of [Omori et al. (2007)](#ref-OCSN2007a). Three parameters result: mu sets the level, phi the persistence, and sigma_eta the size of the shocks to log-variance.
 
 ## The Leverage Tab
 

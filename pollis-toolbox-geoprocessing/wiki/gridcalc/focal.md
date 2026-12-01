@@ -14,7 +14,7 @@ The Statistic input of the Focal tab chooses what is computed from the cells of 
 
 ## What Happens at the Edges of the Grid
 
-Near the edge of the grid, part of the window lies outside it. The Edges input of the Focal tab decides what the statistic is then computed from. Cells Inside computes it from the cells of the window that lie in the grid, as terra's `focal` does with `na.rm = TRUE` ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)); the edge cells then rest on fewer values. Missing gives a missing value wherever the window reaches past the edge, so a band of cells as wide as the radius is left without a value. The same two rules apply around missing cells inside the grid. Edges Compared counts the cells whose value differs between the two rules.
+Near the edge of the grid, part of the window lies outside it. The Edges input of the Focal tab decides what the statistic is then computed from. Cells Inside computes it from the cells of the window that lie in the grid, as terra's `focal` does with `na.rm = TRUE` ([Hijmans et al. (2020)](#ref-HBBCD2020a)); the edge cells then rest on fewer values. Missing gives a missing value wherever the window reaches past the edge, so a band of cells as wide as the radius is left without a value. The same two rules apply around missing cells inside the grid. Edges Compared counts the cells whose value differs between the two rules.
 
 ## Focal Operations in Julia with Stencils.jl
 

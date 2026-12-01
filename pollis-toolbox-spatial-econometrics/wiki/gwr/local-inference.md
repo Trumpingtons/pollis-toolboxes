@@ -10,7 +10,7 @@ A GWR model tests each coefficient once at every location, so with many location
 
 ## Inference in Multiscale GWR
 
-In multiscale GWR each coefficient has its own bandwidth, so the dependence between its local estimates, and the correction its local tests need, differ from one coefficient to another. Yu, Fotheringham, Li, Oshan, Kang and Wolf (2020) derived the hat matrix of each coefficient's surface in MGWR, giving local standard errors and an effective number of parameters for every coefficient, and with it a coefficient-specific adjusted critical value ([Yu, Fotheringham, Li, Oshan, Kang and Wolf (2020)](#ref-YFLOK...2020a)). The Multiscale GWR tab prints the effective number of parameters of each coefficient.
+In multiscale GWR each coefficient has its own bandwidth, so the dependence between its local estimates, and the correction its local tests need, differ from one coefficient to another. Yu et al. (2020) derived the hat matrix of each coefficient's surface in MGWR, giving local standard errors and an effective number of parameters for every coefficient, and with it a coefficient-specific adjusted critical value ([Yu et al. (2020)](#ref-YFLOK...2020a)). The Multiscale GWR tab prints the effective number of parameters of each coefficient.
 
 ## Testing Whether a Coefficient Varies over the Map
 

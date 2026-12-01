@@ -14,7 +14,7 @@ CityGML inherits the geometry of GML 3.1.1, the Geography Markup Language, and a
 
 ## What 3D City Models Are Used For
 
-3D city models were long used mainly for visualisation, but they now serve many tasks beyond it. Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin reviewed hundreds of research papers, technical reports and online resources and found 3D city models employed in at least 29 use cases, part of more than 100 applications ([Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin (2015)](#ref-BSLZC2015a)). Their review organises the uses into spatial operations, use cases and applications. Many use cases need measures of buildings, such as footprints, heights and volumes, which Building Measures computes from the geometry of a model.
+3D city models were long used mainly for visualisation, but they now serve many tasks beyond it. Biljecki, Stoter, Ledoux, Zlatanova and Çöltekin reviewed hundreds of research papers, technical reports and online resources and found 3D city models employed in at least 29 use cases, part of more than 100 applications ([Biljecki et al. (2015)](#ref-BSLZC2015a)). Their review organises the uses into spatial operations, use cases and applications. Many use cases need measures of buildings, such as footprints, heights and volumes, which Building Measures computes from the geometry of a model.
 
 ## CityGML 3.0
 

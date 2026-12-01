@@ -6,7 +6,7 @@ A state vector of the OpenSky API describes one aircraft at the moment of the an
 
 ## Position Sources in Live Aircraft
 
-The OpenSky API says how the position of each state vector was obtained: ADS-B, ASTERIX, MLAT or FLARM, coded 0 to 3 ([The OpenSky Network (2026)](#ref-OSN2026a)). An ADS-B position is the one the aircraft broadcasts itself, which the receivers of the OpenSky Network were built to collect ([Schäfer, Strohmeier, Lenders, Martinovic and Wilhelm (2014)](#ref-SSLMW2014a)). Position Sources counts the aircraft by source, and gives the number without a position report in the last 15 seconds, the median age of the positions and the oldest last contact at the time of the answer. An aircraft whose last contact is old may have left the reach of the receivers.
+The OpenSky API says how the position of each state vector was obtained: ADS-B, ASTERIX, MLAT or FLARM, coded 0 to 3 ([The OpenSky Network (2026)](#ref-OSN2026a)). An ADS-B position is the one the aircraft broadcasts itself, which the receivers of the OpenSky Network were built to collect ([Schäfer et al. (2014)](#ref-SSLMW2014a)). Position Sources counts the aircraft by source, and gives the number without a position report in the last 15 seconds, the median age of the positions and the oldest last contact at the time of the answer. An aircraft whose last contact is old may have left the reach of the receivers.
 
 ## Aircraft Categories in the OpenSky API
 

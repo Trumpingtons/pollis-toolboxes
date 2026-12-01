@@ -16,11 +16,11 @@ Choices concern the model's scale, the order of the solution, and how much of th
 
 ## Which Software Route to Choose
 
-MacroModelling.jl works directly in Julia, differentiates automatically, and supplies gradients for samplers such as NUTS, which is why the panel uses it. Dynare, documented in [Adjemian, Bastani, Juillard, Mihoubi, Perendia, Ratto and Villemot (2011)](#ref-ABJMP...2011a), remains the standard outside Julia, and its model files can often be translated to the macros used here. For a larger model with many parameters, use **Draws** in the upper part of the suggested range and expect long runtimes. If **HMC** with a fixed step mixes poorly, prefer **NUTS**, which adapts its step during the **Burn-in** draws.
+MacroModelling.jl works directly in Julia, differentiates automatically, and supplies gradients for samplers such as NUTS, which is why the panel uses it. Dynare, documented in [Adjemian et al. (2011)](#ref-ABJMP...2011a), remains the standard outside Julia, and its model files can often be translated to the macros used here. For a larger model with many parameters, use **Draws** in the upper part of the suggested range and expect long runtimes. If **HMC** with a fixed step mixes poorly, prefer **NUTS**, which adapts its step during the **Burn-in** draws.
 
 ## When a Different Tool Fits Better
 
-A VAR makes fewer assumptions and is a good starting benchmark: the VAR Models panel shows what a shock does with limited structure, which can be compared with the DSGE response. When the economy can switch regimes, a perturbation for that case needs a dedicated method such as [Foerster, Rubio-Ramírez, Waggoner and Zha (2016)](#ref-FRWZ2016a), and it is not available here. Nonlinear global methods are better for occasionally binding constraints. A panel with a distribution of households is better for inequality. For very long-run questions, a growth model without a business-cycle focus may be clearer.
+A VAR makes fewer assumptions and is a good starting benchmark: the VAR Models panel shows what a shock does with limited structure, which can be compared with the DSGE response. When the economy can switch regimes, a perturbation for that case needs a dedicated method such as [Foerster et al. (2016)](#ref-FRWZ2016a), and it is not available here. Nonlinear global methods are better for occasionally binding constraints. A panel with a distribution of households is better for inequality. For very long-run questions, a growth model without a business-cycle focus may be clearer.
 
 ## References
 

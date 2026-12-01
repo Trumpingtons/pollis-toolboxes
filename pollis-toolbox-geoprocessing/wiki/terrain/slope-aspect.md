@@ -6,7 +6,7 @@ Slope is the steepness of the ground, the angle between the surface and the hori
 
 ## Horn's Method
 
-Horn's method estimates the rise to the east from the three cells to the east of a cell less the three to the west, and the rise to the north likewise, weighting the middle cell of each three twice ([Horn (1981)](#ref-Hor1981a)). Each estimate rests on six cells, so a single wrong height moves it less. `slope(dem; method = Horn())` and `aspect(dem; method = Horn())` of Geomorphometry.jl compute it ([Pronk and Schouten (2026)](#ref-PS2026a)); terra's `terrain` with `neighbors = 8` does the same ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)).
+Horn's method estimates the rise to the east from the three cells to the east of a cell less the three to the west, and the rise to the north likewise, weighting the middle cell of each three twice ([Horn (1981)](#ref-Hor1981a)). Each estimate rests on six cells, so a single wrong height moves it less. `slope(dem; method = Horn())` and `aspect(dem; method = Horn())` of Geomorphometry.jl compute it ([Pronk and Schouten (2026)](#ref-PS2026a)); terra's `terrain` with `neighbors = 8` does the same ([Hijmans et al. (2020)](#ref-HBBCD2020a)).
 
 ## Zevenbergen and Thorne's Method
 

@@ -14,7 +14,7 @@ A Maps Demo Key has a daily limit of 100 calls per API, according to Google's pa
 
 ## Features That Do Not Show on the Map
 
-The Data layer reads GeoJSON, whose coordinates are longitude and latitude on WGS 84 in that order ([Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). A query `places` that returns coordinates in a projected system, in metres, puts its features far outside the world, and the map fits nothing; `ST_Transform` of DuckDB's spatial extension moves them into longitude and latitude first ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Latitude and longitude given the wrong way round put the features in the wrong place. A query that returns rows without a geometry gives features the map cannot draw. Layer Size prints the geometry types of the query, its vertices and the size of the GeoJSON the page would hold.
+The Data layer reads GeoJSON, whose coordinates are longitude and latitude on WGS 84 in that order ([Butler et al. (2016)](#ref-BDDGH...2016a)). A query `places` that returns coordinates in a projected system, in metres, puts its features far outside the world, and the map fits nothing; `ST_Transform` of DuckDB's spatial extension moves them into longitude and latitude first ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)). Latitude and longitude given the wrong way round put the features in the wrong place. A query that returns rows without a geometry gives features the map cannot draw. Layer Size prints the geometry types of the query, its vertices and the size of the GeoJSON the page would hold.
 
 ## References
 

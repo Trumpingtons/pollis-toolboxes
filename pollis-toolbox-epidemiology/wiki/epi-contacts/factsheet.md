@@ -1,6 +1,6 @@
 # Inference on Contact Networks — Factsheet
 
-Inference on a contact network works out, for each person and each day, the probability of each health state, given who met whom and the results of some tests. The method is the small-coupling dynamic cavity of [Braunstein, Catania, Dall'Asta, Mariani, Mazza and Tarabolo (2025)](#ref-BCDMM...2025a), in SmallCouplingDynamicCavity.jl. It sends messages along contacts rather than sampling.
+Inference on a contact network works out, for each person and each day, the probability of each health state, given who met whom and the results of some tests. The method is the small-coupling dynamic cavity of [Braunstein et al. (2025)](#ref-BCDMM...2025a), in SmallCouplingDynamicCavity.jl. It sends messages along contacts rather than sampling.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@ Inference on a contact network works out, for each person and each day, the prob
 
 ## When to Use Inference on a Contact Network
 
-Inference on a contact network suits settings with contact records and some tests: a ward, a school, a farm network, or digital contact tracing data. The result is a risk for each person, including people never tested. [Baker, Biazzo, Braunstein, Catania, Dall'Asta, Ingrosso, Krzakala, Mazza, Mézard, Muntoni, Refinetti, Sarao Mannelli and Zdeborová (2021)](#ref-BBBCD...2021a) propose risks of this kind for choosing whom to test and quarantine, and conclude that they can improve digital contact tracing.
+Inference on a contact network suits settings with contact records and some tests: a ward, a school, a farm network, or digital contact tracing data. The result is a risk for each person, including people never tested. [Baker et al. (2021)](#ref-BBBCD...2021a) propose risks of this kind for choosing whom to test and quarantine, and conclude that they can improve digital contact tracing.
 
 ## What Inference on a Contact Network Is Not
 

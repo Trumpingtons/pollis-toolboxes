@@ -554,7 +554,7 @@ desc = "Split the response of variable 2 to the last shock into the part that go
 code = '''
 using MacroEconometricModels, TransmissionChannelAnalysis, LinearAlgebra, Logging, Statistics
 
-# Transmission channel analysis (Wegner, Lieb, Smeekes and Wilms 2024). With the default y:
+# Transmission channel analysis (Wegner et al. 2024). With the default y:
 # shock 3 (monetary policy), channel = variable 1 (output gap), outcome = variable 2 (inflation).
 # The transmission order puts the rate first, then the channel, then the outcome.
 shock, channel, outcome = 3, 1, 2

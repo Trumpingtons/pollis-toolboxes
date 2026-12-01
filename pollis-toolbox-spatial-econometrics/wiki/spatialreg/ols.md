@@ -2,7 +2,7 @@
 
 ## What the OLS and LM Tests Tab Computes
 
-The OLS and LM Tests tab of the Spatial Lag and Error Models panel fits the Dependent Variable on the Explanatory Variables and an intercept by least squares, and prints the coefficients, their standard errors and t-values. It then tests the residuals for spatial dependence with the spatial weights of the Neighbours input: Moran's I of the residuals, with the expectation and variance of Cliff and Ord (1972) for regression residuals ([Cliff and Ord (1972)](#ref-CO1972a)), and the four Lagrange multiplier tests of `lm_tests` in SpatialEconometrics.jl: LM lag, LM error, and their robust forms ([Anselin, Bera, Florax and Yoon (1996)](#ref-ABFY1996a); [Randsley (2026)](#ref-Ran2026a)).
+The OLS and LM Tests tab of the Spatial Lag and Error Models panel fits the Dependent Variable on the Explanatory Variables and an intercept by least squares, and prints the coefficients, their standard errors and t-values. It then tests the residuals for spatial dependence with the spatial weights of the Neighbours input: Moran's I of the residuals, with the expectation and variance of Cliff and Ord (1972) for regression residuals ([Cliff and Ord (1972)](#ref-CO1972a)), and the four Lagrange multiplier tests of `lm_tests` in SpatialEconometrics.jl: LM lag, LM error, and their robust forms ([Anselin et al. (1996)](#ref-ABFY1996a); [Randsley (2026)](#ref-Ran2026a)).
 
 ## How to Read the Output of the OLS and LM Tests Tab
 

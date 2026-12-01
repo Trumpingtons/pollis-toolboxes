@@ -6,7 +6,7 @@ A local operation computes the new value of each cell from the values at the sam
 
 ## Reclassifying a Raster into Bands
 
-Reclassifying replaces ranges of values with class numbers. The Breaks input of the Local tab lists the limits of the bands in increasing order, and each cell takes the number of the band its value falls in: band 1 runs from the first limit up to, but not including, the second, and so on. A cell below the first limit or at or above the last lies outside the breaks and takes 0. terra's `classify` does the same with a matrix of limits ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). Bands of equal width suit values spread evenly; wider bands at the top suit values, such as elevation in lowland regions, whose high values are rare.
+Reclassifying replaces ranges of values with class numbers. The Breaks input of the Local tab lists the limits of the bands in increasing order, and each cell takes the number of the band its value falls in: band 1 runs from the first limit up to, but not including, the second, and so on. A cell below the first limit or at or above the last lies outside the breaks and takes 0. terra's `classify` does the same with a matrix of limits ([Hijmans et al. (2020)](#ref-HBBCD2020a)). Bands of equal width suit values spread evenly; wider bands at the top suit values, such as elevation in lowland regions, whose high values are rare.
 
 ## Combining Two Rasters Cell by Cell
 

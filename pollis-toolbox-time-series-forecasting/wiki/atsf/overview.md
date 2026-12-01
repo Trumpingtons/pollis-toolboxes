@@ -10,7 +10,7 @@ The **Seasonal Periods** input holds one period or several, such as `[24, 168]` 
 
 ## The Theta Method Tab: A Simple and Strong Benchmark
 
-The Theta method changes the curvature of the series through a parameter theta, forecasts the resulting lines and combines them ([Assimakopoulos and Nikolopoulos (2000)](#ref-AN2000a)). The **Variant** input picks one of four models. STM fixes theta at 2, OTM estimates theta, and the dynamic forms DSTM and DOTM update the trend line at every step ([Fiorucci, Pellegrini, Louzada, Petropoulos and Koehler (2016)](#ref-FPLPK2016a)).
+The Theta method changes the curvature of the series through a parameter theta, forecasts the resulting lines and combines them ([Assimakopoulos and Nikolopoulos (2000)](#ref-AN2000a)). The **Variant** input picks one of four models. STM fixes theta at 2, OTM estimates theta, and the dynamic forms DSTM and DOTM update the trend line at every step ([Fiorucci et al. (2016)](#ref-FPLPK2016a)).
 
 The **Period** input gives the seasonal cycle, with 1 for a non-seasonal series. `theta(y, period; model_type=OTM)` fits the series as given, with no seasonal adjustment, so a seasonal series should be adjusted first. `auto_theta(y, period)` tests for seasonality at that lag and removes a seasonal pattern by decomposition when the test finds one.
 

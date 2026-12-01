@@ -12,7 +12,7 @@ A city can have the same value in several consecutive years of its source. An es
 
 ## What Do the Kinds of Estimate of Historical Populations Say?
 
-Kinds of Estimate counts the values of the cities by the `note` that their source gives. In European Cities, a value is imputed, proxied, or not marked: Buringh complemented earlier demographic sources with new estimates from quantitative sources or proxies, and covered missing data with city-specific imputations ([Buringh (2020)](#ref-Bur2020a)). In World Cities, the note is the certainty of the city's place, from 1 to 3, which Reba, Reitsma and Seto ranked to assess the geographic uncertainty of each geocoded location; it says how sure the coordinates are, not the population ([Reba, Reitsma and Seto (2016)](#ref-RRS2016a)). HYDE 3.5 has no such note, as each cell is an allocation of regional estimates ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)).
+Kinds of Estimate counts the values of the cities by the `note` that their source gives. In European Cities, a value is imputed, proxied, or not marked: Buringh complemented earlier demographic sources with new estimates from quantitative sources or proxies, and covered missing data with city-specific imputations ([Buringh (2020)](#ref-Bur2020a)). In World Cities, the note is the certainty of the city's place, from 1 to 3, which Reba, Reitsma and Seto ranked to assess the geographic uncertainty of each geocoded location; it says how sure the coordinates are, not the population ([Reba, Reitsma and Seto (2016)](#ref-RRS2016a)). HYDE 3.5 has no such note, as each cell is an allocation of regional estimates ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)).
 
 ## Why Does Population Over Time Jump for the Cities?
 
@@ -20,7 +20,7 @@ Population Over Time for European Cities and World Cities adds up the cities tha
 
 ## Why Do Coastal Cells of HYDE 3.5 Look Sparsely Populated?
 
-The Historical Populations panel adds up the cells of HYDE 3.5, of 5 arc-minutes, into squares of the Cell input, and divides their people by the area of the whole square on a sphere. A square that holds sea, a lake or a mountain range has the area of all of it, so its people per km² are lower than those of the land alone. A finer Cell follows coasts more closely. The people of a square are the sum of HYDE's cells, which allocate the estimates of countries and regions to the grid with maps that weight where people lived ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)).
+The Historical Populations panel adds up the cells of HYDE 3.5, of 5 arc-minutes, into squares of the Cell input, and divides their people by the area of the whole square on a sphere. A square that holds sea, a lake or a mountain range has the area of all of it, so its people per km² are lower than those of the land alone. A finer Cell follows coasts more closely. The people of a square are the sum of HYDE's cells, which allocate the estimates of countries and regions to the grid with maps that weight where people lived ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)).
 
 ## Why Do European Cities and World Cities Differ for One City?
 

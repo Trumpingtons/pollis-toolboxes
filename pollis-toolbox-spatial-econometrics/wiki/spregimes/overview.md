@@ -2,7 +2,7 @@
 
 ## What the Regionalisation and Spatial Regimes Panel Does
 
-The Regionalisation and Spatial Regimes panel groups areas into regions and lets a regression's coefficients differ from one region to another. It has three tabs. SKATER Regions builds a chosen number of contiguous regions, each alike inside in the variables chosen, with the method of Assunção, Neves, Câmara and Freitas (2006) ([Assunção, Neves, Câmara and Freitas (2006)](#ref-ANCF2006a)). Regimes, OLS fits one intercept and one set of slopes per regime by least squares, and tests whether the split is needed with the test of Chow (1960) ([Chow (1960)](#ref-Cho1960a)). Regimes, Spatial Lag adds a spatial lag of the outcome, so that the outcomes of neighbouring areas affect each other, across the regime boundaries too ([Anselin (1990)](#ref-Ans1990a)). All three run on SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)).
+The Regionalisation and Spatial Regimes panel groups areas into regions and lets a regression's coefficients differ from one region to another. It has three tabs. SKATER Regions builds a chosen number of contiguous regions, each alike inside in the variables chosen, with the method of Assunção et al. (2006) ([Assunção et al. (2006)](#ref-ANCF2006a)). Regimes, OLS fits one intercept and one set of slopes per regime by least squares, and tests whether the split is needed with the test of Chow (1960) ([Chow (1960)](#ref-Cho1960a)). Regimes, Spatial Lag adds a spatial lag of the outcome, so that the outcomes of neighbouring areas affect each other, across the regime boundaries too ([Anselin (1990)](#ref-Ans1990a)). All three run on SpatialEconometrics.jl ([Randsley (2026)](#ref-Ran2026a)).
 
 ## Spatial Regimes and Structural Instability
 

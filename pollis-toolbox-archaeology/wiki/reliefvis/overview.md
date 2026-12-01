@@ -25,7 +25,7 @@ A visualisation shows forms, not sites. Interpreters map the features they see o
 
 ## Visualisations as the Input of Learned Detection
 
-Machine learning models that detect archaeological features in lidar usually see a visualisation rather than raw heights. The Automatic Detection of Archaeological Features (ADAF) tool was trained on the simple local relief model computed with RVT, with a trend radius of 10 m, its values stretched from −0.5 to 0.5 m onto 0 to 1, on cells of 0.5 m, to find barrows, enclosures and ringforts in Ireland ([Čož, Corns, Curran, Kocev and Kokalj (2026)](#ref-CCCKK2026a)). Its authors report that other visualisations were also tested, and that the simple local relief model gave consistently robust results across models at a low cost in computing. The settings of a visualisation used for training must be the same when the model is applied to new ground.
+Machine learning models that detect archaeological features in lidar usually see a visualisation rather than raw heights. The Automatic Detection of Archaeological Features (ADAF) tool was trained on the simple local relief model computed with RVT, with a trend radius of 10 m, its values stretched from −0.5 to 0.5 m onto 0 to 1, on cells of 0.5 m, to find barrows, enclosures and ringforts in Ireland ([Čož, Corns et al. (2026)](#ref-CCCKK2026a)). Its authors report that other visualisations were also tested, and that the simple local relief model gave consistently robust results across models at a low cost in computing. The settings of a visualisation used for training must be the same when the model is applied to new ground.
 
 ## References
 

@@ -6,7 +6,7 @@ Coinfection runs differ widely, since strains can die out early by chance. Next 
 
 ## Is Coinfection Above What Chance Would Give
 
-Next Steps > Coinfection Against Chance compares coinfected hosts with the number expected if the two strains ignored each other, I1 x I2 / N. [Hamelin, Allen, Bokil, Gross, Hilker, Jeger, Manore, Power, Rúa and Cunniffe (2019)](#ref-HABGH...2019a) warn that pathogens with no interaction need not be independent. A difference from this number is therefore not proof of an interaction, and should be judged against a run with all interactions set to 1.
+Next Steps > Coinfection Against Chance compares coinfected hosts with the number expected if the two strains ignored each other, I1 x I2 / N. [Hamelin et al. (2019)](#ref-HABGH...2019a) warn that pathogens with no interaction need not be independent. A difference from this number is therefore not proof of an interaction, and should be judged against a run with all interactions set to 1.
 
 ## Reading the Interaction Matrix
 

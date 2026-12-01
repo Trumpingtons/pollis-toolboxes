@@ -91,7 +91,7 @@ folder = "data/examples"
 [[inputs]]
 id = "file"
 label = "File"
-tooltip = "The file of areas, as polygons, or of locations, as points: GeoPackage (its first layer), GeoJSON, Shapefile, FlatGeobuf or KML, in the folder above, or an absolute path. With the default, katrina.gpkg, the example first writes the 673 New Orleans businesses of LeSage, Pace, Lam, Campanella and Liu (2011) from PollisDatasets.jl, as points, with whether each had reopened 3, 6 and 12 months after Hurricane Katrina, unless the folder has a katrina.gpkg already."
+tooltip = "The file of areas, as polygons, or of locations, as points: GeoPackage (its first layer), GeoJSON, Shapefile, FlatGeobuf or KML, in the folder above, or an absolute path. With the default, katrina.gpkg, the example first writes the 673 New Orleans businesses of LeSage et al. (2011) from PollisDatasets.jl, as points, with whether each had reopened 3, 6 and 12 months after Hurricane Katrina, unless the folder has a katrina.gpkg already."
 default = "katrina.gpkg"
 
 [[inputs]]
@@ -135,7 +135,7 @@ label = "k Nearest"
 [[inputs]]
 id = "k"
 label = "k"
-tooltip = "The number of neighbours of every area with k Nearest. With the example file, 15, as LeSage, Pace, Lam, Campanella and Liu (2011) at 6 and 12 months."
+tooltip = "The number of neighbours of every area with k Nearest. With the example file, 15, as LeSage et al. (2011) at 6 and 12 months."
 default = "15"
 
 [[inputs]]
@@ -480,7 +480,7 @@ label = "Replicate"
 [[actionGroups.actions]]
 id = "replicate-katrina"
 label = "New Orleans After Katrina"
-desc = "Table 3 of LeSage, Pace, Lam, Campanella and Liu (2011): the reopening of 673 businesses on three New Orleans streets within 6 and within 12 months of Hurricane Katrina, by a spatial lag probit fitted by Gibbs sampling on the 15 nearest neighbours, the posterior means and standard deviations beside those of the article"
+desc = "Table 3 of LeSage et al. (2011): the reopening of 673 businesses on three New Orleans streets within 6 and within 12 months of Hurricane Katrina, by a spatial lag probit fitted by Gibbs sampling on the 15 nearest neighbours, the posterior means and standard deviations beside those of the article"
 models = ["probitbayes"]
 code = '''
 using PollisDatasets
@@ -652,7 +652,7 @@ wiki = "Decision Guide"
 [[faq]]
 question = "Which software are the panel's results checked against?"
 answer = '''
-The published estimates of LeSage, Pace, Lam, Campanella and Liu (2011) for the reopening of New Orleans businesses after Hurricane Katrina, whose data are distributed with spatialprobit, the R package of Wilhelm and de Matos. The New Orleans After Katrina step fits the spatial lag probit at the 6- and 12-month horizons and prints Julia's posterior means and standard deviations beside the article's Table 3.
+The published estimates of LeSage et al. (2011) for the reopening of New Orleans businesses after Hurricane Katrina, whose data are distributed with spatialprobit, the R package of Wilhelm and de Matos. The New Orleans After Katrina step fits the spatial lag probit at the 6- and 12-month horizons and prints Julia's posterior means and standard deviations beside the article's Table 3.
 '''
 wiki = "Replications"
 

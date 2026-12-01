@@ -8,7 +8,7 @@ Before regular censuses, the population of a city or a region is estimated from 
 
 ## Cities or a Grid: Two Kinds of Historical Population Data
 
-European Cities and World Cities give the population of named cities in the years for which the sources have an estimate. People outside those cities, in villages and the countryside, are not counted. HYDE 3.5 gives the whole population, towns and countryside together, on a grid of 5 arc-minutes covering the land of the world, at fixed years from 10,000 BCE to 2025 ([Klein Goldewijk (2025)](#ref-Gol2025a)). HYDE combines historical population estimates with allocation algorithms and maps that weight where people lived in each period ([Klein Goldewijk, Beusen, Doelman and Stehfest (2017)](#ref-GBDS2017a)). A city dataset answers how large a named city was; the grid answers how many people lived in an area and how densely.
+European Cities and World Cities give the population of named cities in the years for which the sources have an estimate. People outside those cities, in villages and the countryside, are not counted. HYDE 3.5 gives the whole population, towns and countryside together, on a grid of 5 arc-minutes covering the land of the world, at fixed years from 10,000 BCE to 2025 ([Klein Goldewijk (2025)](#ref-Gol2025a)). HYDE combines historical population estimates with allocation algorithms and maps that weight where people lived in each period ([Klein Goldewijk et al. (2017)](#ref-GBDS2017a)). A city dataset answers how large a named city was; the grid answers how many people lived in an area and how densely.
 
 ## How Does the Year Slider of Historical Populations Show a Value?
 

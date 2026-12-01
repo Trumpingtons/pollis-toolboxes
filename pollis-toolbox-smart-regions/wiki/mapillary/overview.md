@@ -2,7 +2,7 @@
 
 ## Mapillary and Its Street-Level Images
 
-Mapillary is a Web 2.0 application to which users contribute crowdsourced street-level photographs from all over the world, from any mobile device equipped with a camera ([Juhász and Hochmair (2016)](#ref-JH2016a)). Juhász and Hochmair reviewed the growth of its data by continent and country and the behaviour of individual contributors, and assessed its completeness against a reference road network. In four metropolitan areas of the United States, Mahabir and coauthors found that its coverage varied across sites, with most contributions along local roads and in populated areas, and that a few users contributed most of the data ([Mahabir, Schuchard, Crooks, Croitoru and Stefanidis (2020)](#ref-MSCCS2020a)).
+Mapillary is a Web 2.0 application to which users contribute crowdsourced street-level photographs from all over the world, from any mobile device equipped with a camera ([Juhász and Hochmair (2016)](#ref-JH2016a)). Juhász and Hochmair reviewed the growth of its data by continent and country and the behaviour of individual contributors, and assessed its completeness against a reference road network. In four metropolitan areas of the United States, Mahabir and coauthors found that its coverage varied across sites, with most contributions along local roads and in populated areas, and that a few users contributed most of the data ([Mahabir et al. (2020)](#ref-MSCCS2020a)).
 
 ## Street-Level Imagery in Research
 

@@ -16,7 +16,7 @@ ES is the mean loss given that the VaR level has been passed, so for the same al
 
 ## Why coherence matters
 
-A coherent risk measure satisfies four properties, including subadditivity: the risk of a combined position should not exceed the sum of the separate risks ([Artzner, Delbaen, Eber and Heath (1999)](#ref-ADEH1999a)). VaR can fail this.
+A coherent risk measure satisfies four properties, including subadditivity: the risk of a combined position should not exceed the sum of the separate risks ([Artzner et al. (1999)](#ref-ADEH1999a)). VaR can fail this.
 
 Take two independent bonds, each losing 100 with probability 4%. Alone, each has a 95% VaR of 0, as 4% is below 5%. Together, at least one defaults with probability 1 − 0.96² ≈ 7.84%, so the VaR of the pair is 100, more than 0 + 0. Under ES at the same level, each bond has 0.04 × 100 / 0.05 = 80, and the pair (0.0016 × 200 + 0.0484 × 100) / 0.05 = 103.2, below 160. ES is coherent, as [Acerbi and Tasche (2002)](#ref-AT2002a) show, including for discrete losses.
 

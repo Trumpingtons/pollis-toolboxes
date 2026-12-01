@@ -14,7 +14,7 @@ A ridge that runs in the direction of the light casts no shadow on either side a
 
 ## Hillshade in terra
 
-terra computes a hillshade with `shade`, from the slope and aspect in radians that `terrain` gives, and a light at an `angle` above the horizon and from a `direction` clockwise from north ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). `shade` returns the cosine itself, from 0 to 1; multiplied by 255 it is the brightness that Geomorphometry.jl returns rounded to whole numbers. Replicate with terra of the Hillshade tab sets the two side by side, with the light at 315 and 45 degrees.
+terra computes a hillshade with `shade`, from the slope and aspect in radians that `terrain` gives, and a light at an `angle` above the horizon and from a `direction` clockwise from north ([Hijmans et al. (2020)](#ref-HBBCD2020a)). `shade` returns the cosine itself, from 0 to 1; multiplied by 255 it is the brightness that Geomorphometry.jl returns rounded to whole numbers. Replicate with terra of the Hillshade tab sets the two side by side, with the light at 315 and 45 degrees.
 
 ## References
 

@@ -19,7 +19,7 @@ The Maps JavaScript API takes latitude and longitude on the World Geodetic Syste
 
 ## Features on Google's Data Layer
 
-The Data layer of the Maps JavaScript API holds geographic features, points, lines and polygons, and draws them over the map in the structure of GeoJSON ([Google (2026a)](#ref-Goo2026a); [Butler, Daly, Doyle, Gillies, Hagen and Schaub (2016)](#ref-BDDGH...2016a)). The pages of the Google Maps panel give it a GeoJSON feature collection with `addGeoJson`, fit the map to the features, and show the properties of a feature when it is clicked. GeoJSON coordinates are longitude and latitude on WGS 84, which the map expects. Features on the Map writes the query `places` of the Example Code as GeoJSON with DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)), so any query that returns a geometry column in longitude and latitude can take its place.
+The Data layer of the Maps JavaScript API holds geographic features, points, lines and polygons, and draws them over the map in the structure of GeoJSON ([Google (2026a)](#ref-Goo2026a); [Butler et al. (2016)](#ref-BDDGH...2016a)). The pages of the Google Maps panel give it a GeoJSON feature collection with `addGeoJson`, fit the map to the features, and show the properties of a feature when it is clicked. GeoJSON coordinates are longitude and latitude on WGS 84, which the map expects. Features on the Map writes the query `places` of the Example Code as GeoJSON with DuckDB's spatial extension ([DuckDB Labs and contributors (2026)](#ref-DDBL2026b)), so any query that returns a geometry column in longitude and latitude can take its place.
 
 ## Colouring Features by a Column
 

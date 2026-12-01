@@ -10,7 +10,7 @@ The Lagrange multiplier tests need only the least-squares fit. The LM error test
 
 ## The Robust LM Tests
 
-Anselin, Bera, Florax and Yoon (1996) corrected each test for the other kind of dependence. The robust LM error test is valid when a spatial lag of the outcome may be present, and the robust LM lag test is valid when the errors may be spatially dependent ([Anselin, Bera, Florax and Yoon (1996)](#ref-ABFY1996a)). In practice the robust tests are read when both of the standard tests are significant: the model whose robust test stays significant is the one the data favour. In SpatialEconometrics.jl the four tests come from `lm_tests(y, X, W)`, with `X` holding the intercept, as `lag`, `error`, `robust_lag` and `robust_error` ([Randsley (2026)](#ref-Ran2026a)).
+Anselin et al. (1996) corrected each test for the other kind of dependence. The robust LM error test is valid when a spatial lag of the outcome may be present, and the robust LM lag test is valid when the errors may be spatially dependent ([Anselin et al. (1996)](#ref-ABFY1996a)). In practice the robust tests are read when both of the standard tests are significant: the model whose robust test stays significant is the one the data favour. In SpatialEconometrics.jl the four tests come from `lm_tests(y, X, W)`, with `X` holding the intercept, as `lag`, `error`, `robust_lag` and `robust_error` ([Randsley (2026)](#ref-Ran2026a)).
 
 ## Lagrange Multiplier Tests for the Spatial Durbin Model
 

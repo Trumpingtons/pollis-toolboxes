@@ -13,7 +13,7 @@ Coinfection models follow several strains or pathogens in one host population, w
 
 ## When to Use a Coinfection Simulation
 
-A coinfection simulation suits questions about mechanism: does facilitation raise coinfection above chance, does the order of arrival matter, how many strains persist under a given mix of competition and facilitation, and how much a survey with imperfect tests can tell. Interactions between parasites are often strong in natural populations, as field studies show ([Telfer, Lambin, Birtles, Beldomenico, Burthe, Paterson and Begon (2010)](#ref-TLBBB...2010a)).
+A coinfection simulation suits questions about mechanism: does facilitation raise coinfection above chance, does the order of arrival matter, how many strains persist under a given mix of competition and facilitation, and how much a survey with imperfect tests can tell. Interactions between parasites are often strong in natural populations, as field studies show ([Telfer et al. (2010)](#ref-TLBBB...2010a)).
 
 ## What a Coinfection Simulation Is Not
 

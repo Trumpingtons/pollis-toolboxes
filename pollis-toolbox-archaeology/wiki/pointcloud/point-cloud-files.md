@@ -2,7 +2,7 @@
 
 ## LAS and LAZ Files
 
-LAS is the open format of the American Society for Photogrammetry and Remote Sensing for exchanging point cloud data, from lidar or other sources, between hardware and software ([American Society for Photogrammetry and Remote Sensing (2025)](#ref-ASPRS2025a)). A LAS file has a header, with the number of points, their bounds and their coordinate system, and then a record for each point. LAZ is LAS compressed without loss by LASzip ([Isenburg (2013)](#ref-Ise2013a)). Terrain Model from Point Cloud reads LAS and LAZ files with PDAL ([Butler, Chambers, Hartzell and Glennie (2021)](#ref-BCHG2021a)), writes the points of the area as one LAZ file, and reads that file into Julia with LazIO.jl ([Pronk (2026b)](#ref-Pro2026b)).
+LAS is the open format of the American Society for Photogrammetry and Remote Sensing for exchanging point cloud data, from lidar or other sources, between hardware and software ([American Society for Photogrammetry and Remote Sensing (2025)](#ref-ASPRS2025a)). A LAS file has a header, with the number of points, their bounds and their coordinate system, and then a record for each point. LAZ is LAS compressed without loss by LASzip ([Isenburg (2013)](#ref-Ise2013a)). Terrain Model from Point Cloud reads LAS and LAZ files with PDAL ([Butler et al. (2021)](#ref-BCHG2021a)), writes the points of the area as one LAZ file, and reads that file into Julia with LazIO.jl ([Pronk (2026b)](#ref-Pro2026b)).
 
 ## The Classes of a LAS File
 

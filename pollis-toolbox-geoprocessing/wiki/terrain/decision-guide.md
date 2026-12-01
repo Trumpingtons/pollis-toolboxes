@@ -17,11 +17,11 @@
 
 ## Choosing a Slope Method
 
-Horn's method estimates the gradient of a cell from all eight neighbours, the four that share a side weighted twice as much as the four at the corners, and so smooths the noise of the model ([Horn (1981)](#ref-Hor1981a)). Zevenbergen and Thorne's method uses only the four neighbours that share a side, follows the surface more closely and is more sensitive to errors in single cells ([Zevenbergen and Thorne (1987)](#ref-ZT1987a)). Horn's method is the default of GDAL and of terra, and the usual choice for a surface model with buildings or trees; Zevenbergen and Thorne's suits a smooth, accurate terrain model ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)).
+Horn's method estimates the gradient of a cell from all eight neighbours, the four that share a side weighted twice as much as the four at the corners, and so smooths the noise of the model ([Horn (1981)](#ref-Hor1981a)). Zevenbergen and Thorne's method uses only the four neighbours that share a side, follows the surface more closely and is more sensitive to errors in single cells ([Zevenbergen and Thorne (1987)](#ref-ZT1987a)). Horn's method is the default of GDAL and of terra, and the usual choice for a surface model with buildings or trees; Zevenbergen and Thorne's suits a smooth, accurate terrain model ([Hijmans et al. (2020)](#ref-HBBCD2020a)).
 
 ## Choosing the Window of the Curvature
 
-The Radius in Cells input of the Curvature tab sets the window to which the quadratic surface is fitted: 3 by 3 cells at radius 1, 5 by 5 at radius 2. A small window measures forms a few cells across and is most sensitive to noise; a larger one measures broader forms, such as the shape of a whole hillside, and smooths small errors ([Ilich, Misiuk, Lecours and Murawski (2023)](#ref-IMLM2023a)). The right window depends on the size of the forms being studied, in metres, divided by the cell size.
+The Radius in Cells input of the Curvature tab sets the window to which the quadratic surface is fitted: 3 by 3 cells at radius 1, 5 by 5 at radius 2. A small window measures forms a few cells across and is most sensitive to noise; a larger one measures broader forms, such as the shape of a whole hillside, and smooths small errors ([Ilich et al. (2023)](#ref-IMLM2023a)). The right window depends on the size of the forms being studied, in metres, divided by the cell size.
 
 ## Choosing a Threshold for Streams
 

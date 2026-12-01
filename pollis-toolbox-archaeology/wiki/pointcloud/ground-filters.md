@@ -14,7 +14,7 @@ A morphological filter treats the lowest point of each cell as a surface and ope
 
 ## Zhang's Progressive Morphological Filter
 
-The progressive morphological filter of Zhang, Chen, Whitman, Shyu, Yan and Zhang removes the measurements of vehicles, vegetation and buildings by gradually increasing the window of the filter and using thresholds of the difference in height, while the ground is preserved ([Zhang, Chen, Whitman, Shyu, Yan and Zhang (2003)](#ref-ZCWSY...2003a)). In Terrain Model from Point Cloud, Zhang's Filter grows the window up to the Window, in metres. The height above the opened surface at which a cell is still ground starts at the Initial Height with the smallest window, grows with the Slope as the window grows, and stops at the Maximum Height. A cell that is never above that height is ground.
+The progressive morphological filter of Zhang, Chen, Whitman, Shyu, Yan and Zhang removes the measurements of vehicles, vegetation and buildings by gradually increasing the window of the filter and using thresholds of the difference in height, while the ground is preserved ([Zhang et al. (2003)](#ref-ZCWSY...2003a)). In Terrain Model from Point Cloud, Zhang's Filter grows the window up to the Window, in metres. The height above the opened surface at which a cell is still ground starts at the Initial Height with the smallest window, grows with the Slope as the window grows, and stops at the Maximum Height. A cell that is never above that height is ground.
 
 ## Pingel's Simple Morphological Filter
 

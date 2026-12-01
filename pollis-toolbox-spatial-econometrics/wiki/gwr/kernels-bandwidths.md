@@ -10,15 +10,15 @@ A kernel turns the distance `d` between two locations into the weight one receiv
 | Bisquare | `(1 - (d/h)^2)^2` within `h`, zero beyond | At `h` |
 | Exponential | `exp(-d/h)` | Never |
 
-The same kernels are offered by mgwr in Python and GWmodel in R ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a); [Gollini, Lu, Charlton, Brunsdon and Harris (2015)](#ref-GLCBH2015a)).
+The same kernels are offered by mgwr in Python and GWmodel in R ([Oshan et al. (2019)](#ref-OLKWF2019a); [Gollini et al. (2015)](#ref-GLCBH2015a)).
 
 ## Choosing Between the Bisquare and Gaussian Kernels
 
-The bisquare kernel gives a weight of exactly zero beyond the bandwidth, so each local regression uses only the observations within it, and distant observations play no part. The Gaussian and exponential kernels give every observation some weight, however far. Oshan, Li, Kang, Wolf and Fotheringham (2019) note that with moderate to large bandwidths distant observations still influence the Gaussian kernel's local estimates, and make the adaptive bisquare kernel the default of mgwr ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). The kernel usually matters less than the bandwidth.
+The bisquare kernel gives a weight of exactly zero beyond the bandwidth, so each local regression uses only the observations within it, and distant observations play no part. The Gaussian and exponential kernels give every observation some weight, however far. Oshan et al. (2019) note that with moderate to large bandwidths distant observations still influence the Gaussian kernel's local estimates, and make the adaptive bisquare kernel the default of mgwr ([Oshan et al. (2019)](#ref-OLKWF2019a)). The kernel usually matters less than the bandwidth.
 
 ## Fixed and Adaptive Bandwidths
 
-A fixed bandwidth is a distance, the same at every location: in the panel, metres of the Distance Coordinate System. An adaptive bandwidth is a number of nearest neighbours: each local regression reaches as far as it needs to include that many observations. Where observations are sparse, a fixed bandwidth can leave a local regression with too few observations to estimate, and an adaptive bandwidth avoids this by widening there and narrowing where observations are dense ([Oshan, Li, Kang, Wolf and Fotheringham (2019)](#ref-OLKWF2019a)). The GWR, Fixed Bandwidth tab uses the first, GWR, Adaptive and Multiscale GWR the second.
+A fixed bandwidth is a distance, the same at every location: in the panel, metres of the Distance Coordinate System. An adaptive bandwidth is a number of nearest neighbours: each local regression reaches as far as it needs to include that many observations. Where observations are sparse, a fixed bandwidth can leave a local regression with too few observations to estimate, and an adaptive bandwidth avoids this by widening there and narrowing where observations are dense ([Oshan et al. (2019)](#ref-OLKWF2019a)). The GWR, Fixed Bandwidth tab uses the first, GWR, Adaptive and Multiscale GWR the second.
 
 ## Why Distances Need a Projected Coordinate System
 

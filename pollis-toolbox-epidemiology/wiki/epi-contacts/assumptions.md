@@ -14,7 +14,7 @@ Errors are independent across tests, and their rates are known and given to the 
 
 ## What the Mean-Field Approximation Assumes
 
-The small-coupling approach takes the chance of infection along each contact to be small, working with the coupling log(1 - infection) as its small parameter ([Braunstein, Catania, Dall'Asta, Mariani, Mazza and Tarabolo (2025)](#ref-BCDMM...2025a)). Results are at their best when infection along one contact is small. Short cycles in the network also strain cavity methods, which rest on a nearly tree-like structure of messages, so that households and cliques deserve more caution.
+The small-coupling approach takes the chance of infection along each contact to be small, working with the coupling log(1 - infection) as its small parameter ([Braunstein et al. (2025)](#ref-BCDMM...2025a)). Results are at their best when infection along one contact is small. Short cycles in the network also strain cavity methods, which rest on a nearly tree-like structure of messages, so that households and cliques deserve more caution.
 
 ## Why the Result Is an Approximation of a Marginal
 

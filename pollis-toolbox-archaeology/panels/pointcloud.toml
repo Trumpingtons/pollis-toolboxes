@@ -312,7 +312,7 @@ println(nx, " by ", ny, " cells of ", ground.cellsize, " m; ", with, " with grou
 id = "ground"
 label = "Ground"
 kind = "select"
-tooltip = "Survey's Ground: the points the survey classified as ground, classes 2 and 8. Zhang's Filter: the progressive morphological filter of Zhang, Chen, Whitman, Shyu, Yan and Zhang (2003). Pingel's Filter: the simple morphological filter of Pingel, Clarke and McBride (2013), slower. The filters find the ground again from every point but noise, whatever its class."
+tooltip = "Survey's Ground: the points the survey classified as ground, classes 2 and 8. Zhang's Filter: the progressive morphological filter of Zhang et al. (2003). Pingel's Filter: the simple morphological filter of Pingel, Clarke and McBride (2013), slower. The filters find the ground again from every point but noise, whatever its class."
 default = "survey"
 
 [[steps.inputs.options]]

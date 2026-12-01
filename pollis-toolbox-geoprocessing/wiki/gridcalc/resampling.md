@@ -6,7 +6,7 @@ Aggregation and resampling both give a raster a new grid. Aggregation joins bloc
 
 ## Aggregating Blocks of Cells
 
-The Block of Cells input of the Resample tab sets how many cells along each side form one new cell, and the Elevation Method input the statistic of the block: Mean, Median, Maximum or Minimum. A mean keeps the average of the raster and smooths it; a maximum or minimum keeps the extremes, such as the highest point of each block. When the rows or columns of the raster are not a multiple of the block, the cells left over at the edge form a partial block. `aggregate` of Rasters.jl leaves the partial block out, and terra's `aggregate` keeps it as a smaller block ([Schouten (2026)](#ref-Sch2026a); [Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)).
+The Block of Cells input of the Resample tab sets how many cells along each side form one new cell, and the Elevation Method input the statistic of the block: Mean, Median, Maximum or Minimum. A mean keeps the average of the raster and smooths it; a maximum or minimum keeps the extremes, such as the highest point of each block. When the rows or columns of the raster are not a multiple of the block, the cells left over at the edge form a partial block. `aggregate` of Rasters.jl leaves the partial block out, and terra's `aggregate` keeps it as a smaller block ([Schouten (2026)](#ref-Sch2026a); [Hijmans et al. (2020)](#ref-HBBCD2020a)).
 
 ## Resampling a Raster of Classes
 

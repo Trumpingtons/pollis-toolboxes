@@ -10,7 +10,7 @@ A latent period delays each generation and reduces the peak, which spreads the e
 
 ## What Unequal Infectiousness Adds
 
-Under the Unequal option, each person's infectiousness is drawn from a Gamma distribution with mean 1 and the chosen Gamma Shape, in the manner of [Lloyd-Smith, Schreiber, Kopp and Getz (2005)](#ref-LSKG2005a), where a small shape means that a few people do most of the infecting. In `SEIRHetModel`, superspreading therefore comes out of the model rather than being set by hand. On a network, infectiousness can be limited by the contacts available: a very infectious person with few contacts can only infect those contacts.
+Under the Unequal option, each person's infectiousness is drawn from a Gamma distribution with mean 1 and the chosen Gamma Shape, in the manner of [Lloyd-Smith et al. (2005)](#ref-LSKG2005a), where a small shape means that a few people do most of the infecting. In `SEIRHetModel`, superspreading therefore comes out of the model rather than being set by hand. On a network, infectiousness can be limited by the contacts available: a very infectious person with few contacts can only infect those contacts.
 
 ## How Unequal Infectiousness Changes an Outbreak
 

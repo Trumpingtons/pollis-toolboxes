@@ -1,6 +1,6 @@
 # Automatic Differentiation
 
-Automatic differentiation computes the derivatives of a program by applying the chain rule to each elementary operation the program performs, as it runs. The method, its two modes and its cost are set out by [Griewank and Walther (2008)](#ref-GW2008a), and its place in machine learning by [Baydin, Pearlmutter, Radul and Siskind (2018)](#ref-BPRS2018a).
+Automatic differentiation computes the derivatives of a program by applying the chain rule to each elementary operation the program performs, as it runs. The method, its two modes and its cost are set out by [Griewank and Walther (2008)](#ref-GW2008a), and its place in machine learning by [Baydin et al. (2018)](#ref-BPRS2018a).
 
 ## How Automatic Differentiation Differs from Symbolic and Numerical Differentiation
 
@@ -12,7 +12,7 @@ Automatic differentiation, symbolic differentiation and numerical differentiatio
 
 ## The Origins of Reverse Mode and Backpropagation
 
-[Linnainmaa (1976)](#ref-Lin1976a) expressed the accumulated rounding error of an algorithm as a Taylor expansion in the local rounding errors, computing its coefficients by propagating sensitivities backwards through the computation. Propagating sensitivities from the output back to the inputs is reverse mode, which gives the whole gradient of a scalar function at a cost that does not grow with the number of inputs ([Griewank and Walther (2008)](#ref-GW2008a)). [Rumelhart, Hinton and Williams (1986)](#ref-RHW1986a) trained layered neural networks by propagating errors backwards through the layers, the procedure known as backpropagation. Backpropagation is reverse-mode automatic differentiation applied to a network's loss, and deep learning frameworks are built around it ([Baydin, Pearlmutter, Radul and Siskind (2018)](#ref-BPRS2018a)).
+[Linnainmaa (1976)](#ref-Lin1976a) expressed the accumulated rounding error of an algorithm as a Taylor expansion in the local rounding errors, computing its coefficients by propagating sensitivities backwards through the computation. Propagating sensitivities from the output back to the inputs is reverse mode, which gives the whole gradient of a scalar function at a cost that does not grow with the number of inputs ([Griewank and Walther (2008)](#ref-GW2008a)). [Rumelhart, Hinton and Williams (1986)](#ref-RHW1986a) trained layered neural networks by propagating errors backwards through the layers, the procedure known as backpropagation. Backpropagation is reverse-mode automatic differentiation applied to a network's loss, and deep learning frameworks are built around it ([Baydin et al. (2018)](#ref-BPRS2018a)).
 
 ## Automatic Differentiation Packages in Julia
 

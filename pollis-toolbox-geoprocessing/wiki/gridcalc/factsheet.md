@@ -33,7 +33,7 @@
 
 ## How the Grid Calculations Panel Was Checked Against terra
 
-Every tab of the Grid Calculations panel has a Replicate with terra step, which recomputes the tab's result on the example files and prints it beside the values that R's terra package gives for the same operation: classify and zonal for Local, focal for Focal, extract for Zonal, aggregate and resample for Resample, and rasterize for Rasterize ([Hijmans, Brown, Barbosa, Cordano and Dyba (2020)](#ref-HBBCD2020a)). terra reads files through GDAL, as Rasters.jl does through ArchGDAL.jl, so the two start from the same cells ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a); [Ng (2026)](#ref-Ng2026a)). The step prints the version of terra its values come from, and appears only while the example files are the inputs.
+Every tab of the Grid Calculations panel has a Replicate with terra step, which recomputes the tab's result on the example files and prints it beside the values that R's terra package gives for the same operation: classify and zonal for Local, focal for Focal, extract for Zonal, aggregate and resample for Resample, and rasterize for Rasterize ([Hijmans et al. (2020)](#ref-HBBCD2020a)). terra reads files through GDAL, as Rasters.jl does through ArchGDAL.jl, so the two start from the same cells ([GDAL/OGR Contributors (2026)](#ref-GDALOGRC2026a); [Ng (2026)](#ref-Ng2026a)). The step prints the version of terra its values come from, and appears only while the example files are the inputs.
 
 ## References
 

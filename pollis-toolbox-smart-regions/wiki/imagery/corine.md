@@ -2,7 +2,7 @@
 
 ## What Is CORINE Land Cover?
 
-CORINE Land Cover gives consistent and thematically detailed information on land cover and land cover changes across Europe ([European Environment Agency (2019)](#ref-EEA2019a)). National teams of the member and cooperating countries of the European Environment Agency classify satellite images, and their inventories are joined into one seamless map, with 44 classes in three levels, a minimum mapping unit of 25 hectares and a minimum width of 100 metres. The years mapped are 1990, 2000, 2006, 2012 and 2018, each with the change layer since the year before, and 1990 covers fewer countries than the later years ([Feranec, Soukup, Hazeu and Jaffrain (2016)](#ref-FSHJ2016a)). The CORINE Land Cover tab of the Copernicus Imagery Layers panel draws the year chosen in the Year input from the European Environment Agency's map service of that year.
+CORINE Land Cover gives consistent and thematically detailed information on land cover and land cover changes across Europe ([European Environment Agency (2019)](#ref-EEA2019a)). National teams of the member and cooperating countries of the European Environment Agency classify satellite images, and their inventories are joined into one seamless map, with 44 classes in three levels, a minimum mapping unit of 25 hectares and a minimum width of 100 metres. The years mapped are 1990, 2000, 2006, 2012 and 2018, each with the change layer since the year before, and 1990 covers fewer countries than the later years ([Feranec et al. (2016)](#ref-FSHJ2016a)). The CORINE Land Cover tab of the Copernicus Imagery Layers panel draws the year chosen in the Year input from the European Environment Agency's map service of that year.
 
 ## Inputs of the CORINE Land Cover Tab
 
@@ -22,7 +22,7 @@ Values at Points asks the year's map service for the polygon under the place and
 
 ## Comparing Years of CORINE Land Cover
 
-Two Years shows the year chosen and 2000, or 2018 when 2000 is chosen, at the same place and zoom: 2000 maps more countries than 1990 ([Feranec, Soukup, Hazeu and Jaffrain (2016)](#ref-FSHJ2016a)). The status layers of two years show what each map says, but a difference between them can come from a change of the land or from a polygon drawn differently. Changes 2012 to 2018 reads the change layer instead, whose polygons of 5 hectares or more each keep their class in 2012 and in 2018, and prints the area of each change of class in the box ([European Environment Agency (2019)](#ref-EEA2019a)). Save the Polygons writes the polygons of the box, cut to it, with their code and class, to a GeoPackage.
+Two Years shows the year chosen and 2000, or 2018 when 2000 is chosen, at the same place and zoom: 2000 maps more countries than 1990 ([Feranec et al. (2016)](#ref-FSHJ2016a)). The status layers of two years show what each map says, but a difference between them can come from a change of the land or from a polygon drawn differently. Changes 2012 to 2018 reads the change layer instead, whose polygons of 5 hectares or more each keep their class in 2012 and in 2018, and prints the area of each change of class in the box ([European Environment Agency (2019)](#ref-EEA2019a)). Save the Polygons writes the polygons of the box, cut to it, with their code and class, to a GeoPackage.
 
 ## References
 

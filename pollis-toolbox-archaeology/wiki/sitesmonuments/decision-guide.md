@@ -9,7 +9,7 @@
 | Which sites of Mesopotamia, the Levant or their neighbours lie in an area, by ancient or modern name? | Ancient Near East |
 | Which tells or tepes of an area are marked? | Ancient Near East, with Name Contains |
 
-Pleiades covers the ancient world well beyond the Mediterranean, with kinds, years and remains for each place ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a)). The Ancient Near East site placemarks are a selection of the most important sites of the Ancient Near East, most of them identified on satellite images, with names but no kinds or years ([Pedersen (2007)](#ref-Ped2007a)). Where the two cover the same area, run both tabs and set their sites side by side.
+Pleiades covers the ancient world well beyond the Mediterranean, with kinds, years and remains for each place ([Elliott et al. (2025)](#ref-ETBBB...2025a)). The Ancient Near East site placemarks are a selection of the most important sites of the Ancient Near East, most of them identified on satellite images, with names but no kinds or years ([Pedersen (2007)](#ref-Ped2007a)). Where the two cover the same area, run both tabs and set their sites side by side.
 
 ## Which Map Should I Choose for Sites and Monuments?
 
@@ -29,7 +29,7 @@ Google My Maps imports CSV, KML, KMZ and other files into a layer, but takes at 
 
 ## How Do I Choose the Kinds, Remains and Years of the Ancient World Tab?
 
-Kinds keeps the places of Pleiades that have at least one of the kinds named, as the keys of Pleiades' vocabulary of place types, such as settlement, villa, temple-2, tomb, fort or theatre: Sites by Kind lists the kinds of the Box, and so the keys to write. Remains keeps the places where Pleiades records visible remains at one of their locations, substantive, restored or traces, or substantive remains only ([Elliott and 12 coauthors (2025)](#ref-ETBBB...2025a)). From and Until keep the places whose years meet them; places without years are always kept, since a place without years may be of any period. Places by Century shows how the places of the Box spread over time before narrower years are chosen.
+Kinds keeps the places of Pleiades that have at least one of the kinds named, as the keys of Pleiades' vocabulary of place types, such as settlement, villa, temple-2, tomb, fort or theatre: Sites by Kind lists the kinds of the Box, and so the keys to write. Remains keeps the places where Pleiades records visible remains at one of their locations, substantive, restored or traces, or substantive remains only ([Elliott et al. (2025)](#ref-ETBBB...2025a)). From and Until keep the places whose years meet them; places without years are always kept, since a place without years may be of any period. Places by Century shows how the places of the Box spread over time before narrower years are chosen.
 
 ## References
 

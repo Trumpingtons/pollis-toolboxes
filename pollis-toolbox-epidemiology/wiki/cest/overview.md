@@ -4,7 +4,7 @@ The Contagion Models panel fits three models with Markov chain Monte Carlo. One 
 
 ## Estimating the Reproduction Number from Daily Cases
 
-The Rt Estimation model uses the renewal equation, in which expected cases today equal the reproduction number times the recent cases weighted by the serial interval ([Cori, Ferguson, Fraser and Cauchemez (2013)](#ref-CFFC2013a)). The log of Rt follows a random walk, fitted with the No-U-Turn Sampler of Turing.jl.
+The Rt Estimation model uses the renewal equation, in which expected cases today equal the reproduction number times the recent cases weighted by the serial interval ([Cori et al. (2013)](#ref-CFFC2013a)). The log of Rt follows a random walk, fitted with the No-U-Turn Sampler of Turing.jl.
 
 **Inputs**: T (days), Rt Before, Rt After, Change Day, Serial Interval Mean (days), Serial Interval SD (days), NUTS Samples, Chains and Seed. The first three set the simulated data; replacing `cases` with real counts leaves the rest of the code unchanged.
 

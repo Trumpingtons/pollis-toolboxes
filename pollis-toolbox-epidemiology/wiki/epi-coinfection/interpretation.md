@@ -6,7 +6,7 @@ An entry above 1 means that carrying one strain makes a host more likely to catc
 
 ## Competition Without Any Within-Host Interaction
 
-Strains can interfere at the population level without acting on each other in the host at all. A fatal or a debilitating disease takes hosts out of the pool available to others, as [Rohani, Green, Mantilla-Beniers and Grenfell (2003)](#ref-RGMG2003a) showed for childhood diseases. Ecological interference of this kind appears here with Disease Mortality, which is one reason that a run without interactions is the baseline, and not an assumption of independence.
+Strains can interfere at the population level without acting on each other in the host at all. A fatal or a debilitating disease takes hosts out of the pool available to others, as [Rohani et al. (2003)](#ref-RGMG2003a) showed for childhood diseases. Ecological interference of this kind appears here with Disease Mortality, which is one reason that a run without interactions is the baseline, and not an assumption of independence.
 
 ## What Order of Arrival Says
 
@@ -14,7 +14,7 @@ A strain that arrives first can change who is left for a later one. Under an asy
 
 ## Why Parasite Communities Are Studied as Communities
 
-Risk of one infection can depend more on the other infections a host carries than on host age or season, as a long study of wild voles found ([Telfer, Lambin, Birtles, Beldomenico, Burthe, Paterson and Begon (2010)](#ref-TLBBB...2010a)). Two-strain results do not always carry over to communities, where indirect effects travel through a third strain. An effect that vanishes with no third strain can only be seen in the Strain Community tab.
+Risk of one infection can depend more on the other infections a host carries than on host age or season, as a long study of wild voles found ([Telfer et al. (2010)](#ref-TLBBB...2010a)). Two-strain results do not always carry over to communities, where indirect effects travel through a third strain. An effect that vanishes with no third strain can only be seen in the Strain Community tab.
 
 ## What Simulated Coinfection Levels Say About Real Ones
 

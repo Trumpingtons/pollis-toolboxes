@@ -2,7 +2,7 @@
 
 ## The Renewal Equation for Daily Cases
 
-The renewal equation says that today's expected cases are Rt times the infectiousness of past cases, Lambda(t) = sum over s of w(s) I(t - s), where w(s) is the share of transmission s days after a case's onset. The framework of [Cori, Ferguson, Fraser and Cauchemez (2013)](#ref-CFFC2013a) made this a standard tool for estimating Rt during an outbreak. Cases are Poisson with mean Rt Lambda(t). The weights come from a Gamma serial interval, discretised into days and normalised.
+The renewal equation says that today's expected cases are Rt times the infectiousness of past cases, Lambda(t) = sum over s of w(s) I(t - s), where w(s) is the share of transmission s days after a case's onset. The framework of [Cori et al. (2013)](#ref-CFFC2013a) made this a standard tool for estimating Rt during an outbreak. Cases are Poisson with mean Rt Lambda(t). The weights come from a Gamma serial interval, discretised into days and normalised.
 
 ## A Random Walk on Log Rt
 
@@ -10,7 +10,7 @@ The original method estimates Rt in sliding windows, which gives a closed-form p
 
 ## Why the First Days Are Not Fitted
 
-Early in a series, the sum over past cases is missing most of its terms, so that infectiousness is understated and Rt overstated. The model therefore starts after a seed week of observed cases. The first estimate still carries more uncertainty than later ones. Real data that begin with a large first count, or with imported cases, need care: [Thompson, Stockwin, van Gaalen, Polonsky, Kamvar, Demarsh, Dahlqwist, Li, Miguel, Jombart, Lessler, Cauchemez and Cori (2019)](#ref-TSGPK...2019a) show how imported and local cases can be separated.
+Early in a series, the sum over past cases is missing most of its terms, so that infectiousness is understated and Rt overstated. The model therefore starts after a seed week of observed cases. The first estimate still carries more uncertainty than later ones. Real data that begin with a large first count, or with imported cases, need care: [Thompson et al. (2019)](#ref-TSGPK...2019a) show how imported and local cases can be separated.
 
 ## Which Next Steps Are Specific to Rt Estimation
 
