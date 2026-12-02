@@ -288,7 +288,7 @@ label = "Fiord"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Map Layer writes there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Map Layer writes there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 

@@ -52,7 +52,7 @@ default = "20"
 [[steps.inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The books go into etymologiae, and stay there for the next queries."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. The books go into etymologiae, and stay there for the next queries."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

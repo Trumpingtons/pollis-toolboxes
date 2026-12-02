@@ -309,7 +309,7 @@ purpose = "Fit the model that nests the others, then test it down"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Results as GeoParquet writes there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Results as GeoParquet writes there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 

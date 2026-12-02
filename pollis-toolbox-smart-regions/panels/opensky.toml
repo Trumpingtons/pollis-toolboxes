@@ -213,7 +213,7 @@ purpose = "The path and altitude profile of a flight, and how far it flew compar
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the airports file and the flights of past days are kept, in a folder opensky, and where the Next Steps save their files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the airports file and the flights of past days are kept, in a folder opensky, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

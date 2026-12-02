@@ -264,7 +264,7 @@ purpose = "Radar backscatter of a month, by day or night and whatever the clouds
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the bands are kept once downloaded, in a folder for each scene, and where the Next Steps save their files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the bands are kept once downloaded, in a folder for each scene, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

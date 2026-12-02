@@ -77,10 +77,10 @@ intro = "The libraries of the source chosen, each with the code of its collectio
 code = '''
 using HistoricalGeography
 folder = expanduser("~/.pollis/data/examples/paleography")  # where the downloads are kept
-saved = "{{ecodicesSaved}}"  # where Steps 4 and 5 save manuscripts: data/manuscripts of the open Pollis Workspace
+saved = "{{ecodicesSaved}}"  # where Steps 4 and 5 save manuscripts: data/manuscripts of the open Pollis Cabinet
 source = "{{ecodicesSource}}"  # e-codices, from the University of Fribourg, or saved, from the folder saved
 if source == "saved"
-	isempty(saved) && error("Open a Pollis Workspace (File > Open Pollis Workspace...), or give a folder in the field Saved In: the manuscripts saved are there")
+	isempty(saved) && error("Open a Pollis Cabinet (File > Open Pollis Cabinet...), or give a folder in the field Saved In: the manuscripts saved are there")
 	libraries = ecodices_copy_libraries(saved)
 else
 	libraries = ecodices_libraries(; folder)
@@ -113,7 +113,7 @@ label = "Saved (the Folder Saved In)"
 [[rows.steps.inputs]]
 id = "ecodicesSaved"
 label = "Saved In"
-tooltip = "The folder of the manuscripts saved, each in a folder of its own, as e-codices/kba-BN0047, where Steps 4 and 5 save them and the source Saved reads them: data/manuscripts of the open Pollis Workspace, or any other folder."
+tooltip = "The folder of the manuscripts saved, each in a folder of its own, as e-codices/kba-BN0047, where Steps 4 and 5 save them and the source Saved reads them: data/manuscripts of the open Pollis Cabinet, or any other folder."
 default = ""
 folder = "data/manuscripts"
 chooseFolder = false
@@ -194,7 +194,7 @@ title = "Save"
 intro = "Saves a manuscript of the library of Step 2 whole into the folder Saved In of Step 1, its own folder: each image 2000 pixels wide, a JPEG, a second apart, with the manifest and its record, the citation among it, so that Step 3 shows it without a connection. A manuscript of 300 images takes about ten minutes and 250 MB; images saved before are kept, so a save that stopped goes on, and Ctrl+C in the REPL stops it. The table of Step 2 then shows the manuscript Saved."
 needs = ["libraries", "manuscripts"]
 code = '''
-isempty(saved) && error("Open a Pollis Workspace (File > Open Pollis Workspace...) to save manuscripts into its folder data/manuscripts, or give a folder in the field Saved In of Step 1")
+isempty(saved) && error("Open a Pollis Cabinet (File > Open Pollis Cabinet...) to save manuscripts into its folder data/manuscripts, or give a folder in the field Saved In of Step 1")
 chosen = filter(m -> m.manuscript == "{{ecodicesSave}}", manuscripts)
 isempty(chosen) && error("$name has no manuscript {{ecodicesSave}}: the shelfmarks are in the column manuscript of the table of Step 2")
 manuscript = first(chosen)
@@ -219,7 +219,7 @@ title = "Save as PDF"
 intro = "Saves a manuscript of the library of Step 2 whole as one PDF, in its own folder of the folder Saved In of Step 1: each image 2000 pixels wide, a second apart, put into the PDF as it is, without loss, each page labelled with its folio and the citation among the PDF's properties; the images are then deleted, and Step 3 opens the PDF in Pollis's PDF Viewer, without a connection. A manuscript saved as its images is collated without downloading them again. A manuscript of 300 images takes about ten minutes and 250 MB. The table of Step 2 then shows the manuscript Saved as PDF."
 needs = ["libraries", "manuscripts"]
 code = '''
-isempty(saved) && error("Open a Pollis Workspace (File > Open Pollis Workspace...) to save manuscripts into its folder data/manuscripts, or give a folder in the field Saved In of Step 1")
+isempty(saved) && error("Open a Pollis Cabinet (File > Open Pollis Cabinet...) to save manuscripts into its folder data/manuscripts, or give a folder in the field Saved In of Step 1")
 chosen = filter(m -> m.manuscript == "{{ecodicesCollate}}", manuscripts)
 isempty(chosen) && error("$name has no manuscript {{ecodicesCollate}}: the shelfmarks are in the column manuscript of the table of Step 2")
 manuscript = first(chosen)

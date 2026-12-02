@@ -256,7 +256,7 @@ purpose = "The height of the ground and of what stands on it, about 30 m apart"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the files are kept once downloaded, in a folder for each scene or dataset, and where the Next Steps save theirs: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the files are kept once downloaded, in a folder for each scene or dataset, and where the Next Steps save theirs: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

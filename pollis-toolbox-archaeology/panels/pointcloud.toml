@@ -247,7 +247,7 @@ point_classes(points)  # class => points: 2 ground, 8 model key points, 3 to 5 v
 [[steps.inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The points are gathered there into one LAZ file, tiles from the web are kept in its tiles folder, and Step 5 writes the terrain model there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. The points are gathered there into one LAZ file, tiles from the web are kept in its tiles folder, and Step 5 writes the terrain model there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

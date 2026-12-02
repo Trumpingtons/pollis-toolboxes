@@ -126,7 +126,7 @@ println(saved.saved, " texts and the table of the ", length(results), " pages in
 [[steps.inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The texts go into yongle, in a folder named after the words."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. The texts go into yongle, in a folder named after the words."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

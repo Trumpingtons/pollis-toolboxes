@@ -214,7 +214,7 @@ purpose = "The traffic signs, utility poles and other objects seen in the images
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the tiles and thumbnails are kept once downloaded, in a folder mapillary, and where the Next Steps save their files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the tiles and thumbnails are kept once downloaded, in a folder mapillary, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

@@ -271,7 +271,7 @@ purpose = "The doubly constrained model when the flows vary much more than a Poi
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Results writes there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. Choose... picks another. A file given by an absolute path is read where it is. Save the Results writes there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 

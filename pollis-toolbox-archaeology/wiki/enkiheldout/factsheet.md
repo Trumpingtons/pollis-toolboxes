@@ -16,7 +16,7 @@ All three read the channels of every cell once with `enki_pooled`, the longest s
 
 | Input | Default | Tabs |
 |---|---|---|
-| **Folder** | data/examples of the Pollis Workspace | all |
+| **Folder** | data/examples of the Pollis Cabinet | all |
 | **Area** | 6.42, 53.22, 6.64, 53.35 | all |
 | **Imagery (WMS)** | PDOK's current aerial photographs | all |
 | **Known Sites** | groningen-terps.gpkg | all |

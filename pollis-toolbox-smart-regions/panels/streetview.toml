@@ -237,7 +237,7 @@ purpose = "Walking the streets around a point, with a map that shows where the i
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the Next Steps save their files, in a folder mapillary: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the Next Steps save their files, in a folder mapillary: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

@@ -240,7 +240,7 @@ purpose = "Map a Eurostat table of cities, set cities beside their functional ur
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where GISCO's files are kept once downloaded, and where the Next Steps save theirs: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where GISCO's files are kept once downloaded, and where the Next Steps save theirs: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

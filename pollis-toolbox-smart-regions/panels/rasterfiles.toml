@@ -160,7 +160,7 @@ purpose = "Read an elevation model, a satellite band or any map of values on reg
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. A file given by an absolute path is read where it is."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. A file given by an absolute path is read where it is."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

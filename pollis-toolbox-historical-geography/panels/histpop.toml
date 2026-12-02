@@ -262,7 +262,7 @@ purpose = "See where people lived, in towns and countryside, and how densely"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the files of the sources are kept once downloaded, where population.nc of HYDE 3.5 must be put, and where Export saves: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the files of the sources are kept once downloaded, where population.nc of HYDE 3.5 must be put, and where Export saves: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

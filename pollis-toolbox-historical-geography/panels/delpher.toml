@@ -242,7 +242,7 @@ isempty(saved.missed) || println("The texts of rows ", join(saved.missed, ", "),
 [[steps.inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. The texts go into delpher, in a folder named after the words and dates."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. The texts go into delpher, in a folder named after the words and dates."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

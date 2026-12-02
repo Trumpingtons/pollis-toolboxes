@@ -244,7 +244,7 @@ purpose = "Put the values of areas onto a grid, to combine them with rasters"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. A file given by an absolute path is read where it is. Save the Result as Cloud-Optimised GeoTIFF writes there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. A file given by an absolute path is read where it is. Save the Result as Cloud-Optimised GeoTIFF writes there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

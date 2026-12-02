@@ -191,7 +191,7 @@ purpose = "Follow states and dependencies through dated changes of border"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the files of the sources are kept once downloaded, and where Export saves: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the files of the sources are kept once downloaded, and where Export saves: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

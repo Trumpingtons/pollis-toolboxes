@@ -231,7 +231,7 @@ purpose = "The structure of the streets: how connected, how dense, which streets
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where the networks downloaded are kept, in a folder routes, and where the Next Steps save their files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where the networks downloaded are kept, in a folder routes, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

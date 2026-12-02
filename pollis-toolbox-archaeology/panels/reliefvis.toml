@@ -256,7 +256,7 @@ purpose = "Map features on flat and steep ground at once, on screen or in the fi
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. A file given by an absolute path is read where it is. The Export steps write there."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. A file given by an absolute path is read where it is. The Export steps write there."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

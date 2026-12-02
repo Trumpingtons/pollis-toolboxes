@@ -253,7 +253,7 @@ purpose = "Get the addresses of an area with street, number and postcode"
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Where Save as GeoPackage and Save as GeoParquet write: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder."
+tooltip = "Where Save as GeoPackage and Save as GeoParquet write: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 chooseFolder = false

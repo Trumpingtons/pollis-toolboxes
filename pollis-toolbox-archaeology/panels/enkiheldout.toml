@@ -166,7 +166,7 @@ purpose = "The two dense layers trained again from the published weights, the ne
 [[inputs]]
 id = "folder"
 label = "Folder"
-tooltip = "Folder of the files: data/examples of the open Pollis Workspace, otherwise in Pollis's own folder. Enki's weights (about 52 MB), the image, the channels of its cells and the known sites are kept there and read from there the next time."
+tooltip = "Folder of the files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder. Enki's weights (about 52 MB), the image, the channels of its cells and the known sites are kept there and read from there the next time."
 default = "~/.pollis/data/examples"
 folder = "data/examples"
 
