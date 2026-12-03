@@ -32,5 +32,39 @@ Hub'Eau's API of water withdrawals gives the yearly volumes drawn directly from 
 
 The moisture of the soil responds to a shortfall of rain over a short time, while groundwater, the flow of rivers and the water stored in reservoirs reflect a shortfall over longer times ([Svoboda, Hayes and Wood (2012)](#ref-SHW2012a)). The tabs of Water Resources and Irrigation follow that order: Crop Water Need and Soil Water Balance look at a season, Drought Index at scales of 1 to 12 months, Groundwater Levels and River Low Flows at years and decades, and Water Withdrawals at the water drawn from the aquifers and rivers each year. The Next Step Irrigation and the Summer's Rain of Water Withdrawals sets the volume drawn for irrigation each year beside ERA5's rain of April to September at the place.
 
+## References
+
+<a id="ref-APRS1998a"></a>Allen, R. G., Pereira, L. S., Raes, D. and Smith, M. (1998). *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*. Rome: FAO Irrigation and Drainage Paper 56. [www.fao.org/4/x0490e/x0490e00.htm](https://www.fao.org/4/x0490e/x0490e00.htm)
+
+<a id="ref-HBBHH...2020a"></a>Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., De Chiara, G., Dahlgren, P., Dee, D., Diamantakis, M., Dragani, R., Flemming, J., Forbes, R., Fuentes, M., Geer, A., Haimberger, L., Healy, S., Hogan, R. J., Hólm, E., Janisková, M., Keeley, S., Laloyaux, P., Lopez, P., Lupu, C., Radnoti, G., de Rosnay, P., Rozum, I., Vamborg, F., Villaume, S. and Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999–2049. [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
+
+<a id="ref-HSS1982a"></a>Hirsch, R. M., Slack, J. R. and Smith, R. A. (1982). Techniques of Trend Analysis for Monthly Water Quality Data. *Water Resources Research*, 18(1), 107–121. [doi:10.1029/wr018i001p00107](https://doi.org/10.1029/wr018i001p00107)
+
+<a id="ref-Hub2026b"></a>Hub'Eau (2026b). API Piézométrie. [hubeau.eaufrance.fr/page/api-piezometrie](https://hubeau.eaufrance.fr/page/api-piezometrie)
+
+<a id="ref-Hub2026c"></a>Hub'Eau (2026c). API Hydrométrie. [hubeau.eaufrance.fr/page/api-hydrometrie](https://hubeau.eaufrance.fr/page/api-hydrometrie)
+
+<a id="ref-Hub2026d"></a>Hub'Eau (2026d). API Prélèvements en eau. [hubeau.eaufrance.fr/page/api-prelevements-eau](https://hubeau.eaufrance.fr/page/api-prelevements-eau)
+
+<a id="ref-Ken1975a"></a>Kendall, M. G. (1975). *Rank Correlation Methods*. London: Charles Griffin.
+
+<a id="ref-Lan2017a"></a>Lang, M. (2017). *Fiche 6.3 : Débit caractéristique d'étiage par corrélation linéaire*. : Document associé à la Charte Qualité de l'hydrométrie 2017, chapitre 6. [ofb.gouv.fr/sites/ofb-gouv-fr/files/pdf/Fiche%206-3-etiage_VF.pdf](https://ofb.gouv.fr/sites/ofb-gouv-fr/files/pdf/Fiche%206-3-etiage_VF.pdf)
+
+<a id="ref-Man1945a"></a>Mann, H. B. (1945). Nonparametric Tests Against Trend. *Econometrica*, 13(3), 245–259. [doi:10.2307/1907187](https://doi.org/10.2307/1907187)
+
+<a id="ref-MDK1993a"></a>McKee, T. B., Doesken, N. J. and Kleist, J. (1993). The Relationship of Drought Frequency and Duration to Time Scales. *Proceedings of the 8th Conference on Applied Climatology*, 179–184.
+
+<a id="ref-Ope2026b"></a>Open-Meteo (2026). Historical Weather API. [open-meteo.com/en/docs/historical-weather-api](https://open-meteo.com/en/docs/historical-weather-api)
+
+<a id="ref-PSBHK...2021a"></a>Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E. and Rossiter, D. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. *SOIL*, 7(1), 217–240. [doi:10.5194/soil-7-217-2021](https://doi.org/10.5194/soil-7-217-2021)
+
+<a id="ref-SR2006a"></a>Saxton, K. E. and Rawls, W. J. (2006). Soil Water Characteristic Estimates by Texture and Organic Matter for Hydrologic Solutions. *Soil Science Society of America Journal*, 70(5), 1569–1578. [doi:10.2136/sssaj2005.0117](https://doi.org/10.2136/sssaj2005.0117)
+
+<a id="ref-Sen1968a"></a>Sen, P. K. (1968). Estimates of the Regression Coefficient Based on Kendall's Tau. *Journal of the American Statistical Association*, 63(324), 1379–1389. [doi:10.1080/01621459.1968.10480934](https://doi.org/10.1080/01621459.1968.10480934)
+
+<a id="ref-Sma2001a"></a>Smakhtin, V. U. (2001). Low Flow Hydrology: A Review. *Journal of Hydrology*, 240(3-4), 147–186. [doi:10.1016/s0022-1694(00)00340-1](https://doi.org/10.1016/s0022-1694(00)00340-1)
+
+<a id="ref-SHW2012a"></a>Svoboda, M., Hayes, M. and Wood, D. (2012). *Standardized Precipitation Index User Guide*. Geneva: WMO-No. 1090. [library.wmo.int/idurl/4/39629](https://library.wmo.int/idurl/4/39629)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Crop Evapotranspiration](crop-evapotranspiration.md) · [Soil Water Balance](soil-water-balance.md) · [Drought Index](drought-index.md) · [Groundwater Trends](groundwater-trends.md) · [Low Flows](low-flows.md) · [Water Withdrawals](water-withdrawals.md)

@@ -28,5 +28,15 @@ The tab Crop Water Need of Water Resources and Irrigation sets the crop's water 
 
 FAO-56's crop evapotranspiration under standard conditions is that of a disease-free, well-fertilised crop, grown in large fields under optimum soil water conditions, and achieving full production under the given climate; water stress, salinity, a sparse cover or poor management lower it ([Allen et al. (1998)](#ref-APRS1998a)). The tab Crop Water Need of Water Resources and Irrigation gives the crop's water use under standard conditions; Soil Water Balance lowers it by the water stress coefficient when the root zone runs short.
 
+## References
+
+<a id="ref-APRS1998a"></a>Allen, R. G., Pereira, L. S., Raes, D. and Smith, M. (1998). *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*. Rome: FAO Irrigation and Drainage Paper 56. [www.fao.org/4/x0490e/x0490e00.htm](https://www.fao.org/4/x0490e/x0490e00.htm)
+
+<a id="ref-HBBHH...2020a"></a>Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., De Chiara, G., Dahlgren, P., Dee, D., Diamantakis, M., Dragani, R., Flemming, J., Forbes, R., Fuentes, M., Geer, A., Haimberger, L., Healy, S., Hogan, R. J., Hólm, E., Janisková, M., Keeley, S., Laloyaux, P., Lopez, P., Lupu, C., Radnoti, G., de Rosnay, P., Rozum, I., Vamborg, F., Villaume, S. and Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999–2049. [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
+
+<a id="ref-Ope2026b"></a>Open-Meteo (2026). Historical Weather API. [open-meteo.com/en/docs/historical-weather-api](https://open-meteo.com/en/docs/historical-weather-api)
+
+<a id="ref-Zip2024a"></a>Zippenfenig, P. (2024). Open-Meteo.com Weather API. [doi:10.5281/zenodo.7970649](https://doi.org/10.5281/zenodo.7970649)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Overview](overview.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Soil Water Balance](soil-water-balance.md) · [Drought Index](drought-index.md)

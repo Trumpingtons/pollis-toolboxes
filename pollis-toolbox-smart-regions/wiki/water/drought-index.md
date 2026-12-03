@@ -24,5 +24,15 @@ McKee and colleagues classed the SPI from extremely wet, at 2 or more, to extrem
 
 A drought event, by the criteria of McKee and colleagues, occurs any time the SPI is continuously negative and reaches -1 or less, and ends when the SPI becomes positive; the positive sum of the SPI over its months is its magnitude ([Svoboda, Hayes and Wood (2012)](#ref-SHW2012a)). The tab Drought Index of Water Resources and Irrigation counts the dry spells since 1981 by these criteria and gives the longest; the Next Step Dry Spells lists each with its months, lowest index and magnitude, and Four Scales Side by Side gives the index of 1, 3, 6 and 12 months for the last twelve months.
 
+## References
+
+<a id="ref-LS2002a"></a>Lloyd-Hughes, B. and Saunders, M. A. (2002). A Drought Climatology for Europe. *International Journal of Climatology*, 22(13), 1571–1592. [doi:10.1002/joc.846](https://doi.org/10.1002/joc.846)
+
+<a id="ref-MDK1993a"></a>McKee, T. B., Doesken, N. J. and Kleist, J. (1993). The Relationship of Drought Frequency and Duration to Time Scales. *Proceedings of the 8th Conference on Applied Climatology*, 179–184.
+
+<a id="ref-SHW2012a"></a>Svoboda, M., Hayes, M. and Wood, D. (2012). *Standardized Precipitation Index User Guide*. Geneva: WMO-No. 1090. [library.wmo.int/idurl/4/39629](https://library.wmo.int/idurl/4/39629)
+
+<a id="ref-Tho1958a"></a>Thom, H. C. S. (1958). A Note on the Gamma Distribution. *Monthly Weather Review*, 86(4), 117–122. [doi:10.1175/1520-0493(1958)086<0117:anotgd>2.0.co;2](https://doi.org/10.1175/1520-0493(1958)086<0117:anotgd>2.0.co;2)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Overview](overview.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Crop Evapotranspiration](crop-evapotranspiration.md) · [Groundwater Trends](groundwater-trends.md)

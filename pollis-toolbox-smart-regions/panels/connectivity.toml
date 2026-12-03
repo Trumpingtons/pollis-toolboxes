@@ -1,0 +1,1206 @@
+# Rural Accessibility and Connectivity: the Rural Access Index from OpenStreetMap's roads and the GHSL's residents,
+# travel times to the nearest services, access to public transport from a GTFS timetable, France's fixed broadband by
+# commune and mobile sites from ARCEP, and the speeds measured by Ookla's Speedtest, rural against urban
+
+[meta]
+title = "Rural Accessibility and Connectivity"
+viewType = "pollis.connectivity"
+defaultModel = "rai"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.8"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "connectivity/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the files kept, the attribution of the data and the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "connectivity/overview.md"
+bundled = true
+description = "Access to roads, services, public transport and the internet from open data, for rural residents and those of urban clusters"
+
+[[wikis]]
+name = "Diagnostics"
+file = "connectivity/diagnostics.md"
+bundled = true
+description = "Modelled residents, urban clusters within the square, OpenStreetMap's roads and services, straight-line distances, the day of a timetable, eligibility, sites and self-selected speed tests"
+
+[[wikis]]
+name = "Decision Guide"
+file = "connectivity/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the place, radius, distance, search, timetable, walk, epoch, commune, rates and first year"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Rural Access Index"
+file = "connectivity/rural-access-index.md"
+bundled = true
+description = "SDG indicator 9.1.1, the all-season road, the GHSL's population grid and the urban clusters of the Degree of Urbanisation"
+
+[[wikis]]
+name = "Travel Time to Services"
+file = "connectivity/travel-time.md"
+bundled = true
+description = "Accessibility as travel time, services from OpenStreetMap and the minutes by road to the nearest by Dijkstra's algorithm"
+
+[[wikis]]
+name = "Public Transport Access"
+file = "connectivity/public-transport-access.md"
+bundled = true
+description = "SDG indicator 11.2.1, the stops and departures of a GTFS timetable, and the residents near a served stop"
+
+[[wikis]]
+name = "Fixed Broadband"
+file = "connectivity/fixed-broadband.md"
+bundled = true
+description = "Arcep's statistics of Ma connexion internet: premises eligible to each technology and download rate, by commune and quarter"
+
+[[wikis]]
+name = "Mobile Sites"
+file = "connectivity/mobile-sites.md"
+bundled = true
+description = "Arcep's mobile sites: operators, technologies, capacity, sharing, the programmes for rural coverage and the rollout of 5G"
+
+[[wikis]]
+name = "Measured Speeds"
+file = "connectivity/measured-speeds.md"
+bundled = true
+description = "Speedtest by Ookla's open data: fixed and mobile tiles, averages weighted by tests, quadkeys, and the licence of the tiles"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "DDBL2026b"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "FBSHE...2021a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "SFM2023a"
+
+[[references]]
+key = "EC2024a"
+
+[[references]]
+key = "Eur2021a"
+
+[[references]]
+key = "HW2008a"
+
+[[references]]
+key = "OSMF2026b"
+
+[[references]]
+key = "Olb2026a"
+
+[[references]]
+key = "OSMWC2026b"
+
+[[references]]
+key = "Mob2026a"
+
+[[references]]
+key = "WB2024b"
+
+[[references]]
+key = "UNH2025b"
+
+[[references]]
+key = "Arc2026a"
+
+[[references]]
+key = "Arc2026b"
+
+[[references]]
+key = "Ook2026a"
+
+[[references]]
+key = "Mic2018a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "RSR2006a"
+
+[[references]]
+key = "WB2016a"
+
+[[references]]
+key = "IAADM...2016a"
+
+[[references]]
+key = "DFFKM...2021a"
+
+[[references]]
+key = "WNGTP...2018a"
+
+[[references]]
+key = "WNVGB...2020a"
+
+[[references]]
+key = "Dij1959a"
+
+[[references]]
+key = "Hak2010a"
+
+[[faq]]
+question = "Which residents does Rural Access Index count as rural?"
+answer = '''
+Those of the cells outside the urban clusters of the Degree of Urbanisation: groups of contiguous cells of 1 km, diagonals included, with at least 300 inhabitants a km² each and 5,000 together, found in the GHSL's population grid of the square. The Rural Access Index excludes urban areas, whose inclusion would bias it upward.
+'''
+wiki = "Rural Access Index"
+
+[[faq]]
+question = "Which roads count as all-season in Rural Access Index?"
+answer = '''
+The classes of highway of OpenStreetMap from motorways to tertiary roads with their links, unclassified roads, and residential and living streets, without those whose surface is tagged dirt, earth, ground, mud, sand or grass. OpenStreetMap does not record whether a road is passable all year, and many roads have no surface tag; the Next Step A Stricter All-Season Rule leaves out unpaved and gravel roads as well.
+'''
+wiki = "Rural Access Index"
+
+[[faq]]
+question = "Are the rates of Fixed Broadband the speeds people get?"
+answer = '''
+No: they count the premises eligible to an offer above each download rate, as Arcep's statistics of Ma connexion internet give them, not the premises that subscribe nor the rate a line delivers. The tab Measured Speeds gives the rates that the users of Speedtest measure.
+'''
+wiki = "Fixed Broadband"
+
+[[faq]]
+question = "How does Travel Time to Services find the minutes to the nearest doctor?"
+answer = '''
+It reads OpenStreetMap's roads and its doctors, clinics and hospitals, makes of the roads the network a car may use at the speed limits, and runs Dijkstra's algorithm from all the services at once over the network reversed, which gives every node the minutes to the nearest. Each cell of residents takes the minutes of the node nearest its centre.
+'''
+wiki = "Travel Time to Services"
+hidden = true
+
+[[faq]]
+question = "Why can the share of Public Transport be higher than SDG indicator 11.2.1's?"
+answer = '''
+Because the tab measures the distance from each cell of residents to a stop in a straight line, while the indicator takes the walking distance along the street network, which is never shorter. The indicator also asks for frequent service among further criteria; the Next Step Access With More Service raises the departures a stop needs.
+'''
+wiki = "Public Transport Access"
+hidden = true
+
+[[faq]]
+question = "Does Mobile Coverage show where the signal is received?"
+answer = '''
+No: Arcep's list of mobile sites gives where each operator transmits and with which technologies, not a coverage area or a signal level. The tab counts the sites within the Radius and gives the km to the nearest with 4G and with 5G.
+'''
+wiki = "Mobile Sites"
+hidden = true
+
+[[faq]]
+question = "Why are the fixed tiles of Measured Speeds taken on phones?"
+answer = '''
+Ookla's fixed tiles hold the tests taken from mobile devices with GPS-quality location over a non-cellular connection, as WiFi or ethernet, and the mobile tiles those over a cellular connection. Both are tests users chose to take, so a quarter of few tests gives an uncertain mean; the Next Step Tiles and Tests shows them.
+'''
+wiki = "Measured Speeds"
+hidden = true
+
+[[models]]
+id = "rai"
+label = "Rural Access Index"
+
+[[models]]
+id = "services"
+label = "Travel Time to Services"
+
+[[models]]
+id = "transit"
+label = "Public Transport"
+
+[[models]]
+id = "broadband"
+label = "Fixed Broadband"
+
+[[models]]
+id = "mobile"
+label = "Mobile Coverage"
+
+[[models]]
+id = "speeds"
+label = "Measured Speeds"
+
+[[bullets]]
+text = "Rural Access Index"
+detail = "The share of the rural residents of the GHSL within 2 km of an all-season road of OpenStreetMap, SDG indicator 9.1.1; Leishan, in Guizhou"
+
+[[bullets]]
+text = "Travel Time to Services"
+detail = "The minutes by road from each cell of residents to the nearest doctor (a doctor's practice, clinic or hospital), pharmacy, school and supermarket of OpenStreetMap; Greymouth and Hokitika, on New Zealand's West Coast"
+
+[[bullets]]
+text = "Public Transport"
+detail = "The departures of each stop of a GTFS timetable on a weekday and the residents within 500 m of a stop served, SDG indicator 11.2.1; Aspen, in Colorado"
+
+[[bullets]]
+text = "Fixed Broadband"
+detail = "The premises of a French commune by best download rate and by technology each quarter since 2020, from ARCEP, against its department and France; Florac"
+
+[[bullets]]
+text = "Mobile Coverage"
+detail = "The mobile sites of the four French operators around a place, by technology, with those of the programmes for rural coverage and the rollout of 5G, from ARCEP"
+
+[[bullets]]
+text = "Measured Speeds"
+detail = "The download, upload and latency of Ookla's Speedtest on tiles of about 600 m each quarter since 2019, fixed and mobile, rural against urban; Armidale, in New South Wales"
+
+[[decisionRows]]
+task = "Rural Access Index"
+context = "The residents and roads of a rural area anywhere"
+purpose = "How many rural residents live within 2 km of a road open all year, and how many beyond it"
+
+[[decisionRows]]
+task = "Travel Time to Services"
+context = "The residents of an area and the services of OpenStreetMap around it"
+purpose = "How many minutes by road separate the residents from a doctor, a pharmacy, a school and a supermarket"
+
+[[decisionRows]]
+task = "Public Transport"
+context = "A GTFS timetable and the residents of the area it serves"
+purpose = "How many residents live near a stop, and how much service those stops have"
+
+[[decisionRows]]
+task = "Fixed Broadband"
+context = "A commune of France, quarter by quarter since 2020"
+purpose = "Which download rates and technologies its premises can have, and how fast fibre came"
+
+[[decisionRows]]
+task = "Mobile Coverage"
+context = "The mobile sites around a place in metropolitan France"
+purpose = "Which operators and technologies serve the place, and which sites the rural programmes built"
+
+[[decisionRows]]
+task = "Measured Speeds"
+context = "The tests of Speedtest users around a place anywhere, since 2019"
+purpose = "How fast fixed and mobile connections are in practice, in the countryside and in town, and how they changed"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder connectivity, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "raiLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the area, in degrees. The example is Leishan, a county of Miao villages in the mountains of Guizhou, China."
+default = "108.08"
+models = ["rai"]
+newRow = true
+
+[[inputs]]
+id = "raiLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the area, in degrees."
+default = "26.38"
+models = ["rai"]
+
+[[inputs]]
+id = "raiRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square whose residents are counted, in km; the roads are read 5 km beyond it."
+default = "10"
+models = ["rai"]
+
+[[inputs]]
+id = "roadKm"
+label = "Distance (km)"
+tooltip = "The distance to an all-season road within which a resident has access: 2 km, about a 20-minute walk, in the Rural Access Index."
+default = "2"
+models = ["rai"]
+
+[[inputs]]
+id = "svcLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the area, in degrees. The example lies between Greymouth and Hokitika, on the West Coast of New Zealand's South Island."
+default = "171.08"
+models = ["services"]
+newRow = true
+
+[[inputs]]
+id = "svcLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the area, in degrees."
+default = "-42.58"
+models = ["services"]
+
+[[inputs]]
+id = "svcRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square whose residents are counted, in km."
+default = "25"
+models = ["services"]
+
+[[inputs]]
+id = "beyondKm"
+label = "Search Beyond (km)"
+tooltip = "How far beyond the square the roads and services are read, in km, so that a service in the next town is found."
+default = "25"
+models = ["services"]
+
+[[inputs]]
+id = "gtfsFeed"
+label = "GTFS Timetable"
+tooltip = "The address of a GTFS timetable, downloaded again each day, or a .zip file or folder of your own. The example is the Roaring Fork Transportation Authority's, which serves Aspen and its valley."
+default = "https://www.rfta.com/RFTAGTFSExport.zip"
+models = ["transit"]
+newRow = true
+
+[[inputs]]
+id = "trLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the area whose residents are counted, in degrees. The example is Aspen, in Colorado."
+default = "-106.82"
+models = ["transit"]
+newRow = true
+
+[[inputs]]
+id = "trLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the area, in degrees."
+default = "39.19"
+models = ["transit"]
+
+[[inputs]]
+id = "trRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square whose residents are counted, in km."
+default = "15"
+models = ["transit"]
+
+[[inputs]]
+id = "walkMetres"
+label = "Walk (m)"
+tooltip = "The distance to a stop within which a resident has access, in metres, in a straight line: 500 m to a bus stop and 1 km to rail, metro or ferry in SDG indicator 11.2.1."
+default = "500"
+models = ["transit"]
+
+[[inputs]]
+id = "minimumDepartures"
+label = "Departures a Day"
+tooltip = "The departures a stop needs on the day to count as served."
+default = "1"
+models = ["transit"]
+
+[[inputs]]
+id = "epoch"
+label = "Residents of"
+kind = "select"
+default = "2025"
+tooltip = "The epoch of the GHSL's grid of residents: 2020, or 2025, which the GHSL projected."
+models = ["rai", "services", "transit", "speeds"]
+newRow = true
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2025"
+label = "2025"
+
+[[inputs]]
+id = "commune"
+label = "Commune"
+tooltip = "The INSEE code of a commune of France. The example, 48061, is Florac Trois Rivières, in the Cévennes."
+default = "48061"
+models = ["broadband"]
+newRow = true
+
+[[inputs]]
+id = "rateTechnologies"
+label = "Rates By"
+kind = "select"
+default = "wired"
+tooltip = "The technologies whose offers give the download rates: wired lines (fibre, cable and DSL), terrestrial ones (these, radio and fixed 4G), or all of them with satellite, which reaches almost every premises."
+models = ["broadband"]
+
+[[inputs.options]]
+value = "wired"
+label = "Wired Lines"
+
+[[inputs.options]]
+value = "terrestrial"
+label = "Terrestrial"
+
+[[inputs.options]]
+value = "all"
+label = "All, With Satellite"
+
+[[inputs]]
+id = "mbLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees, in metropolitan France. The example is Florac, in the Cévennes."
+default = "3.5933"
+models = ["mobile"]
+newRow = true
+
+[[inputs]]
+id = "mbLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "44.3240"
+models = ["mobile"]
+
+[[inputs]]
+id = "mbRadiusKm"
+label = "Radius (km)"
+tooltip = "The distance from the place within which the sites are counted, in km."
+default = "15"
+models = ["mobile"]
+
+[[inputs]]
+id = "spLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the area, in degrees. The example is Armidale, in the New England region of New South Wales, Australia, and the farmland around it."
+default = "151.67"
+models = ["speeds"]
+newRow = true
+
+[[inputs]]
+id = "spLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the area, in degrees."
+default = "-30.51"
+models = ["speeds"]
+
+[[inputs]]
+id = "spRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square whose tiles are read, in km."
+default = "25"
+models = ["speeds"]
+
+[[inputs]]
+id = "fromYear"
+label = "From"
+tooltip = "The first year of tiles read; Ookla's open data begin in 2019. The first run reads every quarter from Ookla's files, two or three minutes for each kind from 2019, then keeps them in the Folder."
+default = "2019"
+models = ["speeds"]
+
+[[codeBranches]]
+model = "rai"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius, road_km, epoch = {{raiLongitude}}, {{raiLatitude}}, 1000 * {{raiRadiusKm}}, {{roadKm}}, {{epoch}}
+osm_streets(con, around(lon, lat, radius + 5000); folder = place)  # every way with a highway tag, 5 km beyond the area, from the Overpass API
+roads = road_points(con)  # points every 50 m along the roads of ALL_SEASON, without those of dirt, earth, ground, mud, sand or grass
+residents = ghsl_square("POP", epoch, lon, lat; radius, folder = place)  # the residents of each cell of 100 m, from the GHSL
+to_road = nearest_point(residents, roads.lon, roads.lat; within = 20000)  # the metres from each cell to the nearest road
+in_town = urban_clusters(residents)  # the cells of the urban clusters of the Degree of Urbanisation; the others are rural
+everyone = share_within(residents, to_road.metres, 1000road_km)
+rural = share_within(residents, to_road.metres, 1000road_km; keep = .!in_town)
+println("Residents (GHSL ", epoch, ") within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(Int, everyone.residents), ", of whom ", round(Int, rural.residents), " in rural cells")
+println("Rural Access Index: ", round(rural.share; digits = 1), "% of the rural residents live within ", road_km, " km of an all-season road (", round(Int, rural.residents - rural.near),
+	" beyond it); ", round(everyone.share; digits = 1), "% of all residents")
+band_edges = [0, 0.5, 1, 2, 5, 10, Inf]
+println(rpad("km to a road", 14), lpad("rural", 10), lpad("urban", 10), lpad("rural %", 9))
+for k in 1:length(band_edges) - 1
+	in_band = (to_road.metres .>= 1000band_edges[k]) .& (to_road.metres .< 1000band_edges[k + 1])
+	rural_band, urban_band = sum(residents.values[in_band .& .!in_town]; init = 0.0), sum(residents.values[in_band .& in_town]; init = 0.0)
+	println(rpad(isinf(band_edges[k + 1]) ? "$(band_edges[k]) or more" : "$(band_edges[k])-$(band_edges[k + 1])", 14), lpad(round(Int, rural_band), 10), lpad(round(Int, urban_band), 10), lpad(round(100rural_band / rural.residents; digits = 1), 9))
+end
+'''
+
+[[codeBranches]]
+model = "services"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius, beyond, epoch = {{svcLongitude}}, {{svcLatitude}}, 1000 * {{svcRadiusKm}}, 1000 * {{beyondKm}}, {{epoch}}
+search_box = around(lon, lat, radius + beyond)
+osm_streets(con, search_box; folder = place)  # the streets and roads of OpenStreetMap, from the Overpass API
+net = street_network(con, "drive")  # the network a car may use, at the speed limit, else a speed for the class of road
+service_kinds = ["doctor" => ["amenity=doctors", "amenity=clinic", "amenity=hospital"], "pharmacy" => ["amenity=pharmacy"], "school" => ["amenity=school"], "supermarket" => ["shop=supermarket"]]
+osm_services(con, search_box, reduce(vcat, last.(service_kinds)); folder = place)  # the table services: tag, name, lon, lat
+residents = ghsl_square("POP", epoch, lon, lat; radius, folder = place)  # the residents of each cell of 100 m, from the GHSL
+to_network = nearest_point(residents, net.lon[net.main], net.lat[net.main]; within = 5000)  # the node of the road network nearest each cell
+populated = residents.values .> 0
+minutes_to = Dict(map(service_kinds) do (kind, tags)
+	found = query("SELECT lon, lat FROM services WHERE tag IN ($(join(("'$(t)'" for t in tags), ", ")))")
+	seconds = time_to_nearest(net, [nearest_node(con, net, found.lon[k], found.lat[k])[1] for k in eachindex(found.lon)])  # from every node to the nearest service
+	kind => [to_network.index[i, j] == 0 ? Inf : seconds[net.main[to_network.index[i, j]]] / 60 for i in axes(residents.values, 1), j in axes(residents.values, 2)]
+end)
+function resident_median(minutes)  # the minutes within which half the residents reach the service
+	order = sortperm(vec(minutes)); weights = cumsum(vec(residents.values)[order])
+	return minutes[order[findfirst(>=(weights[end] / 2), weights)]]
+end
+println("Residents (GHSL ", epoch, ") within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(Int, sum(residents.values)), "; roads and services read ", beyond / 1000, " km beyond")
+println(rpad("service", 13), lpad("found", 7), lpad("median min", 12), lpad("within 15", 11), lpad("15-30", 8), lpad("beyond 30", 11))
+for (kind, tags) in service_kinds
+	m = minutes_to[kind]
+	within15, within30 = share_within(residents, m, 15).share, share_within(residents, m, 30).share
+	println(rpad(kind, 13), lpad(only(query("SELECT count(*) AS n FROM services WHERE tag IN ($(join(("'$(t)'" for t in tags), ", ")))").n), 7), lpad(round(resident_median(m); digits = 1), 12),
+		lpad("$(round(within15; digits = 1))%", 11), lpad("$(round(within30 - within15; digits = 1))%", 8), lpad("$(round(100 - within30; digits = 1))%", 11))
+end
+off_network = sum(residents.values[populated .& (to_network.index .== 0)]; init = 0.0)
+println("Residents more than 5 km from a road open to cars, left beyond reach: ", round(Int, off_network))
+'''
+
+[[codeBranches]]
+model = "transit"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Downloads, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+timetable = raw"{{gtfsFeed}}"
+feed_file = startswith(timetable, "http") ? joinpath(place, basename(timetable)) : expanduser(timetable)
+if startswith(timetable, "http") && !(isfile(feed_file) && Date(unix2datetime(mtime(feed_file))) == today())
+	Downloads.download(timetable, feed_file)  # the timetable, downloaded again each day
+end
+gtfs_feed(con, feed_file)  # a table for each file of the timetable, with times and service_dates
+service_day = gtfs_day(con)  # the first Tuesday, Wednesday or Thursday from today on which it runs: the table day_trips
+stop_departures(con)  # the departures of each stop that day: the table stop_service
+lon, lat, radius, walk, minimum_departures, epoch = {{trLongitude}}, {{trLatitude}}, 1000 * {{trRadiusKm}}, {{walkMetres}}, {{minimumDepartures}}, {{epoch}}
+residents = ghsl_square("POP", epoch, lon, lat; radius, folder = place)  # the residents of each cell of 100 m, from the GHSL
+served = query("SELECT lon, lat FROM stop_service WHERE departures >= ?", [minimum_departures])
+to_stop = nearest_point(residents, served.lon, served.lat; within = 5000)
+in_town = urban_clusters(residents)
+everyone, rural = share_within(residents, to_stop.metres, walk), share_within(residents, to_stop.metres, walk; keep = .!in_town)
+println("Timetable ", basename(feed_file), " on ", service_day, " (", dayname(service_day), "): ", only(query("SELECT count(*) AS n FROM day_trips").n), " trips; ",
+	only(query("SELECT count(*) AS n FROM stop_service WHERE departures > 0").n), " of ", only(query("SELECT count(*) AS n FROM stop_service").n), " stops with a departure")
+println("Residents (GHSL ", epoch, ") within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(Int, everyone.residents), "; within ", walk, " m of a stop with ", minimum_departures,
+	" departure", minimum_departures == 1 ? "" : "s", " or more: ", round(everyone.share; digits = 1), "% (rural cells ", round(rural.share; digits = 1), "%, urban clusters ",
+	round(share_within(residents, to_stop.metres, walk; keep = in_town).share; digits = 1), "%)")
+busiest = query("SELECT name, departures, routes FROM stop_service ORDER BY departures DESC LIMIT 10")
+println(rpad("busiest stops", 36), lpad("departures", 12), lpad("routes", 8))
+foreach(k -> println(rpad(first(busiest.name[k], 35), 36), lpad(busiest.departures[k], 12), lpad(busiest.routes[k], 8)), eachindex(busiest.name))
+by_day = query("""SELECT d::DATE AS date, (SELECT count(*) FROM service_dates s JOIN trips USING (service_id) WHERE s.date = d::DATE) AS trips
+	FROM generate_series((SELECT min(date) FROM service_dates)::TIMESTAMP, (SELECT max(date) FROM service_dates)::TIMESTAMP, INTERVAL 1 DAY) g(d) ORDER BY 1""")
+println("The timetable runs from ", first(by_day.date), " to ", last(by_day.date), ": ", count(==(0), by_day.trips), " of ", length(by_day.date), " days without a trip")
+'''
+
+[[codeBranches]]
+model = "broadband"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+commune = "{{commune}}"
+rate_technologies = "{{rateTechnologies}}"
+arcep_broadband(con; folder = joinpath(place, "arcep"), rates = rate_technologies)  # every commune of France each quarter since 2020: the table broadband
+local_rows = query("SELECT * FROM broadband WHERE commune = ? ORDER BY quarter", [commune])
+isempty(local_rows.quarter) && error("No commune $(commune) in ARCEP's statistics: give its INSEE code")
+department, latest = local_rows.department[end], local_rows.quarter[end]
+rates = ["hd05" => "0.5 Mbit/s", "hd3" => "3 Mbit/s", "bhd8" => "8 Mbit/s", "thd30" => "30 Mbit/s", "thd100" => "100 Mbit/s", "thd1g" => "1 Gbit/s"]
+technologies = ["fibre" => "fibre", "cable" => "cable", "dsl" => "DSL", "thd_radio" => "THD radio", "fixed_4g" => "fixed 4G", "hd_radio" => "HD radio", "satellite" => "satellite"]
+rate_columns = join(("sum($(c)) AS $(c)" for c in [first.(rates); first.(technologies); "unknown"]), ", ")
+areas = [(local_rows.name[end], "commune = ?", [commune]), ("department $(department)", "department = ?", [department]), ("France", "true", [])]
+latest_of = [query("SELECT sum(premises) AS premises, $(rate_columns) FROM broadband WHERE quarter = ? AND $(w)", [latest; p]) for (_, w, p) in areas]
+premises_share(t, c) = round(100 * t[Symbol(c)][1] / t.premises[1]; digits = 1)
+println("Premises (housing and business) at ", latest, ": ", local_rows.premises[end], " in ", local_rows.name[end], ", ", latest_of[2].premises[1], " in department ", department, ", ", latest_of[3].premises[1], " in France")
+println("Premises eligible to an offer above each download rate by ", Dict("wired" => "wired lines (fibre, cable, DSL)", "terrestrial" => "terrestrial technologies", "all" => "all technologies, satellite among them")[rate_technologies], ", and to each technology:")
+println(rpad("eligible to above", 20), join(lpad(first(a, 22), 24) for a in first.(areas)))
+foreach(r -> println(rpad(last(r), 20), join(lpad("$(premises_share(t, first(r)))%", 24) for t in latest_of)), rates)
+println(rpad("by technology", 20))
+foreach(r -> println(rpad(last(r), 20), join(lpad("$(premises_share(t, first(r)))%", 24) for t in latest_of)), technologies)
+println(rpad("quarter", 12), lpad("fibre", 8), lpad("30 Mbit/s", 11), lpad("DSL", 8), lpad("fibre dept", 12), lpad("fibre France", 14))
+fibre_history = query("""SELECT quarter, sum(fibre) FILTER (WHERE commune = ?) / sum(premises) FILTER (WHERE commune = ?) AS fibre, sum(thd30) FILTER (WHERE commune = ?) / sum(premises) FILTER (WHERE commune = ?) AS thd30,
+	sum(dsl) FILTER (WHERE commune = ?) / sum(premises) FILTER (WHERE commune = ?) AS dsl, sum(fibre) FILTER (WHERE department = ?) / sum(premises) FILTER (WHERE department = ?) AS fibre_department,
+	sum(fibre) / sum(premises) AS fibre_france FROM broadband GROUP BY quarter ORDER BY quarter""", [commune, commune, commune, commune, commune, commune, department, department])
+percent_text(v) = ismissing(v) ? "-" : "$(round(100v; digits = 1))%"
+foreach(k -> println(rpad(fibre_history.quarter[k], 12), lpad(percent_text(fibre_history.fibre[k]), 8), lpad(percent_text(fibre_history.thd30[k]), 11), lpad(percent_text(fibre_history.dsl[k]), 8), lpad(percent_text(fibre_history.fibre_department[k]), 12),
+	lpad(percent_text(fibre_history.fibre_france[k]), 14)), eachindex(fibre_history.quarter))
+'''
+
+[[codeBranches]]
+model = "mobile"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius_km = {{mbLongitude}}, {{mbLatitude}}, {{mbRadiusKm}}
+sites_quarter = arcep_sites(con; folder = joinpath(place, "arcep"))  # the sites of metropolitan France at the end of the last quarter: the tables sites and sites_5g
+DBInterface.execute(con, "CREATE OR REPLACE TABLE near AS SELECT *, 111.2 * sqrt(((lon - ?) * cos(radians(?)))^2 + (lat - ?)^2) AS km FROM sites", [lon, lat, lat])  # km by an equirectangular approximation
+DBInterface.execute(con, "DELETE FROM near WHERE km > ?", [radius_km])
+by_operator = query("""SELECT operator, count(*) AS sites, count(*) FILTER (WHERE g2) AS g2, count(*) FILTER (WHERE g3) AS g3, count(*) FILTER (WHERE g4) AS g4, count(*) FILTER (WHERE g5) AS g5,
+	count(*) FILTER (WHERE capacity_240) AS fast, count(*) FILTER (WHERE white_zone) AS white_zone, count(*) FILTER (WHERE targeted) AS targeted, count(*) FILTER (WHERE shared IS NOT NULL) AS shared,
+	round(min(km) FILTER (WHERE g4), 1) AS km_4g, round(min(km) FILTER (WHERE g5), 1) AS km_5g FROM near GROUP BY operator ORDER BY operator""")
+println("Mobile sites within ", radius_km, " km of ", lon, ", ", lat, " at the end of ", sites_quarter, " (ARCEP): ", sum(by_operator.sites), " sites of the four operators")
+println(rpad("operator", 18), lpad("sites", 6), lpad("2G", 5), lpad("3G", 5), lpad("4G", 5), lpad("5G", 5), lpad("240 Mbit/s", 11), lpad("white zone", 11), lpad("targeted", 9), lpad("shared", 7),
+	lpad("km 4G", 7), lpad("km 5G", 7))
+foreach(k -> println(rpad(by_operator.operator[k], 18), lpad(by_operator.sites[k], 6), lpad(by_operator.g2[k], 5), lpad(by_operator.g3[k], 5), lpad(by_operator.g4[k], 5), lpad(by_operator.g5[k], 5),
+	lpad(by_operator.fast[k], 11), lpad(by_operator.white_zone[k], 11), lpad(by_operator.targeted[k], 9), lpad(by_operator.shared[k], 7), lpad(coalesce(by_operator.km_4g[k], "-"), 7),
+	lpad(coalesce(by_operator.km_5g[k], "-"), 7)), eachindex(by_operator.operator))
+opened = query("SELECT year(opened_5g) AS y, count(*) AS n FROM near WHERE g5 AND opened_5g IS NOT NULL GROUP BY ALL ORDER BY y")
+println("5G opened on these sites: ", isempty(opened.y) ? "none" : join(("$(opened.y[k]): $(opened.n[k])" for k in eachindex(opened.y)), ", "))
+'''
+
+[[codeBranches]]
+model = "speeds"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "LOAD httpfs", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first, and files over HTTPS
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "connectivity"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius, from_year, epoch = {{spLongitude}}, {{spLatitude}}, 1000 * {{spRadiusKm}}, {{fromYear}}, {{epoch}}
+tile_box = around(lon, lat, radius)
+for kind in ("fixed", "mobile")  # the tiles of each quarter, read from Ookla's files on Amazon S3 and kept in the folder: the tables fixed_tiles and mobile_tiles
+	ookla_tiles(con, kind, tile_box; quarters = filter(q -> first(q) >= from_year, ookla_quarters(kind)), folder = joinpath(place, "ookla"), table = "$(kind)_tiles")
+end
+residents = ghsl_square("POP", epoch, lon, lat; radius = radius + 1000, folder = place)  # the residents of each cell of 100 m, from the GHSL
+in_town = urban_clusters(residents)
+tile_keys = query("SELECT DISTINCT quadkey, lon, lat FROM fixed_tiles UNION SELECT DISTINCT quadkey, lon, lat FROM mobile_tiles")
+tile_settings = joinpath(place, "ookla", "settings-$(lon)-$(lat).csv")
+open(tile_settings, "w") do io  # whether the centre of each tile lies in an urban cluster
+	println(io, "quadkey,urban")
+	for k in eachindex(tile_keys.quadkey)
+		x, y = mollweide(tile_keys.lon[k], tile_keys.lat[k])
+		i, j = clamp(round(Int, (residents.y[1] - y) / 100) + 1, 1, length(residents.y)), clamp(round(Int, (x - residents.x[1]) / 100) + 1, 1, length(residents.x))
+		println(io, tile_keys.quadkey[k], ",", in_town[i, j])
+	end
+end
+DBInterface.execute(con, "CREATE OR REPLACE TABLE settings AS SELECT DISTINCT * FROM read_csv('$(tile_settings)', columns = {'quadkey': 'VARCHAR', 'urban': 'BOOLEAN'})")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE speeds AS SELECT 'fixed' AS kind, * FROM fixed_tiles JOIN settings USING (quadkey)
+	UNION ALL SELECT 'mobile' AS kind, * FROM mobile_tiles JOIN settings USING (quadkey)""")
+by_quarter = query("""SELECT year, quarter, kind, urban, count(*) AS tiles, sum(tests) AS tests, sum(download * tests) / sum(tests) AS download, sum(upload * tests) / sum(tests) AS upload,
+	sum(latency * tests) / sum(tests) AS latency FROM speeds GROUP BY ALL ORDER BY year, quarter, kind, urban""")
+speed_cell(y, q, k, u) = (i = findfirst(r -> by_quarter.year[r] == y && by_quarter.quarter[r] == q && by_quarter.kind[r] == k && by_quarter.urban[r] == u, eachindex(by_quarter.year));
+	i === nothing ? "-" : "$(round(by_quarter.download[i]; digits = 1)) ($(by_quarter.tests[i]))")
+println("Ookla's Speedtest tiles within ", radius / 1000, " km of ", lon, ", ", lat, ", from ", from_year, ": mean download in Mbit/s, weighted by tests (tests), rural tiles and tiles in urban clusters")
+println(rpad("quarter", 9), lpad("fixed rural", 16), lpad("fixed urban", 16), lpad("mobile rural", 16), lpad("mobile urban", 16))
+shown_quarters = unique(zip(by_quarter.year, by_quarter.quarter))
+foreach(((y, q),) -> println(rpad("$(y) Q$(q)", 9), lpad(speed_cell(y, q, "fixed", false), 16), lpad(speed_cell(y, q, "fixed", true), 16), lpad(speed_cell(y, q, "mobile", false), 16), lpad(speed_cell(y, q, "mobile", true), 16)),
+	shown_quarters[max(1, end - 11):end])
+yearly_speeds = query("""SELECT kind, year, sum(download * tests) / sum(tests) AS download, sum(tests) AS tests FROM speeds GROUP BY ALL ORDER BY kind, year""")
+for kind in ("fixed", "mobile")
+	ks = findall(==(kind), yearly_speeds.kind)
+	isempty(ks) || println(kind, ": ", round(yearly_speeds.download[first(ks)]; digits = 1), " Mbit/s in ", yearly_speeds.year[first(ks)], ", ", round(yearly_speeds.download[last(ks)]; digits = 1), " in ", yearly_speeds.year[last(ks)], " (", yearly_speeds.tests[last(ks)], " tests)")
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "rai-chart"
+label = "Residents by Distance to a Road"
+desc = "The rural residents and those of urban clusters at each distance from an all-season road"
+models = ["rai"]
+code = '''
+using ECharts
+
+band_names = [isinf(band_edges[k + 1]) ? "$(band_edges[k])+ km" : "$(band_edges[k])-$(band_edges[k + 1]) km" for k in 1:length(band_edges) - 1]
+in_band(k) = (to_road.metres .>= 1000band_edges[k]) .& (to_road.metres .< 1000band_edges[k + 1])
+EChart(ec_width = 800, ec_height = 420, title = [ECharts.Title(text = "Residents by Distance to an All-Season Road")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["rural", "urban clusters"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = band_names)], yAxis = [ECharts.Axis(_type = "value", name = "residents")],
+	series = [ECharts.XYSeries(name = "rural", _type = "bar", stack = "all", data = [round(Int, sum(residents.values[in_band(k) .& .!in_town]; init = 0.0)) for k in eachindex(band_names)]),
+	ECharts.XYSeries(name = "urban clusters", _type = "bar", stack = "all", data = [round(Int, sum(residents.values[in_band(k) .& in_town]; init = 0.0)) for k in eachindex(band_names)])])
+'''
+
+[[actionGroups.actions]]
+id = "rai-map"
+label = "Residents Far From a Road"
+desc = "The cells of 100 m with residents beyond the Distance, coloured by the km to the nearest all-season road; click a cell for its residents"
+models = ["rai"]
+code = '''
+far_cells = joinpath(place, "far-cells-$(lon)-$(lat).csv")
+open(far_cells, "w") do io
+	println(io, "lon,lat,residents,km")
+	for i in axes(residents.values, 1), j in axes(residents.values, 2)
+		(residents.values[i, j] > 0 && to_road.metres[i, j] > 1000road_km) || continue
+		cell_lon, cell_lat = inverse_mollweide(residents.x[j], residents.y[i])
+		println(io, cell_lon, ",", cell_lat, ",", round(residents.values[i, j]; digits = 1), ",", isinf(to_road.metres[i, j]) ? 20 : round(to_road.metres[i, j] / 1000; digits = 2))
+	end
+end
+shown = joinpath(place, "far-cells-$(lon)-$(lat).geojson")
+DBInterface.execute(con, "COPY (SELECT residents, km, ST_Point(lon, lat) AS geom FROM read_csv('$(far_cells)')) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Residents beyond $(road_km) km", column = "km", opacity = 0.9); title = "Residents Far From an All-Season Road"))
+'''
+
+[[actionGroups.actions]]
+id = "services-chart"
+label = "Residents by Travel Time"
+desc = "The share of the residents who reach each service within each number of minutes by road"
+models = ["services"]
+code = '''
+using ECharts
+
+minute_marks = 0:2:60
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Residents Within Each Travel Time, %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = first.(service_kinds), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", name = "minutes", data = collect(minute_marks))],
+	yAxis = [ECharts.Axis(_type = "value", name = "%", max = 100)],
+	series = [ECharts.XYSeries(name = kind, _type = "line", showSymbol = false, data = [round(share_within(residents, minutes_to[kind], t).share; digits = 1) for t in minute_marks]) for kind in first.(service_kinds)])
+'''
+
+[[actionGroups.actions]]
+id = "services-map"
+label = "Minutes to Each Service"
+desc = "A layer for each service: the cells with residents coloured by the minutes to the nearest, and the services found"
+models = ["services"]
+code = '''
+cell_rows = joinpath(place, "service-minutes-$(lon)-$(lat).csv")
+open(cell_rows, "w") do io
+	println(io, "lon,lat,residents,", join(first.(service_kinds), ","))
+	for i in axes(residents.values, 1), j in axes(residents.values, 2)
+		populated[i, j] || continue
+		cell_lon, cell_lat = inverse_mollweide(residents.x[j], residents.y[i])
+		println(io, cell_lon, ",", cell_lat, ",", round(residents.values[i, j]; digits = 1), ",", join((isinf(minutes_to[k][i, j]) ? "" : round(minutes_to[k][i, j]; digits = 1) for k in first.(service_kinds)), ","))
+	end
+end
+service_layers = map(first.(service_kinds)) do kind
+	shown = joinpath(place, "minutes-$(kind)-$(lon)-$(lat).geojson")
+	DBInterface.execute(con, "COPY (SELECT residents, $(kind) AS minutes, ST_Point(lon, lat) AS geom FROM read_csv('$(cell_rows)') WHERE $(kind) IS NOT NULL) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+	Pollis.layer(shown; name = "Minutes to a $(kind)", column = "minutes", opacity = 0.85)
+end
+found_file = joinpath(place, "services-$(lon)-$(lat).geojson")
+DBInterface.execute(con, "COPY (SELECT tag, name, ST_Point(lon, lat) AS geom FROM services) TO '$(found_file)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(service_layers..., Pollis.layer(found_file; name = "Services", column = "tag", opacity = 1); title = "Minutes by Road to the Nearest Service"))
+'''
+
+[[actionGroups.actions]]
+id = "transit-map"
+label = "Stops and Their Departures"
+desc = "The stops of the timetable coloured by their departures on the day; click a stop for its name and routes"
+models = ["transit"]
+code = '''
+shown = joinpath(place, "stops-$(service_day).geojson")
+DBInterface.execute(con, "COPY (SELECT stop_id, name, departures, routes, ST_Point(lon, lat) AS geom FROM stop_service WHERE lon IS NOT NULL) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Stops", column = "departures", opacity = 0.9); title = "Departures on $(service_day)"))
+'''
+
+[[actionGroups.actions]]
+id = "transit-days"
+label = "Trips Day by Day"
+desc = "The trips of every day the timetable covers, which shows the seasons and the days without service"
+models = ["transit"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 400, title = [ECharts.Title(text = "Trips a Day")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(by_day.date))], yAxis = [ECharts.Axis(_type = "value", name = "trips")],
+	series = [ECharts.XYSeries(name = "trips", _type = "bar", data = collect(by_day.trips))])
+'''
+
+[[actionGroups.actions]]
+id = "broadband-chart"
+label = "Fibre Quarter by Quarter"
+desc = "The share of premises eligible to fibre each quarter, in the commune, its department and France"
+models = ["broadband"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 420, title = [ECharts.Title(text = "Premises Eligible to Fibre, %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = [local_rows.name[end], "department $(department)", "France"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(fibre_history.quarter))],
+	yAxis = [ECharts.Axis(_type = "value", name = "%", max = 100)],
+	series = [ECharts.XYSeries(name = n, _type = "line", data = [ismissing(v) ? nothing : round(100v; digits = 1) for v in c]) for (n, c) in
+	((local_rows.name[end], fibre_history.fibre), ("department $(department)", fibre_history.fibre_department), ("France", fibre_history.fibre_france))])
+'''
+
+[[actionGroups.actions]]
+id = "broadband-rates"
+label = "Download Rates Now"
+desc = "The share of premises eligible to each download rate in the last quarter, in the commune, its department and France"
+models = ["broadband"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 420, title = [ECharts.Title(text = "Premises Eligible Above Each Rate at $(latest), $(titlecase(rate_technologies)), %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = first.(areas), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = last.(rates))], yAxis = [ECharts.Axis(_type = "value", name = "%", max = 100)],
+	series = [ECharts.XYSeries(name = areas[a][1], _type = "bar", data = [premises_share(latest_of[a], first(r)) for r in rates]) for a in eachindex(areas)])
+'''
+
+[[actionGroups.actions]]
+id = "mobile-map"
+label = "Sites on the Map"
+desc = "The sites within the Radius coloured by operator; click a site for its technologies, programme and date of 5G"
+models = ["mobile"]
+code = '''
+shown = joinpath(place, "mobile-sites-$(lon)-$(lat).geojson")
+DBInterface.execute(con, """COPY (SELECT operator, site, commune_name, g2, g3, g4, g5, white_zone, targeted, opened_5g, round(km, 2) AS km, ST_Point(lon, lat) AS geom FROM near)
+	TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')""")
+display(Pollis.webmap(Pollis.layer(shown; name = "Mobile sites", column = "operator", opacity = 0.9); title = "Mobile Sites Within $(radius_km) km"))
+'''
+
+[[actionGroups.actions]]
+id = "mobile-rollout"
+label = "5G in the Department"
+desc = "The 5G sites of each operator in the place's department since 2020, from ARCEP's count"
+models = ["mobile"]
+code = '''
+using ECharts
+
+home_department = only(query("SELECT department FROM sites ORDER BY 111.2 * sqrt(((lon - ?) * cos(radians(?)))^2 + (lat - ?)^2) LIMIT 1", [lon, lat, lat]).department)
+counted = query("SELECT operator, date, sites FROM sites_5g WHERE level = 'DEP' AND code = ? ORDER BY date", [home_department])
+count_dates = sort(unique(counted.date))
+sites_at = Dict((counted.operator[k], counted.date[k]) => counted.sites[k] for k in eachindex(counted.date))
+EChart(ec_width = 860, ec_height = 420, title = [ECharts.Title(text = "5G Sites in Department $(home_department)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = sort(unique(counted.operator)), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(count_dates))],
+	yAxis = [ECharts.Axis(_type = "value", name = "sites")],
+	series = [ECharts.XYSeries(name = o, _type = "line", data = [get(sites_at, (o, d), nothing) for d in count_dates]) for o in sort(unique(counted.operator))])
+'''
+
+[[actionGroups.actions]]
+id = "speeds-chart"
+label = "Speeds Quarter by Quarter"
+desc = "The mean download of each quarter, weighted by tests, fixed and mobile, rural and urban"
+models = ["speeds"]
+code = '''
+using ECharts
+
+quarter_names = ["$(y) Q$(q)" for (y, q) in shown_quarters]
+value_at(y, q, k, u) = (i = findfirst(r -> by_quarter.year[r] == y && by_quarter.quarter[r] == q && by_quarter.kind[r] == k && by_quarter.urban[r] == u, eachindex(by_quarter.year)); i === nothing ? nothing : round(by_quarter.download[i]; digits = 1))
+speed_series = [("fixed rural", "fixed", false), ("fixed urban", "fixed", true), ("mobile rural", "mobile", false), ("mobile urban", "mobile", true)]
+EChart(ec_width = 900, ec_height = 440, title = [ECharts.Title(text = "Mean Download, Mbit/s")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = first.(speed_series), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = quarter_names)], yAxis = [ECharts.Axis(_type = "value", name = "Mbit/s")],
+	series = [ECharts.XYSeries(name = n, _type = "line", connectNulls = true, data = [value_at(y, q, k, u) for (y, q) in shown_quarters]) for (n, k, u) in speed_series])
+'''
+
+[[actionGroups.actions]]
+id = "speeds-map"
+label = "Tiles of the Last Quarter"
+desc = "The fixed and mobile tiles of the last quarter coloured by their mean download; click a tile for its upload, latency and tests"
+models = ["speeds"]
+code = '''
+speed_layers = map(("fixed", "mobile")) do kind
+	shown = joinpath(place, "ookla-$(kind)-$(lon)-$(lat).geojson")
+	DBInterface.execute(con, """COPY (SELECT quadkey, round(download, 1) AS download, round(upload, 1) AS upload, latency, tests, devices, urban, ST_Point(lon, lat) AS geom FROM speeds
+		WHERE kind = '$(kind)' AND (year, quarter) = (SELECT (year, quarter) FROM speeds WHERE kind = '$(kind)' ORDER BY year DESC, quarter DESC LIMIT 1)) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')""")
+	Pollis.layer(shown; name = "$(kind) download, Mbit/s", column = "download", opacity = 0.9)
+end
+display(Pollis.webmap(speed_layers...; title = "Ookla's Tiles of the Last Quarter"))
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "rai-surfaces"
+label = "Roads and Their Surfaces"
+desc = "The km of each class of highway within the area read, and the share whose surface is tagged"
+models = ["rai"]
+code = '''
+classes = query("""SELECT class, round(sum(metres) / 1000, 1) AS km, round(100 * coalesce(sum(metres) FILTER (WHERE tags['surface'] IS NOT NULL), 0) / sum(metres)) AS tagged,
+	class IN ($(join(("'$(c)'" for c in ALL_SEASON), ", "))) AS counted FROM segments GROUP BY class ORDER BY km DESC""")
+println(rpad("class", 18), lpad("km", 9), lpad("surface tagged", 16), "  counted as a road")
+foreach(k -> println(rpad(classes.class[k], 18), lpad(classes.km[k], 9), lpad("$(Int(classes.tagged[k]))%", 16), "  ", classes.counted[k] ? "yes" : "no"), eachindex(classes.class))
+'''
+
+[[actionGroups.actions]]
+id = "rai-strict"
+label = "A Stricter All-Season Rule"
+desc = "The index again without the roads tagged unpaved, gravel, fine gravel, compacted, pebblestone or rock"
+models = ["rai"]
+code = '''
+paved_only = road_points(con; surfaces = [SEASONAL_SURFACES; "unpaved"; "gravel"; "fine_gravel"; "compacted"; "pebblestone"; "rock"])
+to_paved = nearest_point(residents, paved_only.lon, paved_only.lat; within = 20000)
+println("Rural residents within ", road_km, " km: ", round(rural.share; digits = 1), "% with every road of ALL_SEASON but dirt, earth, ground, mud, sand and grass; ",
+	round(share_within(residents, to_paved.metres, 1000road_km; keep = .!in_town).share; digits = 1), "% without the unpaved and gravel roads too")
+println("A road whose surface is not tagged counts in both: OpenStreetMap does not say whether it is open all year")
+'''
+
+[[actionGroups.actions]]
+id = "services-found"
+label = "Services Found"
+desc = "Each service of OpenStreetMap read, with its tag, name and position"
+models = ["services"]
+code = '''
+found_all = query("SELECT tag, coalesce(name, '-') AS name, round(lon, 4) AS lon, round(lat, 4) AS lat FROM services ORDER BY tag, name")
+foreach(k -> println(rpad(found_all.tag[k], 20), rpad(first(found_all.name[k], 40), 42), found_all.lon[k], ", ", found_all.lat[k]), eachindex(found_all.tag))
+println(length(found_all.tag), " services; a service missing from OpenStreetMap makes the travel times longer")
+'''
+
+[[actionGroups.actions]]
+id = "services-network"
+label = "Distance to the Network"
+desc = "The residents by the distance from their cell to the nearest node of the network open to cars"
+models = ["services"]
+code = '''
+for (a, b) in ((0, 250), (250, 500), (500, 1000), (1000, 2000), (2000, 5000))
+	println(rpad("$(a)-$(b) m", 14), lpad(round(Int, sum(residents.values[populated .& (to_network.metres .>= a) .& (to_network.metres .< b)]; init = 0.0)), 8), " residents")
+end
+println(rpad("over 5 km", 14), lpad(round(Int, off_network), 8), " residents")
+println("The travel time starts at the node nearest the cell: the way from the house to the road is not counted")
+'''
+
+[[actionGroups.actions]]
+id = "transit-stops"
+label = "Stops Without Service"
+desc = "The stops of the timetable with no departure on the day, and the stops by number of departures"
+models = ["transit"]
+code = '''
+for (a, b) in ((0, 1), (1, 10), (10, 50), (50, 200), (200, 100000))
+	n = only(query("SELECT count(*) AS n FROM stop_service WHERE departures >= ? AND departures < ?", [a, b]).n)
+	println(rpad(b == 100000 ? "$(a) or more" : a == 0 ? "none" : "$(a)-$(b - 1)", 14), lpad(n, 6), " stops")
+end
+println("A stop with no departure that day may be served on other days, or be the last stop of every trip")
+'''
+
+[[actionGroups.actions]]
+id = "broadband-premises"
+label = "Premises and Unknowns"
+desc = "The premises counted in the commune each quarter, and those not eligible to 0.512 Mbit/s or without information"
+models = ["broadband"]
+code = '''
+println(rpad("quarter", 12), lpad("premises", 10), lpad("below 0.512 or unknown", 24))
+foreach(k -> println(rpad(local_rows.quarter[k], 12), lpad(local_rows.premises[k], 10), lpad(local_rows.unknown[k], 24)), eachindex(local_rows.quarter))
+println("ARCEP counts the premises (housing and business) of its database of buildings each quarter; the number changes as the database is updated")
+'''
+
+[[actionGroups.actions]]
+id = "mobile-shared"
+label = "Shared Sites"
+desc = "The sites within the Radius shared between operators, and those that carry each technology"
+models = ["mobile"]
+code = '''
+shared_counts = query("SELECT shared, count(*) AS operators, string_agg(operator, ', ' ORDER BY operator) AS who FROM near WHERE shared IS NOT NULL GROUP BY shared ORDER BY operators DESC")
+println(count(>(1), shared_counts.operators), " shared sites with two operators or more; ", only(query("SELECT count(*) AS n FROM near WHERE shared IS NULL").n), " sites of a single operator")
+println("ARCEP lists a site once for each operator on it, so a mast shared by four operators is four sites")
+'''
+
+[[actionGroups.actions]]
+id = "speeds-tests"
+label = "Tiles and Tests"
+desc = "The tiles, tests and devices of each quarter and kind: few tests make a quarter's mean uncertain"
+models = ["speeds"]
+code = '''
+counts = query("SELECT year, quarter, kind, count(*) AS tiles, sum(tests) AS tests, sum(devices) AS devices FROM speeds GROUP BY ALL ORDER BY year, quarter, kind")
+println(rpad("quarter", 9), rpad("kind", 8), lpad("tiles", 7), lpad("tests", 7), lpad("devices", 9))
+foreach(k -> println(rpad("$(counts.year[k]) Q$(counts.quarter[k])", 9), rpad(counts.kind[k], 8), lpad(counts.tiles[k], 7), lpad(counts.tests[k], 7), lpad(counts.devices[k], 9)), eachindex(counts.year))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "rai-distances"
+label = "Access at Other Distances"
+desc = "The share of the rural residents within 1, 2, 3, 5 and 10 km of an all-season road"
+models = ["rai"]
+code = '''
+foreach(km -> println(rpad("within $(km) km", 16), lpad("$(round(share_within(residents, to_road.metres, 1000km; keep = .!in_town).share; digits = 1))%", 8), " of the rural residents"), (1, 2, 3, 5, 10))
+'''
+
+[[actionGroups.actions]]
+id = "services-settings"
+label = "Rural and Urban Residents"
+desc = "The share within 15 and 30 minutes of each service, for the residents of rural cells and of urban clusters"
+models = ["services"]
+code = '''
+service_town = urban_clusters(residents)
+println(rpad("service", 13), lpad("rural 15", 10), lpad("rural 30", 10), lpad("urban 15", 10), lpad("urban 30", 10))
+for kind in first.(service_kinds)
+	s(t, keep) = (v = share_within(residents, minutes_to[kind], t; keep).share; isnan(v) ? "-" : "$(round(v; digits = 1))%")
+	println(rpad(kind, 13), lpad(s(15, .!service_town), 10), lpad(s(30, .!service_town), 10), lpad(s(15, service_town), 10), lpad(s(30, service_town), 10))
+end
+'''
+
+[[actionGroups.actions]]
+id = "transit-frequency"
+label = "Access With More Service"
+desc = "The share of the residents within the walk of a stop with at least 1, 10, 20, 50 and 100 departures on the day"
+models = ["transit"]
+code = '''
+for needed in (1, 10, 20, 50, 100)
+	stops_with = query("SELECT lon, lat FROM stop_service WHERE departures >= ?", [needed])
+	println(rpad("$(needed) or more", 14), lpad(length(stops_with.lon), 6), " stops", lpad("$(round(share_within(residents, nearest_point(residents, stops_with.lon, stops_with.lat; within = 5000).metres, walk).share; digits = 1))%", 9), " of the residents within $(walk) m")
+end
+'''
+
+[[actionGroups.actions]]
+id = "broadband-communes"
+label = "Communes of the Department"
+desc = "Where the commune stands among the communes of its department by the share of premises eligible to fibre"
+models = ["broadband"]
+code = '''
+ranked = query("SELECT commune, name, premises, round(100 * fibre / premises, 1) AS fibre FROM broadband WHERE department = ? AND quarter = ? AND premises > 0 ORDER BY fibre DESC, premises DESC", [department, latest])
+position = findfirst(==(commune), ranked.commune)
+println(local_rows.name[end], " is ", position, " of ", length(ranked.commune), " communes of department ", department, " by fibre at ", latest, "; ", count(<(50), ranked.fibre), " communes have fibre for less than half their premises")
+foreach(k -> println(rpad(first(ranked.name[k], 30), 31), lpad(ranked.premises[k], 7), lpad("$(ranked.fibre[k])%", 8)), unique([1:min(5, length(ranked.commune)); max(1, length(ranked.commune) - 4):length(ranked.commune)]))
+'''
+
+[[actionGroups.actions]]
+id = "broadband-dsl"
+label = "DSL Quarter by Quarter"
+desc = "The communes of the department none of whose premises count as eligible to DSL, quarter by quarter"
+models = ["broadband"]
+code = '''
+copper = query("SELECT quarter, count(*) FILTER (WHERE dsl = 0 AND premises > 0) AS without_dsl, count(*) AS communes FROM broadband WHERE department = ? GROUP BY quarter ORDER BY quarter", [department])
+foreach(k -> println(rpad(copper.quarter[k], 12), lpad(copper.without_dsl[k], 5), " of ", copper.communes[k], " communes without DSL"), eachindex(copper.quarter))
+println(local_rows.name[end], ": DSL for ", local_rows.dsl[end], " of ", local_rows.premises[end], " premises at ", latest)
+'''
+
+[[actionGroups.actions]]
+id = "mobile-programmes"
+label = "Programmes for Rural Coverage"
+desc = "The sites built under the programme of white zones and the targeted coverage scheme, around the place, in its department and in France"
+models = ["mobile"]
+code = '''
+around_place = query("SELECT count(*) AS sites, count(*) FILTER (WHERE white_zone) AS zb, count(*) FILTER (WHERE targeted) AS dcc FROM near")
+home = only(query("SELECT department FROM near ORDER BY km LIMIT 1").department)
+in_department = query("SELECT count(*) AS sites, count(*) FILTER (WHERE white_zone) AS zb, count(*) FILTER (WHERE targeted) AS dcc FROM sites WHERE department = ?", [home])
+everywhere = query("SELECT count(*) AS sites, count(*) FILTER (WHERE white_zone) AS zb, count(*) FILTER (WHERE targeted) AS dcc FROM sites")
+println(rpad("", 22), lpad("sites", 8), lpad("white zones", 13), lpad("targeted", 10))
+foreach(((n, t),) -> println(rpad(n, 22), lpad(t.sites[1], 8), lpad("$(round(100 * t.zb[1] / t.sites[1]; digits = 1))%", 13), lpad("$(round(100 * t.dcc[1] / t.sites[1]; digits = 1))%", 10)),
+	(("within $(radius_km) km", around_place), ("department $(home)", in_department), ("metropolitan France", everywhere)))
+'''
+
+[[actionGroups.actions]]
+id = "speeds-classes"
+label = "Tests by Download Rate"
+desc = "The tests of each year in tiles whose mean download is below 8, 30 and 100 Mbit/s, fixed and mobile"
+models = ["speeds"]
+code = '''
+classes_by_year = query("""SELECT kind, year, sum(tests) AS tests, sum(tests) FILTER (WHERE download < 8) AS below8, sum(tests) FILTER (WHERE download < 30) AS below30,
+	sum(tests) FILTER (WHERE download < 100) AS below100 FROM speeds GROUP BY ALL ORDER BY kind, year""")
+pct_of(a, b) = "$(round(100 * coalesce(a, 0) / b; digits = 1))%"
+println(rpad("kind", 8), rpad("year", 6), lpad("tests", 7), lpad("below 8", 9), lpad("below 30", 10), lpad("below 100", 11))
+foreach(k -> println(rpad(classes_by_year.kind[k], 8), rpad(classes_by_year.year[k], 6), lpad(classes_by_year.tests[k], 7), lpad(pct_of(classes_by_year.below8[k], classes_by_year.tests[k]), 9),
+	lpad(pct_of(classes_by_year.below30[k], classes_by_year.tests[k]), 10), lpad(pct_of(classes_by_year.below100[k], classes_by_year.tests[k]), 11)), eachindex(classes_by_year.kind))
+println("A tile's mean over its tests, so a test in a slow tile may itself have been fast")
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "rai-save"
+label = "Save the Cells"
+desc = "The residents of each cell with its km to the nearest road and whether it lies in an urban cluster, as a CSV file in the folder connectivity"
+models = ["rai"]
+code = '''
+saved = joinpath(place, "rai-$(lon)-$(lat)-$(epoch).csv")
+open(saved, "w") do io
+	println(io, "lon,lat,residents,km,urban")
+	for i in axes(residents.values, 1), j in axes(residents.values, 2)
+		residents.values[i, j] > 0 || continue
+		cell_lon, cell_lat = inverse_mollweide(residents.x[j], residents.y[i])
+		println(io, round(cell_lon; digits = 6), ",", round(cell_lat; digits = 6), ",", round(residents.values[i, j]; digits = 2), ",", isinf(to_road.metres[i, j]) ? "" : round(to_road.metres[i, j] / 1000; digits = 3), ",", in_town[i, j])
+	end
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "services-save"
+label = "Save the Travel Times"
+desc = "The residents of each cell with its minutes to each service, as a CSV file in the folder connectivity"
+models = ["services"]
+code = '''
+saved = joinpath(place, "service-times-$(lon)-$(lat)-$(epoch).csv")
+open(saved, "w") do io
+	println(io, "lon,lat,residents,", join(first.(service_kinds), ","))
+	for i in axes(residents.values, 1), j in axes(residents.values, 2)
+		populated[i, j] || continue
+		cell_lon, cell_lat = inverse_mollweide(residents.x[j], residents.y[i])
+		println(io, round(cell_lon; digits = 6), ",", round(cell_lat; digits = 6), ",", round(residents.values[i, j]; digits = 2), ",",
+			join((isinf(minutes_to[k][i, j]) ? "" : round(minutes_to[k][i, j]; digits = 2) for k in first.(service_kinds)), ","))
+	end
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "transit-save"
+label = "Save the Stops"
+desc = "Each stop with its departures and routes on the day, as a CSV file in the folder connectivity"
+models = ["transit"]
+code = '''
+saved = joinpath(place, "stops-$(service_day).csv")
+DBInterface.execute(con, "COPY (SELECT stop_id, name, lon, lat, departures, routes FROM stop_service ORDER BY departures DESC) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "broadband-save"
+label = "Save the Commune"
+desc = "The commune's premises by download rate and technology each quarter, as a CSV file in the folder connectivity"
+models = ["broadband"]
+code = '''
+saved = joinpath(place, "broadband-$(commune).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM broadband WHERE commune = '$(commune)' ORDER BY quarter) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "mobile-save"
+label = "Save the Sites"
+desc = "The sites within the Radius with their technologies, programmes and distance, as a CSV file in the folder connectivity"
+models = ["mobile"]
+code = '''
+saved = joinpath(place, "mobile-sites-$(lon)-$(lat)-$(sites_quarter).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM near ORDER BY km) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "speeds-save"
+label = "Save the Tiles"
+desc = "Every tile of every quarter, fixed and mobile, with whether it lies in an urban cluster, as a CSV file in the folder connectivity"
+models = ["speeds"]
+code = '''
+saved = joinpath(place, "ookla-$(lon)-$(lat)-from-$(from_year).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM speeds ORDER BY kind, year, quarter, quadkey) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''

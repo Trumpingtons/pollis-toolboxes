@@ -28,5 +28,13 @@ To avoid water stress, FAO-56 applies irrigation before or at the moment when th
 
 The tab Soil Water Balance of Water Resources and Irrigation runs the same balance, with irrigation, for the same days of each year from 1991 to 2020, with the same soil and crop, and gives the median, lowest and highest irrigation those seasons needed, and how many needed less than the season studied. The thirty seasons differ only by ERA5's weather.
 
+## References
+
+<a id="ref-APRS1998a"></a>Allen, R. G., Pereira, L. S., Raes, D. and Smith, M. (1998). *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*. Rome: FAO Irrigation and Drainage Paper 56. [www.fao.org/4/x0490e/x0490e00.htm](https://www.fao.org/4/x0490e/x0490e00.htm)
+
+<a id="ref-PSBHK...2021a"></a>Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E. and Rossiter, D. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. *SOIL*, 7(1), 217–240. [doi:10.5194/soil-7-217-2021](https://doi.org/10.5194/soil-7-217-2021)
+
+<a id="ref-SR2006a"></a>Saxton, K. E. and Rawls, W. J. (2006). Soil Water Characteristic Estimates by Texture and Organic Matter for Hydrologic Solutions. *Soil Science Society of America Journal*, 70(5), 1569–1578. [doi:10.2136/sssaj2005.0117](https://doi.org/10.2136/sssaj2005.0117)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Overview](overview.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Crop Evapotranspiration](crop-evapotranspiration.md) · [Drought Index](drought-index.md)

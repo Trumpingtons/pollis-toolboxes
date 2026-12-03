@@ -16,5 +16,13 @@ Each work of the register has a category of use and draws on a resource ([Hub'Ea
 
 The tabs Crop Water Need and Soil Water Balance of Water Resources and Irrigation compute by FAO-56 the water a crop uses beyond the rain, and the irrigation that would keep its root zone above the readily available water ([Allen et al. (1998)](#ref-APRS1998a)). The Next Step Irrigation and the Summer's Rain of Water Withdrawals sets the volume declared for irrigation each year beside ERA5's rain of April to September at the place ([Hersbach et al. (2020)](#ref-HBBHH...2020a)), with the correlation of the two over the years. The register gives volumes by work and year, not the area irrigated or the crops grown.
 
+## References
+
+<a id="ref-APRS1998a"></a>Allen, R. G., Pereira, L. S., Raes, D. and Smith, M. (1998). *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*. Rome: FAO Irrigation and Drainage Paper 56. [www.fao.org/4/x0490e/x0490e00.htm](https://www.fao.org/4/x0490e/x0490e00.htm)
+
+<a id="ref-HBBHH...2020a"></a>Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., De Chiara, G., Dahlgren, P., Dee, D., Diamantakis, M., Dragani, R., Flemming, J., Forbes, R., Fuentes, M., Geer, A., Haimberger, L., Healy, S., Hogan, R. J., Hólm, E., Janisková, M., Keeley, S., Laloyaux, P., Lopez, P., Lupu, C., Radnoti, G., de Rosnay, P., Rozum, I., Vamborg, F., Villaume, S. and Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999–2049. [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
+
+<a id="ref-Hub2026d"></a>Hub'Eau (2026d). API Prélèvements en eau. [hubeau.eaufrance.fr/page/api-prelevements-eau](https://hubeau.eaufrance.fr/page/api-prelevements-eau)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Overview](overview.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Soil Water Balance](soil-water-balance.md) · [Low Flows](low-flows.md)

@@ -24,5 +24,17 @@ Hirsch, Slack and Smith proposed the seasonal Kendall test, a nonparametric test
 
 The yearly mean levels of a well may be serially correlated, and Hirsch, Slack and Smith note that neither their test nor its alternatives is exact when the values are ([Hirsch, Slack and Smith (1982)](#ref-HSS1982a)). The p-value that the tab Groundwater Levels of Water Resources and Irrigation gives treats the years as independent; the Next Step Level Through the Years shows whether high or low years come in runs.
 
+## References
+
+<a id="ref-HSS1982a"></a>Hirsch, R. M., Slack, J. R. and Smith, R. A. (1982). Techniques of Trend Analysis for Monthly Water Quality Data. *Water Resources Research*, 18(1), 107–121. [doi:10.1029/wr018i001p00107](https://doi.org/10.1029/wr018i001p00107)
+
+<a id="ref-Hub2026b"></a>Hub'Eau (2026b). API Piézométrie. [hubeau.eaufrance.fr/page/api-piezometrie](https://hubeau.eaufrance.fr/page/api-piezometrie)
+
+<a id="ref-Ken1975a"></a>Kendall, M. G. (1975). *Rank Correlation Methods*. London: Charles Griffin.
+
+<a id="ref-Man1945a"></a>Mann, H. B. (1945). Nonparametric Tests Against Trend. *Econometrica*, 13(3), 245–259. [doi:10.2307/1907187](https://doi.org/10.2307/1907187)
+
+<a id="ref-Sen1968a"></a>Sen, P. K. (1968). Estimates of the Regression Coefficient Based on Kendall's Tau. *Journal of the American Statistical Association*, 63(324), 1379–1389. [doi:10.1080/01621459.1968.10480934](https://doi.org/10.1080/01621459.1968.10480934)
+
 ## See Also
 - [Factsheet](factsheet.md) · [Overview](overview.md) · [Diagnostics](diagnostics.md) · [Decision Guide](decision-guide.md) · [Low Flows](low-flows.md) · [Drought Index](drought-index.md)
