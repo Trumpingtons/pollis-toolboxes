@@ -12,6 +12,7 @@ decisionFirstColumn = "Tab"
 [[packages]]
 name = "SmartRegions.jl"
 github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.1"
 
 [[packages]]
 name = "DuckDB.jl"

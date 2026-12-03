@@ -20,6 +20,7 @@ prompt = "Mapillary client access token, from the developer dashboard of Mapilla
 [[packages]]
 name = "SmartRegions.jl"
 github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.3.5"
 
 [[packages]]
 name = "DuckDB.jl"

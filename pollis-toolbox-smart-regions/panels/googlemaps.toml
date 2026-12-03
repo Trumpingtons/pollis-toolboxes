@@ -20,6 +20,7 @@ prompt = "Maps Demo Key, from developers.google.com/maps/demo-key with a persona
 [[packages]]
 name = "SmartRegions.jl"
 github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.1.0"
 
 [[packages]]
 name = "DuckDB.jl"

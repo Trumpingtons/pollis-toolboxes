@@ -25,6 +25,7 @@ prompt = "Client secret of the same OpenSky API client"
 [[packages]]
 name = "SmartRegions.jl"
 github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.3.5"
 
 [[packages]]
 name = "DuckDB.jl"
