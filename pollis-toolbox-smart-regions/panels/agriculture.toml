@@ -1,0 +1,1170 @@
+# Precision Agriculture: the parcels that France's farmers declare each year, the crops grown on the same land from year
+# to year, a field's vigour through a season from Sentinel-2, its management zones by fuzzy c-means, the degree-days
+# and rain of a season against the normal of 1991 to 2020 from NASA POWER, and the soil under the field from SoilGrids
+
+[meta]
+title = "Precision Agriculture"
+viewType = "pollis.agriculture"
+defaultModel = "parcels"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.6"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "agriculture/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "agriculture/overview.md"
+bundled = true
+description = "Precision agriculture from open data: declared parcels, rotations, satellite vigour, management zones, weather and soil, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "agriculture/diagnostics.md"
+bundled = true
+description = "Parcels that change from year to year, cloudy scenes, two tiles on one day, cells clear on every date, the reanalysis cell of POWER and the 250 m cells of SoilGrids"
+
+[[wikis]]
+name = "Decision Guide"
+file = "agriculture/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the place, the years, the season, the clear share, the number of zones and the base temperature"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Declared Parcels"
+file = "agriculture/declared-parcels.md"
+bundled = true
+description = "The Land Parcel Identification System, France's Registre parcellaire graphique, its crops and groups of crops"
+
+[[wikis]]
+name = "Crop Rotation"
+file = "agriculture/crop-rotation.md"
+bundled = true
+description = "Crop sequences from yearly declarations, transitions between crops, repeats and the diversity of a rotation"
+
+[[wikis]]
+name = "Vegetation Indices"
+file = "agriculture/vegetation-indices.md"
+bundled = true
+description = "Sentinel-2 Level-2A, the scene classification, NDVI and the red-edge index, and a field's vigour through a season"
+
+[[wikis]]
+name = "Management Zones"
+file = "agriculture/management-zones.md"
+bundled = true
+description = "Zones within a field, fuzzy c-means, the partition coefficient and entropy, and the number of zones"
+
+[[wikis]]
+name = "Degree-Days and Soil"
+file = "agriculture/degree-days-and-soil.md"
+bundled = true
+description = "Growing degree-days by McMaster and Wilhelm's two methods, NASA POWER's daily weather, SoilGrids and the texture triangle"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "IGN2026c"
+
+[[references]]
+key = "E2026a"
+
+[[references]]
+key = "NASA2026b"
+
+[[references]]
+key = "ISRIC2026a"
+
+[[references]]
+key = "SSDS2017a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "ZWW2002a"
+
+[[references]]
+key = "Mul2013a"
+
+[[references]]
+key = "LHLQO2006a"
+
+[[references]]
+key = "SS2018a"
+
+[[references]]
+key = "Tuc1979a"
+
+[[references]]
+key = "DDCCF...2012a"
+
+[[references]]
+key = "MPLDM...2017a"
+
+[[references]]
+key = "GM1994a"
+
+[[references]]
+key = "BEF1984a"
+
+[[references]]
+key = "Bez1981a"
+
+[[references]]
+key = "FKSDW...2004a"
+
+[[references]]
+key = "MW1997a"
+
+[[references]]
+key = "PSBHK...2021a"
+
+[[faq]]
+question = "Where do the parcels and their crops come from?"
+answer = '''
+From France's Registre parcellaire graphique, the parcels that farmers declare each year for the payments of the Common Agricultural Policy, published anonymised by IGN under the Licence Ouverte. The panel reads them from the Géoplateforme's WFS, a year at a time from 2015 to 2024, without an account.
+'''
+wiki = "Declared Parcels"
+
+[[faq]]
+question = "How does Crop Rotation follow the same land when parcels change every year?"
+answer = '''
+It lays a grid of points over the area, one every 50 m by default, and reads at each point the crop of the parcel that holds it in each year. Each point then has a sequence of crops, whatever the parcels were called or how they were drawn.
+'''
+wiki = "Crop Rotation"
+
+[[faq]]
+question = "Which Sentinel-2 dates does Crop Vigour use?"
+answer = '''
+Only the scenes in which at least the Clear Share of the field's cells are vegetation or bare soil in Sentinel-2's scene classification, one scene a day where two tiles meet. Cloud, cloud shadow, cirrus and no data are left out.
+'''
+wiki = "Vegetation Indices"
+
+[[faq]]
+question = "How are the management zones found?"
+answer = '''
+By fuzzy c-means on the NDVI of the field's cells at every clear date, each date standardised: every cell belongs to each zone with a membership from 0 to 1. Zone 1 has the lowest vigour. The partition coefficient and entropy, for 2 to 6 zones, help choose how many.
+'''
+wiki = "Management Zones"
+hidden = true
+
+[[faq]]
+question = "Which growing degree-days does Growing Season compute?"
+answer = '''
+The daily mean of the highest and lowest temperature less the base temperature (method 1 of McMaster and Wilhelm), or each of the two first raised to the base when below it (method 2), summed from the sowing date, beside the same days of each year from 1991 to 2020.
+'''
+wiki = "Degree-Days and Soil"
+hidden = true
+
+[[faq]]
+question = "How fine is the soil of Soil of the Field?"
+answer = '''
+SoilGrids predicts each property on cells of 250 m, so a field of 50 ha covers about eight of them. The panel gives their mean, lowest and highest, and SoilGrids' 5% and 95% quantiles, which are wide: it is a map of the region's soils more than of the field.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[models]]
+id = "parcels"
+label = "Crop Parcels"
+
+[[models]]
+id = "rotation"
+label = "Crop Rotation"
+
+[[models]]
+id = "vigour"
+label = "Crop Vigour"
+
+[[models]]
+id = "zones"
+label = "Management Zones"
+
+[[models]]
+id = "season"
+label = "Growing Season"
+
+[[models]]
+id = "soil"
+label = "Soil of the Field"
+
+[[bullets]]
+text = "Crop Parcels"
+detail = "The parcels that France's farmers declared in a year around a place, with their crops, groups of crops and sizes, from the Registre parcellaire graphique"
+
+[[bullets]]
+text = "Crop Rotation"
+detail = "The crops grown on the same land from year to year, at points of a grid: the changes from crop to crop, the repeats and the crops of a sequence"
+
+[[bullets]]
+text = "Crop Vigour"
+detail = "The NDVI and red-edge index of a field's cells of 10 m at every clear Sentinel-2 date of a season, from Earth Search"
+
+[[bullets]]
+text = "Management Zones"
+detail = "Zones of the field by fuzzy c-means on its NDVI through the season, with the partition coefficient and entropy for 2 to 6 zones"
+
+[[bullets]]
+text = "Growing Season"
+detail = "The degree-days, rain, frost and heat of a season from sowing at the field, from NASA POWER, against the same days of 1991 to 2020"
+
+[[bullets]]
+text = "Soil of the Field"
+detail = "The clay, sand, silt, organic carbon, pH, bulk density, CEC and nitrogen under the field at six depths from SoilGrids, with the texture class"
+
+[[decisionRows]]
+task = "Crop Parcels"
+context = "The farmland around a place in France"
+purpose = "Which crops are grown there in a year, on how much land and in parcels of what size"
+
+[[decisionRows]]
+task = "Crop Rotation"
+context = "The farmland around a place in France, over the years"
+purpose = "Which crop follows which, how often a crop follows itself, and how many crops the same land carries"
+
+[[decisionRows]]
+task = "Crop Vigour"
+context = "A field, through a season"
+purpose = "How its vigour grew and fell, date by date, and how much it varied within the field"
+
+[[decisionRows]]
+task = "Management Zones"
+context = "A field's cells through a season"
+purpose = "Which parts of the field behave alike, to manage them apart, and into how many zones it divides"
+
+[[decisionRows]]
+task = "Growing Season"
+context = "The weather of a season at a field"
+purpose = "Whether the season was warmer, wetter or harsher than the normal of 1991 to 2020, month by month"
+
+[[decisionRows]]
+task = "Soil of the Field"
+context = "The soil under a field"
+purpose = "Its texture, organic carbon, pH and other properties down to 2 m, as SoilGrids predicts them"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder agriculture, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "longitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees: a point in the field for Crop Vigour, Management Zones and Soil of the Field, the centre of the area for Crop Parcels and Crop Rotation."
+default = "1.6827"
+newRow = true
+
+[[inputs]]
+id = "latitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees. The parcels are those of France, its overseas regions included."
+default = "48.2278"
+
+[[inputs]]
+id = "parcelYear"
+label = "Year"
+kind = "select"
+default = "2024"
+tooltip = "The year of the declared parcels."
+models = ["parcels"]
+newRow = true
+
+[[inputs.options]]
+value = "2024"
+label = "2024"
+
+[[inputs.options]]
+value = "2023"
+label = "2023"
+
+[[inputs.options]]
+value = "2022"
+label = "2022"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2019"
+label = "2019"
+
+[[inputs.options]]
+value = "2018"
+label = "2018"
+
+[[inputs.options]]
+value = "2017"
+label = "2017"
+
+[[inputs.options]]
+value = "2016"
+label = "2016"
+
+[[inputs.options]]
+value = "2015"
+label = "2015"
+
+[[inputs]]
+id = "fromYear"
+label = "From Year"
+kind = "select"
+default = "2015"
+tooltip = "The first year of the crop sequences."
+models = ["rotation"]
+newRow = true
+
+[[inputs.options]]
+value = "2015"
+label = "2015"
+
+[[inputs.options]]
+value = "2016"
+label = "2016"
+
+[[inputs.options]]
+value = "2017"
+label = "2017"
+
+[[inputs.options]]
+value = "2018"
+label = "2018"
+
+[[inputs.options]]
+value = "2019"
+label = "2019"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[inputs.options]]
+value = "2022"
+label = "2022"
+
+[[inputs.options]]
+value = "2023"
+label = "2023"
+
+[[inputs]]
+id = "toYear"
+label = "To Year"
+kind = "select"
+default = "2024"
+tooltip = "The last year of the crop sequences."
+models = ["rotation"]
+
+[[inputs.options]]
+value = "2024"
+label = "2024"
+
+[[inputs.options]]
+value = "2023"
+label = "2023"
+
+[[inputs.options]]
+value = "2022"
+label = "2022"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2019"
+label = "2019"
+
+[[inputs.options]]
+value = "2018"
+label = "2018"
+
+[[inputs.options]]
+value = "2017"
+label = "2017"
+
+[[inputs.options]]
+value = "2016"
+label = "2016"
+
+[[inputs]]
+id = "radiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square around the place, in km. A parcel crossing its edge is read whole."
+default = "2"
+models = ["parcels", "rotation"]
+
+[[inputs]]
+id = "spacing"
+label = "Spacing (m)"
+tooltip = "The distance between the points of the grid at which the crops are read, in metres: each point stands for a square of that side."
+default = "50"
+models = ["rotation"]
+
+[[inputs]]
+id = "fromDate"
+label = "From"
+tooltip = "The first day of the season, as 2022-03-01. Sentinel-2 Level-2A covers Europe from 2017."
+default = "2022-03-01"
+models = ["vigour", "zones"]
+newRow = true
+
+[[inputs]]
+id = "toDate"
+label = "To"
+tooltip = "The last day of the season."
+default = "2022-07-31"
+models = ["vigour", "zones"]
+
+[[inputs]]
+id = "cloud"
+label = "Scene Cloud (%)"
+tooltip = "The most cloud a scene may have over the whole of its tile, in per cent, to be read at all."
+default = "60"
+models = ["vigour", "zones"]
+
+[[inputs]]
+id = "clearShare"
+label = "Clear Share (%)"
+tooltip = "The share of the field's cells that must be clear (vegetation or bare soil in the scene classification) for a date to be used, in per cent."
+default = "80"
+models = ["vigour", "zones"]
+
+[[inputs]]
+id = "zones"
+label = "Zones"
+kind = "select"
+default = "3"
+tooltip = "The number of management zones."
+models = ["zones"]
+
+[[inputs.options]]
+value = "2"
+label = "2"
+
+[[inputs.options]]
+value = "3"
+label = "3"
+
+[[inputs.options]]
+value = "4"
+label = "4"
+
+[[inputs.options]]
+value = "5"
+label = "5"
+
+[[inputs.options]]
+value = "6"
+label = "6"
+
+[[inputs]]
+id = "sowing"
+label = "Sowing"
+tooltip = "The day the crop was sown, as 2021-10-15: the degree-days are summed from it."
+default = "2021-10-15"
+models = ["season"]
+newRow = true
+
+[[inputs]]
+id = "harvest"
+label = "Harvest"
+tooltip = "The last day of the season, as 2022-07-15. NASA POWER's data reach to a few days ago."
+default = "2022-07-15"
+models = ["season"]
+
+[[inputs]]
+id = "baseTemp"
+label = "Base (°C)"
+tooltip = "The base temperature below which the crop does not develop, in °C: 0 is often taken for wheat and barley, 6 for maize in Europe, 10 for maize in North America."
+default = "0"
+models = ["season"]
+
+[[inputs]]
+id = "gddMethod"
+label = "Method"
+kind = "select"
+default = "1"
+tooltip = "Method 1: the mean of the day's highest and lowest temperature less the base, 0 when below it. Method 2: each of the two first raised to the base when below it."
+models = ["season"]
+
+[[inputs.options]]
+value = "1"
+label = "Method 1"
+
+[[inputs.options]]
+value = "2"
+label = "Method 2"
+
+[[codeBranches]]
+model = "parcels"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, crop_year, radius = {{longitude}}, {{latitude}}, {{parcelYear}}, 1000 * {{radiusKm}}
+box = around(lon, lat, radius)  # west, south, east, north
+rpg_parcels(con, [crop_year], box; folder = place, table = "parcels")  # the parcels declared that year, from the Géoplateforme's WFS, kept in the folder
+groups = query("SELECT crop_group, count(*) AS parcels, sum(hectares) AS ha, median(hectares) AS median_ha FROM parcels GROUP BY ALL ORDER BY ha DESC")
+total_ha = sum(groups.ha)
+println(sum(groups.parcels), " parcels declared in ", crop_year, " within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(total_ha; digits = 1), " ha")
+println(rpad("group of crops", 28), lpad("parcels", 9), lpad("ha", 10), lpad("share %", 9), lpad("median ha", 11))
+foreach(k -> println(rpad(groups.crop_group[k], 28), lpad(groups.parcels[k], 9), lpad(round(groups.ha[k]; digits = 1), 10), lpad(round(100 * groups.ha[k] / total_ha; digits = 1), 9),
+	lpad(round(groups.median_ha[k]; digits = 2), 11)), eachindex(groups.crop_group))
+crops = query("SELECT crop, any_value(crop_name) AS crop_name, sum(hectares) AS ha FROM parcels GROUP BY crop ORDER BY ha DESC LIMIT 10")
+println("The ten crops with the most land:")
+foreach(k -> println("  ", rpad(crops.crop[k], 5), rpad(coalesce(crops.crop_name[k], "-"), 58), lpad(round(crops.ha[k]; digits = 1), 9), " ha"), eachindex(crops.crop))
+here = query("SELECT id, crop, crop_name, crop_group, hectares FROM parcels WHERE ST_Contains(geom, ST_Point(?, ?))", [lon, lat])
+println(isempty(here.id) ? "No parcel declared at the place itself" : "At the place: parcel $(here.id[1]), $(here.hectares[1]) ha of $(coalesce(here.crop_name[1], here.crop[1])) ($(here.crop_group[1]))")
+'''
+
+[[codeBranches]]
+model = "rotation"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, first_year, last_year, radius, spacing = {{longitude}}, {{latitude}}, {{fromYear}}, {{toYear}}, 1000 * {{radiusKm}}, {{spacing}}
+first_year < last_year || error("From Year must come before To Year")
+box = around(lon, lat, radius)  # west, south, east, north
+rpg_parcels(con, first_year:last_year, box; folder = place, table = "parcels")  # the parcels declared each year, kept in the folder
+seq = crop_sequences(con, box; spacing, table = "parcels")  # the group of crops at each point of the grid in each year, 0 where none was declared
+group_names = Dict(zip(query("SELECT DISTINCT group_code, crop_group FROM parcels WHERE group_code IS NOT NULL")...))
+tr = crop_transitions(seq.groups)  # how often each group of crops followed each other
+measures = [rotation_measures(seq.groups[i, :]) for i in axes(seq.groups, 1)]  # the crops, changes, repeats and longest run of each point
+n_years = length(seq.years)
+println(length(seq.lon), " points every ", spacing, " m within ", radius / 1000, " km of ", lon, ", ", lat, " with a crop declared in at least one year of ", first_year, " to ", last_year)
+full = [m for m in measures if m.declared == n_years]
+println(length(full), " points with a crop in every year; pairs of consecutive years with two crops: ", sum(tr.counts), ", of which the same group twice: ",
+	round(100 * sum(tr.counts[i, i] for i in eachindex(tr.codes)) / sum(tr.counts); digits = 1), "%")
+println("Points with a crop every year, by the number of different groups of crops in their ", n_years, " years:")
+foreach(c -> println("  ", lpad(c, 2), " groups: ", lpad(round(100 * count(m -> m.crops == c, full) / length(full); digits = 1), 5), "%"), sort(unique(getfield.(full, :crops))))
+println("The most common changes, as a share of the year before's crop:")
+pairs_seen = sort([(tr.counts[i, j], i, j) for i in eachindex(tr.codes), j in eachindex(tr.codes) if tr.counts[i, j] > 0]; rev = true)[1:min(12, end)]
+foreach(((n, i, j),) -> println("  ", rpad(group_names[tr.codes[i]], 26), " → ", rpad(group_names[tr.codes[j]], 26), lpad(n, 7), lpad(round(100 * n / sum(tr.counts[i, :]); digits = 1), 7), "%"), pairs_seen)
+here = query("SELECT year, crop, crop_name, crop_group FROM parcels WHERE ST_Contains(geom, ST_Point(?, ?)) ORDER BY year", [lon, lat])
+println("At the place:")
+foreach(k -> println("  ", here.year[k], "  ", rpad(here.crop_group[k], 26), coalesce(here.crop_name[k], here.crop[k])), eachindex(here.year))
+'''
+
+[[codeBranches]]
+model = "vigour"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat = {{longitude}}, {{latitude}}
+from_day, to_day, most_cloud, least_clear = Date("{{fromDate}}"), Date("{{toDate}}"), {{cloud}}, {{clearShare}} / 100
+parcel_year = clamp(Dates.year(from_day), 2015, 2024)  # the parcels declared in the season's year, published from 2015 to 2024
+rpg_parcels(con, [parcel_year], around(lon, lat, 500); folder = place, table = "parcels")
+fields = query("SELECT id, crop, crop_name, hectares, ST_AsText(geom) AS wkt FROM parcels WHERE ST_Contains(geom, ST_Point(?, ?))", [lon, lat])
+isempty(fields.id) && error("No parcel declared in $(parcel_year) holds the point $(lon), $(lat): Crop Parcels shows the parcels around it")
+field_wkt = first(fields.wkt)  # the field, the parcel that holds the point
+sentinel2_scenes(con, around(lon, lat, 500); from = from_day, to = to_day, cloud = most_cloud, folder = joinpath(place, "scenes"))  # the scenes of the season, from Earth Search
+sc = query("SELECT id, acquired, cloud, epsg FROM scenes ORDER BY acquired")
+readings = [field_pixels(con, id, field_wkt; bands = ("red", "nir", "rededge"), least_clear, folder = joinpath(place, "cells")) for id in sc.id]  # the field's cells of 10 m in each scene, kept in the folder
+clear_share = [count(r.clear) / length(r.clear) for r in readings]
+kept = unique(k -> Date(sc.acquired[k]), filter(k -> clear_share[k] >= least_clear, eachindex(sc.id)))  # the clear dates, one scene a day where two tiles meet
+isempty(kept) && error("No scene with $(round(Int, 100least_clear))% of the field clear: lower the Clear Share or widen the season")
+vi = [(r.values.nir .- r.values.red) ./ (r.values.nir .+ r.values.red) for r in readings]  # NDVI of each cell
+re = [(r.values.nir .- r.values.rededge) ./ (r.values.nir .+ r.values.rededge) for r in readings]  # the red-edge index (NDRE) of each cell
+dates = Date.(sc.acquired[kept])
+on_clear(v, k) = v[k][readings[k].clear]  # the values of the clear cells of scene k
+mean_ndvi = [mean(on_clear(vi, k)) for k in kept]
+println("Field ", fields.id[1], ": ", fields.hectares[1], " ha of ", coalesce(fields.crop_name[1], fields.crop[1]), " in ", parcel_year, ", ", length(readings[1].x), " cells of 10 m")
+println(length(sc.id), " scenes from ", from_day, " to ", to_day, " with at most ", most_cloud, "% cloud; ", length(kept), " dates with ", round(Int, 100least_clear), "% of the field clear or more")
+println(rpad("date", 12), lpad("clear %", 8), lpad("NDVI", 7), lpad("P10", 7), lpad("P90", 7), lpad("CV %", 7), lpad("NDRE", 7))
+foreach(((d, k),) -> println(rpad(dates[d], 12), lpad(round(100 * clear_share[k]; digits = 1), 8), lpad(round(mean_ndvi[d]; digits = 3), 7),
+	lpad(round(quantile(on_clear(vi, k), 0.1); digits = 3), 7), lpad(round(quantile(on_clear(vi, k), 0.9); digits = 3), 7),
+	lpad(round(100 * std(on_clear(vi, k)) / mean(on_clear(vi, k)); digits = 1), 7), lpad(round(mean(on_clear(re, k)); digits = 3), 7)), enumerate(kept))
+peak = argmax(mean_ndvi)
+println("Peak: NDVI ", round(mean_ndvi[peak]; digits = 3), " on ", dates[peak])
+'''
+
+[[codeBranches]]
+model = "zones"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, n_zones = {{longitude}}, {{latitude}}, {{zones}}
+from_day, to_day, most_cloud, least_clear = Date("{{fromDate}}"), Date("{{toDate}}"), {{cloud}}, {{clearShare}} / 100
+parcel_year = clamp(Dates.year(from_day), 2015, 2024)  # the parcels declared in the season's year, published from 2015 to 2024
+rpg_parcels(con, [parcel_year], around(lon, lat, 500); folder = place, table = "parcels")
+fields = query("SELECT id, crop, crop_name, hectares, ST_AsText(geom) AS wkt FROM parcels WHERE ST_Contains(geom, ST_Point(?, ?))", [lon, lat])
+isempty(fields.id) && error("No parcel declared in $(parcel_year) holds the point $(lon), $(lat): Crop Parcels shows the parcels around it")
+field_wkt = first(fields.wkt)  # the field, the parcel that holds the point
+sentinel2_scenes(con, around(lon, lat, 500); from = from_day, to = to_day, cloud = most_cloud, folder = joinpath(place, "scenes"))  # the scenes of the season, from Earth Search
+sc = query("SELECT id, acquired, cloud, epsg FROM scenes ORDER BY acquired")
+readings = [field_pixels(con, id, field_wkt; bands = ("red", "nir"), least_clear, folder = joinpath(place, "cells")) for id in sc.id]  # the field's cells of 10 m in each scene, kept in the folder
+kept = unique(k -> Date(sc.acquired[k]), filter(k -> count(readings[k].clear) >= least_clear * length(readings[k].clear), eachindex(sc.id)))  # the clear dates, one a day
+length(kept) >= 2 || error("$(length(kept)) clear dates: lower the Clear Share or widen the season")
+usable = vec(all(reduce(hcat, [readings[k].clear for k in kept]); dims = 2))  # the cells clear on every date
+X = reduce(hcat, [((r.values.nir .- r.values.red) ./ (r.values.nir .+ r.values.red))[usable] for r in readings[kept]])  # NDVI, a row for each cell, a column for each date
+Z = (X .- mean(X; dims = 1)) ./ std(X; dims = 1)  # each date standardised, so that every date counts alike
+trials = [fuzzy_zones(Z, c) for c in 2:6]  # fuzzy c-means for 2 to 6 zones
+fz = trials[n_zones - 1]
+println("Field ", fields.id[1], ": ", fields.hectares[1], " ha of ", coalesce(fields.crop_name[1], fields.crop[1]), " in ", parcel_year, "; ", length(kept), " clear dates from ", from_day, " to ", to_day)
+println(count(usable), " of ", length(usable), " cells of 10 m clear on every date")
+println(rpad("zones", 7), lpad("sharing", 9), lpad("entropy", 9), lpad("iterations", 12))
+foreach(t -> println(rpad(size(t.membership, 2), 7), lpad(round(t.fuzziness; digits = 3), 9), lpad(round(t.entropy; digits = 3), 9), lpad(t.iterations, 12)), trials)
+println(n_zones, " zones, the lowest vigour first:")
+println(rpad("zone", 6), lpad("cells", 7), lpad("ha", 7), lpad("mean NDVI", 11), lpad("vs field", 10), lpad("membership", 12))
+foreach(z -> (in_zone = fz.zone .== z; println(rpad(z, 6), lpad(count(in_zone), 7), lpad(round(count(in_zone) / 100; digits = 2), 7), lpad(round(mean(X[in_zone, :]); digits = 3), 11),
+	lpad(round(100 * (mean(X[in_zone, :]) / mean(X) - 1); digits = 1), 9), "%", lpad(round(mean(fz.membership[in_zone, z]); digits = 2), 12))), 1:n_zones)
+'''
+
+[[codeBranches]]
+model = "season"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat = {{longitude}}, {{latitude}}
+sowing, harvest, base_temp, gdd_method = Date("{{sowing}}"), Date("{{harvest}}"), {{baseTemp}}, {{gddMethod}}
+sowing < harvest || error("Sowing must come before Harvest")
+normal_years = 1991:2020  # the climatological standard normal of the World Meteorological Organization
+shift = Dates.year(harvest)  # the year of the harvest: each normal year's season is the same days moved to it
+nasa_power(con, lon, lat, Date(first(normal_years) - 1, 1, 1), harvest; folder = place, table = "weather")  # the daily weather at the field, from NASA POWER, kept in the folder
+w = query("SELECT * FROM weather")
+day_index = Dict(d => k for (k, d) in enumerate(w.day))
+function season_of(from, to)  # the days from `from` to `to`: degree-days, rain, lowest and highest temperature
+	ks = [day_index[d] for d in from:Day(1):to if haskey(day_index, d)]
+	(; day = w.day[ks], gdd = [ismissing(w.t2m_max[k]) || ismissing(w.t2m_min[k]) ? 0.0 : degree_days(w.t2m_max[k], w.t2m_min[k]; base = base_temp, method = gdd_method) for k in ks],
+		rain = coalesce.(w.prectotcorr[ks], 0.0), tmin = w.t2m_min[ks], tmax = w.t2m_max[ks])
+end
+this = season_of(sowing, harvest)
+normals = [season_of(sowing + Year(y - shift), harvest + Year(y - shift)) for y in normal_years]
+months = unique(yearmonth.(this.day))
+days_in_season_month(s, ym, d0) = [k for k in eachindex(s.day) if yearmonth(s.day[k] - (d0 - sowing)) == ym]  # the days of a season in the month ym of this season
+println("Season from ", sowing, " to ", harvest, " at ", lon, ", ", lat, " (NASA POWER), degree-days above ", base_temp, " °C by method ", gdd_method, ", against ", first(normal_years), "-", last(normal_years))
+println(rpad("month", 9), lpad("GDD", 8), lpad("normal", 8), lpad("rain mm", 9), lpad("normal", 8), lpad("frost days", 12), lpad("normal", 8), lpad("days ≥30 °C", 13), lpad("normal", 8))
+for ym in months
+	ks = days_in_season_month(this, ym, sowing)
+	ns = [days_in_season_month(s, ym, sowing + Year(y - shift)) for (s, y) in zip(normals, normal_years)]
+	normal_mean(f) = mean(f(s, k) for (s, k) in zip(normals, ns))
+	println(rpad("$(ym[1])-$(lpad(ym[2], 2, '0'))", 9), lpad(round(Int, sum(this.gdd[ks])), 8), lpad(round(Int, normal_mean((s, k) -> sum(s.gdd[k]; init = 0.0))), 8),
+		lpad(round(Int, sum(this.rain[ks])), 9), lpad(round(Int, normal_mean((s, k) -> sum(s.rain[k]; init = 0.0))), 8),
+		lpad(count(t -> !ismissing(t) && t < 0, this.tmin[ks]), 12), lpad(round(normal_mean((s, k) -> count(t -> !ismissing(t) && t < 0, s.tmin[k])); digits = 1), 8),
+		lpad(count(t -> !ismissing(t) && t >= 30, this.tmax[ks]), 13), lpad(round(normal_mean((s, k) -> count(t -> !ismissing(t) && t >= 30, s.tmax[k])); digits = 1), 8))
+end
+totals = [sum(s.gdd) for s in normals]
+println("Whole season: ", round(Int, sum(this.gdd)), " degree-days (normal ", round(Int, mean(totals)), ", ", count(<(sum(this.gdd)), totals), " of ", length(totals), " normal years lower); ",
+	round(Int, sum(this.rain)), " mm of rain (normal ", round(Int, mean(sum(s.rain) for s in normals)), ")")
+'''
+
+[[codeBranches]]
+model = "soil"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "agriculture"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat = {{longitude}}, {{latitude}}
+rpg_parcels(con, [2024], around(lon, lat, 500); folder = place, table = "parcels")  # the parcels declared in 2024 around the point
+field_row = query("""SELECT id, crop_name, hectares, ST_XMin(geom) AS west, ST_YMin(geom) AS south, ST_XMax(geom) AS east, ST_YMax(geom) AS north
+	FROM parcels WHERE ST_Contains(geom, ST_Point(?, ?))""", [lon, lat])
+box = isempty(field_row.id) ? around(lon, lat, 125) : (field_row.west[1], field_row.south[1], field_row.east[1], field_row.north[1])  # the field's box, else 125 m around the point
+properties = ("clay", "sand", "silt", "soc", "phh2o", "bdod", "cec", "nitrogen")
+soilgrids(con, box; properties, folder = joinpath(place, "soilgrids"), table = "soil")  # SoilGrids 2.0 at six depths, from ISRIC's WCS, kept in the folder
+sg = query("SELECT * FROM soil")
+value_of(p, d) = only(sg.mean[k] for k in eachindex(sg.mean) if sg.property[k] == p && sg.depth[k] == d)
+println(isempty(field_row.id) ? "No parcel declared in 2024 at the point: the cells within 125 m of it" : "Field $(field_row.id[1]), $(field_row.hectares[1]) ha of $(field_row.crop_name[1]) in 2024",
+	"; ", maximum(sg.cells), " cells of 250 m of SoilGrids")
+println(rpad("depth", 11), lpad("clay %", 8), lpad("sand %", 8), lpad("silt %", 8), "  ", rpad("texture", 17), lpad("SOC g/kg", 10), lpad("pH", 6), lpad("BD kg/dm³", 11), lpad("CEC", 7), lpad("N g/kg", 8))
+for d in unique(sg.depth)
+	clay, sand, silt = value_of("clay", d), value_of("sand", d), value_of("silt", d)
+	println(rpad(d, 11), lpad(round(clay; digits = 1), 8), lpad(round(sand; digits = 1), 8), lpad(round(silt; digits = 1), 8), "  ", rpad(isnan(clay) ? "-" : texture_class(sand, silt, clay), 17),
+		lpad(round(value_of("soc", d); digits = 1), 10), lpad(round(value_of("phh2o", d); digits = 1), 6), lpad(round(value_of("bdod", d); digits = 2), 11),
+		lpad(round(value_of("cec", d); digits = 1), 7), lpad(round(value_of("nitrogen", d); digits = 2), 8))
+end
+println("CEC in cmol(c)/kg; the mean of the cells' predicted means; texture by the USDA triangle")
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "parcels-map"
+label = "Crop Map"
+desc = "The parcels coloured by group of crops on an OpenStreetMap base map in Pollis's map view; click a parcel for its crop and size"
+models = ["parcels"]
+code = '''
+shown = joinpath(place, "parcels-$(crop_year).geojson")
+DBInterface.execute(con, "COPY (SELECT id, crop, crop_name, crop_group, hectares, geom FROM parcels) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Parcels of $(crop_year)", column = "crop_group", opacity = 0.7); title = "Declared Parcels, $(crop_year)"))
+'''
+
+[[actionGroups.actions]]
+id = "parcels-chart"
+label = "Groups of Crops"
+desc = "The hectares of each group of crops, drawn with ECharts"
+models = ["parcels"]
+code = '''
+using ECharts
+
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Groups of Crops, $(crop_year), ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	grid = [ECharts.Grid(left = "26%")], xAxis = [ECharts.Axis(_type = "value", name = "ha")], yAxis = [ECharts.Axis(_type = "category", data = reverse(groups.crop_group))],
+	series = [ECharts.XYSeries(name = "ha", _type = "bar", data = reverse(round.(groups.ha; digits = 1)))])
+'''
+
+[[actionGroups.actions]]
+id = "rotation-chart"
+label = "Changes of Crop"
+desc = "How often each group of crops followed each other from one year to the next, as a share of the year before's group, drawn with ECharts"
+models = ["rotation"]
+code = '''
+using ECharts
+
+names_shown = [group_names[c] for c in tr.codes]
+shares = [[j - 1, i - 1, round(100 * tr.counts[i, j] / sum(tr.counts[i, :]); digits = 1)] for i in eachindex(tr.codes), j in eachindex(tr.codes) if tr.counts[i, j] > 0]
+EChart(ec_width = 860, ec_height = 760, title = [ECharts.Title(text = "Crop After Crop, % of the Year Before's Group")], tooltip = ECharts.Tooltip(),
+	grid = [ECharts.Grid(left = "24%", bottom = "24%")], xAxis = [ECharts.Axis(_type = "category", data = names_shown, name = "the year after", axisLabel = ECharts.AxisLabel(rotate = 60))],
+	yAxis = [ECharts.Axis(_type = "category", data = names_shown, name = "the year before")],
+	visualMap = ECharts.VisualMap(min = 0, max = 100, calculable = true, orient = "vertical", right = "1%", top = "middle", inRange = Dict("color" => ["#f7fbff", "#6baed6", "#08306b"])),
+	series = [ECharts.HeatmapSeries(name = "% of the year before", data = shares)])
+'''
+
+[[actionGroups.actions]]
+id = "rotation-map"
+label = "Diversity Map"
+desc = "The points of the grid coloured by the number of different groups of crops they carried, on a base map in Pollis's map view"
+models = ["rotation"]
+code = '''
+shown = joinpath(place, "rotation-points.geojson")
+columns_table(con, "rotation_points", (; lon = seq.lon, lat = seq.lat, crops = getfield.(measures, :crops), repeats = getfield.(measures, :repeats), declared = getfield.(measures, :declared)))
+DBInterface.execute(con, "COPY (SELECT crops, repeats, declared, ST_Point(lon, lat) AS geom FROM rotation_points) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Groups of crops, $(first_year)-$(last_year)", column = "crops", opacity = 0.8); title = "Groups of Crops a Point Carried"))
+'''
+
+[[actionGroups.actions]]
+id = "vigour-chart"
+label = "Vigour Through the Season"
+desc = "The field's mean NDVI at each clear date with its 10th and 90th percentiles, and its mean red-edge index, drawn with ECharts"
+models = ["vigour"]
+code = '''
+using ECharts
+
+p10 = [round(quantile(on_clear(vi, k), 0.1); digits = 3) for k in kept]
+p90 = [round(quantile(on_clear(vi, k), 0.9); digits = 3) for k in kept]
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Field $(fields.id[1]): Vigour, $(from_day) to $(to_day)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["NDVI", "NDVI P10", "NDVI P90", "NDRE"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(dates))],
+	yAxis = [ECharts.Axis(_type = "value", min = 0, max = 1)], series = [ECharts.XYSeries(name = "NDVI", _type = "line", data = round.(mean_ndvi; digits = 3)),
+	ECharts.XYSeries(name = "NDVI P10", _type = "line", data = p10), ECharts.XYSeries(name = "NDVI P90", _type = "line", data = p90),
+	ECharts.XYSeries(name = "NDRE", _type = "line", data = [round(mean(on_clear(re, k)); digits = 3) for k in kept])])
+'''
+
+[[actionGroups.actions]]
+id = "vigour-map"
+label = "NDVI Map at the Peak"
+desc = "The NDVI of each cell of 10 m at the date of the peak, on a base map in Pollis's map view; click a cell for its value"
+models = ["vigour"]
+code = '''
+k = kept[peak]
+r = readings[k]
+values_shown = ["($(round(vi[k][i]; digits = 3)), $(r.x[i] - 5), $(r.y[i] - 5), $(r.x[i] + 5), $(r.y[i] + 5))" for i in eachindex(r.x) if r.clear[i]]
+shown = joinpath(place, "ndvi-$(fields.id[1])-$(dates[peak]).geojson")
+DBInterface.execute(con, "COPY (SELECT ndvi, ST_Transform(ST_MakeEnvelope(x0, y0, x1, y1), 'EPSG:$(sc.epsg[k])', 'EPSG:4326', always_xy := true) AS geom FROM (VALUES $(join(values_shown, ", "))) t(ndvi, x0, y0, x1, y1)) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "NDVI, $(dates[peak])", column = "ndvi", opacity = 0.8); title = "Field $(fields.id[1]): NDVI on $(dates[peak])"))
+'''
+
+[[actionGroups.actions]]
+id = "zones-map"
+label = "Zone Map"
+desc = "The zone of each cell of 10 m on a base map in Pollis's map view, zone 1 the lowest vigour; click a cell for its zone and membership"
+models = ["zones"]
+code = '''
+r = readings[first(kept)]
+xs, ys = r.x[usable], r.y[usable]
+values_shown = ["($(fz.zone[i]), $(round(fz.membership[i, fz.zone[i]]; digits = 2)), $(xs[i] - 5), $(ys[i] - 5), $(xs[i] + 5), $(ys[i] + 5))" for i in eachindex(xs)]
+shown = joinpath(place, "zones-$(fields.id[1])-$(n_zones).geojson")
+DBInterface.execute(con, "COPY (SELECT zone, membership, ST_Transform(ST_MakeEnvelope(x0, y0, x1, y1), 'EPSG:$(sc.epsg[first(kept)])', 'EPSG:4326', always_xy := true) AS geom FROM (VALUES $(join(values_shown, ", "))) t(zone, membership, x0, y0, x1, y1)) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "$(n_zones) zones", column = "zone", opacity = 0.8); title = "Field $(fields.id[1]): $(n_zones) Management Zones"))
+'''
+
+[[actionGroups.actions]]
+id = "zones-chart"
+label = "Zones Through the Season"
+desc = "The mean NDVI of each zone at each clear date, drawn with ECharts"
+models = ["zones"]
+code = '''
+using ECharts
+
+zone_dates = string.(Date.(sc.acquired[kept]))
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Field $(fields.id[1]): NDVI of the $(n_zones) Zones")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["zone $(z)" for z in 1:n_zones], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = zone_dates)],
+	yAxis = [ECharts.Axis(_type = "value", min = 0, max = 1)],
+	series = [ECharts.XYSeries(name = "zone $(z)", _type = "line", data = round.(vec(mean(X[fz.zone .== z, :]; dims = 1)); digits = 3)) for z in 1:n_zones])
+'''
+
+[[actionGroups.actions]]
+id = "season-chart"
+label = "Degree-Days Against the Normal"
+desc = "The degree-days summed from sowing, this season beside the mean, lowest and highest of the normal years on the same days, drawn with ECharts"
+models = ["season"]
+code = '''
+using ECharts
+
+n_days = minimum(length(s.gdd) for s in [this; normals])
+sums = reduce(hcat, [cumsum(s.gdd[1:n_days]) for s in normals])
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Degree-Days from $(sowing), Above $(base_temp) °C")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["this season", "normal", "lowest", "highest"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(this.day[1:n_days]))],
+	yAxis = [ECharts.Axis(_type = "value", name = "°C days")], series = [ECharts.XYSeries(name = "this season", _type = "line", showSymbol = false, data = round.(cumsum(this.gdd[1:n_days]); digits = 1)),
+	ECharts.XYSeries(name = "normal", _type = "line", showSymbol = false, data = round.(vec(mean(sums; dims = 2)); digits = 1)),
+	ECharts.XYSeries(name = "lowest", _type = "line", showSymbol = false, data = round.(vec(minimum(sums; dims = 2)); digits = 1)),
+	ECharts.XYSeries(name = "highest", _type = "line", showSymbol = false, data = round.(vec(maximum(sums; dims = 2)); digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "season-rain"
+label = "Rain Against the Normal"
+desc = "The rain summed from sowing, this season beside the mean of the normal years on the same days, drawn with ECharts"
+models = ["season"]
+code = '''
+using ECharts
+
+n_days = minimum(length(s.rain) for s in [this; normals])
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Rain from $(sowing), mm")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["this season", "normal"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(this.day[1:n_days]))],
+	yAxis = [ECharts.Axis(_type = "value", name = "mm")], series = [ECharts.XYSeries(name = "this season", _type = "line", showSymbol = false, data = round.(cumsum(this.rain[1:n_days]); digits = 1)),
+	ECharts.XYSeries(name = "normal", _type = "line", showSymbol = false, data = round.(vec(mean(reduce(hcat, [cumsum(s.rain[1:n_days]) for s in normals]); dims = 2)); digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "soil-chart"
+label = "Texture by Depth"
+desc = "The clay, silt and sand of each depth, stacked to 100%, drawn with ECharts"
+models = ["soil"]
+code = '''
+using ECharts
+
+soil_depths = unique(sg.depth)
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Texture by Depth, %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["clay", "silt", "sand"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "value", max = 100)],
+	yAxis = [ECharts.Axis(_type = "category", data = reverse(soil_depths), name = "depth")],
+	series = [ECharts.XYSeries(name = p, _type = "bar", stack = "texture", data = reverse([round(value_of(p, d); digits = 1) for d in soil_depths])) for p in ("clay", "silt", "sand")])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "parcels-sizes"
+label = "Parcel Sizes"
+desc = "The parcels and their hectares by class of size, and the parcels that cross the edge of the square, read whole"
+models = ["parcels"]
+code = '''
+sizes = query("""SELECT CASE WHEN hectares < 1 THEN '1 under 1 ha' WHEN hectares < 5 THEN '2 1-5 ha' WHEN hectares < 10 THEN '3 5-10 ha' WHEN hectares < 20 THEN '4 10-20 ha'
+	WHEN hectares < 50 THEN '5 20-50 ha' ELSE '6 50 ha and more' END AS size, count(*) AS n, sum(hectares) AS ha FROM parcels GROUP BY 1 ORDER BY 1""")
+println(rpad("size", 18), lpad("parcels", 9), lpad("ha", 10), lpad("% of land", 11))
+foreach(k -> println(rpad(sizes.size[k][3:end], 18), lpad(sizes.n[k], 9), lpad(round(sizes.ha[k]; digits = 1), 10), lpad(round(100 * sizes.ha[k] / total_ha; digits = 1), 11)), eachindex(sizes.size))
+edge = query("SELECT count(*) AS n, sum(hectares) AS ha FROM parcels WHERE NOT ST_Within(geom, ST_MakeEnvelope($(box[1]), $(box[2]), $(box[3]), $(box[4])))")
+println(edge.n[1], " parcels cross the edge of the square and are counted whole: ", round(coalesce(edge.ha[1], 0.0); digits = 1), " ha")
+'''
+
+[[actionGroups.actions]]
+id = "rotation-gaps"
+label = "Years Without a Crop"
+desc = "The points by the number of years with a crop declared, and the land that left or entered the register"
+models = ["rotation"]
+code = '''
+println(rpad("years with a crop", 19), lpad("points", 8), lpad("%", 7))
+foreach(d -> println(rpad(d, 19), lpad(count(m -> m.declared == d, measures), 8), lpad(round(100 * count(m -> m.declared == d, measures) / length(measures); digits = 1), 7)), 1:n_years)
+println("Points with a crop in the first year and none in the last: ", count(i -> seq.groups[i, 1] > 0 && seq.groups[i, end] == 0, axes(seq.groups, 1)),
+	"; none in the first and a crop in the last: ", count(i -> seq.groups[i, 1] == 0 && seq.groups[i, end] > 0, axes(seq.groups, 1)))
+println("A point without a crop in a year may be land not declared, a road or a farmyard, or a parcel's edge drawn differently that year")
+'''
+
+[[actionGroups.actions]]
+id = "vigour-scenes"
+label = "Clear Cells of Each Scene"
+desc = "Every scene of the season with its cloud over the tile, the share of the field's cells clear, and whether it was used"
+models = ["vigour"]
+code = '''
+println(rpad("scene", 28), rpad("acquired", 21), lpad("tile cloud %", 14), lpad("field clear %", 15), "  used")
+foreach(k -> println(rpad(sc.id[k], 28), rpad(string(sc.acquired[k])[1:min(19, end)], 21), lpad(round(sc.cloud[k]; digits = 1), 14), lpad(round(100 * clear_share[k]; digits = 1), 15),
+	"  ", k in kept ? "yes" : clear_share[k] >= least_clear ? "same day" : "-"), eachindex(sc.id))
+'''
+
+[[actionGroups.actions]]
+id = "zones-uncertain"
+label = "Cells Between Zones"
+desc = "The cells whose largest membership is low, shared between zones, by zone"
+models = ["zones"]
+code = '''
+largest = [fz.membership[i, fz.zone[i]] for i in eachindex(fz.zone)]
+println(rpad("zone", 6), lpad("cells", 7), lpad("membership < 0.5", 18), lpad("< 0.7", 8))
+foreach(z -> (in_zone = fz.zone .== z; println(rpad(z, 6), lpad(count(in_zone), 7), lpad(count(largest[in_zone] .< 0.5), 18), lpad(count(largest[in_zone] .< 0.7), 8))), 1:n_zones)
+println("Cells left out, not clear on every date: ", count(!, usable), " of ", length(usable))
+'''
+
+[[actionGroups.actions]]
+id = "season-gaps"
+label = "Days Without Data"
+desc = "The days of the season and of the normal years that NASA POWER has no value for, and the cell of the reanalysis"
+models = ["season"]
+code = '''
+println("Days of the season: ", length(this.day), " of ", Dates.value(harvest - sowing) + 1, "; without a temperature: ", count(ismissing, this.tmin) + count(ismissing, this.tmax),
+	"; days of the normal years without a temperature: ", sum(count(ismissing, s.tmin) + count(ismissing, s.tmax) for s in normals))
+println("POWER's temperature and rain come from the MERRA-2 reanalysis on cells of 0.5° by 0.625°: the weather of the region, not of the field")
+'''
+
+[[actionGroups.actions]]
+id = "soil-uncertainty"
+label = "Uncertainty of the Predictions"
+desc = "For each property and depth, the cells' lowest and highest predicted means and SoilGrids' 5% and 95% quantiles"
+models = ["soil"]
+code = '''
+println(rpad("property", 10), rpad("depth", 11), lpad("mean", 8), lpad("lowest", 8), lpad("highest", 9), lpad("Q0.05", 8), lpad("Q0.95", 8), "  unit")
+foreach(k -> println(rpad(sg.property[k], 10), rpad(sg.depth[k], 11), lpad(round(sg.mean[k]; digits = 2), 8), lpad(round(sg.lowest[k]; digits = 2), 8), lpad(round(sg.highest[k]; digits = 2), 9),
+	lpad(round(sg.q05[k]; digits = 2), 8), lpad(round(sg.q95[k]; digits = 2), 8), "  ", sg.unit[k]), eachindex(sg.property))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "parcels-largest"
+label = "Largest Parcels"
+desc = "The fifteen largest parcels with their crops"
+models = ["parcels"]
+code = '''
+big = query("SELECT id, hectares, crop, crop_name, crop_group FROM parcels ORDER BY hectares DESC LIMIT 15")
+foreach(k -> println(rpad(big.id[k], 11), lpad(big.hectares[k], 8), " ha  ", rpad(big.crop[k], 5), coalesce(big.crop_name[k], "-"), " (", big.crop_group[k], ")"), eachindex(big.id))
+'''
+
+[[actionGroups.actions]]
+id = "rotation-repeats"
+label = "Crops That Follow Themselves"
+desc = "For each group of crops, the share of its years followed by the same group the year after"
+models = ["rotation"]
+code = '''
+println(rpad("group of crops", 28), lpad("pairs", 8), lpad("followed by itself %", 22))
+foreach(i -> println(rpad(group_names[tr.codes[i]], 28), lpad(sum(tr.counts[i, :]), 8), lpad(round(100 * tr.counts[i, i] / sum(tr.counts[i, :]); digits = 1), 22)),
+	sortperm([sum(tr.counts[i, :]) for i in eachindex(tr.codes)]; rev = true))
+println("Grassland and perennial crops follow themselves by nature; arable crops that do are grown in monoculture on that land")
+'''
+
+[[actionGroups.actions]]
+id = "vigour-weak"
+label = "Weak Cells at the Peak"
+desc = "The cells below 90% of the field's median NDVI at the peak, and how many of them stay below the median at most clear dates"
+models = ["vigour"]
+code = '''
+k = kept[peak]
+weak = readings[k].clear .& (vi[k] .< 0.9 * median(on_clear(vi, k)))
+below = [count(kk -> readings[kk].clear[i] && vi[kk][i] < median(on_clear(vi, kk)), kept) for i in eachindex(weak)]
+seen = [count(kk -> readings[kk].clear[i], kept) for i in eachindex(weak)]
+persistent = weak .& (below .>= 0.75 .* seen)
+println(count(weak), " cells (", round(count(weak) / 100; digits = 2), " ha) below 90% of the median NDVI on ", dates[peak], ", of ", count(readings[k].clear), " clear cells")
+println(count(persistent), " of them below the median at three quarters of the clear dates or more: a part of the field weaker all season, not on one date")
+'''
+
+[[actionGroups.actions]]
+id = "zones-number"
+label = "Choosing the Number of Zones"
+desc = "The sharing of membership and the entropy for 2 to 6 zones, drawn with ECharts: both lower is a crisper division"
+models = ["zones"]
+code = '''
+using ECharts
+
+EChart(ec_width = 720, ec_height = 400, title = [ECharts.Title(text = "Sharing and Entropy by Number of Zones")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["sharing", "entropy"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(2:6), name = "zones")],
+	yAxis = [ECharts.Axis(_type = "value", min = 0, max = 1)], series = [ECharts.XYSeries(name = "sharing", _type = "line", data = [round(t.fuzziness; digits = 3) for t in trials]),
+	ECharts.XYSeries(name = "entropy", _type = "line", data = [round(t.entropy; digits = 3) for t in trials])])
+'''
+
+[[actionGroups.actions]]
+id = "season-stages"
+label = "When the Sums Were Reached"
+desc = "The days on which the degree-days summed from sowing passed 500, 1,000, 1,500 and 2,000, this season and in the mean of the normal years"
+models = ["season"]
+code = '''
+reached(s, threshold) = (k = findfirst(>=(threshold), cumsum(s.gdd)); k === nothing ? nothing : k - 1)  # days after sowing
+println(rpad("degree-days", 13), rpad("this season", 14), lpad("days", 6), lpad("normal days", 13))
+for threshold in (500, 1000, 1500, 2000)
+	d = reached(this, threshold)
+	ns = filter(!isnothing, [reached(s, threshold) for s in normals])
+	println(rpad(threshold, 13), rpad(d === nothing ? "not reached" : string(sowing + Day(d)), 14), lpad(d === nothing ? "-" : string(d), 6), lpad(isempty(ns) ? "-" : string(round(Int, mean(ns))), 13))
+end
+'''
+
+[[actionGroups.actions]]
+id = "soil-reading"
+label = "Texture Class of Each Cell"
+desc = "The texture class of each cell of 250 m at the depth 0-5 cm, from the mean of the cells as read again from the files kept"
+models = ["soil"]
+code = '''
+using ArchGDAL
+
+tag = join(round.(box; digits = 4), "_")
+read_cells(p) = ArchGDAL.read(joinpath(place, "soilgrids", "soilgrids_$(p)_0-5cm_mean_$(tag).tif")) do ds
+	b = ArchGDAL.getband(ds, 1); nd = ArchGDAL.getnodatavalue(b)
+	[nd !== nothing && v == nd ? NaN : v / 10 for v in ArchGDAL.read(b)]
+end
+clay_cells, sand_cells, silt_cells = read_cells("clay"), read_cells("sand"), read_cells("silt")
+classes = [texture_class(sand_cells[i], silt_cells[i], clay_cells[i]) for i in eachindex(clay_cells) if !isnan(clay_cells[i])]
+foreach(c -> println(rpad(c, 18), count(==(c), classes), " cells"), unique(classes))
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "parcels-save"
+label = "Save the Parcels"
+desc = "The parcels with their crops and groups, as a GeoJSON file in the folder agriculture"
+models = ["parcels"]
+code = '''
+saved = joinpath(place, "parcels-$(crop_year)-$(lon)-$(lat).geojson")
+DBInterface.execute(con, "COPY (SELECT year, id, hectares, crop, crop_name, group_code, crop_group, geom FROM parcels) TO '$(saved)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "rotation-save"
+label = "Save the Sequences"
+desc = "The group of crops of each point in each year, with its longitude and latitude, as a CSV file in the folder agriculture"
+models = ["rotation"]
+code = '''
+saved = joinpath(place, "sequences-$(first_year)-$(last_year)-$(lon)-$(lat).csv")
+open(saved, "w") do io
+	println(io, join(["lon"; "lat"; string.(seq.years)], ","))
+	foreach(i -> println(io, join([seq.lon[i]; seq.lat[i]; seq.groups[i, :]], ",")), axes(seq.groups, 1))
+end
+println("Saved ", saved, " (0: no crop declared)")
+'''
+
+[[actionGroups.actions]]
+id = "vigour-save"
+label = "Save the Series"
+desc = "The field's mean NDVI, percentiles and red-edge index at each clear date, as a CSV file in the folder agriculture"
+models = ["vigour"]
+code = '''
+saved = joinpath(place, "vigour-$(fields.id[1])-$(from_day)-$(to_day).csv")
+open(saved, "w") do io
+	println(io, "date,scene,clear,ndvi,ndvi_p10,ndvi_p90,ndre")
+	foreach(((d, k),) -> println(io, dates[d], ",", sc.id[k], ",", round(clear_share[k]; digits = 4), ",", round(mean_ndvi[d]; digits = 4), ",", round(quantile(on_clear(vi, k), 0.1); digits = 4), ",",
+		round(quantile(on_clear(vi, k), 0.9); digits = 4), ",", round(mean(on_clear(re, k)); digits = 4)), enumerate(kept))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "zones-save"
+label = "Save the Zones"
+desc = "The cells of 10 m with their zone and membership, as a GeoJSON file in the folder agriculture, for a terminal or farm software"
+models = ["zones"]
+code = '''
+r = readings[first(kept)]
+xs, ys = r.x[usable], r.y[usable]
+saved = joinpath(place, "zones-$(fields.id[1])-$(n_zones)-cells.geojson")
+values_saved = ["($(fz.zone[i]), $(round(fz.membership[i, fz.zone[i]]; digits = 3)), $(xs[i] - 5), $(ys[i] - 5), $(xs[i] + 5), $(ys[i] + 5))" for i in eachindex(xs)]
+DBInterface.execute(con, "COPY (SELECT zone, membership, ST_Transform(ST_MakeEnvelope(x0, y0, x1, y1), 'EPSG:$(sc.epsg[first(kept)])', 'EPSG:4326', always_xy := true) AS geom FROM (VALUES $(join(values_saved, ", "))) t(zone, membership, x0, y0, x1, y1)) TO '$(saved)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "season-save"
+label = "Save the Season"
+desc = "The days of the season with their degree-days, rain and temperatures, as a CSV file in the folder agriculture"
+models = ["season"]
+code = '''
+saved = joinpath(place, "season-$(sowing)-$(harvest)-$(lon)-$(lat).csv")
+open(saved, "w") do io
+	println(io, "day,gdd,gdd_sum,rain,tmin,tmax")
+	foreach(k -> println(io, this.day[k], ",", round(this.gdd[k]; digits = 2), ",", round(sum(this.gdd[1:k]); digits = 1), ",", this.rain[k], ",", coalesce(this.tmin[k], ""), ",", coalesce(this.tmax[k], "")), eachindex(this.day))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "soil-save"
+label = "Save the Soil"
+desc = "The properties at each depth with their units and quantiles, as a CSV file in the folder agriculture"
+models = ["soil"]
+code = '''
+saved = joinpath(place, "soil-$(lon)-$(lat).csv")
+DBInterface.execute(con, "COPY soil TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
