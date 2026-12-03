@@ -1,0 +1,1036 @@
+# Urban Mobility and Traffic: the fundamental diagram of a road section from the hourly counts of the permanent
+# counters of Paris, the timings of a signalised junction by Webster's method from the counts of its approaches, the
+# service of a GTFS timetable route by route, the stations of a bike-sharing system from its GBFS feed, and a trip by
+# shared bike, walking to a station with a bike and from a station with a free dock
+
+[meta]
+title = "Urban Mobility and Traffic"
+viewType = "pollis.urbanmobility"
+defaultModel = "flow"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "urbanmobility/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "urbanmobility/overview.md"
+bundled = true
+description = "Traffic flow, signals, transit and shared bikes in the software of smart cities, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "urbanmobility/diagnostics.md"
+bundled = true
+description = "Hours without counts, lanes not tagged, a junction oversaturated, a timetable that does not run, stations that do not report"
+
+[[wikis]]
+name = "Decision Guide"
+file = "urbanmobility/decision-guide.md"
+bundled = true
+description = "Which tab, which section or junction, which period, which feed"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Fundamental Diagram"
+file = "urbanmobility/fundamental-diagram.md"
+bundled = true
+
+[[wikis]]
+name = "Signal Timing"
+file = "urbanmobility/signal-timing.md"
+bundled = true
+
+[[wikis]]
+name = "Transit Service"
+file = "urbanmobility/transit-service.md"
+bundled = true
+
+[[wikis]]
+name = "Bike Sharing"
+file = "urbanmobility/bike-sharing.md"
+bundled = true
+
+[[wikis]]
+name = "Micromobility Routing"
+file = "urbanmobility/micromobility-routing.md"
+bundled = true
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "DDBL2026b"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "FBSHE...2021a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "VdP2026a"
+
+[[references]]
+key = "VdP2026b"
+
+[[references]]
+key = "RSM2026a"
+
+[[references]]
+key = "Mob2026a"
+
+[[references]]
+key = "Mob2026b"
+
+[[references]]
+key = "AVM2026a"
+
+[[references]]
+key = "HW2008a"
+
+[[references]]
+key = "OSMWC2026b"
+
+[[references]]
+key = "OSMWC2026c"
+
+[[references]]
+key = "Olb2026a"
+
+[[references]]
+key = "OSMF2026b"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "Gre1935a"
+
+[[references]]
+key = "Web1958a"
+
+[[references]]
+key = "All1972a"
+
+[[references]]
+key = "HAG1986a"
+
+[[references]]
+key = "Dag1994a"
+
+[[references]]
+key = "Dij1959a"
+
+[[references]]
+key = "Won2013a"
+
+[[references]]
+key = "FWH2013a"
+
+[[references]]
+key = "Ced2016a"
+
+[[faq]]
+question = "Where do the counts of Traffic Flow and Signal Timing come from?"
+answer = '''
+From the permanent counters of the Ville de Paris, mostly loops in the roadway on more than 3,000 road sections, published as open data each day over a rolling thirteen months: for each section and hour, the vehicles counted and the occupancy, the percentage of the hour a vehicle was over the loop. No account or key is needed.
+'''
+wiki = "Fundamental Diagram"
+
+[[faq]]
+question = "How does Signal Timing choose the cycle and the greens?"
+answer = '''
+By Webster's method: the flow of each approach at the peak hour over its saturation flow gives its flow ratio; the approaches on the same axis share a phase; the optimum cycle is (1.5 L + 5) / (1 − Y), L the lost time and Y the sum of the largest ratio of each phase; and the green left after the lost time is shared among the phases in proportion to their ratios.
+'''
+wiki = "Signal Timing"
+
+[[faq]]
+question = "Which timetables and bike-sharing systems can I use?"
+answer = '''
+Any GTFS timetable, given by its address or as a file, in Public Transit; any bike-sharing system that publishes a GBFS feed, given by the address of its gbfs.json, in Bike Sharing and Micromobility Routing. The examples are Rome's timetable and Vélib' Métropole in Paris.
+'''
+wiki = "Decision Guide"
+
+[[faq]]
+question = "Are the timings of Signal Timing those the city uses?"
+answer = '''
+No: the Ville de Paris does not publish its signal plans. The timings are those Webster's method gives for the flows counted at the peak hour, with the saturation flows from the lanes and a saturation flow a lane; the city's plans also allow for pedestrians, buses and coordination with the junctions around.
+'''
+wiki = "Signal Timing"
+hidden = true
+
+[[faq]]
+question = "Why does Public Transit count vehicles from the timetable?"
+answer = '''
+GTFS gives the times of each trip but not the vehicle that runs it, unless the feed fills the block_id of the trips. The most trips of a route under way at once is the least number of vehicles that can run its timetable, without the time they wait at the ends of the route.
+'''
+wiki = "Transit Service"
+hidden = true
+
+[[faq]]
+question = "Why is the Vélib' station shown not the nearest?"
+answer = '''
+Micromobility Routing takes the five stations nearest the Origin, in a straight line, that have a bike to rent (an electric one, with Bike set to Electric), and keeps the one with the shortest walk on the street network; at the Destination, the five nearest with a free dock, and the shortest walk from it.
+'''
+wiki = "Micromobility Routing"
+hidden = true
+
+[[models]]
+id = "flow"
+label = "Traffic Flow"
+
+[[models]]
+id = "signal"
+label = "Signal Timing"
+
+[[models]]
+id = "transit"
+label = "Public Transit"
+
+[[models]]
+id = "bikes"
+label = "Bike Sharing"
+
+[[models]]
+id = "micro"
+label = "Micromobility Routing"
+
+[[bullets]]
+text = "Traffic Flow"
+detail = "The fundamental diagram of a road section of Paris, fitted to its hourly flow and occupancy: its capacity, the occupancy at which congestion starts, and the hours congested"
+
+[[bullets]]
+text = "Signal Timing"
+detail = "The cycle, the greens, the degrees of saturation and the delays of a junction of Paris by Webster's method, from the counts of its approaches at the peak hour and their lanes in OpenStreetMap"
+
+[[bullets]]
+text = "Public Transit"
+detail = "The service of each route of a GTFS timetable on a day: its trips, peak headway, trip times and the vehicles it needs"
+
+[[bullets]]
+text = "Bike Sharing"
+detail = "The stations of a bike-sharing system now, from its GBFS feed: bikes, electric bikes, free docks, empty and full stations"
+
+[[bullets]]
+text = "Micromobility Routing"
+detail = "A trip by shared bike: the walk to a station with a bike, the ride on the streets open to cycling, and the walk from a station with a free dock"
+
+[[decisionRows]]
+task = "Traffic Flow"
+context = "A road section with a counter"
+purpose = "How much traffic a road carries before it congests, and how often it congests"
+
+[[decisionRows]]
+task = "Signal Timing"
+context = "A junction whose approaches are counted"
+purpose = "Fixed-time signal settings for the peak hour, and how close the junction is to its capacity"
+
+[[decisionRows]]
+task = "Public Transit"
+context = "A GTFS timetable"
+purpose = "How often each route runs, how long its trips take and how many vehicles it needs"
+
+[[decisionRows]]
+task = "Bike Sharing"
+context = "A GBFS feed"
+purpose = "Where bikes and docks are now, and which stations are empty or full"
+
+[[decisionRows]]
+task = "Micromobility Routing"
+context = "Two points and a GBFS feed"
+purpose = "How long a trip takes by shared bike, door to door, against walking"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder urbanmobility, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "section"
+label = "Road Section"
+tooltip = "The id of a road section of the permanent counters of Paris (iu_ac); 5439 is the inner ring of the Boulevard Périphérique at Passy and La Muette. Sections with Counters lists those with the most hours."
+default = "5439"
+models = ["flow"]
+newRow = true
+
+[[inputs]]
+id = "junction"
+label = "Junction"
+tooltip = "The id of a junction of the counters of Paris (iu_nd_aval of the sections ending there); 2642 is the crossing of the Rue de Tolbiac and the Avenue d'Italie. Junctions with Counters lists those with three approaches or more."
+default = "2642"
+models = ["signal"]
+newRow = true
+
+[[inputs]]
+id = "days"
+label = "Days"
+tooltip = "How many days of hourly counts, up to yesterday: the city keeps thirteen months."
+default = "90"
+models = ["flow", "signal"]
+
+[[inputs]]
+id = "peakHour"
+label = "Hour"
+kind = "select"
+default = "critical"
+tooltip = "The hour of the weekdays whose mean flows set the timings: the most critical, with the highest critical flow ratio Y, or one of the morning or evening peak."
+models = ["signal"]
+
+[[inputs.options]]
+value = "critical"
+label = "Most Critical Hour"
+
+[[inputs.options]]
+value = "8"
+label = "8:00 to 9:00"
+
+[[inputs.options]]
+value = "17"
+label = "17:00 to 18:00"
+
+[[inputs.options]]
+value = "18"
+label = "18:00 to 19:00"
+
+[[inputs]]
+id = "lanes"
+label = "Lanes"
+tooltip = "The lanes of each approach open to general traffic: auto reads them from OpenStreetMap; or one number for each approach, in the order of their bearings, as 2, 2, 1, 2."
+default = "auto"
+models = ["signal"]
+newRow = true
+
+[[inputs]]
+id = "laneSaturation"
+label = "Saturation Flow a Lane"
+tooltip = "The vehicles an hour a lane discharges during a green, while a queue lasts."
+default = "1800"
+models = ["signal"]
+
+[[inputs]]
+id = "lostTime"
+label = "Lost Time a Phase (s)"
+tooltip = "The seconds of each phase in which no vehicle crosses: the start of the green and the end of the amber, with any all-red."
+default = "4"
+models = ["signal"]
+
+[[inputs]]
+id = "cycleLimits"
+label = "Cycle Limits (s)"
+tooltip = "The shortest and the longest cycle, in seconds, separated by a comma."
+default = "30, 120"
+models = ["signal"]
+
+[[inputs]]
+id = "gtfsFeed"
+label = "GTFS Feed"
+tooltip = "The address of a GTFS timetable, downloaded again each day, or a .zip file or folder of your own. The example is Rome's, from Roma Servizi per la Mobilità, about 50 MB."
+default = "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip"
+models = ["transit"]
+newRow = true
+
+[[inputs]]
+id = "serviceDate"
+label = "Service Date"
+tooltip = "The day of the timetable: weekday, the first Tuesday, Wednesday or Thursday from today on which it runs; busiest, the day with the most trips; or a date, as 2026-12-09."
+default = "weekday"
+models = ["transit"]
+
+[[inputs]]
+id = "peakHours"
+label = "Peak Hours"
+tooltip = "The hours of the peak, from and to, separated by a comma: the headways and trip times are those of the trips that start then."
+default = "7, 9"
+models = ["transit"]
+
+[[inputs]]
+id = "targetHeadway"
+label = "Target Headway (Minutes)"
+tooltip = "The minutes between departures that Fleet for a Target Headway plans for each route."
+default = "10"
+models = ["transit"]
+
+[[inputs]]
+id = "gbfsFeed"
+label = "GBFS Feed"
+tooltip = "The address of the gbfs.json of a bike-sharing system; the example is Vélib' Métropole, in Paris."
+default = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json"
+models = ["bikes", "micro"]
+newRow = true
+
+[[inputs]]
+id = "origin"
+label = "Origin"
+tooltip = "The starting point, as longitude, latitude in degrees; the example is the Gare de Lyon."
+default = "2.37352, 48.84432"
+models = ["micro"]
+newRow = true
+
+[[inputs]]
+id = "destination"
+label = "Destination"
+tooltip = "The end point, as longitude, latitude in degrees; the example is the Centre Pompidou."
+default = "2.35224, 48.86064"
+models = ["micro"]
+
+[[inputs]]
+id = "bike"
+label = "Bike"
+kind = "select"
+default = "any"
+tooltip = "Any bike, or an electric one only: the station chosen must have one."
+models = ["micro"]
+
+[[inputs.options]]
+value = "any"
+label = "Any"
+
+[[inputs.options]]
+value = "electric"
+label = "Electric"
+
+[[inputs]]
+id = "speed"
+label = "Cycling Speed (km/h)"
+tooltip = "The speed of the ride on the streets open to cycling; 15 km/h, the speed of the street network, for a mechanical bike."
+default = "15"
+models = ["micro"]
+
+[[codeBranches]]
+model = "flow"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension, which the Smart Regions Toolbox installs
+DBInterface.execute(con, "SET geometry_always_xy = true")  # coordinates as longitude, latitude in every transform
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanmobility"))  # where the downloads are kept, and the Next Steps save their files
+site, days = "{{section}}", {{days}}
+road_sections(con; folder = place)  # the road sections of the permanent counters of Paris, downloaded once: the table sections
+named = query("SELECT name || ' (' || from_name || ' to ' || to_name || ')' AS name FROM sections WHERE site = ?", [site]).name
+isempty(named) && error("No road section $(site) among the counters of Paris: Sections with Counters lists them")
+name = only(named)
+road_hours(con, [site]; days, folder = place)  # the flow and occupancy of each hour, downloaded once a day: the table hours
+h = query("SELECT time, flow, occupancy FROM hours ORDER BY time")
+fd = fundamental_diagram(h.occupancy, h.flow)  # flow as a triangle in occupancy, fitted by least squares
+println("Section ", site, ", ", name, ": ", fd.n, " hours counted from ", Date(first(h.time)), " to ", Date(last(h.time)))
+println("  capacity ", round(Int, fd.capacity), " vehicles an hour, at the critical occupancy of ", round(fd.critical; digits = 1), "%")
+println("  rising ", round(fd.free; digits = 1), " vehicles an hour a point of occupancy, falling ", round(-fd.congested; digits = 1), " beyond it, to no flow at ", round(fd.jam; digits = 1), "%")
+println("  congested ", round(100 * fd.congested_share; digits = 1), "% of the hours; root mean square error ", round(Int, fd.rmse), " vehicles an hour")
+'''
+
+[[codeBranches]]
+model = "signal"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension, which the Smart Regions Toolbox installs
+DBInterface.execute(con, "SET geometry_always_xy = true")  # coordinates as longitude, latitude in every transform
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanmobility"))  # where the downloads are kept, and the Next Steps save their files
+node, days = "{{junction}}", {{days}}
+road_sections(con; folder = place)  # the road sections of the permanent counters of Paris, downloaded once: the table sections
+junction = junction_approaches(con, node)  # the sections that end at the junction, with their bearings: the table approaches
+lanes = raw"{{lanes}}"
+if lanes == "auto"
+	approach_lanes(con; folder = place)  # the lanes of each approach, from the way of OpenStreetMap nearest it, read once from the Overpass API
+else
+	given = parse.(Int, split(lanes, ","))
+	sites = query("SELECT site FROM approaches ORDER BY bearing").site
+	length(given) == length(sites) || error("Give one number of Lanes for each of the $(length(sites)) approaches, in the order of their bearings")
+	DBInterface.execute(con, "CREATE OR REPLACE TABLE approaches AS SELECT a.*, l.lanes FROM approaches a JOIN (VALUES $(join(["('$(s)', $(n))" for (s, n) in zip(sites, given)], ", "))) l(site, lanes) USING (site)")
+end
+a = query("SELECT site, name, from_name, bearing, lanes FROM approaches ORDER BY bearing")
+road_hours(con, a.site; days, folder = place)  # the flow and occupancy of each approach and hour, downloaded once a day: the table hours
+weekday_flows(hr) = query("SELECT coalesce(avg(h.flow), 0) AS flow FROM approaches a LEFT JOIN hours h ON h.site = a.site AND isodow(h.time) <= 5 AND hour(h.time) = ? GROUP BY a.site, a.bearing ORDER BY a.bearing", [hr]).flow  # the mean flow of each approach at an hour of the weekdays
+phase = signal_phases(a.bearing)  # the approaches on the same axis share a phase
+saturation = {{laneSaturation}} .* a.lanes
+critical_ratio(hr) = (y = weekday_flows(hr) ./ saturation; sum(maximum(y[phase .== p]) for p in unique(phase)))  # Y at an hour
+peak = "{{peakHour}}" == "critical" ? argmax(critical_ratio, 0:23) : parse(Int, "{{peakHour}}")
+q = weekday_flows(peak)
+shortest, longest = parse.(Float64, split("{{cycleLimits}}", ","))
+w = webster(q, saturation, phase; lost = {{lostTime}}, shortest, longest)  # Webster's cycle, greens, degrees of saturation and delays
+rows = ["('$(a.site[i])', '$(replace(a.name[i] * " from " * a.from_name[i], "'" => "''"))', $(a.bearing[i]), $(a.lanes[i]), $(phase[i]), $(q[i]), $(saturation[i]), $(w.green[i]), $(w.saturation_degree[i]), $(isfinite(w.delay[i]) ? w.delay[i] : "NULL"))" for i in eachindex(q)]
+DBInterface.execute(con, "CREATE OR REPLACE TABLE timings AS SELECT * FROM (VALUES $(join(rows, ", "))) t(site, approach, bearing, lanes, phase, flow, saturation, green, saturation_degree, delay)")
+println(junction, ", weekdays ", peak, ":00 to ", peak + 1, ":00: ", length(q), " approaches in ", maximum(phase), " phases, critical flow ratio Y = ", round(w.critical; digits = 3))
+println("  cycle ", round(w.cycle; digits = 1), " s", w.cycle == w.optimum ? "" : isfinite(w.optimum) ? " (Webster's optimum, $(round(w.optimum; digits = 1)) s, is outside the Cycle Limits)" : " (Y is 1 or more: no cycle can serve the flows)", ", lost time ", w.lost, " s")
+println(rpad("approach", 46), lpad("lanes", 6), lpad("phase", 6), lpad("veh/h", 7), lpad("green s", 9), lpad("x", 6), lpad("delay s", 9))
+for i in eachindex(q)
+	println(rpad(first(a.name[i] * " from " * a.from_name[i], 45), 46), lpad(a.lanes[i], 6), lpad(phase[i], 6), lpad(round(Int, q[i]), 7), lpad(round(w.green[i]; digits = 1), 9), lpad(round(w.saturation_degree[i]; digits = 2), 6), lpad(isfinite(w.delay[i]) ? string(round(w.delay[i]; digits = 1)) : "none", 9))
+end
+'''
+
+[[codeBranches]]
+model = "transit"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Downloads
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension, which the Smart Regions Toolbox installs
+DBInterface.execute(con, "SET geometry_always_xy = true")  # coordinates as longitude, latitude in every transform
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanmobility"))  # where the downloads are kept, and the Next Steps save their files
+source = raw"{{gtfsFeed}}"
+feed = startswith(source, "http") ? joinpath(place, basename(source)) : expanduser(source)
+if startswith(source, "http") && !(isfile(feed) && Date(unix2datetime(mtime(feed))) == today())
+	Downloads.download(source, feed)  # the timetable, downloaded again each day: Rome's changes almost every day
+end
+gtfs_feed(con, feed)  # a table for each file of the timetable, with times, stop_points and service_dates
+day = gtfs_day(con, "{{serviceDate}}")  # the trips that run that day, with their first departure and last arrival: the table day_trips
+from, to = parse.(Int, split("{{peakHours}}", ","))
+route_service(con; peak = (from, to))  # trips, peak headway, trip times and vehicles of each route: the table service
+m = query("SELECT mode, count(*) AS routes, CAST(sum(trips) AS INTEGER) AS trips, CAST(sum(vehicles) AS INTEGER) AS vehicles, round(sum(vehicle_hours)) AS hours FROM service GROUP BY mode ORDER BY trips DESC")
+println("Timetable of ", basename(feed), " on ", day, " (", dayname(day), "): ", sum(m.routes), " routes, ", sum(m.trips), " trips")
+for i in eachindex(m.mode)
+	println("  ", rpad(m.mode[i], 12), lpad(m.routes[i], 5), " routes", lpad(m.trips[i], 7), " trips", lpad(m.vehicles[i], 6), " vehicles at most", lpad(Int(m.hours[i]), 7), " vehicle hours")
+end
+s = query("SELECT * FROM service ORDER BY trips DESC LIMIT 15")
+println("Busiest routes; headway and trip time (both directions) of the trips starting from ", from, ":00 to ", to, ":00:")
+hm(x) = string(floor(Int, x), ":", lpad(round(Int, 60 * (x - floor(x))) % 60, 2, '0'))  # hours as h:mm
+println(rpad("route", 10), rpad("mode", 8), lpad("trips", 6), lpad("first", 7), lpad("last", 7), lpad("headway", 9), lpad("cycle", 7), lpad("vehicles", 9))
+for i in eachindex(s.route)
+	println(rpad(first(s.route[i], 9), 10), rpad(s.mode[i], 8), lpad(s.trips[i], 6), lpad(hm(s.first[i]), 7), lpad(hm(s.last[i]), 7), lpad(coalesce(s.headway[i], "-"), 9), lpad(coalesce(s.cycle[i], "-"), 7), lpad(s.vehicles[i], 9))
+end
+'''
+
+[[codeBranches]]
+model = "bikes"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension, which the Smart Regions Toolbox installs
+DBInterface.execute(con, "SET geometry_always_xy = true")  # coordinates as longitude, latitude in every transform
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanmobility"))  # where the downloads are kept, and the Next Steps save their files
+feed = raw"{{gbfsFeed}}"
+status = gbfs_stations(con, feed; folder = joinpath(place, "gbfs"))  # the stations now, from the GBFS feed, each download kept: the table stations
+n = query("""SELECT count(*) AS stations, CAST(sum(capacity) AS INTEGER) AS capacity, CAST(sum(bikes) AS INTEGER) AS bikes, CAST(sum(ebikes) AS INTEGER) AS ebikes, CAST(sum(docks) AS INTEGER) AS docks,
+	count(*) FILTER (WHERE bikes = 0) AS empty, count(*) FILTER (WHERE docks = 0) AS full, count(*) FILTER (WHERE NOT is_renting OR NOT is_returning) AS closed FROM stations""")
+println(n.stations[1], " stations, last reported ", status.updated, " UTC: ", n.bikes[1], " bikes", n.ebikes[1] === missing ? "" : " ($(n.ebikes[1]) electric)", " and ", n.docks[1], " free docks, of ", n.capacity[1], " docks")
+println("  empty (no bike): ", n.empty[1], " stations, ", round(100 * n.empty[1] / n.stations[1]; digits = 1), "%; full (no free dock): ", n.full[1], ", ", round(100 * n.full[1] / n.stations[1]; digits = 1), "%; not renting or not returning: ", n.closed[1])
+f = query("SELECT round(100 * sum(bikes) / sum(bikes + docks), 1) AS filled, round(median(100.0 * bikes / nullif(bikes + docks, 0)), 1) AS median FROM stations")
+println("  bikes over bikes and free docks: ", f.filled[1], "% in all, ", f.median[1], "% at the median station")
+'''
+
+[[codeBranches]]
+model = "micro"
+code = '''
+using DuckDB, Tables, SmartRegions
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension, which the Smart Regions Toolbox installs
+DBInterface.execute(con, "SET geometry_always_xy = true")  # coordinates as longitude, latitude in every transform
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanmobility"))  # where the downloads are kept, and the Next Steps save their files
+lonlat(text) = Tuple(parse.(Float64, split(text, ",")))
+(origin_lon, origin_lat), (destination_lon, destination_lat) = lonlat(raw"{{origin}}"), lonlat(raw"{{destination}}")
+bike, speed = "{{bike}}", {{speed}}
+status = gbfs_stations(con, raw"{{gbfsFeed}}"; folder = joinpath(place, "gbfs"))  # the stations now, from the GBFS feed: the table stations
+margin = 0.006  # degrees around the two points, for the streets
+box = (min(origin_lon, destination_lon) - margin, min(origin_lat, destination_lat) - margin / 1.5, max(origin_lon, destination_lon) + margin, max(origin_lat, destination_lat) + margin / 1.5)
+osm_streets(con, box; folder = place)  # the streets of OpenStreetMap over the box, from the Overpass API, kept in the folder
+walk = street_network(con, "walk"; keep = false)  # the network of walking
+cycle = street_network(con, "cycle")  # the network of cycling, and the table network
+nearest(lon, lat, condition) = query("SELECT station, name, lon, lat, bikes, ebikes, docks FROM stations WHERE is_renting AND is_returning AND $(condition) ORDER BY ST_Distance_Spheroid(ST_Point(lon, lat), ST_Point(?, ?)) LIMIT 5", [lon, lat])
+function walked(from_lon, from_lat, to_lon, to_lat)  # the fastest walk between two points: its nodes, minutes and kilometres
+	a, b = nearest_node(con, walk, from_lon, from_lat)[1], nearest_node(con, walk, to_lon, to_lat)[1]
+	return a == b ? ([a], 0.0, 0.0) : fastest_route(walk, a, b)
+end
+pick = nearest(origin_lon, origin_lat, bike == "electric" ? "ebikes > 0" : "bikes > 0")  # the five stations nearest the Origin with a bike
+isempty(pick.station) && error("No station with a bike to rent")
+to_pick = [walked(origin_lon, origin_lat, pick.lon[i], pick.lat[i]) for i in eachindex(pick.station)]
+i = argmin([w[2] for w in to_pick])  # the one with the shortest walk
+drop = nearest(destination_lon, destination_lat, "docks > 0")  # the five stations nearest the Destination with a free dock
+isempty(drop.station) && error("No station with a free dock")
+from_drop = [walked(drop.lon[j], drop.lat[j], destination_lon, destination_lat) for j in eachindex(drop.station)]
+j = argmin([w[2] for w in from_drop])
+a, b = nearest_node(con, cycle, pick.lon[i], pick.lat[i])[1], nearest_node(con, cycle, drop.lon[j], drop.lat[j])[1]
+ride, ride_minutes, ride_km = fastest_route(cycle, a, b)  # the fastest ride on the streets open to cycling
+ride_minutes *= 15 / speed  # the network's cycling speed is 15 km/h
+direct = walked(origin_lon, origin_lat, destination_lon, destination_lat)
+legs = [("Walk to the station", walk, to_pick[i]), ("Ride", cycle, (ride, ride_minutes, ride_km)), ("Walk from the station", walk, from_drop[j])]
+line(net, path) = "LINESTRING($(join(["$(net.lon[k]) $(net.lat[k])" for k in (length(path) == 1 ? [path; path] : path)], ", ")))"
+DBInterface.execute(con, "CREATE OR REPLACE TABLE trip AS SELECT * FROM (VALUES $(join(["('$(leg)', $(m), $(km), ST_GeomFromText('$(line(net, p))'))" for (leg, net, (p, m, km)) in legs], ", "))) t(leg, minutes, km, geom)")
+total = sum(l[3][2] for l in legs)
+println("Take a bike at ", pick.name[i], " (", pick.bikes[i], " bikes, ", coalesce(pick.ebikes[i], 0), " electric), leave it at ", drop.name[j], " (", drop.docks[j], " free docks); stations as reported ", status.updated, " UTC")
+for (leg, _, (p, m, km)) in legs
+	println("  ", rpad(leg, 24), lpad(round(m; digits = 1), 6), " min", lpad(round(km; digits = 2), 7), " km")
+end
+println("  ", rpad("Door to door", 24), lpad(round(total; digits = 1), 6), " min; walking all the way ", round(direct[2]; digits = 1), " min, ", round(direct[3]; digits = 2), " km")
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "diagram-chart"
+label = "Fundamental Diagram"
+desc = "The flow against the occupancy of every hour counted, with the triangle fitted, drawn with ECharts"
+models = ["flow"]
+code = '''
+using ECharts
+
+top = maximum(h.occupancy)
+fitted = [[round(x; digits = 2), round(max(0, fd.free * min(x, fd.critical) + fd.congested * max(x - fd.critical, 0)); digits = 1)] for x in range(0, top; length = 120)]
+EChart(ec_width = 760, ec_height = 480, title = [ECharts.Title(text = "Fundamental Diagram, Section $(site)")], tooltip = ECharts.Tooltip(), legend = ECharts.Legend(data = ["Hours", "Fitted"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "value", name = "Occupancy (%)", nameLocation = "middle", nameGap = 28)], yAxis = [ECharts.Axis(_type = "value", name = "Vehicles an hour")],
+	series = [ECharts.XYSeries(name = "Hours", _type = "scatter", data = [[h.occupancy[i], h.flow[i]] for i in eachindex(h.flow)], symbolSize = 4),
+		ECharts.XYSeries(name = "Fitted", _type = "line", data = fitted, showSymbol = false)])
+'''
+
+[[actionGroups.actions]]
+id = "flow-by-hour"
+label = "Flow by Hour of Day"
+desc = "The mean flow and occupancy of the section at each hour, on weekdays and at weekends, drawn with ECharts"
+models = ["flow"]
+code = '''
+using ECharts
+
+p = query("SELECT hour(time) AS hour, isodow(time) >= 6 AS weekend, round(avg(flow)) AS flow, round(avg(occupancy), 1) AS occupancy FROM hours GROUP BY ALL ORDER BY weekend, hour")
+pick(weekend, col) = [Float64(getproperty(p, col)[k]) for k in eachindex(p.hour) if p.weekend[k] == weekend]
+EChart(ec_width = 760, ec_height = 440, title = [ECharts.Title(text = "Flow and Occupancy by Hour, Section $(site)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["Flow, weekdays", "Flow, weekends", "Occupancy, weekdays", "Occupancy, weekends"], top = "8%"),
+	grid = [ECharts.Grid(top = 90)], xAxis = [ECharts.Axis(_type = "category", data = string.(0:23), name = "Hour")], yAxis = [ECharts.Axis(_type = "value", name = "Vehicles an hour"), ECharts.Axis(_type = "value", name = "Occupancy (%)")],
+	series = [ECharts.XYSeries(name = "Flow, weekdays", _type = "line", data = pick(false, :flow)), ECharts.XYSeries(name = "Flow, weekends", _type = "line", data = pick(true, :flow)),
+		ECharts.XYSeries(name = "Occupancy, weekdays", _type = "line", yAxisIndex = 1, data = pick(false, :occupancy)), ECharts.XYSeries(name = "Occupancy, weekends", _type = "line", yAxisIndex = 1, data = pick(true, :occupancy))])
+'''
+
+[[actionGroups.actions]]
+id = "section-map"
+label = "Section on a Map"
+desc = "The road section counted, drawn in its direction of travel, on an OpenStreetMap base map in Pollis's map view"
+models = ["flow"]
+code = '''
+shown = joinpath(mktempdir(), "section.geojson")
+DBInterface.execute(con, "COPY (SELECT site, name, from_name, to_name, geom FROM sections WHERE site = '$(site)') TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Section $(site)", color = "#e15759"); title = name))
+'''
+
+[[actionGroups.actions]]
+id = "junction-map"
+label = "Junction on a Map"
+desc = "The approaches of the junction coloured by their flow at the hour of the timings, on an OpenStreetMap base map in Pollis's map view"
+models = ["signal"]
+code = '''
+shown = joinpath(mktempdir(), "approaches.geojson")
+DBInterface.execute(con, "COPY (SELECT a.site, t.approach, t.lanes, t.phase, round(t.flow) AS flow, round(t.saturation_degree, 2) AS saturation_degree, a.geom FROM approaches a JOIN timings t USING (site)) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Vehicles an hour at $(peak):00", column = "flow"); title = junction))
+'''
+
+[[actionGroups.actions]]
+id = "approach-hours"
+label = "Approach Flows by Hour"
+desc = "The mean flow of each approach at each hour of the weekdays, drawn with ECharts"
+models = ["signal"]
+code = '''
+using ECharts
+
+p = query("SELECT a.site, hour(h.time) AS hour, round(avg(h.flow)) AS flow FROM approaches a JOIN hours h USING (site) WHERE isodow(h.time) <= 5 GROUP BY ALL ORDER BY a.site, hour")
+label(k) = first(a.name[k] * " from " * a.from_name[k], 40)
+EChart(ec_width = 760, ec_height = 460, title = [ECharts.Title(text = "Approaches of $(junction), Weekdays")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = label.(eachindex(a.site)), top = "8%"),
+	grid = [ECharts.Grid(top = 100)], xAxis = [ECharts.Axis(_type = "category", data = string.(0:23), name = "Hour")], yAxis = [ECharts.Axis(_type = "value", name = "Vehicles an hour")],
+	series = [ECharts.XYSeries(name = label(k), _type = "line", data = [get(Dict(zip(p.hour[p.site .== a.site[k]], p.flow[p.site .== a.site[k]])), hr, missing) for hr in 0:23]) for k in eachindex(a.site)])
+'''
+
+[[actionGroups.actions]]
+id = "headway-chart"
+label = "Headways of the Busiest Routes"
+desc = "The peak headway of the twenty routes with the most trips, as bars drawn with ECharts"
+models = ["transit"]
+code = '''
+using ECharts
+
+b = query("SELECT route, mode, headway FROM service WHERE headway IS NOT NULL ORDER BY trips DESC LIMIT 20")
+EChart(ec_width = 760, ec_height = 460, title = [ECharts.Title(text = "Minutes Between Departures, $(from):00 to $(to):00")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "category", data = ["$(b.route[k]) ($(b.mode[k]))" for k in eachindex(b.route)], axisLabel = ECharts.AxisLabel(rotate = 45))], yAxis = [ECharts.Axis(_type = "value", name = "Minutes")],
+	grid = [ECharts.Grid(bottom = 110)], series = [ECharts.XYSeries(name = "Headway", _type = "bar", data = Float64.(b.headway))])
+'''
+
+[[actionGroups.actions]]
+id = "stops-map"
+label = "Stops on a Map"
+desc = "The stops coloured by their departures on the day, on an OpenStreetMap base map in Pollis's map view"
+models = ["transit"]
+code = '''
+shown = joinpath(mktempdir(), "stops.geojson")
+DBInterface.execute(con, "COPY (SELECT p.stop_id, p.stop_name, count(*) AS departures, p.geom FROM times m JOIN day_trips d USING (trip_id) JOIN stop_points p USING (stop_id) GROUP BY p.stop_id, p.stop_name, p.geom) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Departures on $(day)", column = "departures"); title = "Stops of $(basename(feed))"))
+'''
+
+[[actionGroups.actions]]
+id = "stations-map"
+label = "Stations on a Map"
+desc = "The stations coloured by their bikes over bikes and free docks, on an OpenStreetMap base map in Pollis's map view"
+models = ["bikes"]
+code = '''
+shown = joinpath(mktempdir(), "stations.geojson")
+DBInterface.execute(con, "COPY (SELECT station, name, bikes, ebikes, docks, round(100.0 * bikes / nullif(bikes + docks, 0)) AS filled, ST_Point(lon, lat) AS geom FROM stations) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Bikes over bikes and free docks (%)", column = "filled"); title = "Stations Now"))
+'''
+
+[[actionGroups.actions]]
+id = "trip-map"
+label = "Trip on a Map"
+desc = "The walks and the ride, with the two stations, on an OpenStreetMap base map in Pollis's map view"
+models = ["micro"]
+code = '''
+shown, ends = joinpath(mktempdir(), "trip.geojson"), joinpath(mktempdir(), "stations.geojson")
+DBInterface.execute(con, "COPY (SELECT leg, round(minutes, 1) AS minutes, round(km, 2) AS km, geom FROM trip) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+DBInterface.execute(con, "COPY (SELECT * FROM (VALUES ('Take: $(replace(pick.name[i], "'" => "''"))', ST_Point($(pick.lon[i]), $(pick.lat[i]))), ('Leave: $(replace(drop.name[j], "'" => "''"))', ST_Point($(drop.lon[j]), $(drop.lat[j])))) t(name, geom)) TO '$(ends)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Trip", column = "leg"), Pollis.layer(ends; name = "Stations", color = "#4e79a7"); title = "By Shared Bike, $(round(total; digits = 1)) Minutes"))
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "sections-list"
+label = "Sections with Counters"
+desc = "The twenty road sections with the largest hourly flow, among those counted in at least 80% of the hours of the period with an occupancy, with their mean flow and largest occupancy, to choose another Road Section"
+models = ["flow"]
+code = '''
+counter_summary(con; days, folder = place)  # the hours, mean and largest flow and largest occupancy of every section: the table counted
+c = query("SELECT c.site, s.name, c.hours, round(c.flow) AS flow, round(c.top) AS top, round(c.occupancy, 1) AS occupancy FROM counted c JOIN sections s USING (site) WHERE c.occupancy IS NOT NULL AND c.hours >= 0.8 * (SELECT max(hours) FROM counted) ORDER BY c.top DESC LIMIT 20")
+println(rpad("site", 7), rpad("section", 32), lpad("hours", 7), lpad("mean", 7), lpad("top", 7), lpad("occ %", 7))
+for k in eachindex(c.site)
+	println(rpad(c.site[k], 7), rpad(first(c.name[k], 31), 32), lpad(c.hours[k], 7), lpad(Int(c.flow[k]), 7), lpad(Int(c.top[k]), 7), lpad(c.occupancy[k], 7))
+end
+'''
+
+[[actionGroups.actions]]
+id = "hours-check"
+label = "Hours Counted"
+desc = "For each section, the hours counted of those of the period, the hours with no flow or with flow but no occupancy, which a detector out of order gives, and the weeks with fewer than 120 of their 168 hours"
+models = ["flow", "signal"]
+code = '''
+c = query("SELECT site, count(*) AS hours, count(*) FILTER (WHERE flow = 0) AS no_flow, count(*) FILTER (WHERE occupancy = 0 AND flow > 0) AS no_occupancy FROM hours GROUP BY site ORDER BY site")
+short = query("SELECT site, string_agg(strftime(week, '%Y-%m-%d') || ' (' || n || ')', ', ' ORDER BY week) AS weeks FROM (SELECT site, date_trunc('week', time) AS week, count(*) AS n FROM hours GROUP BY ALL HAVING count(*) < 120) GROUP BY site")
+weeks = Dict(zip(short.site, short.weeks))
+println("Hours of the ", days, " days: ", 24 * days, "; the first and last weeks of the period are partial")
+for k in eachindex(c.site)
+	println(c.site[k], ": ", c.hours[k], " hours (", round(100 * c.hours[k] / (24 * days); digits = 1), "%), ", c.no_flow[k], " with no flow, ", c.no_occupancy[k], " with flow but no occupancy; weeks under 120 hours: ", get(weeks, c.site[k], "none"))
+end
+'''
+
+[[actionGroups.actions]]
+id = "lanes-check"
+label = "Lanes and Saturation"
+desc = "For each approach, the way of OpenStreetMap its lanes come from, its name beside that of the section, the lanes and the saturation flow"
+models = ["signal"]
+code = '''
+l = query("SELECT * FROM approaches ORDER BY bearing")
+for k in eachindex(l.site)
+	way = hasproperty(l, :osm_way) ? "way $(l.osm_way[k]) ($(l.osm_name[k]))" : "lanes given"
+	println(rpad(first(l.name[k] * " from " * l.from_name[k], 45), 46), lpad(round(Int, l.bearing[k]), 4), "°  ", l.lanes[k], l.lanes[k] == 1 ? " lane, " : " lanes, ", round(Int, saturation[k]), " veh/h  ", way)
+end
+'''
+
+[[actionGroups.actions]]
+id = "junctions-list"
+label = "Junctions with Counters"
+desc = "The junctions where three counted sections or more end, with their names, to choose another Junction"
+models = ["signal"]
+code = '''
+j = query("SELECT to_node AS junction, any_value(to_name) AS name, count(*) AS approaches, string_agg(name, ', ' ORDER BY name) AS streets FROM sections GROUP BY to_node HAVING count(*) >= 3 ORDER BY approaches DESC, name LIMIT 40")
+for k in eachindex(j.junction)
+	println(rpad(j.junction[k], 7), rpad(first(j.name[k], 36), 37), j.approaches[k], " approaches: ", first(j.streets[k], 80))
+end
+'''
+
+[[actionGroups.actions]]
+id = "feed-check"
+label = "Timetable Check"
+desc = "The days the timetable covers, the trips without stop times or with times out of order, and the routes with no trip on the day"
+models = ["transit"]
+code = '''
+c = query("""SELECT (SELECT min(date) FROM service_dates) AS first, (SELECT max(date) FROM service_dates) AS last,
+	(SELECT count(*) FROM trips WHERE trip_id NOT IN (SELECT trip_id FROM times)) AS no_times,
+	(SELECT count(*) FROM day_trips WHERE finish < start OR start IS NULL) AS disordered,
+	(SELECT count(*) FROM routes WHERE route_id NOT IN (SELECT route_id FROM day_trips)) AS idle""")
+println("Service from ", c.first[1], " to ", c.last[1], "; trips without stop times: ", c.no_times[1], "; trips on ", day, " ending before they start: ", c.disordered[1], "; routes with no trip that day: ", c.idle[1])
+'''
+
+[[actionGroups.actions]]
+id = "station-check"
+label = "Station Check"
+desc = "The stations not renting or not returning, those that have not reported for an hour or more, and those whose bikes and free docks exceed their capacity"
+models = ["bikes"]
+code = '''
+checks = [("Not renting or not returning", "NOT is_renting OR NOT is_returning"),
+	("Open, but not reported for an hour or more", "is_renting AND is_returning AND reported < (SELECT max(reported) FROM stations) - INTERVAL 1 HOUR"),
+	("More bikes and free docks than docks", "bikes + docks > capacity")]
+for (label, condition) in checks
+	c = query("SELECT name, bikes, docks, capacity, reported FROM stations WHERE $(condition) ORDER BY reported DESC")
+	println(label, ": ", length(c.name), " stations")
+	foreach(k -> println("  ", rpad(first(c.name[k], 40), 41), lpad(c.bikes[k], 3), " bikes, ", lpad(c.docks[k], 3), " free docks of ", lpad(coalesce(c.capacity[k], "?"), 3), ", reported ", c.reported[k] === missing ? "never" : Date(c.reported[k])), first(eachindex(c.name), 10))
+	length(c.name) > 10 && println("  and ", length(c.name) - 10, " more")
+end
+'''
+
+[[actionGroups.actions]]
+id = "snapping"
+label = "Snapping Distances"
+desc = "How far the Origin, the Destination and the two stations are from the nodes of the networks they were snapped to"
+models = ["micro"]
+code = '''
+for (label, net, x, y) in [("Origin", walk, origin_lon, origin_lat), ("Station to take", cycle, pick.lon[i], pick.lat[i]), ("Station to leave", cycle, drop.lon[j], drop.lat[j]), ("Destination", walk, destination_lon, destination_lat)]
+	node, metres = nearest_node(con, net, x, y)
+	println(rpad(label, 18), lpad(round(metres; digits = 1), 8), " m", metres > 50 ? "  (far from the streets)" : "")
+end
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "months-compared"
+label = "Each Month Fitted"
+desc = "The fundamental diagram fitted to each month of the period on its own: its capacity, critical occupancy and share of congested hours"
+models = ["flow"]
+code = '''
+for month in unique(Dates.firstdayofmonth.(Date.(h.time)))
+	keep = Dates.firstdayofmonth.(Date.(h.time)) .== month
+	count(keep) < 100 && continue
+	f = fundamental_diagram(h.occupancy[keep], h.flow[keep])
+	println(Dates.format(month, "yyyy-mm"), ": ", lpad(f.n, 4), " hours, capacity ", lpad(round(Int, f.capacity), 5), " veh/h at ", lpad(round(f.critical; digits = 1), 5), "%, congested ", lpad(round(100 * f.congested_share; digits = 1), 5), "%")
+end
+'''
+
+[[actionGroups.actions]]
+id = "timings-by-hour"
+label = "Timings by Hour"
+desc = "Webster's cycle, critical flow ratio and largest degree of saturation for each hour of the weekdays from 6:00 to 22:00"
+models = ["signal"]
+code = '''
+println(rpad("hour", 6), lpad("veh/h", 7), lpad("Y", 7), lpad("cycle s", 9), lpad("max x", 7))
+for hr in 6:21
+	qh = weekday_flows(hr)
+	wh =webster(qh, saturation, phase; lost = w.lost / maximum(phase), shortest, longest)
+	println(rpad("$(hr):00", 6), lpad(round(Int, sum(qh)), 7), lpad(round(wh.critical; digits = 3), 7), lpad(round(wh.cycle; digits = 1), 9), lpad(round(maximum(wh.saturation_degree); digits = 2), 7))
+end
+'''
+
+[[actionGroups.actions]]
+id = "days-compared"
+label = "Weekday, Saturday and Sunday"
+desc = "The trips, routes running and vehicles at most of each mode on the next Wednesday, Saturday and Sunday of the timetable"
+models = ["transit"]
+code = '''
+dates = query("SELECT DISTINCT date FROM service_dates WHERE date >= ? ORDER BY date", [day]).date
+for (label, dow) in (("Wednesday", 3), ("Saturday", 6), ("Sunday", 7))
+	k = findfirst(d -> dayofweek(d) == dow, dates)
+	k === nothing && (println(label, ": not in the timetable"); continue)
+	gtfs_day(con, dates[k]); route_service(con; peak = (from, to))
+	r = query("SELECT mode, count(*) AS routes, CAST(sum(trips) AS INTEGER) AS trips, CAST(sum(vehicles) AS INTEGER) AS vehicles FROM service GROUP BY mode ORDER BY trips DESC")
+	println(label, " ", dates[k], ": ", join(["$(r.mode[x]) $(r.routes[x]) routes, $(r.trips[x]) trips, $(r.vehicles[x]) vehicles" for x in eachindex(r.mode)], "; "))
+end
+gtfs_day(con, day); route_service(con; peak = (from, to))  # the day of the tab again
+println("The tables day_trips and service are again those of ", day)
+'''
+
+[[actionGroups.actions]]
+id = "snapshot-change"
+label = "Change Since the First Download"
+desc = "The bikes and free docks now beside those of the first download of the feed kept in the folder today, and the stations that changed most"
+models = ["bikes"]
+code = '''
+kept = sort(filter(f -> startswith(f, "gbfs-status-$(Dates.format(today(), "yyyymmdd"))"), readdir(joinpath(place, "gbfs"))))
+if length(kept) < 2
+	println("Only one download of the feed today: run the tab again later to compare")
+else
+	first_file = joinpath(place, "gbfs", first(kept))
+	c = query("""SELECT s.name, CAST(e->>'num_bikes_available' AS INTEGER) AS before, s.bikes AS now, s.bikes - CAST(e->>'num_bikes_available' AS INTEGER) AS change
+		FROM (SELECT unnest(CAST(CAST(content AS JSON)->'data'->'stations' AS JSON[])) AS e FROM read_text('$(first_file)')) JOIN stations s ON s.station = e->>'station_id' ORDER BY abs(change) DESC LIMIT 15""")
+	t = match(r"\d{8}-(?<h>\d\d)(?<m>\d\d)(?<s>\d\d)", first(kept))
+	println("Bikes at the stations that changed most since the download at ", t[:h], ":", t[:m], ":", t[:s], ":")
+	foreach(k -> println("  ", rpad(first(c.name[k], 40), 41), lpad(c.before[k], 4), " → ", lpad(c.now[k], 4)), eachindex(c.name))
+end
+'''
+
+[[actionGroups.actions]]
+id = "other-stations"
+label = "Other Stations"
+desc = "The five stations considered at each end, with their walking minutes, bikes and free docks"
+models = ["micro"]
+code = '''
+println("To take a bike, from the Origin:")
+foreach(k -> println("  ", rpad(first(pick.name[k], 40), 41), lpad(round(to_pick[k][2]; digits = 1), 5), " min walk, ", pick.bikes[k], " bikes, ", coalesce(pick.ebikes[k], 0), " electric", k == i ? "  (chosen)" : ""), eachindex(pick.station))
+println("To leave it, to the Destination:")
+foreach(k -> println("  ", rpad(first(drop.name[k], 40), 41), lpad(round(from_drop[k][2]; digits = 1), 5), " min walk, ", drop.docks[k], " free docks", k == j ? "  (chosen)" : ""), eachindex(drop.station))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "congested-hours"
+label = "Congested Hours"
+desc = "The share of the hours beyond the critical occupancy, for each hour of the day, on weekdays and at weekends"
+models = ["flow"]
+code = '''
+c = query("SELECT hour(time) AS hour, round(100 * avg(CAST(occupancy > ? AS INTEGER)) FILTER (WHERE isodow(time) <= 5), 1) AS weekdays, round(100 * avg(CAST(occupancy > ? AS INTEGER)) FILTER (WHERE isodow(time) >= 6), 1) AS weekends FROM hours GROUP BY ALL ORDER BY hour", [fd.critical, fd.critical])
+println("Percentage of the hours congested (occupancy over ", round(fd.critical; digits = 1), "%):")
+foreach(k -> println(lpad(c.hour[k], 4), ":00", lpad(coalesce(c.weekdays[k], "-"), 8), " weekdays", lpad(coalesce(c.weekends[k], "-"), 8), " weekends"), eachindex(c.hour))
+'''
+
+[[actionGroups.actions]]
+id = "reserve-capacity"
+label = "Reserve Capacity"
+desc = "By how much the flows of the hour could all grow before the critical approach of a phase reaches a degree of saturation of 0.9, with this cycle"
+models = ["signal"]
+code = '''
+reserve = 0.9 * (w.cycle - w.lost) / (w.cycle * w.critical) - 1  # the flows times 1 + reserve put each phase's critical approach at x = 0.9
+println("With a cycle of ", round(w.cycle; digits = 1), " s and ", w.lost, " s lost, the flows could grow by ", round(100 * reserve; digits = 1), "% before a critical approach reaches x = 0.9")
+println("Mean delay over all the vehicles: ", round(sum(q .* w.delay) / sum(q); digits = 1), " s")
+'''
+
+[[actionGroups.actions]]
+id = "fleet-target"
+label = "Fleet for a Target Headway"
+desc = "For the twenty busiest routes, the vehicles needed to run every Target Headway minutes at the peak, from their cycle, beside the vehicles they use now"
+models = ["transit"]
+code = '''
+target = {{targetHeadway}}
+f = query("SELECT route, mode, headway, cycle, vehicles FROM service WHERE cycle IS NOT NULL ORDER BY trips DESC LIMIT 20")
+println("Every ", target, " minutes: vehicles = cycle / headway, rounded up")
+println(rpad("route", 10), rpad("mode", 8), lpad("headway", 9), lpad("cycle", 7), lpad("now", 6), lpad("needed", 8))
+foreach(k -> println(rpad(first(f.route[k], 9), 10), rpad(f.mode[k], 8), lpad(f.headway[k], 9), lpad(f.cycle[k], 7), lpad(f.vehicles[k], 6), lpad(ceil(Int, f.cycle[k] / target), 8)), eachindex(f.route))
+'''
+
+[[actionGroups.actions]]
+id = "frequent-routes"
+label = "Frequent Routes"
+desc = "The routes that leave every 10 minutes or more often at the peak, in the busier direction, and their share of the trips of the day"
+models = ["transit"]
+code = '''
+f = query("SELECT mode, count(*) AS routes, CAST(sum(trips) AS INTEGER) AS trips FROM service WHERE headway <= 10 GROUP BY mode ORDER BY trips DESC")
+all_trips = only(query("SELECT CAST(sum(trips) AS INTEGER) AS n FROM service").n)
+println("Routes every 10 minutes or better from ", from, ":00 to ", to, ":00: ", sum(f.routes; init = 0), ", with ", round(100 * sum(f.trips; init = 0) / all_trips; digits = 1), "% of the trips of the day")
+foreach(k -> println("  ", rpad(f.mode[k], 12), f.routes[k], " routes, ", f.trips[k], " trips"), eachindex(f.mode))
+'''
+
+[[actionGroups.actions]]
+id = "empty-full"
+label = "Empty and Full Stations"
+desc = "The empty stations, which cannot rent a bike, and the full ones, which cannot take one back, the largest first"
+models = ["bikes"]
+code = '''
+for (label, condition) in (("Empty", "bikes = 0"), ("Full", "docks = 0"))
+	e = query("SELECT name, capacity FROM stations WHERE is_renting AND is_returning AND $(condition) ORDER BY capacity DESC")
+	println(label, ": ", length(e.name), " stations, ", sum(skipmissing(e.capacity); init = 0), " docks; the largest: ", join(first(e.name, 8), "; "))
+end
+'''
+
+[[actionGroups.actions]]
+id = "time-breakdown"
+label = "Time Breakdown"
+desc = "The share of the door-to-door time spent walking and riding, and the time saved against walking all the way"
+models = ["micro"]
+code = '''
+walking = to_pick[i][2] + from_drop[j][2]
+println("Walking ", round(walking; digits = 1), " min (", round(100 * walking / total; digits = 1), "%), riding ", round(ride_minutes; digits = 1), " min (", round(100 * ride_minutes / total; digits = 1), "%) at ", speed, " km/h")
+println("Saved against walking all the way: ", round(direct[2] - total; digits = 1), " min (", round(100 * (direct[2] - total) / direct[2]; digits = 1), "%)")
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-hours"
+label = "Save Hours as CSV"
+desc = "The hourly flow and occupancy of the section or the approaches, as a CSV file in the folder urbanmobility"
+models = ["flow", "signal"]
+code = '''
+csv_file = joinpath(place, "hours-$(@isdefined(node) ? node : site)-$(today()).csv")
+DBInterface.execute(con, "COPY hours TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM hours").n), " hours to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-timings"
+label = "Save Timings as CSV"
+desc = "The approaches with their lanes, phase, flow, saturation flow, green, degree of saturation and delay, as a CSV file in the folder urbanmobility"
+models = ["signal"]
+code = '''
+csv_file = joinpath(place, "timings-$(node)-$(peak)h.csv")
+DBInterface.execute(con, "COPY timings TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(q), " approaches to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-service"
+label = "Save Service as CSV"
+desc = "The service of every route on the day, as a CSV file in the folder urbanmobility"
+models = ["transit"]
+code = '''
+csv_file = joinpath(place, "service-$(day).csv")
+DBInterface.execute(con, "COPY service TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM service").n), " routes to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-stations"
+label = "Save Stations as GeoParquet"
+desc = "The stations with their bikes and free docks now, as a GeoParquet file in the folder urbanmobility"
+models = ["bikes"]
+code = '''
+parquet_file = joinpath(place, "stations-$(Dates.format(now(), "yyyymmdd-HHMM")).parquet")
+DBInterface.execute(con, "COPY (SELECT *, ST_Point(lon, lat) AS geom FROM stations) TO '$(parquet_file)' (FORMAT parquet)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM stations").n), " stations to ", parquet_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-trip"
+label = "Save Trip as GeoParquet"
+desc = "The walks and the ride of the trip, with their minutes and kilometres, as a GeoParquet file in the folder urbanmobility"
+models = ["micro"]
+code = '''
+parquet_file = joinpath(place, "trip.parquet")
+DBInterface.execute(con, "COPY trip TO '$(parquet_file)' (FORMAT parquet)")
+println("Wrote the ", length(legs), " legs of the trip to ", parquet_file)
+'''
