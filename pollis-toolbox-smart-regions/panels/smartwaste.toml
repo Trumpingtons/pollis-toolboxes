@@ -1,0 +1,950 @@
+# Smart Waste and Circular Economy: the daily fill levels of the smart bins of Wyndham City Council and their
+# collections, the round that serves the bins due on a day through OpenStreetMap's streets, the monthly tonnage of the
+# collections of a community district of New York City, the municipal waste of a European country against the EU's
+# targets, and its circular material use and the recycling of its packaging
+
+[meta]
+title = "Smart Waste and Circular Economy"
+viewType = "pollis.smartwaste"
+defaultModel = "bins"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "smartwaste/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "smartwaste/overview.md"
+bundled = true
+description = "Smart bins, collection rounds, municipal waste and the circular economy in the software of smart cities, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "smartwaste/diagnostics.md"
+bundled = true
+description = "Missing readings of bins, sites far from the streets, months not reported, and the flags and breaks of Eurostat's series"
+
+[[wikis]]
+name = "Decision Guide"
+file = "smartwaste/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the day, the level at which a bin is due, the district and the country"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Bin Sensors"
+file = "smartwaste/bin-sensors.md"
+bundled = true
+description = "The fill levels of smart bins, the collections they reveal, the days between them and the rise of the fill"
+
+[[wikis]]
+name = "Collection Rounds"
+file = "smartwaste/collection-rounds.md"
+bundled = true
+description = "The bins due on a day, the travel times between them on the streets, and a round by the nearest-neighbour rule and 2-opt"
+
+[[wikis]]
+name = "Waste Tonnage"
+file = "smartwaste/waste-tonnage.md"
+bundled = true
+description = "The monthly tonnage of a city's collections, by stream, and the share of paper, metal, glass, plastic and organics"
+
+[[wikis]]
+name = "Municipal Waste"
+file = "smartwaste/municipal-waste.md"
+bundled = true
+description = "The municipal waste of the countries of Europe, its treatment, the recycling rate and the EU's targets for recycling and landfill"
+
+[[wikis]]
+name = "Circular Economy"
+file = "smartwaste/circular-economy.md"
+bundled = true
+description = "The circular material use rate, the recycling of packaging by material and the EU's packaging targets"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "WCC2023a"
+
+[[references]]
+key = "NYCDS2026a"
+
+[[references]]
+key = "Eur2026d"
+
+[[references]]
+key = "Eur2026e"
+
+[[references]]
+key = "Eur2026f"
+
+[[references]]
+key = "Eur2026g"
+
+[[references]]
+key = "Eur2026b"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "AZKMA...2017a"
+
+[[references]]
+key = "BDV2014a"
+
+[[references]]
+key = "DR1959a"
+
+[[references]]
+key = "RSL1977a"
+
+[[references]]
+key = "Cro1958a"
+
+[[references]]
+key = "KRH2017a"
+
+[[references]]
+key = "EPCEU2018a"
+
+[[references]]
+key = "EPCEU2018b"
+
+[[references]]
+key = "EPCEU2018c"
+
+[[faq]]
+question = "How does Bin Sensors know when a bin was emptied?"
+answer = '''
+The data give the fullness of each bin once a day, not its collections. Bin Sensors takes a collection to fall between two consecutive readings when the fullness falls, so two collections between readings count as one, and a bin emptied and filled again to the same level is not seen.
+'''
+wiki = "Bin Sensors"
+
+[[faq]]
+question = "How is the round of Collection Route found?"
+answer = '''
+From the Start Site, the round goes each time to the nearest site not yet visited, by travel time on OpenStreetMap's streets, then reverses any stretch of the round whose reversal shortens it, until none does, and returns to the Start Site. The round is short but not always the shortest possible.
+'''
+wiki = "Collection Rounds"
+
+[[faq]]
+question = "What are the EU's targets for municipal waste?"
+answer = '''
+Directive (EU) 2018/851 sets targets for the preparing for re-use and the recycling of municipal waste of at least 55% by weight by 2025, 60% by 2030 and 65% by 2035, and Directive (EU) 2018/850 limits the municipal waste landfilled to 10% of the municipal waste generated by 2035.
+'''
+wiki = "Municipal Waste"
+
+[[faq]]
+question = "What is the circular material use rate?"
+answer = '''
+Eurostat's circular material use rate is the share of the material resources used in a country that comes from recycled waste materials: the circular use of materials as a percentage of the overall material use.
+'''
+wiki = "Circular Economy"
+hidden = true
+
+[[faq]]
+question = "What are paper, MGP and organics in Waste Tonnage?"
+answer = '''
+The streams of New York City's Department of Sanitation: refuse, paper, MGP, which is metal, glass and plastic, and organics, residential, from schools, leaves, Christmas trees and others. Waste Tonnage gives the share of paper, MGP and organics in all the tonnage collected.
+'''
+wiki = "Waste Tonnage"
+hidden = true
+
+[[faq]]
+question = "What do the flags of Eurostat's values mean?"
+answer = '''
+Eurostat marks some values with flags: among them b, a break in the time series, d, a definition that differs, e, an estimate, p, a provisional value, and i, a value imputed by Eurostat or other receiving agencies. Flags of the Data lists the flagged values of the country.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[models]]
+id = "bins"
+label = "Bin Sensors"
+
+[[models]]
+id = "route"
+label = "Collection Route"
+
+[[models]]
+id = "tonnage"
+label = "Waste Tonnage"
+
+[[models]]
+id = "municipal"
+label = "Municipal Waste"
+
+[[models]]
+id = "circular"
+label = "Circular Economy"
+
+[[bullets]]
+text = "Bin Sensors"
+detail = "The daily fill levels of the 33 smart bins of Wyndham City Council in Werribee and Point Cook, from 2018 to 2021, the collections they reveal and how fast each bin fills"
+
+[[bullets]]
+text = "Collection Route"
+detail = "The sites with a bin due on a day, and a round that serves them through OpenStreetMap's streets, beside a round of every site"
+
+[[bullets]]
+text = "Waste Tonnage"
+detail = "The refuse, paper, metal, glass and plastic, and organics that New York City's Department of Sanitation collects each month in a community district, and the share recycled or composted"
+
+[[bullets]]
+text = "Municipal Waste"
+detail = "The municipal waste a European country generates and how it is treated, from Eurostat, against the EU's targets for recycling and landfill"
+
+[[bullets]]
+text = "Circular Economy"
+detail = "The circular material use rate of a European country and the recycling of its packaging by material, against the EU's packaging targets"
+
+[[decisionRows]]
+task = "Bin Sensors"
+context = "Smart bins that report their fill level"
+purpose = "How often each bin is emptied, how full it is when emptied, and how fast it fills"
+
+[[decisionRows]]
+task = "Collection Route"
+context = "The bins due on a day and the streets between them"
+purpose = "The order of a round that serves only the bins due, and the time it takes beside a round of every bin"
+
+[[decisionRows]]
+task = "Waste Tonnage"
+context = "The monthly collections of a community district of New York City"
+purpose = "How much refuse, recycling and organics a district sets out, through the years and the seasons, beside the city"
+
+[[decisionRows]]
+task = "Municipal Waste"
+context = "The municipal waste of a European country"
+purpose = "How much waste a country generates per inhabitant, how much it recycles and landfills, and how far it is from the EU's targets"
+
+[[decisionRows]]
+task = "Circular Economy"
+context = "The material use and the packaging of a European country"
+purpose = "How much of the materials a country uses comes from recycled waste, and how much of its packaging is recycled"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder smartwaste, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "stream"
+label = "Stream"
+kind = "select"
+default = "all"
+tooltip = "The bins of general waste, of recycling, or all of them."
+models = ["bins"]
+newRow = true
+
+[[inputs.options]]
+value = "all"
+label = "All"
+
+[[inputs.options]]
+value = "general"
+label = "General Waste"
+
+[[inputs.options]]
+value = "recycling"
+label = "Recycling"
+
+[[inputs]]
+id = "day"
+label = "Day"
+tooltip = "The day whose bins are served, from 2018-06-26 to 2021-05-03."
+default = "2019-11-15"
+models = ["route"]
+newRow = true
+
+[[inputs]]
+id = "dueAt"
+label = "Due At"
+kind = "select"
+default = "threshold"
+tooltip = "The fullness, from 0 to 10, at which a bin is due: the threshold at which the bin reports itself full, or a level of your own."
+models = ["route"]
+
+[[inputs.options]]
+value = "threshold"
+label = "Bin's Threshold"
+
+[[inputs.options]]
+value = "6"
+label = "6 of 10"
+
+[[inputs.options]]
+value = "8"
+label = "8 of 10"
+
+[[inputs.options]]
+value = "10"
+label = "10 of 10"
+
+[[inputs]]
+id = "startSite"
+label = "Start Site"
+tooltip = "The site where the round starts and ends. Snapping Check lists the sites."
+default = "Watton Plaza Werribee"
+models = ["route"]
+
+[[inputs]]
+id = "district"
+label = "District"
+tooltip = "The borough and the number of the community district, such as Brooklyn 06, Manhattan 03, Queens 07 or Bronx 01. Districts lists them."
+default = "Brooklyn 06"
+models = ["tonnage"]
+newRow = true
+
+[[inputs]]
+id = "tonnageFrom"
+label = "From Year"
+tooltip = "The first year shown; the data begin in 1990."
+default = "2015"
+models = ["tonnage"]
+
+[[inputs]]
+id = "country"
+label = "Country"
+tooltip = "The code of the country as Eurostat writes it: PT, ES, FR, DE, IT, NL, PL, SE, EL for Greece, and so on. Countries lists them."
+default = "PT"
+models = ["municipal", "circular"]
+newRow = true
+
+[[inputs]]
+id = "fromYear"
+label = "From Year"
+tooltip = "The first year shown."
+default = "2010"
+models = ["municipal", "circular"]
+
+[[codeBranches]]
+model = "bins"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartwaste"))  # where the downloads are kept, and the Next Steps save their files
+stream = raw"{{stream}}"
+wyndham_bins(con; folder = place)  # the fullness of each bin each day, from 0 to 10: the table bins
+b = query("SELECT bin, site, stream, day, fullness, threshold FROM bins WHERE ? IN ('all', stream) ORDER BY bin, day", [stream])
+bin_ids = unique(b.bin)
+cycles = [(k = b.bin .== x; merge((bin = x, site = b.site[findfirst(k)], stream = b.stream[findfirst(k)], readings = count(k)), bin_cycles(b.day[k], b.fullness[k]; threshold = b.threshold[findfirst(k)]))) for x in bin_ids]
+columns_table(con, "cycles", (; bin = getfield.(cycles, :bin), site = getfield.(cycles, :site), stream = getfield.(cycles, :stream), readings = getfield.(cycles, :readings),
+	collections = length.(getfield.(cycles, :collections)), days_between = getfield.(cycles, :days_between), fullness_before = [isempty(c.before) ? NaN : mean(c.before) for c in cycles],
+	share_full = getfield.(cycles, :share_full), rise_per_day = getfield.(cycles, :rate)))  # the table cycles, a row for each bin
+println(length(bin_ids), " bins of ", stream == "all" ? "general waste and recycling" : stream, " at ", length(unique(b.site)), " sites, read from ", minimum(b.day), " to ", maximum(b.day), ", ", length(b.day), " readings")
+c = query("SELECT * FROM cycles ORDER BY days_between")
+shown_value(x, d = 1) = ismissing(x) || isnan(x) ? "-" : string(round(x; digits = d))  # NaN is written to DuckDB as NULL, read back as missing
+println(rpad("site", 28), rpad("stream", 11), lpad("readings", 9), lpad("emptied", 9), lpad("days between", 14), lpad("fullness before", 17), lpad("% at threshold", 16), lpad("rise a day", 12))
+foreach(k -> println(rpad(c.site[k], 28), rpad(c.stream[k], 11), lpad(c.readings[k], 9), lpad(c.collections[k], 9), lpad(shown_value(c.days_between[k]), 14), lpad(shown_value(c.fullness_before[k]), 17),
+	lpad(shown_value(100 * c.share_full[k]), 16), lpad(shown_value(c.rise_per_day[k], 2), 12)), eachindex(c.bin))
+'''
+
+[[codeBranches]]
+model = "route"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartwaste"))  # where the downloads are kept, and the Next Steps save their files
+round_day, due_at, start_site = Date(raw"{{day}}"), raw"{{dueAt}}", raw"{{startSite}}"
+wyndham_bins(con; folder = place)  # the fullness of each bin each day: the table bins
+sites = query("SELECT site, avg(lon) AS lon, avg(lat) AS lat FROM bins GROUP BY site ORDER BY site")
+start_site in sites.site || error("No site $(start_site): Snapping Check lists the sites")
+box = (minimum(sites.lon) - 0.01, minimum(sites.lat) - 0.01, maximum(sites.lon) + 0.01, maximum(sites.lat) + 0.01)
+osm_streets(con, box; folder = place)  # the streets of OpenStreetMap around the sites, from the Overpass API
+net = street_network(con, "drive")  # the streets open to motor vehicles, at their speed limits
+snapped = [nearest_node(con, net, sites.lon[k], sites.lat[k]) for k in eachindex(sites.site)]  # each site's nearest node of the network
+minutes, km = travel_matrix(net, first.(snapped))  # the minutes and kilometres of the fastest path between every pair of sites
+level = due_at == "threshold" ? "threshold" : due_at
+due_sites(day) = query("SELECT DISTINCT site FROM bins WHERE day = ? AND fullness >= $(level)", [day]).site  # the sites with a bin due on the day
+function serve(names)  # the round from the Start Site through the sites named, and back
+	stops = [findfirst(==(start_site), sites.site); [findfirst(==(x), sites.site) for x in names if x != start_site]]
+	t = collection_tour(minutes[stops, stops]; start = 1)
+	order = stops[t.order]
+	return (; order, minutes = t.minutes, km = sum(km[order[k], order[mod1(k + 1, length(order))]] for k in eachindex(order)))
+end
+due = due_sites(round_day)
+every = serve(sites.site)
+println(round_day, " ", Dates.dayname(round_day), ": ", length(due), " of ", length(sites.site), " sites with a bin due (fullness at ", due_at == "threshold" ? "the bin's threshold" : "$(due_at) of 10", " or more)")
+isempty(due) && error("No bin due on $(round_day): A Month of Rounds gives the days with bins due")
+due_round = serve(due)
+println("Round from ", start_site, " through the sites due: ", round(due_round.minutes; digits = 1), " minutes and ", round(due_round.km; digits = 2), " km of driving; a round of every site: ",
+	round(every.minutes; digits = 1), " minutes and ", round(every.km; digits = 2), " km")
+println(rpad("stop", 6), rpad("site", 28), rpad("bins due", 20), lpad("minutes from the last", 22))
+due_bins = query("SELECT site, string_agg(stream, ', ' ORDER BY stream) AS bins FROM bins WHERE day = ? AND fullness >= $(level) GROUP BY site", [round_day])
+for (k, s) in enumerate(due_round.order)
+	j = findfirst(==(sites.site[s]), due_bins.site)
+	println(rpad(k, 6), rpad(sites.site[s], 28), rpad(j === nothing ? "-" : due_bins.bins[j], 20), lpad(k == 1 ? "-" : string(round(minutes[due_round.order[k-1], s]; digits = 1)), 22))
+end
+println(rpad("", 6), rpad("back to $(start_site)", 48), lpad(round(minutes[due_round.order[end], due_round.order[1]]; digits = 1), 22))
+'''
+
+[[codeBranches]]
+model = "tonnage"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartwaste"))  # where the downloads are kept, and the Next Steps save their files
+district, from_year = raw"{{district}}", {{tonnageFrom}}
+dsny_tonnage(con; folder = place)  # the monthly tonnage of every community district since 1990: the table tonnage
+district in query("SELECT DISTINCT district FROM tonnage").district || error("No district $(district): Districts lists them")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE streams AS SELECT month, district, borough, coalesce(refuse, 0) AS refuse, coalesce(paper, 0) AS paper, coalesce(mgp, 0) AS mgp,
+	coalesce(organics, 0) + coalesce(school_organics, 0) + coalesce(leaves, 0) + coalesce(trees, 0) + coalesce(other_organics, 0) AS organics FROM tonnage""")  # four streams
+last_month = only(query("SELECT max(month) AS m FROM streams").m)
+yearly(where, params) = query("""SELECT year(month) AS year, count(DISTINCT month) AS months, sum(refuse) AS refuse, sum(paper) AS paper, sum(mgp) AS mgp, sum(organics) AS organics,
+	100 * sum(paper + mgp + organics) / sum(refuse + paper + mgp + organics) AS diverted FROM streams WHERE year(month) >= ? $(where) GROUP BY 1 ORDER BY 1""", params)
+y = yearly("AND district = ?", [from_year, district])
+city = yearly("", [from_year])
+println(district, ", New York City: tons collected each year from ", from_year, "; the data end in ", Dates.format(last_month, "yyyy-mm"))
+println(rpad("year", 6), lpad("months", 7), lpad("refuse", 10), lpad("paper", 9), lpad("MGP", 9), lpad("organics", 10), lpad("% diverted", 12), lpad("city %", 9))
+foreach(k -> println(rpad(y.year[k], 6), lpad(y.months[k], 7), lpad(round(Int, y.refuse[k]), 10), lpad(round(Int, y.paper[k]), 9), lpad(round(Int, y.mgp[k]), 9), lpad(round(Int, y.organics[k]), 10),
+	lpad(round(y.diverted[k]; digits = 1), 12), lpad(round(city.diverted[findfirst(==(y.year[k]), city.year)]; digits = 1), 9)), eachindex(y.year))
+println("% diverted: the share of paper, MGP (metal, glass and plastic) and organics in all the tons collected")
+'''
+
+[[codeBranches]]
+model = "municipal"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD httpfs")  # DuckDB's extension for files over HTTPS, for Eurostat's tables
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartwaste"))  # where the Next Steps save their files
+country, from_year = raw"{{country}}", {{fromYear}}
+eurostat(con, "env_wasmun", "A..."; table = "env_wasmun")  # municipal waste by waste management operation, every country and year
+eurostat(con, "cei_wm011", "A..."; table = "cei_wm011")  # the recycling rate of municipal waste
+DBInterface.execute(con, """CREATE OR REPLACE TABLE municipal AS SELECT geo, CAST(TIME_PERIOD AS INTEGER) AS year, wst_oper AS operation, unit, TRY_CAST(OBS_VALUE AS DOUBLE) AS value, OBS_FLAG AS flag
+	FROM env_wasmun UNION ALL SELECT geo, CAST(TIME_PERIOD AS INTEGER), 'RATE', unit, TRY_CAST(OBS_VALUE AS DOUBLE), OBS_FLAG FROM cei_wm011""")  # the table municipal
+country in query("SELECT DISTINCT geo FROM municipal").geo || error("No country $(country) in Eurostat's tables: Countries lists them")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE treatment AS PIVOT (SELECT geo, year, operation, value FROM municipal WHERE unit = 'KG_HAB' OR operation = 'RATE')
+	ON operation IN ('GEN', 'RCY_M', 'RCY_C_D', 'DSP_I_RCV_E', 'DSP_L_OTH', 'RATE') USING any_value(value) GROUP BY geo, year ORDER BY geo, year""")  # kg per inhabitant of each operation, and the recycling rate
+t = query("SELECT * FROM treatment WHERE geo = ? AND year >= ? ORDER BY year", [country, from_year])
+eu = query("SELECT year, RATE FROM treatment WHERE geo = 'EU27_2020'")
+cell_value(x, d = 0) = ismissing(x) ? "-" : string(d == 0 ? round(Int, x) : round(x; digits = d))
+println("Municipal waste of ", country, ", kg per inhabitant, and the recycling rate, %, from Eurostat")
+println(rpad("year", 6), lpad("generated", 10), lpad("material", 10), lpad("compost", 9), lpad("incinerated", 13), lpad("landfilled", 12), lpad("landfill %", 12), lpad("recycling %", 13), lpad("EU %", 7))
+for k in eachindex(t.year)
+	j = findfirst(==(t.year[k]), eu.year)
+	landfill = ismissing(t.DSP_L_OTH[k]) || ismissing(t.GEN[k]) ? missing : 100 * t.DSP_L_OTH[k] / t.GEN[k]
+	println(rpad(t.year[k], 6), lpad(cell_value(t.GEN[k]), 10), lpad(cell_value(t.RCY_M[k]), 10), lpad(cell_value(t.RCY_C_D[k]), 9), lpad(cell_value(t.DSP_I_RCV_E[k]), 13), lpad(cell_value(t.DSP_L_OTH[k]), 12),
+		lpad(cell_value(landfill, 1), 12), lpad(cell_value(t.RATE[k], 1), 13), lpad(j === nothing ? "-" : cell_value(eu.RATE[j], 1), 7))
+end
+println("Incinerated: with or without energy recovery; landfill %: the share of the waste generated, by weight per inhabitant")
+println("EU targets: recycling of municipal waste 55% by 2025, 60% by 2030, 65% by 2035 (Directive (EU) 2018/851); landfill at most 10% of the waste generated by 2035 (Directive (EU) 2018/850)")
+'''
+
+[[codeBranches]]
+model = "circular"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD httpfs")  # DuckDB's extension for files over HTTPS, for Eurostat's tables
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartwaste"))  # where the Next Steps save their files
+country, from_year = raw"{{country}}", {{fromYear}}
+eurostat(con, "env_ac_cur", "A.."; table = "env_ac_cur")  # the circular material use rate, every country and year
+eurostat(con, "env_waspac", "A...."; table = "env_waspac")  # packaging waste by material and operation
+DBInterface.execute(con, "CREATE OR REPLACE TABLE circular AS SELECT geo, CAST(TIME_PERIOD AS INTEGER) AS year, TRY_CAST(OBS_VALUE AS DOUBLE) AS rate, OBS_FLAG AS flag FROM env_ac_cur WHERE unit = 'PC'")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE packaging AS SELECT geo, CAST(TIME_PERIOD AS INTEGER) AS year, waste, wst_oper AS operation, unit, TRY_CAST(OBS_VALUE AS DOUBLE) AS value, OBS_FLAG AS flag
+	FROM env_waspac WHERE waste NOT LIKE '%_IBA'""")  # the table packaging
+country in query("SELECT DISTINCT geo FROM circular").geo || error("No country $(country) in Eurostat's tables: Countries lists them")
+materials = ["W1501" => "all packaging", "W150101" => "paper and cardboard", "W150102" => "plastic", "W150103" => "wood", "W15010401" => "aluminium", "W15010402" => "steel", "W150107" => "glass"]
+targets = Dict("W1501" => (65, 70), "W150101" => (75, 85), "W150102" => (50, 55), "W150103" => (25, 30), "W15010401" => (50, 60), "W15010402" => (70, 80), "W150107" => (70, 75))  # Directive (EU) 2018/852, % by 2025 and 2030
+c = query("SELECT a.year, a.rate, e.rate AS eu FROM circular a LEFT JOIN circular e ON e.year = a.year AND e.geo = 'EU27_2020' WHERE a.geo = ? AND a.year >= ? ORDER BY a.year", [country, from_year])
+println("Circular material use rate of ", country, ", %, from Eurostat: the share of the materials used that comes from recycled waste")
+println(join(["$(c.year[k]) $(ismissing(c.rate[k]) ? "-" : c.rate[k])$(ismissing(c.eu[k]) ? "" : " (EU $(c.eu[k]))")" for k in eachindex(c.year)], ", "))
+latest = only(query("SELECT max(year) AS y FROM packaging WHERE geo = ? AND operation = 'RCY' AND value IS NOT NULL", [country]).y)
+p = query("""SELECT waste, coalesce(max(value) FILTER (WHERE unit = 'RT_TGT2025'), max(value) FILTER (WHERE unit = 'PC')) AS rate,
+	max(value) FILTER (WHERE unit = 'KG_HAB') AS kg FROM packaging WHERE geo = ? AND year = ? AND operation = 'RCY' GROUP BY waste""", [country, latest])
+println("Recycling of packaging waste in ", latest, ", % of the packaging generated, by the calculation rules of the 2025 targets where Eurostat gives them, against the targets of Directive (EU) 2018/852")
+println(rpad("material", 22), lpad("recycled %", 12), lpad("kg a person", 12), lpad("2025 target", 13), lpad("2030 target", 13))
+for (code, name) in materials
+	j = findfirst(==(code), p.waste)
+	material_rate, material_kg = j === nothing ? (missing, missing) : (p.rate[j], p.kg[j])
+	println(rpad(name, 22), lpad(coalesce(material_rate, "-"), 12), lpad(coalesce(material_kg, "-"), 12), lpad(targets[code][1], 13), lpad(targets[code][2], 13))
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "bins-month"
+label = "Fullness Through a Month"
+desc = "The daily fullness of the bins of Aldi Point Cook in November 2019, with their threshold, drawn with ECharts; change shown and month to draw another site or month"
+models = ["bins"]
+code = '''
+using ECharts
+
+shown, shown_month = "Aldi Point Cook", Date(2019, 11)
+m = query("SELECT stream, day, fullness, threshold FROM bins WHERE site = ? AND day >= ? AND day < ? ORDER BY day", [shown, shown_month, shown_month + Month(1)])
+isempty(m.day) && error("No readings of $(shown) in $(Dates.format(shown_month, "yyyy-mm")): Readings Check lists the sites")
+days = Date[shown_month + Day(d) for d in 0:Dates.daysinmonth(shown_month)-1]
+fullness_line(x) = ECharts.XYSeries(name = x, _type = "line", data = [(j = findfirst(k -> m.stream[k] == x && m.day[k] == d, eachindex(m.day)); j === nothing ? nothing : m.fullness[j]) for d in days])
+threshold_series = ECharts.XYSeries(name = "threshold", _type = "line", showSymbol = false, data = fill(m.threshold[1], length(days)), lineStyle = ECharts.LineStyle(_type = "dashed"))
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "Fullness of the Bins of $(shown), $(Dates.format(shown_month, "yyyy-mm"))")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = [unique(m.stream); "threshold"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(days))],
+	yAxis = [ECharts.Axis(_type = "value", name = "fullness", min = 0, max = 10)], series = [[fullness_line(x) for x in unique(m.stream)]; threshold_series])
+'''
+
+[[actionGroups.actions]]
+id = "bins-weekday"
+label = "Day of the Week"
+desc = "The mean fullness of the bins and the share of the collections on each day of the week, drawn with ECharts"
+models = ["bins"]
+code = '''
+using ECharts
+
+w = query("""SELECT isodow(day) AS dow, avg(fullness) AS mean, count(*) FILTER (WHERE fullness < previous) AS emptied FROM
+	(SELECT day, fullness, lag(fullness) OVER (PARTITION BY bin ORDER BY day) AS previous FROM bins WHERE ? IN ('all', stream)) GROUP BY 1 ORDER BY 1""", [stream])
+weekday_names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "Bins by Day of the Week")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["mean fullness", "% of collections"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = weekday_names[w.dow])], yAxis = [ECharts.Axis(_type = "value", name = "fullness"), ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = "mean fullness", _type = "bar", data = round.(w.mean; digits = 2)), ECharts.XYSeries(name = "% of collections", _type = "line", yAxisIndex = 1, data = round.(100 .* w.emptied ./ sum(w.emptied); digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "route-drawn"
+label = "Round Drawn"
+desc = "The sites, the sites due and the order of the round by their longitude and latitude, drawn with ECharts"
+models = ["route"]
+code = '''
+using ECharts
+
+path = [[sites.lon[s], sites.lat[s]] for s in [due_round.order; due_round.order[1]]]
+due_points = [[sites.lon[k], sites.lat[k]] for k in eachindex(sites.site) if sites.site[k] in due]
+other = [[sites.lon[k], sites.lat[k]] for k in eachindex(sites.site) if !(sites.site[k] in due)]
+EChart(ec_width = 820, ec_height = 460, title = [ECharts.Title(text = "Round of $(round_day)")], tooltip = ECharts.Tooltip(trigger = "item"), legend = ECharts.Legend(data = ["round", "due", "not due"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "value", name = "longitude", scale = true)], yAxis = [ECharts.Axis(_type = "value", name = "latitude", scale = true)],
+	series = [ECharts.XYSeries(name = "round", _type = "line", data = path), ECharts.XYSeries(name = "due", _type = "scatter", symbolSize = 12, data = due_points),
+		ECharts.XYSeries(name = "not due", _type = "scatter", symbolSize = 7, data = other)])
+'''
+
+[[actionGroups.actions]]
+id = "tonnage-months"
+label = "Month by Month"
+desc = "The tons of refuse, paper, MGP and organics the district set out each month, stacked, drawn with ECharts"
+models = ["tonnage"]
+code = '''
+using ECharts
+
+mo = query("SELECT month, refuse, paper, mgp, organics FROM streams WHERE district = ? AND year(month) >= ? ORDER BY month", [district, from_year])
+bar(name, x) = ECharts.XYSeries(name = name, _type = "bar", stack = "tons", data = round.(x; digits = 1))
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Tons Collected Each Month, $(district)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["refuse", "paper", "MGP", "organics"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = Dates.format.(mo.month, "yyyy-mm"))],
+	yAxis = [ECharts.Axis(_type = "value", name = "tons")], series = [bar("refuse", mo.refuse), bar("paper", mo.paper), bar("MGP", mo.mgp), bar("organics", mo.organics)])
+'''
+
+[[actionGroups.actions]]
+id = "municipal-treatment"
+label = "Treatment Through the Years"
+desc = "The kilograms per inhabitant recycled, composted, incinerated and landfilled each year in the Country, stacked, drawn with ECharts"
+models = ["municipal"]
+code = '''
+using ECharts
+
+part(name, x) = ECharts.XYSeries(name = name, _type = "bar", stack = "kg", data = [ismissing(y) ? nothing : round(y) for y in x])
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Treatment of Municipal Waste, $(country)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["material recycling", "composting and digestion", "incineration", "landfill"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(t.year))], yAxis = [ECharts.Axis(_type = "value", name = "kg per inhabitant")],
+	series = [part("material recycling", t.RCY_M), part("composting and digestion", t.RCY_C_D), part("incineration", t.DSP_I_RCV_E), part("landfill", t.DSP_L_OTH)])
+'''
+
+[[actionGroups.actions]]
+id = "municipal-rate"
+label = "Recycling Rate Against the Targets"
+desc = "The recycling rate of municipal waste of the Country and of the EU each year, with the targets of 2025, 2030 and 2035, drawn with ECharts"
+models = ["municipal"]
+code = '''
+using ECharts
+
+years = collect(from_year:2035)
+rate_of(geo) = (x = query("SELECT year, RATE FROM treatment WHERE geo = ?", [geo]); [(j = findfirst(==(y), x.year); j === nothing || ismissing(x.RATE[j]) ? nothing : x.RATE[j]) for y in years])
+goal = [y == 2025 ? 55 : y == 2030 ? 60 : y == 2035 ? 65 : nothing for y in years]
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Recycling Rate of Municipal Waste, $(country)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = [country, "EU27_2020", "targets"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(years))],
+	yAxis = [ECharts.Axis(_type = "value", name = "%", min = 0, max = 100)],
+	series = [ECharts.XYSeries(name = country, _type = "line", data = rate_of(country)), ECharts.XYSeries(name = "EU27_2020", _type = "line", data = rate_of("EU27_2020")),
+		ECharts.XYSeries(name = "targets", _type = "scatter", symbolSize = 12, data = goal)])
+'''
+
+[[actionGroups.actions]]
+id = "circular-years"
+label = "Circular Material Use Through the Years"
+desc = "The circular material use rate of the Country and of the EU each year, drawn with ECharts"
+models = ["circular"]
+code = '''
+using ECharts
+
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "Circular Material Use Rate, $(country)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = [country, "EU27_2020"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(c.year))], yAxis = [ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = country, _type = "line", data = [coalesce(x, nothing) for x in c.rate]), ECharts.XYSeries(name = "EU27_2020", _type = "line", data = [coalesce(x, nothing) for x in c.eu])])
+'''
+
+[[actionGroups.actions]]
+id = "circular-packaging"
+label = "Packaging by Material"
+desc = "The recycling rate of each material of packaging in the Country beside the 2025 and 2030 targets, drawn with ECharts"
+models = ["circular"]
+code = '''
+using ECharts
+
+rate_of(code) = (j = findfirst(==(code), p.waste); j === nothing || ismissing(p.rate[j]) ? nothing : p.rate[j])
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Recycling of Packaging, $(country) $(latest)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["recycled", "2025 target", "2030 target"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = last.(materials))],
+	yAxis = [ECharts.Axis(_type = "value", name = "%", min = 0, max = 100)],
+	series = [ECharts.XYSeries(name = "recycled", _type = "bar", data = [rate_of(m) for m in first.(materials)]),
+		ECharts.XYSeries(name = "2025 target", _type = "scatter", symbolSize = 12, data = [targets[m][1] for m in first.(materials)]),
+		ECharts.XYSeries(name = "2030 target", _type = "scatter", symbolSize = 12, data = [targets[m][2] for m in first.(materials)])])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "bins-readings"
+label = "Readings Check"
+desc = "For each bin, the days without a reading, the readings at the top of the scale, and the readings whose reason is ALERT"
+models = ["bins"]
+code = '''
+span = Dates.value(maximum(b.day) - minimum(b.day)) + 1
+k0 = query("""SELECT bin, any_value(site) AS site, any_value(stream) AS stream, count(*) AS readings, count(*) FILTER (WHERE fullness = 10) AS top,
+	count(*) FILTER (WHERE reason = 'ALERT') AS alert, count(*) FILTER (WHERE reason = 'ALERT' AND fullness = 10) AS alert_top FROM bins WHERE ? IN ('all', stream) GROUP BY bin ORDER BY site, stream, bin""", [stream])
+println(span, " days from ", minimum(b.day), " to ", maximum(b.day))
+println(rpad("bin", 9), rpad("site", 28), rpad("stream", 11), lpad("no reading", 12), lpad("fullness 10", 13), lpad("ALERT", 7), lpad("ALERT at 10", 13))
+foreach(k -> println(rpad(k0.bin[k], 9), rpad(k0.site[k], 28), rpad(k0.stream[k], 11), lpad(span - k0.readings[k], 12), lpad(k0.top[k], 13), lpad(k0.alert[k], 7), lpad(k0.alert_top[k], 13)), eachindex(k0.bin))
+'''
+
+[[actionGroups.actions]]
+id = "route-snapping"
+label = "Snapping Check"
+desc = "Each site with its position, the distance to its node of the street network, and the minutes to and from the Start Site"
+models = ["route"]
+code = '''
+s0 = findfirst(==(start_site), sites.site)
+println(rpad("site", 28), lpad("longitude", 11), lpad("latitude", 11), lpad("m to node", 11), lpad("min from start", 16), lpad("min to start", 14))
+foreach(k -> println(rpad(sites.site[k], 28), lpad(round(sites.lon[k]; digits = 5), 11), lpad(round(sites.lat[k]; digits = 5), 11), lpad(round(Int, snapped[k][2]), 11),
+	lpad(round(minutes[s0, k]; digits = 1), 16), lpad(round(minutes[k, s0]; digits = 1), 14)), eachindex(sites.site))
+'''
+
+[[actionGroups.actions]]
+id = "tonnage-districts"
+label = "Districts"
+desc = "The 59 community districts with the tons they set out in the last full year and their share diverted, the highest first"
+models = ["tonnage"]
+code = '''
+full_year = year(last_month) - (month(last_month) == 12 ? 0 : 1)
+dd = query("""SELECT district, sum(refuse + paper + mgp + organics) AS tons, 100 * sum(paper + mgp + organics) / sum(refuse + paper + mgp + organics) AS diverted, count(DISTINCT month) AS months
+	FROM streams WHERE year(month) = ? GROUP BY district ORDER BY diverted DESC""", [full_year])
+println("Community districts in ", full_year, ", by the share of paper, MGP and organics in the tons collected")
+foreach(k -> println(lpad(k, 3), "  ", rpad(dd.district[k], 16), lpad(round(Int, dd.tons[k]), 9), " tons", lpad(round(dd.diverted[k]; digits = 1), 7), " %", dd.months[k] < 12 ? "  $(dd.months[k]) months" : "", dd.district[k] == district ? "  <" : ""), eachindex(dd.district))
+'''
+
+[[actionGroups.actions]]
+id = "tonnage-reported"
+label = "Months Reported"
+desc = "The months of the district without a row or with no tons of a stream, from the From Year"
+models = ["tonnage"]
+code = '''
+rep = query("SELECT month, refuse, paper, mgp, organics FROM streams WHERE district = ? AND year(month) >= ? ORDER BY month", [district, from_year])
+expected = [Date(from_year, 1) + Month(k) for k in 0:(12 * (year(last_month) - from_year) + month(last_month) - 1)]
+missing_months = setdiff(expected, rep.month)
+println(length(rep.month), " months reported of ", length(expected), isempty(missing_months) ? "" : "; without a row: " * join(Dates.format.(missing_months, "yyyy-mm"), ", "))
+for (name, x) in (("refuse", rep.refuse), ("paper", rep.paper), ("MGP", rep.mgp), ("organics", rep.organics))
+	zero_months = rep.month[x .== 0]
+	println(rpad(name, 10), isempty(zero_months) ? "tons in every month" : "no tons in $(length(zero_months)) months: " * join(Dates.format.(first(zero_months, 12), "yyyy-mm"), ", ") * (length(zero_months) > 12 ? " ..." : ""))
+end
+'''
+
+[[actionGroups.actions]]
+id = "municipal-flags"
+label = "Flags of the Data"
+desc = "The values of the Country flagged by Eurostat, such as breaks in the series, estimates and provisional values"
+models = ["municipal"]
+code = '''
+fl = query("SELECT year, operation, unit, value, flag FROM municipal WHERE geo = ? AND year >= ? AND flag IS NOT NULL AND flag <> '' ORDER BY year, operation, unit", [country, from_year])
+println(isempty(fl.year) ? "No flagged value of $(country) from $(from_year)" : "Flagged values of $(country): b break in the time series, d definition differs, e estimated, p provisional, i imputed by Eurostat or other receiving agencies")
+foreach(k -> println("  ", fl.year[k], "  ", rpad(fl.operation[k], 12), rpad(fl.unit[k], 8), lpad(coalesce(fl.value[k], "-"), 10), "  ", fl.flag[k]), eachindex(fl.year))
+'''
+
+[[actionGroups.actions]]
+id = "circular-rules"
+label = "Packaging Rates and Rules"
+desc = "The recycling rates of packaging of the Country each year, as a percentage and by the calculation rules of the 2025 targets, where Eurostat gives both"
+models = ["circular"]
+code = '''
+pr = query("""SELECT year, waste, max(value) FILTER (WHERE unit = 'PC') AS pc, max(value) FILTER (WHERE unit = 'RT_TGT2025') AS rule2025 FROM packaging
+	WHERE geo = ? AND year >= ? AND operation = 'RCY' AND waste IN ('W1501', 'W150102') GROUP BY ALL ORDER BY waste, year""", [country, from_year])
+println(rpad("year", 6), rpad("material", 16), lpad("%", 8), lpad("2025 rules %", 14))
+foreach(k -> println(rpad(pr.year[k], 6), rpad(pr.waste[k] == "W1501" ? "all packaging" : "plastic", 16), lpad(coalesce(pr.pc[k], "-"), 8), lpad(coalesce(pr.rule2025[k], "-"), 14)), eachindex(pr.year))
+println("The two differ in ", count(k -> !ismissing(pr.pc[k]) && !ismissing(pr.rule2025[k]) && abs(pr.pc[k] - pr.rule2025[k]) > 0.05, eachindex(pr.year)), " of the ", length(pr.year), " rows by more than 0.05 points")
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "bins-streams"
+label = "General and Recycling"
+desc = "The days between collections and the rise a day of the general waste and the recycling bins of each site, side by side"
+models = ["bins"]
+code = '''
+gs = query("""SELECT site, avg(days_between) FILTER (WHERE stream = 'general') AS g_days, avg(days_between) FILTER (WHERE stream = 'recycling') AS r_days,
+	avg(rise_per_day) FILTER (WHERE stream = 'general') AS g_rise, avg(rise_per_day) FILTER (WHERE stream = 'recycling') AS r_rise FROM cycles GROUP BY site ORDER BY site""")
+f2(x) = ismissing(x) || isnan(x) ? "-" : string(round(x; digits = 2))
+println(rpad("site", 28), lpad("general: days", 15), lpad("rise", 7), lpad("recycling: days", 17), lpad("rise", 7))
+foreach(k -> println(rpad(gs.site[k], 28), lpad(f2(gs.g_days[k]), 15), lpad(f2(gs.g_rise[k]), 7), lpad(f2(gs.r_days[k]), 17), lpad(f2(gs.r_rise[k]), 7)), eachindex(gs.site))
+'''
+
+[[actionGroups.actions]]
+id = "route-month"
+label = "A Month of Rounds"
+desc = "For each day of the month of the Day with readings, the sites due and the minutes of their round, beside a round of every site each day"
+models = ["route"]
+code = '''
+first_day = Date(year(round_day), month(round_day))
+total, n_rounds = 0.0, 0
+println(rpad("day", 12), lpad("sites due", 10), lpad("minutes", 9), lpad("km", 8))
+for d in first_day:Day(1):(first_day + Month(1) - Day(1))
+	readings_of_day = only(query("SELECT count(*) AS n FROM bins WHERE day = ?", [d]).n)
+	readings_of_day == 0 && (println(rpad(d, 12), "  no readings"); continue)
+	due_names = due_sites(d)
+	isempty(due_names) && (println(rpad(d, 12), lpad(0, 10), lpad("-", 9), lpad("-", 8)); continue)
+	rd = serve(due_names)
+	global total += rd.minutes
+	global n_rounds += 1
+	println(rpad(d, 12), lpad(length(due_names), 10), lpad(round(rd.minutes; digits = 1), 9), lpad(round(rd.km; digits = 2), 8))
+end
+read_days = only(query("SELECT count(DISTINCT day) AS n FROM bins WHERE day >= ? AND day < ?", [first_day, first_day + Month(1)]).n)
+println("Rounds of the sites due: ", n_rounds, " rounds, ", round(total; digits = 1), " minutes; a round of every site on each of the ", read_days, " days with readings: ", round(read_days * every.minutes; digits = 1), " minutes")
+'''
+
+[[actionGroups.actions]]
+id = "tonnage-boroughs"
+label = "Boroughs"
+desc = "The share of paper, MGP and organics in the tons collected in each borough, each year from the From Year"
+models = ["tonnage"]
+code = '''
+bo = query("""SELECT borough, year(month) AS year, 100 * sum(paper + mgp + organics) / sum(refuse + paper + mgp + organics) AS diverted FROM streams WHERE year(month) >= ? GROUP BY ALL ORDER BY borough, year""", [from_year])
+yrs = sort(unique(bo.year))
+println(rpad("borough", 16), join([lpad(x, 7) for x in yrs]))
+for name in unique(bo.borough)
+	println(rpad(name, 16), join([lpad((j = findfirst(k -> bo.borough[k] == name && bo.year[k] == x, eachindex(bo.year)); j === nothing ? "-" : string(round(bo.diverted[j]; digits = 1))), 7) for x in yrs]))
+end
+'''
+
+[[actionGroups.actions]]
+id = "municipal-countries"
+label = "Countries"
+desc = "Every country of Eurostat's tables in the last year with a recycling rate: the waste generated per inhabitant, the recycling rate and the share landfilled"
+models = ["municipal"]
+code = '''
+ly = only(query("SELECT max(year) AS y FROM treatment WHERE RATE IS NOT NULL AND geo = 'EU27_2020'").y)
+cc = query("SELECT geo, GEN, RATE, 100 * DSP_L_OTH / GEN AS landfill FROM treatment WHERE year = ? AND RATE IS NOT NULL ORDER BY RATE DESC", [ly])
+println("Municipal waste in ", ly, ", by the recycling rate")
+println(rpad("", 4), rpad("country", 12), lpad("kg a person", 12), lpad("recycling %", 13), lpad("landfill %", 12))
+foreach(k -> println(lpad(k, 3), " ", rpad(cc.geo[k], 12), lpad(ismissing(cc.GEN[k]) ? "-" : string(round(Int, cc.GEN[k])), 12), lpad(cc.RATE[k], 13),
+	lpad(ismissing(cc.landfill[k]) ? "-" : string(round(cc.landfill[k]; digits = 1)), 12), cc.geo[k] == country ? "  <" : ""), eachindex(cc.geo))
+'''
+
+[[actionGroups.actions]]
+id = "circular-countries"
+label = "Countries"
+desc = "Every country of Eurostat's table in the last year with a circular material use rate, the highest first"
+models = ["circular"]
+code = '''
+cy = only(query("SELECT max(year) AS y FROM circular WHERE rate IS NOT NULL AND geo = 'EU27_2020'").y)
+cm = query("SELECT geo, rate FROM circular WHERE year = ? AND rate IS NOT NULL ORDER BY rate DESC", [cy])
+println("Circular material use rate in ", cy, ", %")
+foreach(k -> println(lpad(k, 3), "  ", rpad(cm.geo[k], 12), lpad(cm.rate[k], 6), cm.geo[k] == country ? "  <" : ""), eachindex(cm.geo))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "bins-before"
+label = "Fullness When Emptied"
+desc = "How full the bins were at their last reading before each collection: below their threshold, at it, or at the top of the scale"
+models = ["bins"]
+code = '''
+fb = query("""SELECT stream, count(*) FILTER (WHERE previous < threshold) AS below, count(*) FILTER (WHERE previous >= threshold AND previous < 10) AS at, count(*) FILTER (WHERE previous = 10) AS top, count(*) AS n FROM
+	(SELECT stream, fullness, threshold, lag(fullness) OVER (PARTITION BY bin ORDER BY day) AS previous FROM bins WHERE ? IN ('all', stream)) WHERE fullness < previous GROUP BY stream""", [stream])
+println("Collections, by the fullness of the last reading before them")
+println(rpad("stream", 11), lpad("collections", 13), lpad("below threshold %", 19), lpad("at threshold %", 16), lpad("at 10 %", 9))
+foreach(k -> println(rpad(fb.stream[k], 11), lpad(fb.n[k], 13), lpad(round(100 * fb.below[k] / fb.n[k]; digits = 1), 19), lpad(round(100 * fb.at[k] / fb.n[k]; digits = 1), 16), lpad(round(100 * fb.top[k] / fb.n[k]; digits = 1), 9)), eachindex(fb.n))
+'''
+
+[[actionGroups.actions]]
+id = "route-levels"
+label = "Due Levels"
+desc = "For the bin's threshold and for fullness 6, 8 and 10, the mean sites due a day and the mean minutes of the rounds over the month of the Day"
+models = ["route"]
+code = '''
+first_day = Date(year(round_day), month(round_day))
+month_days = collect(first_day:Day(1):(first_day + Month(1) - Day(1)))
+println(rpad("due at", 16), lpad("sites a day", 13), lpad("rounds", 8), lpad("minutes a round", 17), lpad("minutes in the month", 22))
+for lv in ("threshold", "6", "8", "10")
+	counts, times = Int[], Float64[]
+	for d in month_days
+		due_names = query("SELECT DISTINCT site FROM bins WHERE day = ? AND fullness >= $(lv)", [d]).site
+		push!(counts, length(due_names))
+		isempty(due_names) || push!(times, serve(due_names).minutes)
+	end
+	println(rpad(lv == "threshold" ? "bin's threshold" : "$(lv) of 10", 16), lpad(round(mean(counts); digits = 1), 13), lpad(length(times), 8), lpad(isempty(times) ? "-" : string(round(mean(times); digits = 1)), 17), lpad(round(sum(times); digits = 1), 22))
+end
+'''
+
+[[actionGroups.actions]]
+id = "tonnage-seasons"
+label = "Seasons"
+desc = "The mean tons of each stream the district set out in each month of the year, from the From Year"
+models = ["tonnage"]
+code = '''
+se = query("SELECT month(month) AS m, avg(refuse) AS refuse, avg(paper) AS paper, avg(mgp) AS mgp, avg(organics) AS organics FROM streams WHERE district = ? AND year(month) >= ? GROUP BY 1 ORDER BY 1", [district, from_year])
+println(rpad("month", 7), lpad("refuse", 9), lpad("paper", 8), lpad("MGP", 8), lpad("organics", 10))
+foreach(k -> println(rpad(Dates.monthabbr(se.m[k]), 7), lpad(round(Int, se.refuse[k]), 9), lpad(round(Int, se.paper[k]), 8), lpad(round(Int, se.mgp[k]), 8), lpad(round(Int, se.organics[k]), 10)), eachindex(se.m))
+'''
+
+[[actionGroups.actions]]
+id = "municipal-gap"
+label = "Gap to the Targets"
+desc = "The last recycling rate and landfill share of the Country beside the EU's targets for 2025, 2030 and 2035"
+models = ["municipal"]
+code = '''
+g = query("SELECT year, RATE, 100 * DSP_L_OTH / GEN AS landfill FROM treatment WHERE geo = ? AND RATE IS NOT NULL ORDER BY year DESC LIMIT 1", [country])
+println(country, " in ", g.year[1], ": recycling rate ", g.RATE[1], " %")
+foreach(((y, goal),) -> println("  target of ", y, ": ", goal, " %, ", g.RATE[1] >= goal ? "reached" : "$(round(goal - g.RATE[1]; digits = 1)) points to go"), [(2025, 55), (2030, 60), (2035, 65)])
+ismissing(g.landfill[1]) || println(country, " landfilled ", round(g.landfill[1]; digits = 1), " % of the municipal waste generated; the target for 2035 is at most 10 %")
+'''
+
+[[actionGroups.actions]]
+id = "circular-kg"
+label = "Packaging per Inhabitant"
+desc = "The kilograms of packaging generated and recycled per inhabitant in the Country and in the EU in the last year, by material"
+models = ["circular"]
+code = '''
+pk = query("""SELECT geo, waste, max(value) FILTER (WHERE operation = 'GEN') AS generated, max(value) FILTER (WHERE operation = 'RCY') AS recycled FROM packaging
+	WHERE year = ? AND unit = 'KG_HAB' AND geo IN (?, 'EU27_2020') GROUP BY ALL""", [latest, country])
+packaging_cell(geo, code, col) = (j = findfirst(k -> pk.geo[k] == geo && pk.waste[k] == code, eachindex(pk.geo)); j === nothing || ismissing(getproperty(pk, col)[j]) ? "-" : string(getproperty(pk, col)[j]))
+println("Packaging in ", latest, ", kg per inhabitant")
+println(rpad("material", 22), lpad("$(country) generated", 16), lpad("recycled", 10), lpad("EU generated", 14), lpad("recycled", 10))
+foreach(((code, name),) -> println(rpad(name, 22), lpad(packaging_cell(country, code, :generated), 16), lpad(packaging_cell(country, code, :recycled), 10), lpad(packaging_cell("EU27_2020", code, :generated), 14), lpad(packaging_cell("EU27_2020", code, :recycled), 10)), materials)
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-cycles"
+label = "Save Cycles as CSV"
+desc = "The collections, days between, fullness before collection and rise a day of each bin, as a CSV file in the folder smartwaste"
+models = ["bins"]
+code = '''
+csv_file = joinpath(place, "bin-cycles-$(stream).csv")
+DBInterface.execute(con, "COPY cycles TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(c.bin), " bins to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-round"
+label = "Save Round as CSV"
+desc = "The stops of the round in order, with their positions and the minutes from the stop before, as a CSV file in the folder smartwaste"
+models = ["route"]
+code = '''
+csv_file = joinpath(place, "round-$(round_day).csv")
+open(csv_file, "w") do io
+	println(io, "stop,site,lon,lat,minutes_from_last")
+	foreach(k -> println(io, k, ",\"", sites.site[due_round.order[k]], "\",", sites.lon[due_round.order[k]], ",", sites.lat[due_round.order[k]], ",", k == 1 ? "" : minutes[due_round.order[k-1], due_round.order[k]]), eachindex(due_round.order))
+end
+println("Wrote ", length(due_round.order), " stops to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-tonnage"
+label = "Save Tonnage as CSV"
+desc = "The monthly tons of each stream of the district, as a CSV file in the folder smartwaste"
+models = ["tonnage"]
+code = '''
+csv_file = joinpath(place, "tonnage-$(replace(lowercase(district), " " => "-")).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM streams WHERE district = '$(district)' ORDER BY month) TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote the months of ", district, " to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-municipal"
+label = "Save Municipal Waste as CSV"
+desc = "The kilograms per inhabitant of each operation and the recycling rate of every country and year, as a CSV file in the folder smartwaste"
+models = ["municipal"]
+code = '''
+csv_file = joinpath(place, "municipal-waste.csv")
+DBInterface.execute(con, "COPY treatment TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM treatment").n), " rows to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-circular"
+label = "Save Circular Economy as CSV"
+desc = "The circular material use rate of every country and year, as a CSV file in the folder smartwaste"
+models = ["circular"]
+code = '''
+csv_file = joinpath(place, "circular-material-use.csv")
+DBInterface.execute(con, "COPY circular TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM circular").n), " rows to ", csv_file)
+'''
