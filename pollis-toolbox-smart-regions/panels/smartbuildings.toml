@@ -1,0 +1,976 @@
+# Smart Buildings and Energy Grids: the load shape of a building from its hourly electricity, its time-of-week-and-
+# temperature baseline, the heat load of a campus network from its heat meters, both from the Building Data Genome 2,
+# a battery beside a building and a photovoltaic system whose output comes from PVGIS, and the electricity of France
+# from RTE's éCO2mix
+
+[meta]
+title = "Smart Buildings and Energy Grids"
+viewType = "pollis.smartbuildings"
+defaultModel = "meters"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+[[packages]]
+name = "JuMP.jl"
+github = "https://github.com/jump-dev/JuMP.jl"
+
+[[packages]]
+name = "HiGHS.jl"
+github = "https://github.com/jump-dev/HiGHS.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "smartbuildings/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "smartbuildings/overview.md"
+bundled = true
+description = "Smart metering, baselines, district heating, microgrids and the grid in the software of smart cities, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "smartbuildings/diagnostics.md"
+bundled = true
+description = "Meters with gaps, meters in the wrong units, a baseline that does not fit, a battery that does not help, times not yet published"
+
+[[wikis]]
+name = "Decision Guide"
+file = "smartbuildings/decision-guide.md"
+bundled = true
+description = "Which tab, which building or site, which period, which sizes"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Load Shape"
+file = "smartbuildings/load-shape.md"
+bundled = true
+
+[[wikis]]
+name = "Energy Baseline"
+file = "smartbuildings/energy-baseline.md"
+bundled = true
+
+[[wikis]]
+name = "District Heating"
+file = "smartbuildings/district-heating.md"
+bundled = true
+
+[[wikis]]
+name = "Microgrid"
+file = "smartbuildings/microgrid.md"
+bundled = true
+
+[[wikis]]
+name = "Grid Mix"
+file = "smartbuildings/grid-mix.md"
+bundled = true
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "DHL2017a"
+
+[[references]]
+key = "LDGHL...2023a"
+
+[[references]]
+key = "HH2018a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "MKPAP...2020a"
+
+[[references]]
+key = "ECJRC2026a"
+
+[[references]]
+key = "RTE2026a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "Pri2010a"
+
+[[references]]
+key = "MPKP2011a"
+
+[[references]]
+key = "GTCSJ...2016a"
+
+[[references]]
+key = "GW2013a"
+
+[[references]]
+key = "Wer2017a"
+
+[[references]]
+key = "HMG2012a"
+
+[[references]]
+key = "LP2004a"
+
+[[references]]
+key = "OCB2007a"
+
+[[references]]
+key = "LWNP2015a"
+
+[[faq]]
+question = "Where do the meters of the building tabs come from?"
+answer = '''
+From the Building Data Genome 2, an open data set of 3,053 meters of 1,636 non-residential buildings at 19 sites in North America and Europe, read every hour through 2016 and 2017: electricity, heating and cooling water, steam, gas and solar, with the floor area and use of each building and the weather of each site. No account or key is needed; the file of electricity meters, 175 MB, is downloaded once.
+'''
+wiki = "Load Shape"
+
+[[faq]]
+question = "How does Energy Baseline judge its model?"
+answer = '''
+By the two metrics that Granderson and colleagues found most meaningful for measurement and verification: the normalised mean bias error, NMBE, the error of the total energy, and the coefficient of variation of the root mean squared error, CV(RMSE), the typical error of an hour, both in percent of the mean load, in the baseline year and in the year the model predicts.
+'''
+wiki = "Energy Baseline"
+
+[[faq]]
+question = "What does the battery of Microgrid aim at?"
+answer = '''
+Two schedules are set side by side: the rule of self-consumption, which stores the solar output beyond the load and gives it back when the load exceeds the output, and the schedule found by linear programming that makes the largest power drawn from the grid in the month as small as it can be, peak shaving.
+'''
+wiki = "Microgrid"
+
+[[faq]]
+question = "Why does District Heating leave some meters out?"
+answer = '''
+The heat load of the network is the sum of its meters, which only means the same from hour to hour if the same meters are counted: District Heating keeps the meters with readings for 97% of the hours or more, and the hours in which all of them report. Meters Counted lists them.
+'''
+wiki = "District Heating"
+hidden = true
+
+[[faq]]
+question = "Is the carbon intensity of Grid Mix that of the electricity consumed in France?"
+answer = '''
+No: RTE estimates the carbon emissions of the electricity produced in France, so the imports are not in it. It is given every quarter of an hour, in grams of CO₂ a kilowatt-hour, with the consumption and the production by source.
+'''
+wiki = "Grid Mix"
+hidden = true
+
+[[faq]]
+question = "Why are the 2017 readings of Lamb so much lower than those of 2016?"
+answer = '''
+The electricity of every building of the site Lamb falls to about 60% from 2016 to 2017, a change of the data rather than of the buildings; a baseline of 2016 predicts 2017 badly there. The example is a building of the site Robin, whose two years agree. Diagnostics shows how to see such a change.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[models]]
+id = "meters"
+label = "Smart Metering"
+
+[[models]]
+id = "baseline"
+label = "Energy Baseline"
+
+[[models]]
+id = "heat"
+label = "District Heating"
+
+[[models]]
+id = "microgrid"
+label = "Microgrid"
+
+[[models]]
+id = "grid"
+label = "Grid Mix"
+
+[[bullets]]
+text = "Smart Metering"
+detail = "The energy of a building a year and a square metre beside the other buildings of its site, and the shape of its daily load by Price's parameters: near-base and near-peak loads, high-load hours, rise and fall times"
+
+[[bullets]]
+text = "Energy Baseline"
+detail = "A time-of-week-and-temperature model of a building's hourly electricity fitted to one year, its accuracy by NMBE and CV(RMSE), and the energy of the other year against it"
+
+[[bullets]]
+text = "District Heating"
+detail = "The hourly heat load of a campus network from the heat meters of its buildings: its daily and seasonal variations, its load duration curve, and the heat a base plant of a given size would deliver"
+
+[[bullets]]
+text = "Microgrid"
+detail = "A building, a photovoltaic system on it with its output from PVGIS, and a battery run by self-consumption or by linear programming to shave the peak drawn from the grid"
+
+[[bullets]]
+text = "Grid Mix"
+detail = "The consumption of France every quarter of an hour, its forecasts, the production by source and the carbon intensity of the electricity produced, from RTE's éCO2mix"
+
+[[decisionRows]]
+task = "Smart Metering"
+context = "A building with an hourly electricity meter"
+purpose = "How much a building uses against its neighbours, and when its load rises and falls"
+
+[[decisionRows]]
+task = "Energy Baseline"
+context = "A year of hourly readings and temperatures before a change"
+purpose = "The energy a building would have used without the change, to measure its savings"
+
+[[decisionRows]]
+task = "District Heating"
+context = "The heat meters of the buildings of a network"
+purpose = "How the heat load varies through the day and the year, and how large a base plant to build"
+
+[[decisionRows]]
+task = "Microgrid"
+context = "A building's load, a site for solar panels and a battery"
+purpose = "How much a battery lowers the peak drawn from the grid, and how much of the solar output is used on site"
+
+[[decisionRows]]
+task = "Grid Mix"
+context = "The national grid of France"
+purpose = "What produces the electricity now, how clean it is at each hour, and how well the consumption was forecast"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder smartbuildings, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "building"
+label = "Building"
+tooltip = "The id of a building of the Building Data Genome 2, whose first part is its site; Robin_office_Antonina is an office of the site Robin, in London. Buildings of the Site lists the others."
+default = "Robin_office_Antonina"
+models = ["meters", "baseline", "microgrid"]
+newRow = true
+
+[[inputs]]
+id = "baselineYear"
+label = "Baseline Year"
+kind = "select"
+default = "2016"
+tooltip = "The year the model is fitted to; it predicts the other year, the reporting period."
+models = ["baseline"]
+
+[[inputs.options]]
+value = "2016"
+label = "2016"
+
+[[inputs.options]]
+value = "2017"
+label = "2017"
+
+[[inputs]]
+id = "temperatureBins"
+label = "Temperature Bins (°C)"
+tooltip = "The boundaries of the bins of outdoor temperature, each with its own slope, separated by commas."
+default = "10, 15, 20, 25, 30"
+models = ["baseline"]
+
+[[inputs]]
+id = "heatSite"
+label = "Site"
+tooltip = "The site of the Building Data Genome 2 whose heat meters make the network; Eagle, in the east of the United States, has 45 steam meters."
+default = "Eagle"
+models = ["heat"]
+newRow = true
+
+[[inputs]]
+id = "heatMeter"
+label = "Meter"
+kind = "select"
+default = "steam"
+tooltip = "The meters of heat delivered to the buildings: steam or hot water."
+models = ["heat"]
+
+[[inputs.options]]
+value = "steam"
+label = "Steam"
+
+[[inputs.options]]
+value = "hotwater"
+label = "Hot Water"
+
+[[inputs]]
+id = "fillGaps"
+label = "Fill Gaps (Hours)"
+tooltip = "The longest gap of a meter, in hours, filled by a straight line between the readings around it, so that more hours have every meter; 0 fills none."
+default = "3"
+models = ["heat"]
+
+[[inputs]]
+id = "basePlant"
+label = "Base Plant (% of Peak)"
+tooltip = "The capacity of a base plant, in percent of the peak heat load: the heat it would deliver, running whenever the load needs it."
+default = "50"
+models = ["heat"]
+
+[[inputs]]
+id = "month"
+label = "Month"
+tooltip = "The month of the schedule, as 2017-06, in 2016 or 2017."
+default = "2017-06"
+models = ["microgrid"]
+newRow = true
+
+[[inputs]]
+id = "peakPower"
+label = "Solar Power (kWp)"
+tooltip = "The peak power of the photovoltaic system, in kilowatts."
+default = "300"
+models = ["microgrid"]
+
+[[inputs]]
+id = "tilt"
+label = "Slope (°)"
+tooltip = "The slope of the modules from the horizontal, in degrees."
+default = "35"
+models = ["microgrid"]
+
+[[inputs]]
+id = "aspect"
+label = "Azimuth (°)"
+tooltip = "The direction the modules face, in degrees from the south: 90 west, −90 east."
+default = "0"
+models = ["microgrid"]
+
+[[inputs]]
+id = "batteryCapacity"
+label = "Battery (kWh)"
+tooltip = "The energy the battery stores, in kilowatt-hours."
+default = "500"
+models = ["microgrid"]
+newRow = true
+
+[[inputs]]
+id = "batteryPower"
+label = "Battery Power (kW)"
+tooltip = "The largest power the battery charges or discharges at, in kilowatts."
+default = "250"
+models = ["microgrid"]
+
+[[inputs]]
+id = "days"
+label = "Days"
+tooltip = "How many days of éCO2mix, up to now: the real-time data cover the last weeks."
+default = "14"
+models = ["grid"]
+newRow = true
+
+[[codeBranches]]
+model = "meters"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartbuildings"))  # where the downloads are kept, and the Next Steps save their files
+building = raw"{{building}}"
+site = first(split(building, '_'))  # the first part of the id of a building is its site
+bdg2_buildings(con; folder = place)  # the buildings of the Building Data Genome 2 and their meters: the table buildings
+bdg2_readings(con, "electricity", site; folder = place)  # the hourly electricity of the site, from a file downloaded once (175 MB): the table readings
+DBInterface.execute(con, """CREATE OR REPLACE TABLE intensity AS SELECT r.building, b.use, b.sqm, count(*) AS hours,
+	avg(r.kwh) * 8760 AS kwh_year, avg(r.kwh) * 8760 / b.sqm AS kwh_m2 FROM readings r JOIN buildings b USING (building) GROUP BY r.building, b.use, b.sqm""")  # the energy of a year, and of a year and square metre
+b = query("SELECT *, (SELECT count(*) FROM intensity j WHERE j.use = i.use) AS alike, (SELECT count(*) FROM intensity j WHERE j.use = i.use AND j.kwh_m2 > i.kwh_m2) + 1 AS rank FROM intensity i WHERE building = ?", [building])
+isempty(b.building) && error("No electricity meter for $(building) in BDG2: Buildings of the Site lists those of $(site)")
+r = query("SELECT time, kwh FROM readings WHERE building = ? ORDER BY time", [building])
+shape = load_shape(r.time, r.kwh)  # Price's parameters of the shape of each day's load
+println(building, ", ", b.use[1], ", ", round(Int, b.sqm[1]), " m²: ", b.hours[1], " hours read in 2016 and 2017")
+println("  ", round(b.kwh_year[1] / 1000; digits = 1), " MWh a year, ", round(Int, b.kwh_m2[1]), " kWh a square metre: ", b.rank[1], " of the ", b.alike[1], " buildings of its use at ", site, ", from the most")
+println(rpad("", 10), lpad("days", 6), lpad("near-base kW", 14), lpad("near-peak kW", 14), lpad("high-load h", 13), lpad("rise h", 8), lpad("fall h", 8))
+middle(x) = (x = collect(skipmissing(x)); isempty(x) ? "-" : string(round(median(x); digits = 1)))
+for (label, keep) in (("weekdays", dayofweek.(shape.day) .<= 5), ("weekends", dayofweek.(shape.day) .> 5))
+	println(rpad(label, 10), lpad(count(keep), 6), lpad(middle(shape.near_base[keep]), 14), lpad(middle(shape.near_peak[keep]), 14), lpad(middle(shape.high_load_hours[keep]), 13), lpad(middle(shape.rise[keep]), 8), lpad(middle(shape.fall[keep]), 8))
+end
+'''
+
+[[codeBranches]]
+model = "baseline"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartbuildings"))  # where the downloads are kept, and the Next Steps save their files
+building, before = raw"{{building}}", {{baselineYear}}
+site = first(split(building, '_'))  # the first part of the id of a building is its site
+bdg2_readings(con, "electricity", building; folder = place)  # the hourly electricity of the building: the table readings
+bdg2_weather(con, site; folder = place)  # the hourly weather of the site: the table weather
+r = query("SELECT r.time, r.kwh, w.temperature FROM readings r LEFT JOIN weather w USING (time) ORDER BY r.time")
+bins = parse.(Float64, split("{{temperatureBins}}", ","))
+baseline = year.(r.time) .== before  # the baseline year; the other is the reporting period
+model = towt_fit(r.time[baseline], r.temperature[baseline], r.kwh[baseline]; bins)  # a coefficient for each hour of the week, a slope for each bin of temperature
+predicted = towt_predict(model, r.time, r.temperature)
+columns_table(con, "baseline", (; time = r.time, kwh = r.kwh, temperature = r.temperature, predicted, baseline))  # the table baseline
+fit, test = baseline_metrics(r.kwh[baseline], predicted[baseline]), baseline_metrics(r.kwh[.!baseline], predicted[.!baseline])
+reporting = .!baseline .& isfinite.(predicted)
+measured, expected = sum(r.kwh[reporting]), sum(predicted[reporting])
+println(building, ": the time-of-week-and-temperature model of ", before, ", ", model.n, " hours, temperature bins at ", join(model.bins, ", "), " °C")
+println(rpad("", 22), lpad("hours", 7), lpad("NMBE %", 9), lpad("CV(RMSE) %", 12))
+println(rpad("baseline, $(before)", 22), lpad(fit.n, 7), lpad(round(fit.nmbe; digits = 1), 9), lpad(round(fit.cvrmse; digits = 1), 12))
+println(rpad("reporting, $(year(r.time[findfirst(.!baseline)]))", 22), lpad(test.n, 7), lpad(round(test.nmbe; digits = 1), 9), lpad(round(test.cvrmse; digits = 1), 12))
+println("Reporting period: ", round(measured / 1000; digits = 1), " MWh measured, ", round(expected / 1000; digits = 1), " MWh by the baseline: ",
+	round((expected - measured) / 1000; digits = 1), " MWh avoided (", round(100 * (expected - measured) / expected; digits = 1), "%)")
+'''
+
+[[codeBranches]]
+model = "heat"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartbuildings"))  # where the downloads are kept, and the Next Steps save their files
+site, meter = raw"{{heatSite}}", "{{heatMeter}}"
+bdg2_readings(con, meter, site; folder = place, fill = {{fillGaps}})  # the hourly readings of the heat meters of the site, short gaps filled: the table readings
+bdg2_weather(con, site; folder = place)  # the hourly weather of the site: the table weather
+counted = query("SELECT building FROM readings GROUP BY building HAVING count(*) >= 0.97 * 17544 ORDER BY building").building  # the meters read or filled in 97% of the hours or more
+isempty(counted) && error("No $(meter) meter of $(site) has readings for 97% of the hours: Meters Counted lists them")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE heat AS SELECT h.time, h.kwh, w.temperature FROM
+	(SELECT time, sum(kwh) AS kwh FROM readings WHERE building IN ($(join(["'$(m)'" for m in counted], ", "))) GROUP BY time HAVING count(*) = $(length(counted))) h
+	LEFT JOIN weather w USING (time) ORDER BY time""")  # the load of the network in the hours when all those meters report: the table heat
+h = query("SELECT time, kwh FROM heat")
+v = heat_variations(h.time, h.kwh)  # Gadd and Werner's daily and seasonal variations
+base = {{basePlant}} / 100 * v.peak  # the capacity of the base plant
+delivered = sum(min.(h.kwh, base))
+println(site, ", ", meter, ": ", length(counted), " meters, ", length(h.time), " hours from ", Date(first(h.time)), " to ", Date(last(h.time)), ", ", v.days, " whole days")
+println("  heat ", round(v.heat / 1e6; digits = 1), " GWh; mean load ", round(v.mean / 1000; digits = 2), " MW, peak ", round(v.peak / 1000; digits = 2), " MW")
+println("  daily variation ", round(100 * v.daily; digits = 1), "% of the heat, seasonal variation ", round(100 * v.seasonal; digits = 1), "%")
+println("  a base plant of {{basePlant}}% of the peak, ", round(base / 1000; digits = 2), " MW, would deliver ", round(100 * delivered / sum(h.kwh); digits = 1), "% of the heat, at full load ",
+	round(Int, delivered / base * 8760 / length(h.time)), " hours a year")
+'''
+
+[[codeBranches]]
+model = "microgrid"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics, JuMP, HiGHS
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartbuildings"))  # where the downloads are kept, and the Next Steps save their files
+building, start = raw"{{building}}", Date("{{month}}-01")
+site = first(split(building, '_'))  # the first part of the id of a building is its site
+capacity, power = {{batteryCapacity}}, {{batteryPower}}
+bdg2_buildings(con; folder = place)  # the buildings of BDG2, with the position of their sites: the table buildings
+b = query("SELECT lon, lat, timezone FROM buildings WHERE building = ?", [building])
+(isempty(b.lon) || ismissing(b.lon[1])) && error("BDG2 gives no position for $(building): Buildings of the Site shows which have one")
+bdg2_readings(con, "electricity", building; folder = place)  # the hourly electricity of the building: the table readings
+pvgis_hourly(con, b.lon[1], b.lat[1]; peakpower = {{peakPower}}, angle = {{tilt}}, aspect = {{aspect}}, year = year(start), folder = place)  # the solar output of each hour, in UTC: the table pv
+r = query("""SELECT r.time, r.kwh AS load, p.power AS pv FROM readings r JOIN (SELECT timezone('$(b.timezone[1])', timezone('UTC', time)) AS time, power FROM pv) p USING (time)
+	WHERE r.time >= '$(start)' AND r.time < '$(start + Month(1))' ORDER BY r.time""")
+isempty(r.time) && error("No readings of $(building) in $(Dates.format(start, "yyyy-mm"))")
+alone = r.load .- r.pv  # the power from the grid with no battery, negative when exporting
+selfuse = battery_selfuse(r.load, r.pv; capacity, power)  # the rule of self-consumption
+shaved = battery_peakshave(r.load, r.pv; capacity, power)  # the least peak from the grid, by linear programming with JuMP and HiGHS
+columns_table(con, "schedule", (; time = r.time, load = r.load, pv = r.pv, grid = alone, grid_selfuse = selfuse.grid, soc_selfuse = selfuse.soc, grid_peakshave = shaved.grid, soc_peakshave = shaved.soc))  # the table schedule
+println(building, ", ", Dates.format(start, "U yyyy"), ": ", length(r.time), " hours; load ", round(sum(r.load) / 1000; digits = 1), " MWh, peak ", round(maximum(r.load); digits = 1),
+	" kW; solar {{peakPower}} kWp, ", round(sum(r.pv) / 1000; digits = 1), " MWh; battery ", capacity, " kWh, ", power, " kW")
+println(rpad("", 18), lpad("peak kW", 9), lpad("drawn MWh", 11), lpad("exported MWh", 14))
+for (label, g) in (("no battery", alone), ("self-consumption", selfuse.grid), ("peak shaving", shaved.grid))
+	println(rpad(label, 18), lpad(round(maximum(g); digits = 1), 9), lpad(round(sum(max.(g, 0)) / 1000; digits = 1), 11), lpad(round(sum(max.(-g, 0)) / 1000; digits = 2), 14))
+end
+'''
+
+[[codeBranches]]
+model = "grid"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "smartbuildings"))  # where the downloads are kept, and the Next Steps save their files
+days = {{days}}
+eco2mix(con; days, folder = place)  # the electricity of France every quarter of an hour, downloaded once a day: the table grid
+g = query("""SELECT min(time) AS first, max(time) AS last, count(*) AS times, avg(consumption) AS consumption, max(consumption) AS peak,
+	avg(co2) AS co2, min(co2) AS cleanest, max(co2) AS dirtiest FROM grid""")
+println("France, ", g.times[1], " quarters of an hour from ", g.first[1], " to ", g.last[1], " (local time)")
+println("  consumption ", round(g.consumption[1] / 1000; digits = 1), " GW on average, peak ", round(g.peak[1] / 1000; digits = 1), " GW; carbon intensity ",
+	round(g.co2[1]; digits = 1), " g/kWh on average, from ", g.cleanest[1], " to ", g.dirtiest[1])
+sources = ["nuclear", "hydro", "wind", "solar", "gas", "bioenergy", "oil", "coal"]
+s = query("SELECT " * join(["sum($(x)) AS $(x)" for x in sources], ", ") * " FROM grid")
+total = sum(getproperty(s, Symbol(x))[1] for x in sources)
+println("  production: ", join(["$(x) $(round(100 * getproperty(s, Symbol(x))[1] / total; digits = 1))%" for x in sources], ", "))
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "load-week"
+label = "Load by Hour of the Week"
+desc = "The mean load of the building at each hour of the week, from Monday 0:00, in each year, drawn with ECharts"
+models = ["meters"]
+code = '''
+using ECharts
+
+w = query("SELECT year(time) AS year, (isodow(time) - 1) * 24 + hour(time) AS hour, avg(kwh) AS kw FROM readings WHERE building = ? GROUP BY ALL ORDER BY year, hour", [building])
+week = ["$(dayabbr(Date(2018, 1, 1) + Day(h ÷ 24))) $(h % 24):00" for h in 0:167]
+line(y) = ECharts.XYSeries(name = string(y), _type = "line", showSymbol = false, data = [round(w.kw[k]; digits = 1) for k in eachindex(w.kw) if w.year[k] == y])
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Load by Hour of the Week, $(building)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = string.(unique(w.year)), right = "5%"),
+	xAxis = [ECharts.Axis(_type = "category", data = week, axisLabel = ECharts.AxisLabel(interval = 23))], yAxis = [ECharts.Axis(_type = "value", name = "kW")], series = [line(y) for y in unique(w.year)])
+'''
+
+[[actionGroups.actions]]
+id = "daily-shape"
+label = "Near-Base and Near-Peak by Day"
+desc = "The near-base and near-peak load of each day, with the mean, drawn with ECharts"
+models = ["meters"]
+code = '''
+using ECharts
+
+days = string.(shape.day)
+series(name, v) = ECharts.XYSeries(name = name, _type = "line", showSymbol = false, data = round.(v; digits = 1))
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Daily Load, $(building)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["Near-peak", "Mean", "Near-base"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "category", data = days)], yAxis = [ECharts.Axis(_type = "value", name = "kW")],
+	series = [series("Near-peak", shape.near_peak), series("Mean", shape.mean), series("Near-base", shape.near_base)])
+'''
+
+[[actionGroups.actions]]
+id = "baseline-chart"
+label = "Measured and Baseline by Day"
+desc = "The energy measured each day beside the energy the baseline model predicts, over both years, drawn with ECharts"
+models = ["baseline"]
+code = '''
+using ECharts
+
+d = query("SELECT CAST(time AS DATE) AS day, sum(kwh) AS measured, sum(predicted) AS predicted FROM baseline GROUP BY day HAVING count(predicted) = 24 ORDER BY day")
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Measured and Baseline, $(building)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["Measured", "Baseline"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(d.day))], yAxis = [ECharts.Axis(_type = "value", name = "kWh a day")],
+	series = [ECharts.XYSeries(name = "Measured", _type = "line", showSymbol = false, data = round.(d.measured)), ECharts.XYSeries(name = "Baseline", _type = "line", showSymbol = false, data = round.(d.predicted))])
+'''
+
+[[actionGroups.actions]]
+id = "load-temperature"
+label = "Load Against Temperature"
+desc = "The mean load of each day against its mean outdoor temperature, the baseline year and the reporting period apart, drawn with ECharts"
+models = ["baseline"]
+code = '''
+using ECharts
+
+d = query("SELECT baseline, avg(temperature) AS temperature, avg(kwh) AS kw FROM baseline GROUP BY baseline, CAST(time AS DATE) HAVING count(temperature) >= 20")
+points(flag) = [[round(d.temperature[k]; digits = 1), round(d.kw[k]; digits = 1)] for k in eachindex(d.kw) if d.baseline[k] == flag]
+EChart(ec_width = 760, ec_height = 480, title = [ECharts.Title(text = "Daily Load Against Temperature, $(building)")], tooltip = ECharts.Tooltip(), legend = ECharts.Legend(data = ["Baseline year", "Reporting period"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "value", name = "Mean temperature (°C)", nameLocation = "middle", nameGap = 28)], yAxis = [ECharts.Axis(_type = "value", name = "Mean load (kW)")],
+	series = [ECharts.XYSeries(name = "Baseline year", _type = "scatter", symbolSize = 5, data = points(true)), ECharts.XYSeries(name = "Reporting period", _type = "scatter", symbolSize = 5, data = points(false))])
+'''
+
+[[actionGroups.actions]]
+id = "duration-curve"
+label = "Heat Load Duration Curve"
+desc = "The hourly heat loads sorted from the largest, with the capacity of the base plant, drawn with ECharts"
+models = ["heat"]
+code = '''
+using ECharts
+
+sorted = sort(h.kwh; rev = true) ./ 1000
+every = max(1, length(sorted) ÷ 1000)  # a point every few hours keeps the chart light
+k = 1:every:length(sorted)
+EChart(ec_width = 760, ec_height = 440, title = [ECharts.Title(text = "Heat Load Duration Curve, $(site)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["Heat load", "Base plant"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "value", name = "Hours", nameLocation = "middle", nameGap = 28)], yAxis = [ECharts.Axis(_type = "value", name = "MW")],
+	series = [ECharts.XYSeries(name = "Heat load", _type = "line", showSymbol = false, data = [[i, round(sorted[i]; digits = 2)] for i in k]),
+		ECharts.XYSeries(name = "Base plant", _type = "line", showSymbol = false, data = [[1, round(base / 1000; digits = 2)], [length(sorted), round(base / 1000; digits = 2)]])])
+'''
+
+[[actionGroups.actions]]
+id = "heat-signature"
+label = "Heat Load Against Temperature"
+desc = "The mean heat load of each day against its mean outdoor temperature, drawn with ECharts"
+models = ["heat"]
+code = '''
+using ECharts
+
+d = query("SELECT avg(temperature) AS temperature, avg(kwh) / 1000 AS mw FROM heat GROUP BY CAST(time AS DATE) HAVING count(*) = 24 AND count(temperature) >= 20")
+EChart(ec_width = 760, ec_height = 480, title = [ECharts.Title(text = "Daily Heat Load Against Temperature, $(site)")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "value", name = "Mean temperature (°C)", nameLocation = "middle", nameGap = 28)], yAxis = [ECharts.Axis(_type = "value", name = "Mean heat load (MW)")],
+	series = [ECharts.XYSeries(name = "Days", _type = "scatter", symbolSize = 5, data = [[round(d.temperature[k]; digits = 1), round(d.mw[k]; digits = 2)] for k in eachindex(d.mw)])])
+'''
+
+[[actionGroups.actions]]
+id = "schedule-chart"
+label = "First Week of the Schedule"
+desc = "The load, the solar output and the power from the grid without a battery and with peak shaving over the first seven days, with the charge of the battery, drawn with ECharts"
+models = ["microgrid"]
+code = '''
+using ECharts
+
+k = 1:min(168, length(r.time))
+line(name, v; axis = 0) = ECharts.XYSeries(name = name, _type = "line", showSymbol = false, yAxisIndex = axis, data = round.(v[k]; digits = 1))
+EChart(ec_width = 820, ec_height = 460, title = [ECharts.Title(text = "First Week, $(building)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["Load", "Solar", "Grid, no battery", "Grid, peak shaving", "Charge"], top = "8%"), grid = [ECharts.Grid(top = 90)],
+	xAxis = [ECharts.Axis(_type = "category", data = Dates.format.(r.time[k], "e d HH:MM"))], yAxis = [ECharts.Axis(_type = "value", name = "kW"), ECharts.Axis(_type = "value", name = "kWh")],
+	series = [line("Load", r.load), line("Solar", r.pv), line("Grid, no battery", alone), line("Grid, peak shaving", shaved.grid), line("Charge", shaved.soc; axis = 1)])
+'''
+
+[[actionGroups.actions]]
+id = "mix-chart"
+label = "Production by Source"
+desc = "The production of each source every hour, stacked, with the consumption, drawn with ECharts"
+models = ["grid"]
+code = '''
+using ECharts
+
+p = query("SELECT date_trunc('hour', time) AS hour, avg(consumption) AS consumption, " * join(["avg($(x)) AS $(x)" for x in sources], ", ") * " FROM grid GROUP BY hour ORDER BY hour")
+stack(x) = ECharts.XYSeries(name = x, _type = "line", stack = "production", areaStyle = ECharts.AreaStyle(), showSymbol = false, data = round.(getproperty(p, Symbol(x)) ./ 1000; digits = 2))
+EChart(ec_width = 820, ec_height = 480, title = [ECharts.Title(text = "Production by Source, France")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = [sources; "consumption"], top = "8%"),
+	grid = [ECharts.Grid(top = 90)], xAxis = [ECharts.Axis(_type = "category", data = Dates.format.(p.hour, "d u HH:MM"))], yAxis = [ECharts.Axis(_type = "value", name = "GW")],
+	series = [[stack(x) for x in sources]; ECharts.XYSeries(name = "consumption", _type = "line", showSymbol = false, data = round.(p.consumption ./ 1000; digits = 2))])
+'''
+
+[[actionGroups.actions]]
+id = "co2-chart"
+label = "Carbon Intensity and Consumption"
+desc = "The carbon intensity of the electricity produced and the consumption every quarter of an hour, drawn with ECharts"
+models = ["grid"]
+code = '''
+using ECharts
+
+c = query("SELECT time, consumption, co2 FROM grid ORDER BY time")
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Carbon Intensity and Consumption, France")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = ["Carbon intensity", "Consumption"], right = "5%"),
+	xAxis = [ECharts.Axis(_type = "category", data = Dates.format.(c.time, "d u HH:MM"))], yAxis = [ECharts.Axis(_type = "value", name = "g/kWh"), ECharts.Axis(_type = "value", name = "GW")],
+	series = [ECharts.XYSeries(name = "Carbon intensity", _type = "line", showSymbol = false, data = c.co2), ECharts.XYSeries(name = "Consumption", _type = "line", showSymbol = false, yAxisIndex = 1, data = round.(c.consumption ./ 1000; digits = 2))])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "buildings-list"
+label = "Buildings of the Site"
+desc = "The buildings of the site with their use, floor area and meters, and whether BDG2 gives the position of the site, to choose another Building"
+models = ["meters", "baseline", "microgrid"]
+code = '''
+bdg2_buildings(con; folder = place)
+l = query("SELECT building, use, round(sqm) AS sqm, electricity, hotwater, steam, chilledwater, gas, lat IS NOT NULL AS placed FROM buildings WHERE site = ? ORDER BY use, building", [site])
+println(length(l.building), " buildings at ", site, "; meters: e electricity, h hot water, s steam, c chilled water, g gas; p the site has a position")
+for k in eachindex(l.building)
+	flags = join([f ? c : "." for (f, c) in zip((l.electricity[k], l.hotwater[k], l.steam[k], l.chilledwater[k], l.gas[k], l.placed[k]), ("e", "h", "s", "c", "g", "p"))])
+	println(rpad(l.building[k], 34), rpad(first(l.use[k], 30), 31), lpad(round(Int, coalesce(l.sqm[k], 0)), 8), " m²  ", flags)
+end
+'''
+
+[[actionGroups.actions]]
+id = "readings-check"
+label = "Readings Check"
+desc = "The hours of 2016 and 2017 without a reading, the readings of zero, the longest run of the same reading, and the months with fewer than 90% of their hours"
+models = ["meters", "baseline", "microgrid"]
+code = '''
+c = query("""SELECT count(*) AS read, count(*) FILTER (WHERE kwh = 0) AS zero FROM readings WHERE building = ?""", [building])
+run = query("""SELECT max(n) AS longest FROM (SELECT count(*) AS n FROM (SELECT kwh, row_number() OVER (ORDER BY time) - row_number() OVER (PARTITION BY kwh ORDER BY time) AS grp FROM readings WHERE building = ?) GROUP BY kwh, grp)""", [building])
+m = query("""SELECT strftime(time, '%Y-%m') AS month, count(*) AS hours FROM readings WHERE building = ? GROUP BY month HAVING count(*) < 0.9 * 24 * 28 ORDER BY month""", [building])
+println(building, ": ", c.read[1], " hours read of 17,544, ", 17544 - c.read[1], " without a reading, ", c.zero[1], " readings of zero; the longest run of the same reading lasts ", run.longest[1], " hours")
+println(isempty(m.month) ? "No month with fewer than 90% of its hours" : "Months with fewer than 90% of their hours: " * join(["$(m.month[k]) ($(m.hours[k]))" for k in eachindex(m.month)], ", "))
+'''
+
+[[actionGroups.actions]]
+id = "residuals-week"
+label = "Residuals by Hour of the Week"
+desc = "The twelve hours of the week whose load in the reporting period departs most from the baseline, on average"
+models = ["baseline"]
+code = '''
+e = query("""SELECT (isodow(time) - 1) * 24 + hour(time) AS hour, avg(kwh - predicted) AS residual, avg(kwh) AS measured
+	FROM baseline WHERE NOT baseline AND predicted IS NOT NULL GROUP BY hour ORDER BY abs(residual) DESC LIMIT 12""")
+println("The twelve hours of the week whose load in the reporting period departs most from the baseline, on average:")
+println(rpad("", 12), lpad("measured kW", 13), lpad("measured − baseline kW", 24))
+foreach(k -> println(rpad("$(dayabbr(Date(2018, 1, 1) + Day(e.hour[k] ÷ 24))) $(lpad(e.hour[k] % 24, 2)):00", 12), lpad(round(e.measured[k]; digits = 1), 13), lpad(round(e.residual[k]; digits = 1), 24)), eachindex(e.hour))
+'''
+
+[[actionGroups.actions]]
+id = "meters-counted"
+label = "Meters Counted"
+desc = "Each heat meter of the site with its share of the hours read and of the heat, and whether it is counted in the network's load"
+models = ["heat"]
+code = '''
+m = query("SELECT building, count(*) FILTER (WHERE NOT filled) AS hours, count(*) FILTER (WHERE filled) AS filled, sum(kwh) AS kwh FROM readings GROUP BY building ORDER BY kwh DESC")
+total = sum(m.kwh[k] for k in eachindex(m.kwh) if m.building[k] in counted)
+println(length(m.building), " $(meter) meters at ", site, ", ", length(counted), " counted (read or filled in 97% of the hours or more); ", sum(m.filled), " hours filled")
+for k in eachindex(m.building)
+	inside = m.building[k] in counted
+	println(rpad(m.building[k], 34), lpad(round(100 * m.hours[k] / 17544; digits = 1), 7), "% of hours read", lpad(m.filled[k], 6), " filled", lpad(inside ? "$(round(100 * m.kwh[k] / total; digits = 1))% of heat" : "left out", 18))
+end
+'''
+
+[[actionGroups.actions]]
+id = "pv-check"
+label = "Solar Output Check"
+desc = "The yield of the photovoltaic system over the year and the month, its largest output and the hours it produces, from PVGIS"
+models = ["microgrid"]
+code = '''
+y = query("SELECT sum(power) AS year, max(power) AS top, count(*) FILTER (WHERE power > 0) AS producing FROM pv")
+println("PVGIS at ", round(b.lon[1]; digits = 4), ", ", round(b.lat[1]; digits = 4), ": {{peakPower}} kWp, slope {{tilt}}°, azimuth {{aspect}}°, ", year(start))
+println("  the year: ", round(Int, y.year[1]), " kWh, ", round(Int, y.year[1] / {{peakPower}}), " kWh a kWp; largest output ", round(y.top[1]; digits = 1), " kW; ", y.producing[1], " hours producing")
+println("  the month: ", round(Int, sum(r.pv)), " kWh, ", round(Int, sum(r.pv) / {{peakPower}}), " kWh a kWp, ", round(100 * sum(r.pv) / y.year[1]; digits = 1), "% of the year")
+'''
+
+[[actionGroups.actions]]
+id = "times-check"
+label = "Times Published"
+desc = "The quarters of an hour of each day, of 96, and the last time published"
+models = ["grid"]
+code = '''
+t = query("SELECT CAST(time AS DATE) AS day, count(*) AS n, count(co2) AS co2 FROM grid GROUP BY day ORDER BY day")
+foreach(k -> println(t.day[k], ": ", t.n[k], " of 96 quarters of an hour", t.co2[k] < t.n[k] ? ", $(t.n[k] - t.co2[k]) without carbon intensity" : ""), eachindex(t.day))
+println("Last time published: ", only(query("SELECT max(time) AS t FROM grid").t))
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "same-use"
+label = "Buildings of the Same Use"
+desc = "The energy a year and square metre of the building against all the buildings of its use in BDG2, with their quartiles"
+models = ["meters"]
+code = '''
+all_buildings = joinpath(place, "bdg2-electricity.parquet")
+u = query("""WITH e AS (SELECT p.building, avg(p.kwh) * 8760 / b.sqm AS kwh_m2 FROM read_parquet('$(all_buildings)') p JOIN buildings b USING (building) WHERE b.use = ? AND b.sqm > 0 GROUP BY p.building, b.sqm)
+	SELECT count(*) AS n, quantile_cont(kwh_m2, 0.25) AS q1, median(kwh_m2) AS q2, quantile_cont(kwh_m2, 0.75) AS q3, count(*) FILTER (WHERE kwh_m2 < ?) AS below FROM e""", [b.use[1], b.kwh_m2[1]])
+println(b.use[1], " in BDG2: ", u.n[1], " buildings with an electricity meter; kWh a square metre and year: quartiles ", round(Int, u.q1[1]), ", ", round(Int, u.q2[1]), ", ", round(Int, u.q3[1]))
+println(building, ": ", round(Int, b.kwh_m2[1]), ", more than ", round(100 * u.below[1] / u.n[1]; digits = 1), "% of them")
+'''
+
+[[actionGroups.actions]]
+id = "months-compared"
+label = "Each Month"
+desc = "The energy measured and predicted by the baseline in each month, and their difference"
+models = ["baseline"]
+code = '''
+m = query("SELECT strftime(time, '%Y-%m') AS month, sum(kwh) FILTER (WHERE predicted IS NOT NULL) AS measured, sum(predicted) AS predicted FROM baseline GROUP BY month ORDER BY month")
+println(rpad("month", 9), lpad("measured MWh", 14), lpad("baseline MWh", 14), lpad("difference %", 14))
+foreach(k -> println(rpad(m.month[k], 9), lpad(round(m.measured[k] / 1000; digits = 1), 14), lpad(round(m.predicted[k] / 1000; digits = 1), 14), lpad(round(100 * (m.measured[k] - m.predicted[k]) / m.predicted[k]; digits = 1), 14)), eachindex(m.month))
+'''
+
+[[actionGroups.actions]]
+id = "years-compared"
+label = "Each Year"
+desc = "The whole days, heat, peak load and daily and seasonal variations of 2016 and 2017 apart"
+models = ["heat"]
+code = '''
+println(rpad("year", 6), lpad("days", 6), lpad("heat GWh", 10), lpad("peak MW", 9), lpad("daily %", 9), lpad("seasonal %", 12))
+for y in (2016, 2017)
+	in_year = year.(h.time) .== y
+	count(in_year) < 24 * 30 && continue
+	yv = heat_variations(h.time[in_year], h.kwh[in_year])
+	println(rpad(y, 6), lpad(yv.days, 6), lpad(round(yv.heat / 1e6; digits = 1), 10), lpad(round(yv.peak / 1000; digits = 2), 9), lpad(round(100 * yv.daily; digits = 1), 9), lpad(round(100 * yv.seasonal; digits = 1), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "battery-sizes"
+label = "Battery Sizes"
+desc = "The peak drawn from the grid with peak shaving for batteries of a quarter to twice the size, at the same ratio of power to energy"
+models = ["microgrid"]
+code = '''
+println(rpad("battery kWh", 13), lpad("power kW", 10), lpad("peak kW", 9), lpad("lower by %", 12))
+println(rpad(0, 13), lpad(0, 10), lpad(round(maximum(alone); digits = 1), 9), lpad(0, 12))
+for f in (0.25, 0.5, 1, 2)
+	sized = battery_peakshave(r.load, r.pv; capacity = f * capacity, power = f * power)
+	println(rpad(f * capacity, 13), lpad(f * power, 10), lpad(round(sized.peak; digits = 1), 9), lpad(round(100 * (1 - sized.peak / maximum(alone)); digits = 1), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "months-microgrid"
+label = "Each Month of the Year"
+desc = "The peak drawn from the grid without a battery and with peak shaving, and the solar output, in each month of the year"
+models = ["microgrid"]
+code = '''
+a = query("""SELECT r.time, r.kwh AS load, p.power AS pv FROM readings r JOIN (SELECT timezone('$(b.timezone[1])', timezone('UTC', time)) AS time, power FROM pv) p USING (time) ORDER BY r.time""")
+println(rpad("month", 9), lpad("solar MWh", 11), lpad("peak kW", 9), lpad("shaved kW", 11), lpad("lower by %", 12))
+for mo in 1:12
+	in_month = month.(a.time) .== mo
+	count(in_month) < 24 * 20 && continue
+	monthly = battery_peakshave(a.load[in_month], a.pv[in_month]; capacity, power)
+	top = maximum(a.load[in_month] .- a.pv[in_month])
+	println(rpad(Dates.format(Date(year(first(a.time)), mo), "yyyy-mm"), 9), lpad(round(sum(a.pv[in_month]) / 1000; digits = 1), 11), lpad(round(top; digits = 1), 9), lpad(round(monthly.peak; digits = 1), 11), lpad(round(100 * (1 - monthly.peak / top); digits = 1), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "forecast-errors"
+label = "Forecasts Against Consumption"
+desc = "The mean absolute error of the forecasts of the day before and of the day, in MW and in percent, and the largest misses"
+models = ["grid"]
+code = '''
+f = query("""SELECT avg(abs(forecast_d1 - consumption)) AS d1, avg(abs(forecast_d0 - consumption)) AS d0,
+	100 * avg(abs(forecast_d1 - consumption) / consumption) AS d1p, 100 * avg(abs(forecast_d0 - consumption) / consumption) AS d0p FROM grid WHERE forecast_d1 IS NOT NULL AND forecast_d0 IS NOT NULL""")
+println("Mean absolute error: day before ", round(Int, f.d1[1]), " MW (", round(f.d1p[1]; digits = 2), "%), day itself ", round(Int, f.d0[1]), " MW (", round(f.d0p[1]; digits = 2), "%)")
+w = query("SELECT time, consumption, forecast_d1 FROM grid WHERE forecast_d1 IS NOT NULL ORDER BY abs(forecast_d1 - consumption) DESC LIMIT 5")
+foreach(k -> println("  ", w.time[k], ": consumption ", w.consumption[k], " MW, forecast the day before ", w.forecast_d1[k], " MW"), eachindex(w.time))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "base-load"
+label = "Base Load Through the Year"
+desc = "The median near-base and near-peak load of the weekdays of each month, and the near-base as a share of the near-peak"
+models = ["meters"]
+code = '''
+months = Dates.format.(shape.day, "yyyy-mm")
+println(rpad("month", 9), lpad("near-base kW", 14), lpad("near-peak kW", 14), lpad("base/peak %", 13))
+for mo in unique(months)
+	k = (months .== mo) .& (dayofweek.(shape.day) .<= 5)
+	any(k) || continue
+	nb, np = median(shape.near_base[k]), median(shape.near_peak[k])
+	println(rpad(mo, 9), lpad(round(nb; digits = 1), 14), lpad(round(np; digits = 1), 14), lpad(round(100 * nb / np; digits = 1), 13))
+end
+'''
+
+[[actionGroups.actions]]
+id = "avoided-energy"
+label = "Avoided Energy"
+desc = "The energy the baseline predicts less the energy measured in the reporting period, beside the error of the model in its own year"
+models = ["baseline"]
+code = '''
+println("Reporting period: avoided ", round((expected - measured) / 1000; digits = 1), " MWh, ", round(100 * (expected - measured) / expected; digits = 1), "% of the baseline")
+println("NMBE of the model: ", round(fit.nmbe; digits = 2), "% in the baseline year, ", round(test.nmbe; digits = 1), "% in the reporting period; CV(RMSE): ",
+	round(fit.cvrmse; digits = 1), "% and ", round(test.cvrmse; digits = 1), "%")
+'''
+
+[[actionGroups.actions]]
+id = "slopes"
+label = "Temperature Slopes"
+desc = "The change of the load for each degree of outdoor temperature within each bin, in kW a degree"
+models = ["baseline"]
+code = '''
+edges = [-Inf; model.bins; Inf]
+for j in eachindex(model.slopes)
+	println(rpad("$(edges[j]) to $(edges[j + 1]) °C", 18), lpad(round(model.slopes[j]; digits = 2), 9), " kW a degree")
+end
+'''
+
+[[actionGroups.actions]]
+id = "base-plant"
+label = "Base Plant Sizes"
+desc = "For base plants of 10% to 100% of the peak heat load, the share of the heat they would deliver and their hours at full load a year"
+models = ["heat"]
+code = '''
+println(rpad("% of peak", 11), lpad("MW", 8), lpad("% of heat", 11), lpad("full-load h/yr", 16))
+for p in 10:10:100
+	plant = p / 100 * v.peak
+	out = sum(min.(h.kwh, plant))
+	println(rpad(p, 11), lpad(round(plant / 1000; digits = 2), 8), lpad(round(100 * out / sum(h.kwh); digits = 1), 11), lpad(round(Int, out / plant * 8760 / length(h.time)), 16))
+end
+'''
+
+[[actionGroups.actions]]
+id = "self-consumption"
+label = "Self-Consumption and Self-Sufficiency"
+desc = "The share of the solar output used on site and the share of the load covered by it, without a battery and with each schedule"
+models = ["microgrid"]
+code = '''
+println(rpad("", 18), lpad("self-consumption %", 20), lpad("self-sufficiency %", 20))
+for (label, g) in (("no battery", alone), ("self-consumption", selfuse.grid), ("peak shaving", shaved.grid))
+	exported, drawn = sum(max.(-g, 0)), sum(max.(g, 0))
+	println(rpad(label, 18), lpad(round(100 * (1 - exported / sum(r.pv)); digits = 1), 20), lpad(round(100 * (1 - drawn / sum(r.load)); digits = 1), 20))
+end
+'''
+
+[[actionGroups.actions]]
+id = "cleanest-hours"
+label = "Cleanest Hours of the Day"
+desc = "The mean carbon intensity and consumption at each hour of the day, the cleanest first"
+models = ["grid"]
+code = '''
+c = query("SELECT hour(time) AS hour, avg(co2) AS co2, avg(consumption) AS consumption FROM grid GROUP BY hour ORDER BY co2")
+foreach(k -> println(lpad(c.hour[k], 2), ":00  ", lpad(round(c.co2[k]; digits = 1), 6), " g/kWh  ", lpad(round(c.consumption[k] / 1000; digits = 1), 6), " GW"), eachindex(c.hour))
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-shape"
+label = "Save Daily Shape as CSV"
+desc = "The near-base and near-peak load, mean, high-load hours, rise and fall time of each day, as a CSV file in the folder smartbuildings"
+models = ["meters"]
+code = '''
+columns_table(con, "shape", shape)
+csv_file = joinpath(place, "shape-$(building).csv")
+DBInterface.execute(con, "COPY shape TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(shape.day), " days to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-baseline"
+label = "Save Baseline as CSV"
+desc = "The hourly load measured, the temperature and the load the baseline predicts, as a CSV file in the folder smartbuildings"
+models = ["baseline"]
+code = '''
+csv_file = joinpath(place, "baseline-$(building)-$(before).csv")
+DBInterface.execute(con, "COPY baseline TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(r.time), " hours to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-heat"
+label = "Save Heat Load as CSV"
+desc = "The hourly heat load of the network and the outdoor temperature, as a CSV file in the folder smartbuildings"
+models = ["heat"]
+code = '''
+csv_file = joinpath(place, "heat-$(site)-$(meter).csv")
+DBInterface.execute(con, "COPY heat TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(h.time), " hours to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-schedule"
+label = "Save Schedule as CSV"
+desc = "The load, the solar output, the power from the grid and the charge of the battery each hour, for both schedules, as a CSV file in the folder smartbuildings"
+models = ["microgrid"]
+code = '''
+csv_file = joinpath(place, "schedule-$(building)-$(Dates.format(start, "yyyy-mm")).csv")
+DBInterface.execute(con, "COPY schedule TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(r.time), " hours to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-grid"
+label = "Save Grid as CSV"
+desc = "The consumption, forecasts, production by source and carbon intensity every quarter of an hour, as a CSV file in the folder smartbuildings"
+models = ["grid"]
+code = '''
+csv_file = joinpath(place, "eco2mix-$(today()).csv")
+DBInterface.execute(con, "COPY grid TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM grid").n), " times to ", csv_file)
+'''
