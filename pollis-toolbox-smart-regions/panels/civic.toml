@@ -1,0 +1,1004 @@
+# Access to Public Services and Citizen Engagement: the service requests made to New York City's 311 and the agencies
+# they are routed to, the tickets of a community board split among crews and their rounds on OpenStreetMap's streets,
+# the building permits of Chicago and their processing times, the participatory budgeting of Cambridge, Massachusetts,
+# and the service deserts of a county of the United States, its parks or bus stops beside the income of its census tracts
+
+[meta]
+title = "Access to Public Services and Citizen Engagement"
+viewType = "pollis.civic"
+defaultModel = "requests"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "civic/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "civic/overview.md"
+bundled = true
+description = "311 service requests, crews, permits, participatory budgeting and service deserts in the public services of a city, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "civic/diagnostics.md"
+bundled = true
+description = "Requests without places or closed before they opened, channels not recorded, tickets off the streets, permit dates, ballots and budgets, income estimates withheld and distances as the crow flies"
+
+[[wikis]]
+name = "Decision Guide"
+file = "civic/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the request, the dates, the board, the crews, the cycle, the county, the service and the walking distance"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Service Requests"
+file = "civic/service-requests.md"
+bundled = true
+description = "311 in New York City: the requests, the agencies they are routed to, the hours to close them, and the channels through which they are made"
+
+[[wikis]]
+name = "Crew Rounds"
+file = "civic/crew-rounds.md"
+bundled = true
+description = "Tickets split among crews by k-means from farthest-first centres, and a round for each crew by the nearest-neighbour rule and 2-opt"
+
+[[wikis]]
+name = "Permits"
+file = "civic/permits.md"
+bundled = true
+description = "The building permits of Chicago: types, review types, processing times and fees"
+
+[[wikis]]
+name = "Participatory Budgeting"
+file = "civic/participatory-budgeting.md"
+bundled = true
+description = "Participatory budgeting, Cambridge's ballots, and the allocation of a budget by votes: the greedy and the utilitarian rules"
+
+[[wikis]]
+name = "Service Deserts"
+file = "civic/service-deserts.md"
+bundled = true
+description = "Spatial equity: the distance from census tracts to parks or bus stops by income, service deserts and the concentration index"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "NYC2026a"
+
+[[references]]
+key = "CC2026a"
+
+[[references]]
+key = "CCBD2026a"
+
+[[references]]
+key = "USCB2026b"
+
+[[references]]
+key = "USCB2026c"
+
+[[references]]
+key = "TT2026a"
+
+[[references]]
+key = "OSMWC2026b"
+
+[[references]]
+key = "HW2008a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "Min2016a"
+
+[[references]]
+key = "KH2021c"
+
+[[references]]
+key = "Llo1982a"
+
+[[references]]
+key = "Gon1985a"
+
+[[references]]
+key = "FJ1981a"
+
+[[references]]
+key = "RSL1977a"
+
+[[references]]
+key = "Cro1958a"
+
+[[references]]
+key = "Cab2004a"
+
+[[references]]
+key = "GKSA2019a"
+
+[[references]]
+key = "TA1998a"
+
+[[references]]
+key = "WBN2014a"
+
+[[references]]
+key = "EGWTS2014a"
+
+[[references]]
+key = "WPV1991a"
+
+[[references]]
+key = "KWV1997a"
+
+[[faq]]
+question = "What is 311?"
+answer = '''
+A telephone and web service through which the residents of many cities report nonemergency problems with city services to their local government. New York City publishes the requests that can be directed to a specific agency, with the agency, the dates of creation and closing, the place and the channel through which each was made.
+'''
+wiki = "Service Requests"
+
+[[faq]]
+question = "How does Crew Rounds split the tickets among crews?"
+answer = '''
+By k-means: the first centres are the ticket farthest from the mean point and then, one by one, the ticket farthest from the centres chosen; each ticket goes to its nearest centre and each centre moves to the mean of its tickets until no ticket changes crew. Each crew's round then starts from its oldest ticket and follows the nearest-neighbour rule, improved by 2-opt, on OpenStreetMap's streets.
+'''
+wiki = "Crew Rounds"
+
+[[faq]]
+question = "Do Cambridge's winning projects follow the greedy rule?"
+answer = '''
+Ballot Check funds the projects of a cycle in order of their votes, each that fits in what is left, from a budget equal to the cost of the projects that won, and compares them with the winners. Cycles Compared does it for every cycle.
+'''
+wiki = "Participatory Budgeting"
+
+[[faq]]
+question = "What is a service desert in Service Deserts?"
+answer = '''
+A census tract whose internal point lies farther than the Walk Distance, as the crow flies, from the nearest park or bus stop of OpenStreetMap. The tab gives the share of the people of each income quintile of tracts who live in such tracts.
+'''
+wiki = "Service Deserts"
+
+[[faq]]
+question = "What does a negative concentration index mean?"
+answer = '''
+That the outcome, here the distance to the nearest service, is concentrated among the tracts of lower income: the poorer tracts are farther from the service. A positive index means the richer tracts are farther; 0 that the distance is spread evenly over incomes.
+'''
+wiki = "Service Deserts"
+hidden = true
+
+[[faq]]
+question = "What is the utilitarian rule of participatory budgeting?"
+answer = '''
+The set of projects whose votes add up to the most among those whose costs fit in the budget, found by dynamic programming. It can fund several cheaper projects in place of one expensive project with more votes than any of them.
+'''
+wiki = "Participatory Budgeting"
+hidden = true
+
+[[faq]]
+question = "What is the processing time of a Chicago building permit?"
+answer = '''
+The days from the start of the application to the issue of the permit, as the Chicago Data Portal gives them. Permits Check compares it with the two dates.
+'''
+wiki = "Permits"
+hidden = true
+
+[[models]]
+id = "requests"
+label = "Service Requests"
+
+[[models]]
+id = "crews"
+label = "Crew Rounds"
+
+[[models]]
+id = "permits"
+label = "Permits"
+
+[[models]]
+id = "budgeting"
+label = "Participatory Budgeting"
+
+[[models]]
+id = "deserts"
+label = "Service Deserts"
+
+[[bullets]]
+text = "Service Requests"
+detail = "The requests of a kind made to New York City's 311 between two days, by borough: the agency they were routed to, the share closed and the hours to close them"
+
+[[bullets]]
+text = "Crew Rounds"
+detail = "The tickets of a community board of New York City split among crews, and a round for each crew on OpenStreetMap's streets"
+
+[[bullets]]
+text = "Permits"
+detail = "The building permits that Chicago issued between two days, by type: the days to issue them and their fees"
+
+[[bullets]]
+text = "Participatory Budgeting"
+detail = "The projects on a ballot of Cambridge's participatory budgeting, their votes and costs, and the winners beside the greedy and utilitarian rules"
+
+[[bullets]]
+text = "Service Deserts"
+detail = "The distance from each census tract of a county of the United States to the nearest park or bus stop, by the income of the tract, and the tracts beyond a walking distance"
+
+[[decisionRows]]
+task = "Service Requests"
+context = "Requests to 311 of a kind, such as potholes or street lights out"
+purpose = "How many were made in each borough, which agency handled them, and how soon they were closed"
+
+[[decisionRows]]
+task = "Crew Rounds"
+context = "The tickets of a community board over a few days"
+purpose = "How to split them among crews, and how long each crew's round is"
+
+[[decisionRows]]
+task = "Permits"
+context = "The building permits of a city"
+purpose = "How long each type takes to be issued, and what it costs in fees"
+
+[[decisionRows]]
+task = "Participatory Budgeting"
+context = "A ballot of projects voted by residents"
+purpose = "Which projects won, and which a budget would fund by other rules"
+
+[[decisionRows]]
+task = "Service Deserts"
+context = "The census tracts of a county and a public service"
+purpose = "Whether the poorer tracts are farther from parks or bus stops than the richer"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder civic, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "request"
+label = "Request"
+kind = "select"
+default = "Pothole"
+tooltip = "The kind of request, as 311 describes it."
+models = ["requests"]
+newRow = true
+
+[[inputs.options]]
+value = "Pothole"
+label = "Pothole"
+
+[[inputs.options]]
+value = "Street Light Out"
+label = "Street Light Out"
+
+[[inputs.options]]
+value = "Overflowing"
+label = "Overflowing Litter Basket"
+
+[[inputs.options]]
+value = "Cave-in"
+label = "Cave-in"
+
+[[inputs]]
+id = "fromDate"
+label = "From"
+tooltip = "The first day of the requests, as 2026-10-01."
+default = "2026-10-01"
+models = ["requests"]
+
+[[inputs]]
+id = "toDate"
+label = "To"
+tooltip = "The last day of the requests, included."
+default = "2026-10-31"
+models = ["requests"]
+
+[[inputs]]
+id = "crewRequest"
+label = "Request"
+kind = "select"
+default = "Street Light Out"
+tooltip = "The kind of request of the tickets, as 311 describes it. Requests Check of Service Requests counts those without a place, which no crew can be sent to."
+models = ["crews"]
+newRow = true
+
+[[inputs.options]]
+value = "Street Light Out"
+label = "Street Light Out"
+
+[[inputs.options]]
+value = "Pothole"
+label = "Pothole"
+
+[[inputs.options]]
+value = "Overflowing"
+label = "Overflowing Litter Basket"
+
+[[inputs.options]]
+value = "Cave-in"
+label = "Cave-in"
+
+[[inputs]]
+id = "board"
+label = "Community Board"
+tooltip = "The community board of the tickets, as 311 writes it: its number and borough, as 10 BROOKLYN or 12 QUEENS. Community Boards of Service Requests lists them."
+default = "10 BROOKLYN"
+models = ["crews"]
+
+[[inputs]]
+id = "crewDay"
+label = "Day"
+tooltip = "The last day of the tickets."
+default = "2026-10-07"
+models = ["crews"]
+newRow = true
+
+[[inputs]]
+id = "daysBack"
+label = "Days"
+tooltip = "How many days of tickets, the Day the last of them."
+default = "7"
+models = ["crews"]
+
+[[inputs]]
+id = "crews"
+label = "Crews"
+kind = "select"
+default = "3"
+tooltip = "How many crews share the tickets."
+models = ["crews"]
+
+[[inputs.options]]
+value = "1"
+label = "1"
+
+[[inputs.options]]
+value = "2"
+label = "2"
+
+[[inputs.options]]
+value = "3"
+label = "3"
+
+[[inputs.options]]
+value = "4"
+label = "4"
+
+[[inputs]]
+id = "permitsFrom"
+label = "From"
+tooltip = "The first day of issue of the permits."
+default = "2025-01-01"
+models = ["permits"]
+newRow = true
+
+[[inputs]]
+id = "permitsTo"
+label = "To"
+tooltip = "The last day of issue of the permits, included."
+default = "2025-12-31"
+models = ["permits"]
+
+[[inputs]]
+id = "cycle"
+label = "Cycle"
+tooltip = "The cycle of Cambridge's participatory budgeting, from 1 (2014-2015). Cycles Compared lists them."
+default = "12"
+models = ["budgeting"]
+newRow = true
+
+[[inputs]]
+id = "county"
+label = "County"
+tooltip = "The county, as the Census Bureau names it: Philadelphia County, Suffolk County, Cook County."
+default = "Philadelphia County"
+models = ["deserts"]
+newRow = true
+
+[[inputs]]
+id = "usState"
+label = "State"
+tooltip = "The state of the county, by its postal code or name: PA, MA, Illinois."
+default = "PA"
+models = ["deserts"]
+
+[[inputs]]
+id = "service"
+label = "Service"
+kind = "select"
+default = "park"
+tooltip = "The service whose distance is measured: the parks of OpenStreetMap (leisure=park) or its bus stops (highway=bus_stop)."
+models = ["deserts"]
+
+[[inputs.options]]
+value = "park"
+label = "Parks"
+
+[[inputs.options]]
+value = "bus stop"
+label = "Bus Stops"
+
+[[inputs]]
+id = "walk"
+label = "Walk Distance"
+kind = "select"
+default = "400"
+tooltip = "The distance, as the crow flies, beyond which a tract counts as a service desert."
+models = ["deserts"]
+
+[[inputs.options]]
+value = "400"
+label = "400 m"
+
+[[inputs.options]]
+value = "800"
+label = "800 m"
+
+[[inputs.options]]
+value = "1200"
+label = "1,200 m"
+
+[[codeBranches]]
+model = "requests"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "civic"))  # where the Next Steps save their files
+request_kind, from_date, to_date = raw"{{request}}", Date(raw"{{fromDate}}"), Date(raw"{{toDate}}")
+nyc_requests(con, from_date, to_date; where = "descriptor = '$(request_kind)'")  # the requests to 311 of the kind, from NYC Open Data: the table requests
+DBInterface.execute(con, "CREATE OR REPLACE TABLE handled AS SELECT *, date_diff('minute', created, closed) / 60 AS hours FROM requests")  # the hours from creation to closing
+rq = query("""SELECT coalesce(borough, 'NEW YORK CITY') AS borough, count(*) AS n, count(closed) AS closed_n, median(hours) FILTER (WHERE hours >= 0) AS median_hours,
+	quantile_cont(hours, 0.9) FILTER (WHERE hours >= 0) AS p90_hours FROM handled GROUP BY ROLLUP (borough) ORDER BY grouping(borough), n DESC""")
+println("Requests to 311 described as ", request_kind, ", ", from_date, " to ", to_date)
+println(rpad("borough", 16), lpad("requests", 10), lpad("closed %", 10), lpad("median hours", 14), lpad("90% within hours", 18))
+foreach(k -> println(rpad(rq.borough[k], 16), lpad(rq.n[k], 10), lpad(round(100 * rq.closed_n[k] / rq.n[k]; digits = 1), 10),
+	lpad(ismissing(rq.median_hours[k]) ? "-" : string(round(rq.median_hours[k]; digits = 1)), 14), lpad(ismissing(rq.p90_hours[k]) ? "-" : string(round(rq.p90_hours[k]; digits = 1)), 18)), eachindex(rq.n))
+ag = query("SELECT agency, count(*) AS n FROM requests GROUP BY 1 ORDER BY 2 DESC")
+println("Routed to: ", join(["$(ag.agency[k]) $(ag.n[k])" for k in eachindex(ag.n)], ", "))
+st = query("SELECT status, count(*) AS n FROM requests GROUP BY 1 ORDER BY 2 DESC")
+println("Status now: ", join(["$(st.status[k]) $(st.n[k])" for k in eachindex(st.n)], ", "))
+'''
+
+[[codeBranches]]
+model = "crews"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "civic"))  # where the downloads are kept, and the Next Steps save their files
+request_kind, board, crew_day, days_back, crews = raw"{{crewRequest}}", raw"{{board}}", Date(raw"{{crewDay}}"), {{daysBack}}, {{crews}}
+nyc_requests(con, crew_day - Day(days_back - 1), crew_day; where = "descriptor = '$(request_kind)' AND community_board = '$(board)'", table = "tickets")  # the tickets of the board, from NYC Open Data
+tk = query("""SELECT round(lon, 5) AS lon, round(lat, 5) AS lat, count(*) AS tickets, min(created) AS created, min(id) AS first_id
+	FROM tickets WHERE lon IS NOT NULL GROUP BY 1, 2 ORDER BY created""")  # the sites of the tickets, a site for the tickets at the same place, the oldest first
+length(tk.lon) >= crews || error("$(length(tk.lon)) sites with a place for $(crews) crews: choose fewer crews or more days")
+crew = crew_split(tk.lon, tk.lat, crews)  # the crew of each site, by k-means
+box = (minimum(tk.lon) - 0.01, minimum(tk.lat) - 0.01, maximum(tk.lon) + 0.01, maximum(tk.lat) + 0.01)
+osm_streets(con, box; folder = place)  # the streets of OpenStreetMap around the tickets, from the Overpass API
+net = street_network(con, "drive")  # the streets open to motor vehicles, at their speed limits
+snapped = [nearest_node(con, net, tk.lon[k], tk.lat[k]) for k in eachindex(tk.lon)]  # each site's nearest node of the network
+minutes, km = travel_matrix(net, first.(snapped))  # the minutes and kilometres of the fastest path between every pair of sites
+function crew_round(members)  # the round through the sites `members`, from the one with the oldest ticket, by the nearest-neighbour rule and 2-opt, not back
+	t = collection_tour(minutes[members, members]; start = 1, closed = false)
+	order = members[t.order]
+	return (; order, minutes = t.minutes, km = sum((km[order[k], order[k+1]] for k in 1:length(order)-1); init = 0.0))
+end
+rounds = [crew_round(findall(==(c), crew)) for c in 1:crews]
+alone = crew_round(collect(eachindex(tk.lon)))
+println(sum(tk.tickets), " tickets with a place described as ", request_kind, " in community board ", board, ", ", crew_day - Day(days_back - 1), " to ", crew_day, ", at ", length(tk.lon),
+	" sites, split among ", crews, " crews")
+println(rpad("crew", 6), lpad("sites", 7), lpad("tickets", 9), lpad("minutes", 9), lpad("km", 8), "   oldest ticket of the first site")
+foreach(c -> println(rpad(c, 6), lpad(length(rounds[c].order), 7), lpad(sum(tk.tickets[rounds[c].order]), 9), lpad(round(rounds[c].minutes; digits = 1), 9), lpad(round(rounds[c].km; digits = 2), 8), "   ", tk.created[rounds[c].order[1]]), 1:crews)
+println("All the crews: ", round(sum(x -> x.minutes, rounds); digits = 1), " minutes of driving, the longest round ", round(maximum(x -> x.minutes, rounds); digits = 1),
+	"; one crew alone: ", round(alone.minutes; digits = 1), " minutes and ", round(alone.km; digits = 2), " km")
+'''
+
+[[codeBranches]]
+model = "permits"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "civic"))  # where the Next Steps save their files
+from_date, to_date = Date(raw"{{permitsFrom}}"), Date(raw"{{permitsTo}}")
+chicago_permits(con, from_date, to_date)  # the building permits Chicago issued, from the Chicago Data Portal: the table permits
+short_type(t) = replace(t, r"^PERMIT\s*[-–]\s*" => "")
+pm = query("""SELECT permit_type, count(*) AS n, median(days) AS median_days, quantile_cont(days, 0.9) AS p90_days, avg(CAST(days = 0 AS INTEGER)) AS same_day, median(fee) AS median_fee
+	FROM permits GROUP BY 1 ORDER BY 2 DESC""")
+println(only(query("SELECT count(*) AS n FROM permits").n), " building permits issued by the City of Chicago, ", from_date, " to ", to_date)
+println(rpad("permit type", 30), lpad("permits", 9), lpad("median days", 13), lpad("90% within days", 17), lpad("same day %", 12), lpad("median fee \$", 14))
+foreach(k -> println(rpad(short_type(pm.permit_type[k]), 30), lpad(pm.n[k], 9), lpad(pm.median_days[k], 13), lpad(round(pm.p90_days[k]; digits = 1), 17),
+	lpad(round(100 * pm.same_day[k]; digits = 1), 12), lpad(round(pm.median_fee[k]; digits = 2), 14)), eachindex(pm.n))
+'''
+
+[[codeBranches]]
+model = "budgeting"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "civic"))  # where the Next Steps save their files
+cycle_no = {{cycle}}
+cambridge_budgeting(con)  # the projects on every ballot of Cambridge's participatory budgeting: the table projects
+pb = query("SELECT * FROM projects WHERE cycle = ? ORDER BY votes DESC, cost", [cycle_no])
+isempty(pb.project) && error("No cycle $(cycle_no) of Cambridge's participatory budgeting: Cycles Compared lists them")
+funded_total = sum(pb.cost[pb.winner])
+println("Cambridge's participatory budgeting, cycle ", cycle_no, " (", first(pb.dates), "): ", length(pb.project), " projects on the ballot, ", count(pb.winner), " won, \$",
+	round(Int, funded_total), " of projects funded")
+println(rpad("", 4), rpad("project", 48), lpad("votes", 7), lpad("cost \$", 10), lpad("votes per \$1,000", 18), "  won")
+foreach(k -> println(rpad(k, 4), rpad(first(pb.project[k], 46), 48), lpad(pb.votes[k], 7), lpad(round(Int, pb.cost[k]), 10), lpad(round(1000 * pb.votes[k] / pb.cost[k]; digits = 2), 18),
+	pb.winner[k] ? "  yes" : ""), eachindex(pb.project))
+'''
+
+[[codeBranches]]
+model = "deserts"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "civic"))  # where the downloads are kept, and the Next Steps save their files
+county, us_state, service, walk = raw"{{county}}", raw"{{usState}}", raw"{{service}}", {{walk}}
+us_tracts(con, county, us_state)  # the census tracts of the county, from TIGERweb: the table tracts
+acs_table(con, "B19013"; folder = place, table = "income")  # median household income, from the summary files of the American Community Survey
+acs_table(con, "B01003"; folder = place, table = "population")  # total population
+DBInterface.execute(con, """CREATE OR REPLACE TABLE tract_people AS SELECT t.geoid, t.name, t.lon, t.lat, CASE WHEN i.B19013_E001 > 0 THEN i.B19013_E001 END AS income, p.B01003_E001 AS people
+	FROM tracts t LEFT JOIN income i ON i.GEO_ID = '1400000US' || t.geoid LEFT JOIN population p ON p.GEO_ID = '1400000US' || t.geoid""")  # the summary files write an estimate not available as a negative code
+bounds = only(Tables.rowtable(query("SELECT min(ST_XMin(geom)) AS west, min(ST_YMin(geom)) AS south, max(ST_XMax(geom)) AS east, max(ST_YMax(geom)) AS north FROM tracts")))
+tag = service == "park" ? "leisure=park" : "highway=bus_stop"
+osm_file = joinpath(place, "$(replace(service, ' ' => '-'))-$(replace(county, ' ' => '-'))-$(us_state).osm")
+isfile(osm_file) || osm_overpass((bounds.west - 0.01, bounds.south - 0.01, bounds.east + 0.01, bounds.north + 0.01), tag; file = osm_file)  # the service from the Overpass API, kept in the folder civic
+osm_read(con, osm_file, tag; folder = place, table = "services")
+utm = utmzone((bounds.west + bounds.east) / 2, (bounds.south + bounds.north) / 2)
+DBInterface.execute(con, """CREATE OR REPLACE TABLE access AS SELECT t.geoid, t.name, t.lon, t.lat, t.income, t.people,
+	min(ST_Distance(ST_Transform(ST_Point(t.lon, t.lat), 'EPSG:4326', '$(utm)'), ST_Transform(s.geom, 'EPSG:4326', '$(utm)'))) AS metres
+	FROM tract_people t, services s GROUP BY ALL""")  # the distance from each tract's internal point to the nearest service, in metres of the UTM zone
+DBInterface.execute(con, "CREATE OR REPLACE TABLE ranked AS SELECT *, ntile(5) OVER (ORDER BY income) AS quintile FROM access WHERE income IS NOT NULL AND people > 0")
+qt = query("""SELECT quintile, count(*) AS tracts, sum(people) AS people, min(income) AS low, max(income) AS high, median(metres) AS median_metres,
+	sum(people) FILTER (WHERE metres > $(walk)) / sum(people) AS desert_share FROM ranked GROUP BY 1 ORDER BY 1""")
+ra = query("SELECT metres, income, people FROM ranked")
+println(only(query("SELECT count(*) AS n FROM services").n), " ", service == "park" ? "parks" : "bus stops", " of OpenStreetMap; ", length(ra.metres), " tracts of ", county, ", ", us_state,
+	" with an income estimate and people")
+println(rpad("income quintile", 17), lpad("tracts", 8), lpad("people", 10), lpad("income \$", 18), lpad("median metres", 15), lpad("in deserts %", 14))
+foreach(k -> println(rpad(qt.quintile[k], 17), lpad(qt.tracts[k], 8), lpad(qt.people[k], 10), lpad("$(qt.low[k])-$(qt.high[k])", 18), lpad(round(Int, qt.median_metres[k]), 15),
+	lpad(round(100 * coalesce(qt.desert_share[k], 0.0); digits = 1), 14)), eachindex(qt.quintile))
+println("Deserts: tracts farther than ", walk, " m from the nearest ", service, ", as the crow flies from their internal points")
+println("Concentration index of the distance by income, weighted by people: ", round(concentration_index(ra.metres, ra.income; weights = ra.people); digits = 3), " (negative: the poorer tracts farther)")
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "requests-days"
+label = "Requests by Day"
+desc = "The requests opened and closed each day, drawn with ECharts"
+models = ["requests"]
+code = '''
+using ECharts
+
+rd = query("""SELECT d, sum(opened) AS opened, sum(shut) AS shut FROM (SELECT CAST(created AS DATE) AS d, 1 AS opened, 0 AS shut FROM requests
+	UNION ALL SELECT CAST(closed AS DATE), 0, 1 FROM requests WHERE closed IS NOT NULL AND CAST(closed AS DATE) <= DATE '$(to_date)') GROUP BY d ORDER BY d""")
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "Requests Described as $(request_kind), Opened and Closed a Day")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["opened", "closed"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(rd.d))], yAxis = [ECharts.Axis(_type = "value")],
+	series = [ECharts.XYSeries(name = "opened", _type = "line", data = rd.opened), ECharts.XYSeries(name = "closed", _type = "line", data = rd.shut)])
+'''
+
+[[actionGroups.actions]]
+id = "crews-map"
+label = "Rounds Drawn"
+desc = "Each crew's round through its sites, in the order the crew serves them, drawn with ECharts"
+models = ["crews"]
+code = '''
+using ECharts
+
+EChart(ec_width = 760, ec_height = 640, title = [ECharts.Title(text = "Rounds of $(crews) Crews, $(board)")], tooltip = ECharts.Tooltip(),
+	legend = ECharts.Legend(data = ["crew $(c)" for c in 1:crews], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "value", scale = true, name = "longitude")], yAxis = [ECharts.Axis(_type = "value", scale = true, name = "latitude")],
+	series = [ECharts.XYSeries(name = "crew $(c)", _type = "line", symbolSize = 8, data = [[tk.lon[k], tk.lat[k]] for k in rounds[c].order]) for c in 1:crews])
+'''
+
+[[actionGroups.actions]]
+id = "permits-months"
+label = "Days to Issue by Month"
+desc = "The median days to issue the three most frequent types of permit, month by month, drawn with ECharts"
+models = ["permits"]
+code = '''
+using ECharts
+
+top_types = pm.permit_type[1:min(3, length(pm.permit_type))]
+pmm = query("SELECT date_trunc('month', issued) AS m, permit_type, median(days) AS median_days FROM permits GROUP BY ALL ORDER BY m")
+months_issued = sort(unique(pmm.m))
+median_of(t, m) = (k = findfirst(i -> pmm.permit_type[i] == t && pmm.m[i] == m, eachindex(pmm.m)); k === nothing ? nothing : pmm.median_days[k])
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "Median Days to Issue a Permit, Chicago")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = short_type.(top_types), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(months_issued))],
+	yAxis = [ECharts.Axis(_type = "value", name = "days")], series = [ECharts.XYSeries(name = short_type(t), _type = "line", data = [median_of(t, m) for m in months_issued]) for t in top_types])
+'''
+
+[[actionGroups.actions]]
+id = "budgeting-chart"
+label = "Votes and Costs"
+desc = "The votes of each project of the cycle, the winners apart, and its cost, drawn with ECharts"
+models = ["budgeting"]
+code = '''
+using ECharts
+
+EChart(ec_width = 820, ec_height = 460, title = [ECharts.Title(text = "Cambridge, Cycle $(cycle_no): Votes of Each Project")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["won", "did not win", "cost, \$1,000"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(eachindex(pb.project)))],
+	yAxis = [ECharts.Axis(_type = "value", name = "votes"), ECharts.Axis(_type = "value", name = "\$1,000")],
+	series = [ECharts.XYSeries(name = "won", _type = "bar", stack = "votes", data = [pb.winner[k] ? pb.votes[k] : 0 for k in eachindex(pb.votes)]),
+		ECharts.XYSeries(name = "did not win", _type = "bar", stack = "votes", data = [pb.winner[k] ? 0 : pb.votes[k] for k in eachindex(pb.votes)]),
+		ECharts.XYSeries(name = "cost, \$1,000", _type = "line", yAxisIndex = 1, data = round.(pb.cost ./ 1000; digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "deserts-map"
+label = "Desert Map"
+desc = "The internal point of each tract, coloured by its distance to the nearest service, drawn with ECharts"
+models = ["deserts"]
+code = '''
+using ECharts
+
+mp = query("SELECT lon, lat, metres, income FROM access")
+EChart(ec_width = 760, ec_height = 680, title = [ECharts.Title(text = "Distance to the Nearest $(service == "park" ? "Park" : "Bus Stop"), $(county)")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "value", scale = true, name = "longitude")], yAxis = [ECharts.Axis(_type = "value", scale = true, name = "latitude")],
+	visualMap = ECharts.VisualMap(min = 0, max = 3 * walk, dimension = "2", calculable = true, orient = "vertical", right = "1%", top = "middle", text = ["metres", ""], inRange = Dict("color" => ["#1a9850", "#fee08b", "#d73027"])),
+	series = [ECharts.XYSeries(_type = "scatter", symbolSize = 7, data = [[mp.lon[k], mp.lat[k], round(mp.metres[k])] for k in eachindex(mp.lon)])])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "requests-check"
+label = "Requests Check"
+desc = "The requests without a place, closed before they were created, closed without a date, or still open, and those whose borough is unspecified"
+models = ["requests"]
+code = '''
+ck = only(Tables.rowtable(query("""SELECT count(*) AS n, count(*) FILTER (WHERE lat IS NULL) AS no_place, count(*) FILTER (WHERE hours < 0) AS before_created,
+	count(*) FILTER (WHERE status = 'Closed' AND closed IS NULL) AS closed_no_date, count(*) FILTER (WHERE closed IS NULL) AS open_now,
+	count(*) FILTER (WHERE borough IS NULL OR borough = 'Unspecified') AS no_borough FROM handled""")))
+println(ck.n, " requests: ", ck.no_place, " without a place; ", ck.before_created, " closed before they were created (left out of the hours); ", ck.closed_no_date,
+	" closed without a date; ", ck.open_now, " without a closing date; ", ck.no_borough, " in no borough")
+'''
+
+[[actionGroups.actions]]
+id = "crews-snapping"
+label = "Snapping Check"
+desc = "The sites farthest from the nearest node of the street network, and the tickets without a place, left out"
+models = ["crews"]
+code = '''
+println(only(query("SELECT count(*) AS n FROM tickets WHERE lon IS NULL").n), " tickets without a place, left out; the sites farthest from the street network:")
+far = sortperm(last.(snapped); rev = true)[1:min(10, length(snapped))]
+println(rpad("first ticket", 14), lpad("tickets", 8), lpad("longitude", 11), lpad("latitude", 11), lpad("metres to the network", 23))
+foreach(k -> println(rpad(tk.first_id[k], 14), lpad(tk.tickets[k], 8), lpad(round(tk.lon[k]; digits = 5), 11), lpad(round(tk.lat[k]; digits = 5), 11), lpad(round(Int, snapped[k][2]), 23)), far)
+'''
+
+[[actionGroups.actions]]
+id = "permits-check"
+label = "Permits Check"
+desc = "The permits without a processing time, those whose processing time differs from the days between their dates, those applied for after they were issued, and those without a fee or a place"
+models = ["permits"]
+code = '''
+ck = only(Tables.rowtable(query("""SELECT count(*) AS n, count(*) FILTER (WHERE days IS NULL) AS no_days, count(*) FILTER (WHERE days <> date_diff('day', applied, issued)) AS other_days,
+	count(*) FILTER (WHERE applied > issued) AS applied_after, count(*) FILTER (WHERE fee IS NULL) AS no_fee, count(*) FILTER (WHERE lat IS NULL) AS no_place FROM permits""")))
+println(ck.n, " permits: ", ck.no_days, " without a processing time; ", ck.other_days, " whose processing time differs from the days from application to issue; ", ck.applied_after,
+	" applied for after they were issued; ", ck.no_fee, " without a fee; ", ck.no_place, " without a place")
+'''
+
+[[actionGroups.actions]]
+id = "budgeting-check"
+label = "Ballot Check"
+desc = "The projects of the cycle funded in order of their votes, each that fits in what is left, from a budget equal to the cost of the winners, beside the winners"
+models = ["budgeting"]
+code = '''
+greedy = budget_allocation(pb.votes, pb.cost, funded_total)
+won = findall(pb.winner)
+println("Greedy rule from \$", round(Int, funded_total), ": ", join(greedy, ", "), "; winners: ", join(won, ", "))
+println(Set(greedy) == Set(won) ? "The winners are the projects the greedy rule funds" : "The winners differ from the greedy rule:")
+foreach(k -> println("  ", rpad(k, 4), rpad(first(pb.project[k], 46), 48), k in won ? "won, not by the greedy rule" : "by the greedy rule, did not win"), symdiff(greedy, won))
+'''
+
+[[actionGroups.actions]]
+id = "deserts-check"
+label = "Tracts Check"
+desc = "The tracts without an income estimate or without people, and the features of the service read, by kind of geometry"
+models = ["deserts"]
+code = '''
+ck = only(Tables.rowtable(query("SELECT count(*) AS n, count(*) FILTER (WHERE income IS NULL) AS no_income, count(*) FILTER (WHERE coalesce(people, 0) = 0) AS no_people FROM tract_people")))
+println(ck.n, " tracts: ", ck.no_income, " without an income estimate (a negative code in the summary file), ", ck.no_people, " without people; both are left out of the quintiles")
+sk = query("SELECT ST_GeometryType(geom) AS kind, count(*) AS n FROM services GROUP BY 1 ORDER BY 2 DESC")
+println("Features of the service: ", join(["$(sk.kind[k]) $(sk.n[k])" for k in eachindex(sk.n)], ", "))
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "requests-boards"
+label = "Community Boards"
+desc = "The community boards with the most requests and with the fewest, with the median hours to close them"
+models = ["requests"]
+code = '''
+cb = query("SELECT board, count(*) AS n, median(hours) FILTER (WHERE hours >= 0) AS median_hours FROM handled GROUP BY 1 ORDER BY 2 DESC, 1")
+shown = unique([1:min(10, length(cb.n)); max(1, length(cb.n) - 4):length(cb.n)])
+println(length(cb.n), " community boards; the 10 with the most requests and the 5 with the fewest")
+println(rpad("board", 28), lpad("requests", 10), lpad("median hours", 14))
+foreach(k -> println(rpad(cb.board[k], 28), lpad(cb.n[k], 10), lpad(ismissing(cb.median_hours[k]) ? "-" : string(round(cb.median_hours[k]; digits = 1)), 14)), shown)
+'''
+
+[[actionGroups.actions]]
+id = "requests-channels"
+label = "Channels"
+desc = "All the requests to 311 of the last seven days of the period, of every kind, by agency and by the channel through which they were made, counted by NYC Open Data"
+models = ["requests"]
+code = '''
+socrata(con, "https://data.cityofnewyork.us/resource/erm2-nwe9"; select = "agency, open_data_channel_type AS channel, count(*) AS n", group = "agency, channel",
+	where = "created_date >= '$(to_date - Day(6))T00:00:00' AND created_date < '$(to_date + Day(1))T00:00:00'", order = "agency", table = "channels")
+ch = query("SELECT agency, sum(CAST(n AS INTEGER)) AS n, $(join(["sum(CAST(n AS INTEGER)) FILTER (WHERE lower(channel) = '$(c)') AS $(c)" for c in ("online", "mobile", "phone", "unknown")], ", ")) FROM channels GROUP BY 1 ORDER BY 2 DESC LIMIT 12")
+println("Requests to 311 of every kind, ", to_date - Day(6), " to ", to_date, ", by channel, %")
+println(rpad("agency", 10), lpad("requests", 10), join(lpad.(["online", "mobile", "phone", "unknown"], 10)))
+foreach(k -> println(rpad(ch.agency[k], 10), lpad(ch.n[k], 10), join(lpad.([round(100 * coalesce(x[k], 0) / ch.n[k]; digits = 1) for x in (ch.online, ch.mobile, ch.phone, ch.unknown)], 10))), eachindex(ch.n))
+'''
+
+[[actionGroups.actions]]
+id = "crews-compared"
+label = "Crews Compared"
+desc = "The minutes of driving of all the crews together and of the longest round, with one to five crews"
+models = ["crews"]
+code = '''
+println(rpad("crews", 7), lpad("minutes, all", 14), lpad("longest round", 15), lpad("km, all", 10))
+for n_crews in 1:min(5, length(tk.lon))
+	split_n = crew_split(tk.lon, tk.lat, n_crews)
+	rounds_n = [crew_round(findall(==(c), split_n)) for c in 1:n_crews]
+	println(rpad(n_crews, 7), lpad(round(sum(x -> x.minutes, rounds_n); digits = 1), 14), lpad(round(maximum(x -> x.minutes, rounds_n); digits = 1), 15), lpad(round(sum(x -> x.km, rounds_n); digits = 2), 10))
+end
+'''
+
+[[actionGroups.actions]]
+id = "permits-areas"
+label = "Community Areas"
+desc = "The community areas of Chicago with at least 20 permits of the most frequent type, the slowest and the fastest by median days"
+models = ["permits"]
+code = '''
+ca = query("SELECT community_area, count(*) AS n, median(days) AS median_days FROM permits WHERE permit_type = ? AND community_area IS NOT NULL GROUP BY 1 HAVING count(*) >= 20 ORDER BY 3 DESC, 2 DESC", [pm.permit_type[1]])
+shown = unique([1:min(8, length(ca.n)); max(1, length(ca.n) - 7):length(ca.n)])
+println(short_type(pm.permit_type[1]), ": ", length(ca.n), " community areas with 20 permits or more; the slowest and the fastest")
+println(rpad("community area", 16), lpad("permits", 9), lpad("median days", 13))
+foreach(k -> println(rpad(ca.community_area[k], 16), lpad(ca.n[k], 9), lpad(ca.median_days[k], 13)), shown)
+'''
+
+[[actionGroups.actions]]
+id = "permits-review"
+label = "Review Types"
+desc = "The permits of each review type, with their median days to issue"
+models = ["permits"]
+code = '''
+rv = query("SELECT review_type, count(*) AS n, median(days) AS median_days, quantile_cont(days, 0.9) AS p90_days FROM permits GROUP BY 1 ORDER BY 2 DESC")
+println(rpad("review type", 34), lpad("permits", 9), lpad("median days", 13), lpad("90% within days", 17))
+foreach(k -> println(rpad(coalesce(rv.review_type[k], "-"), 34), lpad(rv.n[k], 9), lpad(rv.median_days[k], 13), lpad(round(rv.p90_days[k]; digits = 1), 17)), eachindex(rv.n))
+'''
+
+[[actionGroups.actions]]
+id = "budgeting-rules"
+label = "Rules Compared"
+desc = "The projects the greedy and the utilitarian rules fund from a budget equal to the cost of the winners, with their votes and costs"
+models = ["budgeting"]
+code = '''
+for rule in (:greedy, :utilitarian)
+	chosen = budget_allocation(pb.votes, pb.cost, funded_total; rule)
+	println(rpad(rule, 12), ": projects ", join(chosen, ", "), "; ", sum(pb.votes[chosen]), " votes, \$", round(Int, sum(pb.cost[chosen])))
+end
+println(rpad("winners", 12), ": projects ", join(findall(pb.winner), ", "), "; ", sum(pb.votes[pb.winner]), " votes, \$", round(Int, funded_total))
+'''
+
+[[actionGroups.actions]]
+id = "budgeting-cycles"
+label = "Cycles Compared"
+desc = "Every cycle of Cambridge's participatory budgeting: its projects, winners, cost funded and most votes, and whether its winners are those of the greedy rule"
+models = ["budgeting"]
+code = '''
+println(rpad("cycle", 7), rpad("dates", 22), lpad("projects", 10), lpad("won", 6), lpad("funded \$", 12), lpad("most votes", 12), "  greedy rule")
+for c in sort(unique(query("SELECT cycle FROM projects").cycle))
+	pc = query("SELECT * FROM projects WHERE cycle = ? ORDER BY votes DESC, cost", [c])
+	total = sum(pc.cost[pc.winner])
+	println(rpad(c, 7), rpad(first(pc.dates), 22), lpad(length(pc.project), 10), lpad(count(pc.winner), 6), lpad(round(Int, total), 12), lpad(maximum(pc.votes), 12),
+		Set(budget_allocation(pc.votes, pc.cost, total)) == Set(findall(pc.winner)) ? "  same" : "  differs")
+end
+'''
+
+[[actionGroups.actions]]
+id = "deserts-distances"
+label = "Deserts by Distance"
+desc = "The share of the people of each income quintile in tracts farther than 400, 800 and 1,200 m from the nearest service"
+models = ["deserts"]
+code = '''
+dd = query("SELECT quintile, $(join(["sum(people) FILTER (WHERE metres > $(d)) / sum(people) AS d$(d)" for d in (400, 800, 1200)], ", ")) FROM ranked GROUP BY 1 ORDER BY 1")
+println(rpad("income quintile", 17), join(lpad.(["beyond $(d) m %" for d in (400, 800, 1200)], 16)))
+foreach(k -> println(rpad(dd.quintile[k], 17), join(lpad.([round(100 * coalesce(x[k], 0.0); digits = 1) for x in (dd.d400, dd.d800, dd.d1200)], 16))), eachindex(dd.quintile))
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "requests-resolutions"
+label = "Resolutions"
+desc = "The most frequent resolutions of the requests, as the agencies wrote them, with their counts"
+models = ["requests"]
+code = '''
+rs = query("SELECT coalesce(resolution, '(none)') AS resolution, count(*) AS n FROM requests GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
+foreach(k -> println(lpad(rs.n[k], 7), "  ", first(rs.resolution[k], 150)), eachindex(rs.n))
+'''
+
+[[actionGroups.actions]]
+id = "requests-weekdays"
+label = "Hours to Close by Weekday"
+desc = "The requests created on each day of the week, with the median hours to close them"
+models = ["requests"]
+code = '''
+wd = query("SELECT isodow(created) AS dow, count(*) AS n, median(hours) FILTER (WHERE hours >= 0) AS median_hours FROM handled GROUP BY 1 ORDER BY 1")
+println(rpad("created on", 12), lpad("requests", 10), lpad("median hours", 14))
+foreach(k -> println(rpad(Dates.dayname(wd.dow[k]), 12), lpad(wd.n[k], 10), lpad(ismissing(wd.median_hours[k]) ? "-" : string(round(wd.median_hours[k]; digits = 1)), 14)), eachindex(wd.n))
+'''
+
+[[actionGroups.actions]]
+id = "permits-fees"
+label = "Fees and Costs"
+desc = "The median fee of each type of permit and the median fee for every $1,000 of the reported cost of the work"
+models = ["permits"]
+code = '''
+fc = query("SELECT permit_type, median(fee) AS median_fee, median(1000 * fee / cost) FILTER (WHERE cost > 0) AS per_thousand, count(*) FILTER (WHERE cost > 0) AS with_cost FROM permits GROUP BY 1 ORDER BY count(*) DESC")
+println(rpad("permit type", 30), lpad("median fee \$", 14), lpad("fee per \$1,000 of cost", 24), lpad("with a cost", 13))
+foreach(k -> println(rpad(short_type(fc.permit_type[k]), 30), lpad(round(fc.median_fee[k]; digits = 2), 14), lpad(ismissing(fc.per_thousand[k]) ? "-" : string(round(fc.per_thousand[k]; digits = 2)), 24), lpad(fc.with_cost[k], 13)), eachindex(fc.with_cost))
+'''
+
+[[actionGroups.actions]]
+id = "budgeting-costs"
+label = "Winners and Costs"
+desc = "The median cost and votes of the projects that won and of those that did not, over every cycle"
+models = ["budgeting"]
+code = '''
+wc = query("SELECT winner, count(*) AS n, median(cost) AS median_cost, median(votes) AS median_votes, median(1000 * votes / cost) AS votes_per_thousand FROM projects GROUP BY 1 ORDER BY 1 DESC")
+println(rpad("", 14), lpad("projects", 10), lpad("median cost \$", 15), lpad("median votes", 14), lpad("votes per \$1,000", 18))
+foreach(k -> println(rpad(wc.winner[k] ? "won" : "did not win", 14), lpad(wc.n[k], 10), lpad(round(Int, wc.median_cost[k]), 15), lpad(round(Int, wc.median_votes[k]), 14), lpad(round(wc.votes_per_thousand[k]; digits = 2), 18)), eachindex(wc.n))
+'''
+
+[[actionGroups.actions]]
+id = "deserts-lowest"
+label = "Lowest-Income Deserts"
+desc = "The tracts of the lowest income quintile farther than the Walk Distance from the nearest service, the farthest first"
+models = ["deserts"]
+code = '''
+lw = query("SELECT name, income, people, metres FROM ranked WHERE quintile = 1 AND metres > ? ORDER BY metres DESC", [walk])
+println(length(lw.name), " tracts of the lowest quintile farther than ", walk, " m from the nearest ", service, ", with ", sum(lw.people; init = 0), " people")
+println(rpad("tract", 26), lpad("income \$", 10), lpad("people", 9), lpad("metres", 9))
+foreach(k -> println(rpad(lw.name[k], 26), lpad(lw.income[k], 10), lpad(lw.people[k], 9), lpad(round(Int, lw.metres[k]), 9)), eachindex(lw.name))
+'''
+
+[[actionGroups.actions]]
+id = "deserts-curve"
+label = "Concentration Curve"
+desc = "The cumulative share of the distance to the nearest service against the cumulative share of the people, ranked by income, at each tenth"
+models = ["deserts"]
+code = '''
+order_income = sortperm(ra.income)
+people_share = cumsum(ra.people[order_income]) ./ sum(ra.people)
+distance_share = cumsum(ra.people[order_income] .* ra.metres[order_income]) ./ sum(ra.people .* ra.metres)
+println(rpad("people, poorest first %", 25), lpad("distance %", 12))
+foreach(p -> println(rpad(round(Int, 100p), 25), lpad(round(100 * distance_share[findfirst(>=(p - 1e-9), people_share)]; digits = 1), 12)), 0.1:0.1:1.0)
+println("Above the diagonal: the poorer people bear more of the distance")
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-requests"
+label = "Save Requests as CSV"
+desc = "The requests with their hours to close, as a CSV file in the folder civic"
+models = ["requests"]
+code = '''
+file = joinpath(place, "311-$(replace(lowercase(request_kind), ' ' => '-'))-$(from_date)-$(to_date).csv")
+DBInterface.execute(con, "COPY (SELECT * EXCLUDE (resolution) FROM handled ORDER BY created) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM handled").n), " requests to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-rounds"
+label = "Save Rounds as CSV"
+desc = "The sites with their tickets, their crew and their place in its round, as a CSV file in the folder civic"
+models = ["crews"]
+code = '''
+file = joinpath(place, "crew-rounds-$(replace(board, ' ' => '-'))-$(crew_day).csv")
+open(file, "w") do io
+	println(io, "crew,stop,first_ticket,tickets,oldest,lon,lat")
+	foreach(c -> foreach(((s, k),) -> println(io, c, ",", s, ",", tk.first_id[k], ",", tk.tickets[k], ",", tk.created[k], ",", tk.lon[k], ",", tk.lat[k]), enumerate(rounds[c].order)), 1:crews)
+end
+println("Wrote the rounds of ", crews, " crews to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-permits"
+label = "Save Permits as CSV"
+desc = "The permits read, as a CSV file in the folder civic"
+models = ["permits"]
+code = '''
+file = joinpath(place, "chicago-permits-$(from_date)-$(to_date).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM permits ORDER BY issued) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM permits").n), " permits to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-budgeting"
+label = "Save Projects as CSV"
+desc = "The projects of every cycle, as a CSV file in the folder civic"
+models = ["budgeting"]
+code = '''
+file = joinpath(place, "cambridge-participatory-budgeting.csv")
+DBInterface.execute(con, "COPY (SELECT * FROM projects ORDER BY cycle, votes DESC) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM projects").n), " projects to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-deserts"
+label = "Save Tracts as CSV"
+desc = "The tracts with their income, people and distance to the nearest service, as a CSV file in the folder civic"
+models = ["deserts"]
+code = '''
+file = joinpath(place, "service-deserts-$(replace(service, ' ' => '-'))-$(replace(county, ' ' => '-'))-$(us_state).csv")
+DBInterface.execute(con, "COPY (SELECT a.*, r.quintile, a.metres > $(walk) AS desert FROM access a LEFT JOIN ranked r USING (geoid) ORDER BY geoid) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM access").n), " tracts to ", file)
+'''
