@@ -1,0 +1,1066 @@
+# Urban Climate and Environmental Resilience: the hourly air quality of the sampling points of a European city from the
+# European Environment Agency, the sanitary checks of the drinking water of a French commune from Hub'Eau, the river
+# levels and flood warnings of England now, the storms, quickflow and curve numbers of an urban catchment from the
+# Environment Agency's gauges, and the urban heat island of a city from the hourly observations of Météo-France
+
+[meta]
+title = "Urban Climate and Environmental Resilience"
+viewType = "pollis.urbanclimate"
+defaultModel = "air"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "urbanclimate/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "urbanclimate/overview.md"
+bundled = true
+description = "Air, drinking water, rivers, storm runoff and heat in the software of smart cities, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "urbanclimate/diagnostics.md"
+bundled = true
+description = "Missing hours, readings of doubtful quality, stale levels and the choice of rural stations"
+
+[[wikis]]
+name = "Decision Guide"
+file = "urbanclimate/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the city, the gauges and the stations"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Air Quality"
+file = "urbanclimate/air-quality.md"
+bundled = true
+description = "The hourly measurements of the EEA, daily and 8-hour means, the WHO guideline levels and the EU limit values"
+
+[[wikis]]
+name = "Drinking Water"
+file = "urbanclimate/drinking-water.md"
+bundled = true
+description = "The sanitary checks of drinking water in France, the quality limits and references, and the conformity of samples"
+
+[[wikis]]
+name = "River Levels"
+file = "urbanclimate/river-levels.md"
+bundled = true
+description = "The real-time river levels of England, the typical range of a station, and the flood alerts and warnings"
+
+[[wikis]]
+name = "Urban Runoff"
+file = "urbanclimate/urban-runoff.md"
+bundled = true
+description = "Storms, quickflow by Hewlett and Hibbert's line, curve numbers, baseflow and flashiness of an urban stream"
+
+[[wikis]]
+name = "Urban Heat Island"
+file = "urbanclimate/urban-heat-island.md"
+bundled = true
+description = "The difference between the air of a city and of the country around it, its hours, seasons and weather"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "EEA2026a"
+
+[[references]]
+key = "Hub2026a"
+
+[[references]]
+key = "EA2026b"
+
+[[references]]
+key = "EA2026a"
+
+[[references]]
+key = "MF2026a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "WHO2021a"
+
+[[references]]
+key = "EPCEU2008a"
+
+[[references]]
+key = "EPCEU2024a"
+
+[[references]]
+key = "EPCEU2020a"
+
+[[references]]
+key = "HH1967a"
+
+[[references]]
+key = "SCS1986a"
+
+[[references]]
+key = "Haw1993a"
+
+[[references]]
+key = "LH1979a"
+
+[[references]]
+key = "NM1990a"
+
+[[references]]
+key = "BRLK2004a"
+
+[[references]]
+key = "Leo1968a"
+
+[[references]]
+key = "WRFCG...2005a"
+
+[[references]]
+key = "Oke1982a"
+
+[[references]]
+key = "Ste2011a"
+
+[[references]]
+key = "SO2012a"
+
+[[references]]
+key = "MSP2001a"
+
+[[references]]
+key = "BBKP2010a"
+
+[[references]]
+key = "ZAHJK...2011a"
+
+[[faq]]
+question = "Where do the air quality measurements come from?"
+answer = '''
+From the European Environment Agency's Air Quality Download Service, which holds the hourly concentrations the countries report under the European Union's air quality directives, sampling point by sampling point: the verified data for past years and the up-to-date, unverified data for the study_year in progress. No account or key is needed.
+'''
+wiki = "Air Quality"
+
+[[faq]]
+question = "What is the runoff coefficient of a storm in Urban Runoff?"
+answer = '''
+The quickflow of the storm, the flow above Hewlett and Hibbert's separation line from the start of the storm, as a depth over the catchment, divided by the rain of the storm. An urban catchment, with roofs and roads that drain quickly to the stream, turns more of its rain into quickflow than a rural one.
+'''
+wiki = "Urban Runoff"
+
+[[faq]]
+question = "In which weather is the urban heat island largest?"
+answer = '''
+Morris, Simmonds and Plummer found the nocturnal heat island of Melbourne largest with low wind speeds and little or no cloud, and modest with eight oktas of cloud and winds above 5 m/s. Heat Island by Wind and Cloud gives the mean difference at night for classes of wind and cloud at the Weather Station.
+'''
+wiki = "Urban Heat Island"
+
+[[faq]]
+question = "What is the typical range of a river level?"
+answer = '''
+The Environment Agency gives, for each station, the level the river exceeds 95% of the time and the level it exceeds 5% of the time, on the record of the station. River Levels sets the level now within that range.
+'''
+wiki = "River Levels"
+hidden = true
+
+[[faq]]
+question = "What does it mean that a sample of drinking water does not satisfy a quality reference?"
+answer = '''
+Hub'Eau gives, for each parameter, a quality limit, a quality reference, or both; in the European Union's drinking water directive, indicator parameters such as coliform bacteria, colour or turbidity have values set for monitoring. A sample can comply with every limit and not satisfy a reference; Hub'Eau gives the conformity of each sample to the bacteriological and physico-chemical limits and references.
+'''
+wiki = "Drinking Water"
+hidden = true
+
+[[faq]]
+question = "Why are the sampling points of Air Quality named by codes?"
+answer = '''
+The Air Quality Download Service gives each series under the code of its sampling point, which holds the code of the station and of the pollutant; the names, types and positions of the stations are in the EEA's metadata of stations, apart from the measurements.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[models]]
+id = "air"
+label = "Air Quality"
+
+[[models]]
+id = "water"
+label = "Drinking Water"
+
+[[models]]
+id = "levels"
+label = "River Levels"
+
+[[models]]
+id = "runoff"
+label = "Urban Runoff"
+
+[[models]]
+id = "heat"
+label = "Urban Heat Island"
+
+[[bullets]]
+text = "Air Quality"
+detail = "The hourly NO2, PM10, PM2.5 and O3 of the sampling points of a European city from the European Environment Agency, set against the WHO guideline levels and the EU limit values"
+
+[[bullets]]
+text = "Drinking Water"
+detail = "The sanitary checks of the water distributed in a French commune from Hub'Eau: the samples that comply with the quality limits and references, and the results outside them"
+
+[[bullets]]
+text = "River Levels"
+detail = "The river levels now at the Environment Agency's stations around a place in England, within or beyond their typical range, and the flood alerts and warnings in force"
+
+[[bullets]]
+text = "Urban Runoff"
+detail = "The storms of a year at the rain gauges of an urban catchment in England, their quickflow at its flow gauge, runoff coefficients, lags and curve numbers"
+
+[[bullets]]
+text = "Urban Heat Island"
+detail = "The hourly difference between the air temperature of a city station and of the rural stations around it, from Météo-France, by hour, season, wind and cloud"
+
+[[decisionRows]]
+task = "Air Quality"
+context = "The monitoring stations of a European city"
+purpose = "How much NO2, particulate matter and ozone the air holds, at which hours, and how often it exceeds the WHO guideline levels and the EU limit values"
+
+[[decisionRows]]
+task = "Drinking Water"
+context = "The tap water of a French commune"
+purpose = "How many samples comply with the quality limits and references, and which parameters fall outside them"
+
+[[decisionRows]]
+task = "River Levels"
+context = "The rivers around a place in England, now"
+purpose = "Which rivers stand above their usual levels, how near their records, and which flood warnings are in force"
+
+[[decisionRows]]
+task = "Urban Runoff"
+context = "An urban stream with a flow gauge and rain gauges nearby"
+purpose = "How much of the rain of each storm runs off, how quickly, and the curve number that turns a storm into runoff"
+
+[[decisionRows]]
+task = "Urban Heat Island"
+context = "A city station and rural stations around it"
+purpose = "How much warmer the city is than the country, at which hours and seasons, and in which weather"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder urbanclimate, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "country"
+label = "Country"
+tooltip = "The two-letter code of the country of the city, as the European Environment Agency writes it: FR, DE, IT, ES, BE and so on."
+default = "FR"
+models = ["air"]
+newRow = true
+
+[[inputs]]
+id = "city"
+label = "City"
+tooltip = "The city as the European Environment Agency names it, such as Bordeaux, Paris (greater city), Berlin or Bruxelles / Brussel. Cities of the Country lists them."
+default = "Bordeaux"
+models = ["air"]
+
+[[inputs]]
+id = "airYear"
+label = "Year"
+tooltip = "The year of the hourly measurements: verified data for past years, up-to-date, unverified data for the year in progress."
+default = "2024"
+models = ["air"]
+
+[[inputs]]
+id = "commune"
+label = "Commune"
+tooltip = "The INSEE code of a French commune: 33063 is Bordeaux, 69123 Lyon, 13055 Marseille, 31555 Toulouse."
+default = "33063"
+models = ["water"]
+newRow = true
+
+[[inputs]]
+id = "waterYear"
+label = "Year"
+tooltip = "The year of the sanitary checks."
+default = "2024"
+models = ["water"]
+
+[[inputs]]
+id = "levelsLon"
+label = "Longitude"
+tooltip = "The longitude of the place in England whose rivers are read; -1.08 is York."
+default = "-1.08"
+models = ["levels"]
+newRow = true
+
+[[inputs]]
+id = "levelsLat"
+label = "Latitude"
+tooltip = "The latitude of the place; 53.96 is York."
+default = "53.96"
+models = ["levels"]
+
+[[inputs]]
+id = "levelsDistance"
+label = "Distance (km)"
+tooltip = "The stations and the flood alerts and warnings within this distance of the place."
+default = "10"
+models = ["levels"]
+
+[[inputs]]
+id = "runoffLon"
+label = "Longitude"
+tooltip = "The longitude of the flow gauge, or of a point within 3 km of it: -0.0653 is Pymmes Brook at Silver Street, in north London. Gauges Nearby lists those around."
+default = "-0.0653"
+models = ["runoff"]
+newRow = true
+
+[[inputs]]
+id = "runoffLat"
+label = "Latitude"
+tooltip = "The latitude of the flow gauge; 51.6157 is Pymmes Brook at Silver Street."
+default = "51.6157"
+models = ["runoff"]
+
+[[inputs]]
+id = "runoffYear"
+label = "Year"
+tooltip = "The year of the flow and rainfall every 15 minutes."
+default = "2024"
+models = ["runoff"]
+
+[[inputs]]
+id = "rainGauges"
+label = "Rain Gauges"
+tooltip = "How many of the rain gauges nearest the flow gauge, open through the year, to average."
+default = "2"
+models = ["runoff"]
+newRow = true
+
+[[inputs]]
+id = "dryHours"
+label = "Dry Hours"
+tooltip = "The hours without rain that separate two storms."
+default = "6"
+models = ["runoff"]
+
+[[inputs]]
+id = "leastRain"
+label = "Least Rain (mm)"
+tooltip = "The rain a storm needs to be counted."
+default = "5"
+models = ["runoff"]
+
+[[inputs]]
+id = "departments"
+label = "Departments"
+tooltip = "The French departments whose weather stations are read, separated by commas: Paris and the seven around it."
+default = "75, 77, 78, 91, 92, 93, 94, 95"
+models = ["heat"]
+newRow = true
+
+[[inputs]]
+id = "urbanStation"
+label = "City Station"
+tooltip = "The number of the Météo-France station in the city: 75114001 is Paris-Montsouris. Rural Stations lists the stations with their distances."
+default = "75114001"
+models = ["heat"]
+
+[[inputs]]
+id = "conditionStation"
+label = "Weather Station"
+tooltip = "The station whose wind and cloud cover describe the weather: 91027002 is Orly, which observes both."
+default = "91027002"
+models = ["heat"]
+
+[[inputs]]
+id = "ringFrom"
+label = "Rural From (km)"
+tooltip = "The rural stations are those this far from the city station or farther."
+default = "30"
+models = ["heat"]
+newRow = true
+
+[[inputs]]
+id = "ringTo"
+label = "Rural To (km)"
+tooltip = "The rural stations are those this far from the city station or nearer."
+default = "60"
+models = ["heat"]
+
+[[inputs]]
+id = "heatYear"
+label = "Year"
+tooltip = "The year of the hourly observations."
+default = "2025"
+models = ["heat"]
+
+[[codeBranches]]
+model = "air"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanclimate"))  # where the downloads are kept, and the Next Steps save their files
+country, city, study_year = raw"{{country}}", raw"{{city}}", {{airYear}}
+eea_airquality(con, country, city, study_year; folder = place)  # the hourly NO2, PM10, PM2.5 and O3 of the sampling points of the city: the table air
+DBInterface.execute(con, """CREATE OR REPLACE TABLE daily AS SELECT point, pollutant, CAST(start AS DATE) AS day, avg(value) AS mean, count(*) AS hours
+	FROM air WHERE validity > 0 GROUP BY ALL HAVING count(*) >= 18 ORDER BY point, day""")  # the mean of each day with 18 valid hours or more
+DBInterface.execute(con, """CREATE OR REPLACE TABLE ozone AS SELECT point, CAST(start AS DATE) AS day, max(mean8) AS max8 FROM
+	(SELECT point, start, avg(value) OVER w AS mean8, count(value) OVER w AS n FROM air WHERE pollutant = 'O3' AND validity > 0
+	WINDOW w AS (PARTITION BY point ORDER BY start RANGE BETWEEN INTERVAL 7 HOUR PRECEDING AND CURRENT ROW)) WHERE n >= 6 GROUP BY ALL HAVING count(*) >= 18""")  # the largest 8-hour mean of each day
+who_year = Dict("PM2.5" => 5, "PM10" => 15, "NO2" => 10)  # the WHO guideline levels of 2021 for the annual mean, µg/m³
+who_day = Dict("PM2.5" => 15, "PM10" => 45, "NO2" => 25, "O3" => 100)  # for the 24-hour mean, and for the largest 8-hour mean of a day of O3
+eu_year = Dict("PM2.5" => 25, "PM10" => 40, "NO2" => 40)  # the EU limit values of Directive 2008/50/EC for the annual mean
+s = query("""SELECT point, pollutant, count(*) FILTER (WHERE validity > 0) AS valid, avg(value) FILTER (WHERE validity > 0) AS mean,
+	count(*) FILTER (WHERE validity > 0 AND value > 200) AS above200 FROM air GROUP BY ALL ORDER BY pollutant, point""")
+d = query("SELECT point, pollutant, count(*) FILTER (WHERE mean > CASE pollutant WHEN 'PM2.5' THEN 15 WHEN 'PM10' THEN 45 ELSE 25 END) AS who, count(*) FILTER (WHERE mean > 50) AS above50 FROM daily GROUP BY ALL")
+o = query("SELECT point, count(*) FILTER (WHERE max8 > 100) AS who, count(*) FILTER (WHERE max8 > 120) AS above120 FROM ozone GROUP BY ALL")
+println(city, ", ", country, ", ", study_year, ": ", length(unique(s.point)), " sampling points, ", length(s.point), " series of hourly concentrations, in µg/m³")
+println(rpad("sampling point", 20), rpad("", 7), lpad("valid %", 8), lpad("mean", 7), lpad("WHO year", 9), lpad("EU year", 8), lpad("days > WHO", 11), "  EU short-term")
+for k in eachindex(s.point)
+	p, x = s.point[k], s.pollutant[k]
+	j = x == "O3" ? findfirst(==(p), o.point) : findfirst(i -> d.point[i] == p && d.pollutant[i] == x, eachindex(d.point))
+	days = j === nothing ? "-" : string(x == "O3" ? o.who[j] : d.who[j])
+	short = x == "NO2" ? "$(s.above200[k]) hours > 200 (18 allowed)" : x == "PM10" ? "$(j === nothing ? 0 : d.above50[j]) days > 50 (35 allowed)" : x == "O3" ? "$(j === nothing ? 0 : o.above120[j]) days > 120 (25 allowed)" : ""
+	println(rpad(p, 20), rpad(x, 7), lpad(round(100 * s.valid[k] / (daysinyear(study_year) * 24); digits = 1), 8), lpad(ismissing(s.mean[k]) ? "-" : string(round(s.mean[k]; digits = 1)), 7),
+		lpad(get(who_year, x, "-"), 9), lpad(get(eu_year, x, "-"), 8), lpad(days, 11), "  ", short)
+end
+println("Days > WHO: days whose 24-hour mean (for O3 the largest 8-hour mean) exceeds the WHO guideline level: ", join(["$(k) $(v)" for (k, v) in sort(collect(who_day))], ", "))
+'''
+
+[[codeBranches]]
+model = "water"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanclimate"))  # where the downloads are kept, and the Next Steps save their files
+commune, study_year = raw"{{commune}}", {{waterYear}}
+drinking_water(con, commune, study_year; folder = place)  # the results of the sanitary checks of the water distributed in the commune: the table water
+bound(column, sign) = "TRY_CAST(replace(regexp_extract($(column), '$(sign)=([0-9]+[.,]?[0-9]*)', 1), ',', '.') AS DOUBLE)"
+DBInterface.execute(con, """CREATE OR REPLACE TABLE checks AS SELECT *,
+	$(bound("\"limit\"", ">")) AS limit_low, $(bound("\"limit\"", "<")) AS limit_high, $(bound("reference", ">")) AS reference_low, $(bound("reference", "<")) AS reference_high,
+	value IS NOT NULL AND NOT starts_with(coalesce(text, ''), '<') AS measured FROM water""")  # the bounds of the limits and references, written as <=50 mg/L or >=6,5 et <=9
+DBInterface.execute(con, """CREATE OR REPLACE TABLE outside AS SELECT *, CASE WHEN value > limit_high OR value < limit_low THEN 'limit' ELSE 'reference' END AS kind
+	FROM checks WHERE measured AND (value > limit_high OR value < limit_low OR value > reference_high OR value < reference_low) ORDER BY time""")  # the results outside a limit or a reference
+w = query("SELECT count(DISTINCT sample) AS samples, count(*) AS results, count(DISTINCT parameter) AS parameters, min(time) AS first, max(time) AS last FROM water")
+println("Commune ", commune, ", ", study_year, ": ", w.samples[1], " samples from ", Date(w.first[1]), " to ", Date(w.last[1]), ", ", w.results[1], " results of ", w.parameters[1], " parameters")
+c = query("""SELECT * FROM (SELECT DISTINCT sample, bacteria, chemistry, bacteria_reference, chemistry_reference FROM water)""")
+println(rpad("samples complying with", 40), lpad("complying", 11), lpad("measured", 10), lpad("%", 7))
+for (label, flags) in (("the bacteriological quality limits", c.bacteria), ("the physico-chemical quality limits", c.chemistry),
+		("the bacteriological quality references", c.bacteria_reference), ("the physico-chemical quality references", c.chemistry_reference))
+	measured = count(f -> !ismissing(f) && f in ("C", "D", "N"), flags)
+	complying = count(f -> !ismissing(f) && f in ("C", "D"), flags)
+	println(rpad(label, 40), lpad(complying, 11), lpad(measured, 10), lpad(measured == 0 ? "-" : string(round(100 * complying / measured; digits = 1)), 7))
+end
+x = query("SELECT kind, parameter, count(*) AS n, max(value) AS highest, any_value(unit) AS unit, any_value(CASE kind WHEN 'limit' THEN \"limit\" ELSE reference END) AS bound FROM outside GROUP BY ALL ORDER BY kind, n DESC")
+println(isempty(x.kind) ? "No result outside a quality limit or reference" : "Results outside a quality limit or reference:")
+foreach(k -> println("  ", rpad(x.kind[k], 10), rpad(first(x.parameter[k], 44), 45), lpad(x.n[k], 4), " results, highest ", x.highest[k], " ", x.unit[k], " (", x.bound[k], ")"), eachindex(x.kind))
+'''
+
+[[codeBranches]]
+model = "levels"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanclimate"))  # where the Next Steps save their files
+lon, lat, dist = {{levelsLon}}, {{levelsLat}}, {{levelsDistance}}
+river_levels(con, lon, lat; dist)  # the latest level at each station, with the range of its usual levels: the table levels
+flood_warnings(con, lon, lat; dist)  # the flood alerts and warnings in force now: the table floods
+l = query("""SELECT *, 100 * (level - typical_low) / nullif(typical_high - typical_low, 0) AS position FROM levels ORDER BY position DESC NULLS LAST""")
+isempty(l.station) && error("No river level station of the Environment Agency within $(dist) km of $(lon), $(lat)")
+state(k) = ismissing(l.level[k]) || ismissing(l.typical_high[k]) ? "-" : l.level[k] < l.typical_low[k] ? "below the typical range" : l.level[k] <= l.typical_high[k] ? "within the typical range" :
+	l.level[k] > coalesce(l.highest_recent[k], Inf) ? "above the typical range and the highest recent" : "above the typical range"
+println(length(unique(l.station)), " stations within ", dist, " km of ", lon, ", ", lat, ", with ", length(l.station), " levels; latest readings at ", maximum(skipmissing(l.time)), " UTC")
+println(rpad("station", 34), rpad("river", 18), rpad("", 17), lpad("level m", 9), lpad("typical m", 15), lpad("% of range", 12), "  state")
+for k in eachindex(l.station)
+	println(rpad(first(l.label[k], 33), 34), rpad(first(coalesce(l.river[k], "-"), 17), 18), rpad(l.qualifier[k], 17), lpad(l.level[k], 9),
+		lpad("$(l.typical_low[k])–$(l.typical_high[k])", 15), lpad(ismissing(l.position[k]) ? "-" : string(round(Int, l.position[k])), 12), "  ", state(k))
+end
+f = query("SELECT * FROM floods")
+println(isempty(f.area) ? "No flood alert or warning in force within $(dist) km" : "Flood alerts and warnings in force:")
+foreach(k -> println("  ", f.severity[k], ": ", f.area[k], " (", coalesce(f.river[k], "-"), "), raised ", f.raised[k]), eachindex(f.area))
+'''
+
+[[codeBranches]]
+model = "runoff"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanclimate"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, study_year = {{runoffLon}}, {{runoffLat}}, {{runoffYear}}
+hydrology_stations(con, lon, lat; dist = 3, observed = "waterFlow")  # the flow gauges within 3 km of the point: the table gauges
+g = query("SELECT station, label, river, area FROM gauges WHERE area IS NOT NULL ORDER BY (lat - ?)^2 + (lon - ?)^2 LIMIT 1", [lat, lon])
+isempty(g.station) && error("No flow gauge of the Environment Agency within 3 km of $(lon), $(lat): Gauges Nearby lists those within 20 km")
+gauge, label, river, area = g.station[1], g.label[1], g.river[1], g.area[1]
+hydrology_readings(con, gauge, "flow"; from = Date(study_year), to = Date(study_year + 1), folder = place)  # the flow every 15 minutes, in m³/s: the table flow
+hydrology_stations(con, lon, lat; dist = 15, observed = "rainfall")  # the rain gauges within 15 km
+rain_gauges = query("SELECT station, label FROM gauges WHERE opened <= ? AND (closed IS NULL OR closed >= ?) ORDER BY (lat - ?)^2 + (lon - ?)^2 LIMIT {{rainGauges}}", [Date(study_year), Date(study_year + 1), lat, lon])
+hydrology_readings(con, rain_gauges.station, "rainfall"; from = Date(study_year), to = Date(study_year + 1), folder = place)  # the rain of each 15 minutes, in mm: the table rainfall
+rain = query("SELECT time, avg(value) AS mm FROM rainfall WHERE value IS NOT NULL GROUP BY time ORDER BY time")  # the mean of the gauges
+f = query("SELECT time, value FROM flow ORDER BY time")
+events = storm_events(rain.time, rain.mm; dry = {{dryHours}}, least = {{leastRain}})  # the storms, separated by dry hours
+q = [event_quickflow(f.time, f.value, events.start[k], events.stop[k]; area) for k in eachindex(events.start)]  # the flow above Hewlett and Hibbert's line
+hours_between(a, b) = Dates.value(b - a) / 3_600_000
+columns_table(con, "storms", (; start = events.start, stop = events.stop, rain = events.depth, intensity = events.peak, quickflow = getfield.(q, :depth),
+	coefficient = getfield.(q, :depth) ./ events.depth, peak_flow = getfield.(q, :peak), lag = hours_between.(events.peak_time, getfield.(q, :time_of_peak)),
+	centroid_lag = hours_between.(events.centroid, getfield.(q, :time_of_peak)), cn = [curve_number(events.depth[k], q[k].depth) for k in eachindex(q)]))  # the table storms
+s = query("SELECT * FROM storms ORDER BY start")
+middle(x) = (x = collect(skipmissing(x)); isempty(x) ? NaN : round(median(x); digits = 2))
+println(label, " on ", river, ", ", area, " km², ", study_year, ": rain ", round(sum(rain.mm); digits = 1), " mm, the mean of ", join(rain_gauges.label, " and "), ", mean flow ", round(mean(skipmissing(f.value)); digits = 3), " m³/s")
+println(length(s.start), " storms of ", {{leastRain}}, " mm or more, separated by ", {{dryHours}}, " dry hours, with ", round(sum(s.rain); digits = 1), " mm; medians: runoff coefficient ",
+	middle(s.coefficient), ", lag from the most intense rain to the peak flow ", middle(s.lag), " h, curve number ", middle(s.cn))
+println(rpad("start (UTC)", 21), lpad("rain mm", 8), lpad("mm/h", 7), lpad("quick mm", 9), lpad("coeff.", 8), lpad("peak m³/s", 10), lpad("lag h", 7), lpad("CN", 6))
+for k in sortperm(s.rain; rev = true)[1:min(10, end)]
+	r2(x) = ismissing(x) ? "-" : string(round(x; digits = 2))
+	println(rpad(s.start[k], 21), lpad(round(s.rain[k]; digits = 1), 8), lpad(round(s.intensity[k]; digits = 1), 7), lpad(r2(s.quickflow[k]), 9), lpad(r2(s.coefficient[k]), 8),
+		lpad(r2(s.peak_flow[k]), 10), lpad(r2(s.lag[k]), 7), lpad(ismissing(s.cn[k]) ? "-" : string(round(s.cn[k]; digits = 1)), 6))
+end
+'''
+
+[[codeBranches]]
+model = "heat"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "urbanclimate"))  # where the downloads are kept, and the Next Steps save their files
+departments = String.(strip.(split(raw"{{departments}}", ",")))
+urban, conditions, study_year = raw"{{urbanStation}}", raw"{{conditionStation}}", {{heatYear}}
+meteofrance_hourly(con, departments, study_year; folder = place)  # the hourly observations of the stations of the departments: the table weather
+u = query("SELECT any_value(name) AS name, any_value(lat) AS lat, any_value(lon) AS lon, any_value(altitude) AS altitude FROM weather WHERE station = ?", [urban])
+ismissing(u.name[1]) && error("No station $(urban) in departments $(join(departments, ", ")): Rural Stations lists them")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE stations AS SELECT station, any_value(name) AS name, any_value(altitude) AS altitude,
+	6371 * 2 * asin(sqrt(sin(radians(any_value(lat) - $(u.lat[1])) / 2)^2 + cos(radians($(u.lat[1]))) * cos(radians(any_value(lat))) * sin(radians(any_value(lon) - $(u.lon[1])) / 2)^2)) AS km,
+	count(temperature) AS hours FROM weather GROUP BY station""")  # each station's distance from the city station, and its hours with a temperature
+ring = query("SELECT station, name, km, altitude FROM stations WHERE km BETWEEN ? AND ? AND hours >= 0.9 * (SELECT max(hours) FROM stations) ORDER BY km", [{{ringFrom}}, {{ringTo}}])
+isempty(ring.station) && error("No station with temperatures in 90% of the hours between {{ringFrom}} and {{ringTo}} km of $(u.name[1])")
+DBInterface.execute(con, """CREATE OR REPLACE TABLE island AS
+	SELECT c.time, c.temperature AS urban, r.rural, c.temperature - r.rural AS difference, w.wind, w.cloud
+	FROM (SELECT time, temperature FROM weather WHERE station = '$(urban)' AND temperature IS NOT NULL) c
+	JOIN (SELECT time, avg(temperature) AS rural FROM weather WHERE station IN ($(join(["'$(x)'" for x in ring.station], ", "))) GROUP BY time HAVING count(temperature) >= 0.75 * $(length(ring.station))) r USING (time)
+	LEFT JOIN (SELECT time, wind, cloud FROM weather WHERE station = '$(conditions)') w USING (time) ORDER BY time""")  # the table island, a row for each hour
+i = query("SELECT * FROM island")
+night, daytime = hour.(i.time) .<= 4, 11 .<= hour.(i.time) .<= 15  # the hours ending from 0:00 to 4:00 and from 11:00 to 15:00 UTC
+println(u.name[1], " (", u.altitude[1], " m) against ", length(ring.station), " rural stations ", {{ringFrom}}, " to ", {{ringTo}}, " km away (", round(Int, minimum(ring.altitude)), " to ", round(Int, maximum(ring.altitude)), " m), ", study_year, ", ", length(i.time), " hours")
+println("Mean difference, city less country: ", round(mean(i.difference); digits = 2), " °C over all hours, ", round(mean(i.difference[night]); digits = 2), " at night (hours ending 0:00 to 4:00 UTC), ",
+	round(mean(i.difference[daytime]); digits = 2), " in the day (11:00 to 15:00 UTC)")
+k = argmax(i.difference)
+println("Largest difference ", round(i.difference[k]; digits = 2), " °C at ", i.time[k], " UTC; hours with the city 3 °C or more warmer: ", count(>=(3), i.difference))
+season(m) = m in (12, 1, 2) ? "winter" : m in (3, 4, 5) ? "spring" : m in (6, 7, 8) ? "summer" : "autumn"
+println(rpad("season", 9), lpad("night °C", 10), lpad("day °C", 9), lpad("city mean °C", 14), lpad("country mean °C", 17))
+for name in ("winter", "spring", "summer", "autumn")
+	in_season = season.(month.(i.time)) .== name
+	println(rpad(name, 9), lpad(round(mean(i.difference[in_season .& night]); digits = 2), 10), lpad(round(mean(i.difference[in_season .& daytime]); digits = 2), 9),
+		lpad(round(mean(i.urban[in_season]); digits = 1), 14), lpad(round(mean(i.rural[in_season]); digits = 1), 17))
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "air-daily"
+label = "Daily Means"
+desc = "The 24-hour mean of NO2 at each sampling point through the year, with the WHO guideline level, drawn with ECharts; change shown to draw another pollutant"
+models = ["air"]
+code = '''
+using ECharts
+
+shown = "NO2"
+m = query("SELECT point, day, mean FROM daily WHERE pollutant = ? ORDER BY day", [shown])
+days = sort(unique(m.day))
+line(p) = ECharts.XYSeries(name = p, _type = "line", showSymbol = false, data = [(j = findfirst(k -> m.point[k] == p && m.day[k] == x, eachindex(m.day)); j === nothing ? nothing : round(m.mean[j]; digits = 1)) for x in days])
+level = ECharts.XYSeries(name = "WHO 24-hour level", _type = "line", showSymbol = false, data = fill(who_day[shown], length(days)), lineStyle = ECharts.LineStyle(_type = "dashed"))
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Daily Means of $(shown), $(city) $(study_year)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = [unique(m.point); "WHO 24-hour level"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(days))], yAxis = [ECharts.Axis(_type = "value", name = "µg/m³")], series = [[line(p) for p in unique(m.point)]; level])
+'''
+
+[[actionGroups.actions]]
+id = "air-hours"
+label = "Hour of the Day"
+desc = "The mean concentration of each pollutant at each hour of the day, on weekdays and at weekends, over the sampling points, drawn with ECharts"
+models = ["air"]
+code = '''
+using ECharts
+
+h = query("""SELECT pollutant, dayofweek(start) IN (0, 6) AS weekend, hour(start) AS hour, avg(value) AS mean FROM air WHERE validity > 0 GROUP BY ALL ORDER BY pollutant, weekend, hour""")
+names = String[]
+series = ECharts.XYSeries[]
+for x in unique(h.pollutant), w in (false, true)
+	k = (h.pollutant .== x) .& (h.weekend .== w)
+	any(k) || continue
+	push!(names, "$(x), $(w ? "weekends" : "weekdays")")
+	push!(series, ECharts.XYSeries(name = names[end], _type = "line", showSymbol = false, data = round.(h.mean[k]; digits = 1)))
+end
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Hour of the Day, $(city) $(study_year)")], tooltip = ECharts.Tooltip(trigger = "axis"), legend = ECharts.Legend(data = names, right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(0:23), name = "hour")], yAxis = [ECharts.Axis(_type = "value", name = "µg/m³")], series = series)
+'''
+
+[[actionGroups.actions]]
+id = "water-chart"
+label = "A Parameter Through the Year"
+desc = "The results of the free chlorine of each sample through the year, drawn with ECharts; change shown to draw another parameter"
+models = ["water"]
+code = '''
+using ECharts
+
+shown = "Chlore libre"
+r = query("SELECT time, value, any_value(unit) OVER () AS unit FROM water WHERE parameter = ? AND value IS NOT NULL ORDER BY time", [shown])
+isempty(r.time) && error("No result of $(shown): Parameters Measured lists them")
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "$(shown), commune $(commune) $(study_year)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(Date.(r.time)))], yAxis = [ECharts.Axis(_type = "value", name = r.unit[1])],
+	series = [ECharts.XYSeries(name = shown, _type = "line", data = r.value)])
+'''
+
+[[actionGroups.actions]]
+id = "levels-history"
+label = "Last Four Weeks"
+desc = "The level of the station highest within its typical range over the last 28 days, with the range, drawn with ECharts"
+models = ["levels"]
+code = '''
+using ECharts
+
+top = findfirst(k -> !ismissing(l.position[k]), eachindex(l.station))
+station, stage = l.station[top], l.qualifier[top]
+level_history(con, station; days = 28)  # the readings of the last 28 days: the table history
+h = query("SELECT time, level FROM history WHERE qualifier = ? ORDER BY time", [stage])
+band(name, v) = ECharts.XYSeries(name = name, _type = "line", showSymbol = false, data = fill(v, length(h.time)), lineStyle = ECharts.LineStyle(_type = "dashed"))
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "$(l.label[top]), $(coalesce(l.river[top], "")): $(stage)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["Level", "Typical high", "Typical low"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(h.time))], yAxis = [ECharts.Axis(_type = "value", name = "m", scale = true)],
+	series = [ECharts.XYSeries(name = "Level", _type = "line", showSymbol = false, data = h.level), band("Typical high", l.typical_high[top]), band("Typical low", l.typical_low[top])])
+'''
+
+[[actionGroups.actions]]
+id = "runoff-hydrograph"
+label = "Largest Storm"
+desc = "The rain and the flow of the storm with the most rain, from six hours before it to the end of its quickflow, drawn with ECharts"
+models = ["runoff"]
+code = '''
+using ECharts
+
+k = argmax(s.rain)
+from, to = s.start[k] - Hour(6), s.stop[k] + Hour(36)
+w = query("SELECT time, value FROM flow WHERE time BETWEEN ? AND ? ORDER BY time", [from, to])
+p = Dict(rain.time[j] => rain.mm[j] for j in eachindex(rain.time) if from <= rain.time[j] <= to)
+EChart(ec_width = 820, ec_height = 460, title = [ECharts.Title(text = "Storm of $(Date(s.start[k])), $(label) on $(river)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["Rain", "Flow"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(w.time))],
+	yAxis = [ECharts.Axis(_type = "value", name = "m³/s"), ECharts.Axis(_type = "value", name = "mm in 15 min", inverse = true)],
+	series = [ECharts.XYSeries(name = "Flow", _type = "line", showSymbol = false, data = w.value),
+		ECharts.XYSeries(name = "Rain", _type = "bar", yAxisIndex = 1, data = [get(p, t, 0.0) for t in w.time])])
+'''
+
+[[actionGroups.actions]]
+id = "runoff-curve"
+label = "Runoff Against Rain"
+desc = "The quickflow of each storm against its rain, with the runoff of the Soil Conservation Service's equation at the median curve number, drawn with ECharts"
+models = ["runoff"]
+code = '''
+using ECharts
+
+cn = median(skipmissing(s.cn))
+points = [[round(s.rain[k]; digits = 1), round(s.quickflow[k]; digits = 2)] for k in eachindex(s.rain) if !ismissing(s.quickflow[k])]
+rains = 0:1:ceil(Int, maximum(s.rain))
+EChart(ec_width = 820, ec_height = 460, title = [ECharts.Title(text = "Runoff Against Rain, $(label) $(study_year)")], tooltip = ECharts.Tooltip(trigger = "item"),
+	legend = ECharts.Legend(data = ["Storms", "CN $(round(cn; digits = 1))"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "value", name = "rain mm")], yAxis = [ECharts.Axis(_type = "value", name = "quickflow mm")],
+	series = [ECharts.XYSeries(name = "Storms", _type = "scatter", data = points),
+		ECharts.XYSeries(name = "CN $(round(cn; digits = 1))", _type = "line", showSymbol = false, data = [[x, round(curve_runoff(x, cn); digits = 2)] for x in rains])])
+'''
+
+[[actionGroups.actions]]
+id = "heat-hours"
+label = "Heat Island by Hour of the Day"
+desc = "The mean difference between the city and the country at each hour of the day, in UTC, for each season, drawn with ECharts"
+models = ["heat"]
+code = '''
+using ECharts
+
+names = ["winter", "spring", "summer", "autumn"]
+hourly(name) = [round(mean(i.difference[(season.(month.(i.time)) .== name) .& (hour.(i.time) .== x)]); digits = 2) for x in 0:23]
+EChart(ec_width = 820, ec_height = 440, title = [ECharts.Title(text = "Heat Island by Hour, $(u.name[1]) $(study_year)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = names, right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(0:23), name = "hour UTC")],
+	yAxis = [ECharts.Axis(_type = "value", name = "°C")], series = [ECharts.XYSeries(name = x, _type = "line", data = hourly(x)) for x in names])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "air-cities"
+label = "Cities of the Country"
+desc = "The cities of the Country for which the European Environment Agency has measurements, to choose another City"
+models = ["air"]
+code = '''
+eea_cities(con, country)
+c = query("SELECT city FROM cities WHERE country = ? ORDER BY city", [country])
+println(length(c.city), " cities in ", country, ": ", join(c.city, "; "))
+'''
+
+[[actionGroups.actions]]
+id = "air-capture"
+label = "Valid Hours by Month"
+desc = "The share of the hours of each month with a valid measurement, for each sampling point and pollutant, and the months below 75%"
+models = ["air"]
+code = '''
+v = query("""SELECT point, pollutant, month(start) AS month, count(*) FILTER (WHERE validity > 0) AS valid FROM air GROUP BY ALL ORDER BY point, pollutant, month""")
+for (p, x) in unique(zip(v.point, v.pollutant))
+	k = (v.point .== p) .& (v.pollutant .== x)
+	share = Dict(v.month[j] => 100 * v.valid[j] / (daysinmonth(study_year, v.month[j]) * 24) for j in findall(k))
+	low = [Dates.monthabbr(m) for m in 1:12 if get(share, m, 0.0) < 75]
+	println(rpad(p, 20), rpad(x, 7), join([lpad(round(Int, get(share, m, 0.0)), 4) for m in 1:12]), isempty(low) ? "" : "   below 75%: " * join(low, ", "))
+end
+'''
+
+[[actionGroups.actions]]
+id = "water-outside"
+label = "Results Outside the Limits and References"
+desc = "Each result outside a quality limit or reference, with its sample, date and network, and the conclusion on the sample"
+models = ["water"]
+code = '''
+r = query("SELECT time, kind, parameter, value, unit, \"limit\", reference, network, conclusion FROM outside ORDER BY time")
+isempty(r.time) && println("No result outside a quality limit or reference")
+for k in eachindex(r.time)
+	println(Date(r.time[k]), "  ", r.kind[k], "  ", r.parameter[k], ": ", r.value[k], " ", r.unit[k], " (", coalesce(r.kind[k] == "limit" ? r.limit[k] : r.reference[k], "-"), "), network ", r.network[k])
+	println("    ", r.conclusion[k])
+end
+'''
+
+[[actionGroups.actions]]
+id = "water-parameters"
+label = "Parameters Measured"
+desc = "The parameters measured in the year, with the number of results and their unit, to choose one to draw"
+models = ["water"]
+code = '''
+p = query("SELECT parameter, count(*) AS n, any_value(unit) AS unit FROM water GROUP BY parameter ORDER BY n DESC, parameter")
+foreach(k -> println(lpad(p.n[k], 5), "  ", p.parameter[k], " (", coalesce(p.unit[k], "-"), ")"), eachindex(p.n))
+'''
+
+[[actionGroups.actions]]
+id = "levels-readings"
+label = "Readings Now"
+desc = "The time of the latest reading of each level, the readings older than two hours, and the units of the levels"
+models = ["levels"]
+code = '''
+latest = maximum(skipmissing(l.time))
+for k in sortperm(l.time)
+	late = latest - l.time[k] > Hour(2)
+	println(rpad(first(l.label[k], 33), 34), rpad(l.qualifier[k], 17), l.time[k], " UTC  ", rpad(l.unit[k], 5), late ? "  older than two hours" : "")
+end
+'''
+
+[[actionGroups.actions]]
+id = "runoff-gauges"
+label = "Gauges Nearby"
+desc = "The flow gauges of the Environment Agency within 20 km of the point, with their rivers and catchment areas, to choose another"
+models = ["runoff"]
+code = '''
+hydrology_stations(con, lon, lat; dist = 20, observed = "waterFlow")
+n = query("SELECT label, river, area, lon, lat, opened, closed FROM gauges ORDER BY area")
+foreach(k -> println(rpad(first(n.label[k], 28), 29), rpad(first(coalesce(n.river[k], "-"), 28), 29), lpad(coalesce(n.area[k], "-"), 8), " km²  ", round(n.lon[k]; digits = 4), ", ", round(n.lat[k]; digits = 4),
+	ismissing(n.closed[k]) ? "" : "  closed $(n.closed[k])"), eachindex(n.label))
+'''
+
+[[actionGroups.actions]]
+id = "runoff-quality"
+label = "Readings Check"
+desc = "The readings of the flow and of each rain gauge by the Environment Agency's grade of quality, with the rain of each gauge"
+models = ["runoff"]
+code = '''
+c = query("SELECT 'flow' AS series, quality, count(*) AS n, NULL AS mm FROM flow GROUP BY ALL UNION ALL SELECT g.label, r.quality, count(*), sum(r.value) FROM rainfall r JOIN (SELECT DISTINCT station, label FROM gauges) g USING (station) GROUP BY ALL ORDER BY 1, 2")
+foreach(k -> println(rpad(c.series[k], 24), rpad(coalesce(c.quality[k], "-"), 12), lpad(c.n[k], 7), " readings", ismissing(c.mm[k]) ? "" : "  $(round(c.mm[k]; digits = 1)) mm"), eachindex(c.n))
+'''
+
+[[actionGroups.actions]]
+id = "heat-stations"
+label = "Rural Stations"
+desc = "The stations of the departments with their distance from the city station, altitude and hours with a temperature, the rural ones marked"
+models = ["heat"]
+code = '''
+a = query("SELECT * FROM stations ORDER BY km")
+foreach(k -> println(rpad(a.station[k], 10), rpad(first(a.name[k], 26), 27), lpad(round(a.km[k]; digits = 1), 7), " km", lpad(round(Int, coalesce(a.altitude[k], 0)), 6), " m", lpad(a.hours[k], 7), " hours",
+	a.station[k] in ring.station ? "  rural" : a.station[k] == urban ? "  city" : ""), eachindex(a.station))
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "air-months"
+label = "Sampling Points by Month"
+desc = "The monthly mean of each pollutant at each sampling point, side by side"
+models = ["air"]
+code = '''
+mm = query("SELECT pollutant, point, month(start) AS month, avg(value) AS mean FROM air WHERE validity > 0 GROUP BY ALL ORDER BY pollutant, point, month")
+println(rpad("", 28), join([lpad(Dates.monthabbr(m), 6) for m in 1:12]))
+for (x, p) in unique(zip(mm.pollutant, mm.point))
+	by_month = Dict(mm.month[j] => mm.mean[j] for j in eachindex(mm.month) if mm.pollutant[j] == x && mm.point[j] == p)
+	println(rpad("$(x) $(p)", 28), join([lpad(haskey(by_month, m) ? string(round(Int, by_month[m])) : "-", 6) for m in 1:12]))
+end
+'''
+
+[[actionGroups.actions]]
+id = "water-networks"
+label = "Networks"
+desc = "The samples of each distribution network, or mix of networks, and the share complying with the quality limits and references"
+models = ["water"]
+code = '''
+n = query("""SELECT array_to_string(list_sort(string_split(network, ',')), ', ') AS network, count(*) AS samples,
+	count(*) FILTER (WHERE bacteria IN ('C', 'D', 'S') AND chemistry IN ('C', 'D', 'S')) AS limits,
+	count(*) FILTER (WHERE bacteria_reference IN ('C', 'D', 'S') AND chemistry_reference IN ('C', 'D', 'S')) AS references
+	FROM (SELECT DISTINCT sample, network, bacteria, chemistry, bacteria_reference, chemistry_reference FROM water) GROUP BY 1 ORDER BY samples DESC""")  # a sample of water from several networks names them all
+println(rpad("network", 30), lpad("samples", 9), lpad("limits %", 10), lpad("references %", 14))
+foreach(k -> println(rpad(first(coalesce(n.network[k], "-"), 29), 30), lpad(n.samples[k], 9), lpad(round(100 * n.limits[k] / n.samples[k]; digits = 1), 10), lpad(round(100 * n.references[k] / n.samples[k]; digits = 1), 14)), eachindex(n.network))
+'''
+
+[[actionGroups.actions]]
+id = "levels-record"
+label = "Levels Against Records"
+desc = "The level now against the highest of recent years and the highest on record at each station, with their dates"
+models = ["levels"]
+code = '''
+println(rpad("station", 34), rpad("", 17), lpad("now m", 8), lpad("highest recent", 26), lpad("highest on record", 28))
+for k in eachindex(l.station)
+	recent = ismissing(l.highest_recent[k]) ? "-" : "$(l.highest_recent[k]) ($(Date(l.highest_recent_time[k])))"
+	record = ismissing(l.max_on_record[k]) ? "-" : "$(l.max_on_record[k]) ($(ismissing(l.max_time[k]) ? "-" : Date(l.max_time[k])))"
+	println(rpad(first(l.label[k], 33), 34), rpad(l.qualifier[k], 17), lpad(l.level[k], 8), lpad(recent, 26), lpad(record, 28))
+end
+'''
+
+[[actionGroups.actions]]
+id = "runoff-years"
+label = "Baseflow and Flashiness by Year"
+desc = "The baseflow index and the Richards-Baker flashiness index of the daily mean flow of the gauge in each of the ten years to the Year"
+models = ["runoff"]
+code = '''
+hydrology_readings(con, gauge, "daily_flow"; from = Date(study_year - 9), to = Date(study_year + 1), folder = place)  # the mean flow of each day: the table daily_flow
+dq = query("SELECT time, value FROM daily_flow WHERE value IS NOT NULL ORDER BY time")
+println(rpad("year", 6), lpad("days", 6), lpad("mean m³/s", 11), lpad("baseflow index", 16), lpad("flashiness", 12))
+for y in unique(Dates.year.(dq.time))
+	in_year = Dates.year.(dq.time) .== y
+	count(in_year) < 300 && continue
+	b = baseflow_index(dq.value[in_year])
+	println(rpad(y, 6), lpad(count(in_year), 6), lpad(round(mean(dq.value[in_year]); digits = 3), 11), lpad(round(b.index; digits = 3), 16), lpad(round(flashiness(dq.value[in_year]); digits = 3), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "heat-city"
+label = "Stations within the City"
+desc = "The mean temperature of each station within 10 km of the city station less that of the city station, at night and in the day, with its altitude"
+models = ["heat"]
+code = '''
+near = query("SELECT station, name, km, altitude FROM stations WHERE km <= 10 AND station <> ? AND hours >= 0.9 * (SELECT max(hours) FROM stations) ORDER BY km", [urban])
+println(rpad("station", 28), lpad("km", 6), lpad("m", 6), lpad("night °C", 10), lpad("day °C", 9), "   (station less $(u.name[1]), $(u.altitude[1]) m)")
+for k in eachindex(near.station)
+	t = query("""SELECT avg(s.temperature - c.temperature) FILTER (WHERE hour(s.time) <= 4) AS night, avg(s.temperature - c.temperature) FILTER (WHERE hour(s.time) BETWEEN 11 AND 15) AS day
+		FROM weather s JOIN weather c USING (time) WHERE s.station = ? AND c.station = ?""", [near.station[k], urban])
+	println(rpad(first(near.name[k], 27), 28), lpad(round(near.km[k]; digits = 1), 6), lpad(round(Int, near.altitude[k]), 6), lpad(round(t.night[1]; digits = 2), 10), lpad(round(t.day[1]; digits = 2), 9))
+end
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "air-worst"
+label = "Worst Days"
+desc = "The ten days with the highest 24-hour mean of PM2.5, or of NO2 where there is no PM2.5, over the sampling points, with the points above the WHO guideline level"
+models = ["air"]
+code = '''
+x = "PM2.5" in s.pollutant ? "PM2.5" : "NO2"
+wd = query("SELECT day, avg(mean) AS mean, max(mean) AS top, count(*) FILTER (WHERE mean > ?) AS above, count(*) AS points FROM daily WHERE pollutant = ? GROUP BY day ORDER BY mean DESC LIMIT 10", [who_day[x], x])
+println("The ten days of ", study_year, " with the highest 24-hour mean of ", x, " over the sampling points (WHO 24-hour level ", who_day[x], " µg/m³):")
+foreach(k -> println("  ", wd.day[k], " ", Dates.dayabbr(wd.day[k]), ": mean ", round(wd.mean[k]; digits = 1), ", highest ", round(wd.top[k]; digits = 1), " µg/m³; ", wd.above[k], " of ", wd.points[k], " points above the WHO level"), eachindex(wd.day))
+'''
+
+[[actionGroups.actions]]
+id = "water-key"
+label = "Key Parameters"
+desc = "The number, mean and largest of the results of the parameters most watched in drinking water, with their limits and references, which can differ between the points of sampling"
+models = ["water"]
+code = '''
+key = ["Escherichia coli /100ml - MF", "Entérocoques /100ml-MS", "Bactéries coliformes /100ml-MS", "Nitrates (en NO3)", "Chlore libre", "Turbidité néphélométrique NFU", "pH", "Conductivité à 25°C", "Titre hydrotimétrique", "Température de l'eau", "Total des pesticides analysés"]
+println(rpad("parameter", 34), lpad("results", 8), lpad("mean", 9), lpad("largest", 9), "  unit, limits and references")
+for x in key
+	found = query("""SELECT count(*) AS n, avg(value) AS mean, max(value) AS top, any_value(unit) AS unit,
+		string_agg(DISTINCT "limit", ', ') AS limits, string_agg(DISTINCT reference, ', ') AS refs FROM checks WHERE parameter = ? AND value IS NOT NULL""", [x])
+	found.n[1] == 0 && continue
+	println(rpad(first(x, 33), 34), lpad(found.n[1], 8), lpad(round(found.mean[1]; digits = 2), 9), lpad(round(found.top[1]; digits = 2), 9), "  ", found.unit[1],
+		ismissing(found.limits[1]) ? "" : "; limit $(found.limits[1])", ismissing(found.refs[1]) ? "" : "; reference $(found.refs[1])")
+end
+'''
+
+[[actionGroups.actions]]
+id = "levels-warnings"
+label = "Flood Warnings Around"
+desc = "The flood alerts and warnings in force within three times the Distance, with their messages"
+models = ["levels"]
+code = '''
+flood_warnings(con, lon, lat; dist = 3 * dist)
+fw = query("SELECT * FROM floods")
+isempty(fw.area) && println("No flood alert or warning in force within $(3 * dist) km")
+foreach(k -> println(fw.severity[k], ": ", fw.area[k], ", ", coalesce(fw.county[k], "-"), " (", coalesce(fw.river[k], "-"), "), raised ", fw.raised[k], " UTC\n  ", coalesce(fw.message[k], "")), eachindex(fw.area))
+'''
+
+[[actionGroups.actions]]
+id = "runoff-design"
+label = "Curve Numbers by Rank"
+desc = "Hawkins's curve numbers from the rain and the quickflow of the storms matched by rank, against the rain, and the runoff of storms of 10 to 80 mm at their median"
+models = ["runoff"]
+code = '''
+ok = findall(k -> !ismissing(s.quickflow[k]), eachindex(s.rain))
+p, qf = sort(s.rain[ok]; rev = true), sort(s.quickflow[ok]; rev = true)  # the rains and the quickflows, each sorted, paired by rank
+ranked = [curve_number(p[k], qf[k]) for k in eachindex(p)]
+println(rpad("rank", 6), lpad("rain mm", 9), lpad("quickflow mm", 14), lpad("CN", 7))
+foreach(k -> println(rpad(k, 6), lpad(round(p[k]; digits = 1), 9), lpad(round(qf[k]; digits = 2), 14), lpad(round(ranked[k]; digits = 1), 7)), eachindex(p)[1:min(15, end)])
+cn = median(filter(!isnan, ranked))
+println("Median curve number by rank: ", round(cn; digits = 1), "; the runoff it gives:")
+foreach(x -> println("  ", lpad(x, 3), " mm of rain: ", round(curve_runoff(x, cn); digits = 1), " mm of runoff, ", round(1000 * curve_runoff(x, cn) * area), " m³ over ", area, " km²"), 10:10:80)
+'''
+
+[[actionGroups.actions]]
+id = "heat-weather"
+label = "Heat Island by Wind and Cloud"
+desc = "The mean difference at night for each class of wind speed and cloud cover at the Weather Station"
+models = ["heat"]
+code = '''
+c = query("""SELECT CASE WHEN wind < 2 THEN 'below 2 m/s' WHEN wind < 5 THEN '2 to 5 m/s' ELSE '5 m/s or more' END AS wind_class,
+	CASE WHEN cloud <= 2 THEN '0-2 oktas' WHEN cloud <= 5 THEN '3-5 oktas' ELSE '6-8 oktas' END AS cloud_class, avg(difference) AS mean, count(*) AS n
+	FROM island WHERE hour(time) <= 4 AND wind IS NOT NULL AND cloud BETWEEN 0 AND 8 GROUP BY ALL ORDER BY wind_class, cloud_class""")
+println("Mean difference at night (hours ending 0:00 to 4:00 UTC), °C, with the hours in brackets; wind and cloud at the Weather Station")
+println(rpad("", 16), join([lpad(x, 16) for x in ("0-2 oktas", "3-5 oktas", "6-8 oktas")]))
+for wc in ("below 2 m/s", "2 to 5 m/s", "5 m/s or more")
+	cell(cc) = (j = findfirst(k -> c.wind_class[k] == wc && c.cloud_class[k] == cc, eachindex(c.n)); j === nothing ? "-" : "$(round(c.mean[j]; digits = 2)) ($(c.n[j]))")
+	println(rpad(wc, 16), join([lpad(cell(cc), 16) for cc in ("0-2 oktas", "3-5 oktas", "6-8 oktas")]))
+end
+'''
+
+[[actionGroups.actions]]
+id = "heat-nights"
+label = "Tropical Nights"
+desc = "The days whose lowest temperature stays above 20 °C, and those whose highest exceeds 30 °C, in the city and at each rural station"
+models = ["heat"]
+code = '''
+t = query("""SELECT station, any_value(name) AS name, count(*) FILTER (WHERE low > 20) AS tropical, count(*) FILTER (WHERE high > 30) AS hot, count(*) AS days FROM
+	(SELECT station, name, CAST(time - INTERVAL 1 HOUR AS DATE) AS day, min(temperature) AS low, max(temperature) AS high FROM weather WHERE temperature IS NOT NULL GROUP BY ALL HAVING count(*) >= 20)
+	WHERE station IN ($(join(["'$(x)'" for x in [urban; ring.station]], ", "))) GROUP BY station ORDER BY tropical DESC""")
+println(rpad("station", 28), lpad("days", 6), lpad("lowest > 20 °C", 16), lpad("highest > 30 °C", 17))
+foreach(k -> println(rpad(first(t.name[k], 27), 28), lpad(t.days[k], 6), lpad(t.tropical[k], 16), lpad(t.hot[k], 17), t.station[k] == urban ? "  city" : ""), eachindex(t.station))
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-air"
+label = "Save Daily Means as CSV"
+desc = "The 24-hour mean of each pollutant at each sampling point, as a CSV file in the folder urbanclimate"
+models = ["air"]
+code = '''
+csv_file = joinpath(place, "air-$(lowercase(country))-$(replace(lowercase(city), r"[^a-z0-9]+" => "-"))-$(study_year).csv")
+DBInterface.execute(con, "COPY daily TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", only(query("SELECT count(*) AS n FROM daily").n), " daily means to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-water"
+label = "Save Results as CSV"
+desc = "Every result of the sanitary checks with the bounds of its limit and reference, as a CSV file in the folder urbanclimate"
+models = ["water"]
+code = '''
+csv_file = joinpath(place, "water-$(commune)-$(study_year).csv")
+DBInterface.execute(con, "COPY checks TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", w.results[1], " results to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-levels"
+label = "Save Levels as CSV"
+desc = "The level now at each station with its typical range and records, as a CSV file in the folder urbanclimate"
+models = ["levels"]
+code = '''
+csv_file = joinpath(place, "levels-$(Dates.format(now(UTC), "yyyy-mm-ddTHHMM")).csv")
+DBInterface.execute(con, "COPY levels TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(l.station), " levels to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-storms"
+label = "Save Storms as CSV"
+desc = "The rain, quickflow, runoff coefficient, peak, lags and curve number of each storm, as a CSV file in the folder urbanclimate"
+models = ["runoff"]
+code = '''
+csv_file = joinpath(place, "storms-$(replace(lowercase(label), r"[^a-z0-9]+" => "-"))-$(study_year).csv")
+DBInterface.execute(con, "COPY storms TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(s.start), " storms to ", csv_file)
+'''
+
+[[actionGroups.actions]]
+id = "save-island"
+label = "Save Heat Island as CSV"
+desc = "The hourly temperature of the city and of the country, their difference, the wind and the cloud cover, as a CSV file in the folder urbanclimate"
+models = ["heat"]
+code = '''
+csv_file = joinpath(place, "island-$(urban)-$(study_year).csv")
+DBInterface.execute(con, "COPY island TO '$(csv_file)' (HEADER, DELIMITER ',')")
+println("Wrote ", length(i.time), " hours to ", csv_file)
+'''
