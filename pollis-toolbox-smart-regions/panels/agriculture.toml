@@ -1,6 +1,6 @@
 # Precision Agriculture: the parcels that France's farmers declare each year, the crops grown on the same land from year
 # to year, a field's vigour through a season from Sentinel-2, its management zones by fuzzy c-means, the degree-days
-# and rain of a season against the normal of 1991 to 2020 from NASA POWER, and the soil under the field from SoilGrids
+# and rain of a season against the normal of 1991 to 2020 from ERA5, and the soil under the field from SoilGrids
 
 [meta]
 title = "Precision Agriculture"
@@ -11,7 +11,7 @@ decisionFirstColumn = "Tab"
 [[packages]]
 name = "SmartRegions.jl"
 github = "https://github.com/Trumpingtons/SmartRegions.jl"
-minimum = "0.4.6"
+minimum = "0.4.7"
 
 [[packages]]
 name = "DuckDB.jl"
@@ -45,7 +45,7 @@ description = "Precision agriculture from open data: declared parcels, rotations
 name = "Diagnostics"
 file = "agriculture/diagnostics.md"
 bundled = true
-description = "Parcels that change from year to year, cloudy scenes, two tiles on one day, cells clear on every date, the reanalysis cell of POWER and the 250 m cells of SoilGrids"
+description = "Parcels that change from year to year, cloudy scenes, two tiles on one day, cells clear on every date, the reanalysis cell of ERA5 and the 250 m cells of SoilGrids"
 
 [[wikis]]
 name = "Decision Guide"
@@ -85,7 +85,7 @@ description = "Zones within a field, fuzzy c-means, the partition coefficient an
 name = "Degree-Days and Soil"
 file = "agriculture/degree-days-and-soil.md"
 bundled = true
-description = "Growing degree-days by McMaster and Wilhelm's two methods, NASA POWER's daily weather, SoilGrids and the texture triangle"
+description = "Growing degree-days by McMaster and Wilhelm's two methods, ERA5's daily weather, SoilGrids and the texture triangle"
 
 [[references]]
 separator = true
@@ -114,7 +114,13 @@ key = "IGN2026c"
 key = "E2026a"
 
 [[references]]
-key = "NASA2026b"
+key = "Zip2024a"
+
+[[references]]
+key = "Ope2026b"
+
+[[references]]
+key = "HBBHH...2020a"
 
 [[references]]
 key = "ISRIC2026a"
@@ -252,7 +258,7 @@ detail = "Zones of the field by fuzzy c-means on its NDVI through the season, wi
 
 [[bullets]]
 text = "Growing Season"
-detail = "The degree-days, rain, frost and heat of a season from sowing at the field, from NASA POWER, against the same days of 1991 to 2020"
+detail = "The degree-days, rain, frost and heat of a season from sowing at the field, from ERA5, against the same days of 1991 to 2020"
 
 [[bullets]]
 text = "Soil of the Field"
@@ -529,7 +535,7 @@ newRow = true
 [[inputs]]
 id = "harvest"
 label = "Harvest"
-tooltip = "The last day of the season, as 2022-07-15. NASA POWER's data reach to a few days ago."
+tooltip = "The last day of the season, as 2022-07-15. ERA5's data reach to about five days ago."
 default = "2022-07-15"
 models = ["season"]
 
@@ -699,19 +705,19 @@ sowing, harvest, base_temp, gdd_method = Date("{{sowing}}"), Date("{{harvest}}")
 sowing < harvest || error("Sowing must come before Harvest")
 normal_years = 1991:2020  # the climatological standard normal of the World Meteorological Organization
 shift = Dates.year(harvest)  # the year of the harvest: each normal year's season is the same days moved to it
-nasa_power(con, lon, lat, Date(first(normal_years) - 1, 1, 1), harvest; folder = place, table = "weather")  # the daily weather at the field, from NASA POWER, kept in the folder
+era5_daily(con, lon, lat, Date(first(normal_years) - 1, 1, 1), harvest; folder = place, table = "weather")  # the daily weather at the field, from ERA5, kept in the folder
 w = query("SELECT * FROM weather")
 day_index = Dict(d => k for (k, d) in enumerate(w.day))
 function season_of(from, to)  # the days from `from` to `to`: degree-days, rain, lowest and highest temperature
 	ks = [day_index[d] for d in from:Day(1):to if haskey(day_index, d)]
-	(; day = w.day[ks], gdd = [ismissing(w.t2m_max[k]) || ismissing(w.t2m_min[k]) ? 0.0 : degree_days(w.t2m_max[k], w.t2m_min[k]; base = base_temp, method = gdd_method) for k in ks],
-		rain = coalesce.(w.prectotcorr[ks], 0.0), tmin = w.t2m_min[ks], tmax = w.t2m_max[ks])
+	(; day = w.day[ks], gdd = [ismissing(w.temperature_2m_max[k]) || ismissing(w.temperature_2m_min[k]) ? 0.0 : degree_days(w.temperature_2m_max[k], w.temperature_2m_min[k]; base = base_temp, method = gdd_method) for k in ks],
+		rain = coalesce.(w.precipitation_sum[ks], 0.0), tmin = w.temperature_2m_min[ks], tmax = w.temperature_2m_max[ks])
 end
 this = season_of(sowing, harvest)
 normals = [season_of(sowing + Year(y - shift), harvest + Year(y - shift)) for y in normal_years]
 months = unique(yearmonth.(this.day))
 days_in_season_month(s, ym, d0) = [k for k in eachindex(s.day) if yearmonth(s.day[k] - (d0 - sowing)) == ym]  # the days of a season in the month ym of this season
-println("Season from ", sowing, " to ", harvest, " at ", lon, ", ", lat, " (NASA POWER), degree-days above ", base_temp, " °C by method ", gdd_method, ", against ", first(normal_years), "-", last(normal_years))
+println("Season from ", sowing, " to ", harvest, " at ", lon, ", ", lat, " (ERA5), degree-days above ", base_temp, " °C by method ", gdd_method, ", against ", first(normal_years), "-", last(normal_years))
 println(rpad("month", 9), lpad("GDD", 8), lpad("normal", 8), lpad("rain mm", 9), lpad("normal", 8), lpad("frost days", 12), lpad("normal", 8), lpad("days ≥30 °C", 13), lpad("normal", 8))
 for ym in months
 	ks = days_in_season_month(this, ym, sowing)
@@ -979,12 +985,12 @@ println("Cells left out, not clear on every date: ", count(!, usable), " of ", l
 [[actionGroups.actions]]
 id = "season-gaps"
 label = "Days Without Data"
-desc = "The days of the season and of the normal years that NASA POWER has no value for, and the cell of the reanalysis"
+desc = "The days of the season and of the normal years that ERA5 has no value for, and the cell of the reanalysis"
 models = ["season"]
 code = '''
 println("Days of the season: ", length(this.day), " of ", Dates.value(harvest - sowing) + 1, "; without a temperature: ", count(ismissing, this.tmin) + count(ismissing, this.tmax),
 	"; days of the normal years without a temperature: ", sum(count(ismissing, s.tmin) + count(ismissing, s.tmax) for s in normals))
-println("POWER's temperature and rain come from the MERRA-2 reanalysis on cells of 0.5° by 0.625°: the weather of the region, not of the field")
+println("ERA5 is a reanalysis of about 31 km, read on a grid of 0.25°: the weather of the region, not of the field")
 '''
 
 [[actionGroups.actions]]

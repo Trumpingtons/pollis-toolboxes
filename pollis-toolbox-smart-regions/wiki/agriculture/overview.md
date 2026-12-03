@@ -26,7 +26,7 @@ A management zone is an area of a field to which management can be tailored. Fri
 
 ## Degree-Days and Soil
 
-Growing degree-days sum the daily heat above a base temperature, and McMaster and Wilhelm showed that two interpretations of the same equation give different sums ([McMaster and Wilhelm (1997)](#ref-MW1997a)). The tab Growing Season of Precision Agriculture computes them from NASA POWER's daily temperature ([NASA Langley Research Center (2026)](#ref-NASA2026b)), and the tab Soil of the Field reads the soil properties that SoilGrids predicts on cells of 250 m at six depths ([Poggio et al. (2021)](#ref-PSBHK...2021a)); the wiki Degree-Days and Soil describes both.
+Growing degree-days sum the daily heat above a base temperature, and McMaster and Wilhelm showed that two interpretations of the same equation give different sums ([McMaster and Wilhelm (1997)](#ref-MW1997a)). The tab Growing Season of Precision Agriculture computes them from the daily temperature of the ERA5 reanalysis ([Hersbach et al. (2020)](#ref-HBBHH...2020a)), and the tab Soil of the Field reads the soil properties that SoilGrids predicts on cells of 250 m at six depths ([Poggio et al. (2021)](#ref-PSBHK...2021a)); the wiki Degree-Days and Soil describes both.
 
 ## What Precision Agriculture Does Not Do
 
@@ -42,6 +42,8 @@ The panel reads data that is open and needs no account; it does not read a farm'
 
 <a id="ref-GM1994a"></a>Gitelson, A. and Merzlyak, M. N. (1994). Spectral Reflectance Changes Associated with Autumn Senescence of Aesculus hippocastanum L. and Acer platanoides L. Leaves. Spectral Features and Relation to Chlorophyll Estimation. *Journal of Plant Physiology*, 143(3), 286–292. [doi:10.1016/s0176-1617(11)81633-0](https://doi.org/10.1016/s0176-1617(11)81633-0)
 
+<a id="ref-HBBHH...2020a"></a>Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., De Chiara, G., Dahlgren, P., Dee, D., Diamantakis, M., Dragani, R., Flemming, J., Forbes, R., Fuentes, M., Geer, A., Haimberger, L., Healy, S., Hogan, R. J., Hólm, E., Janisková, M., Keeley, S., Laloyaux, P., Lopez, P., Lupu, C., Radnoti, G., de Rosnay, P., Rozum, I., Vamborg, F., Villaume, S. and Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999–2049. [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
+
 <a id="ref-IGN2026c"></a>Institut national de l'information géographique et forestière (2026). Registre parcellaire graphique (RPG). [geoservices.ign.fr/rpg](https://geoservices.ign.fr/rpg)
 
 <a id="ref-LHLQO2006a"></a>Leteinturier, B., Herman, J. L., de Longueville, F., Quintin, L. and Oger, R. (2006). Adaptation of a crop sequence indicator based on a land parcel management system. *Agriculture, Ecosystems & Environment*, 112(4), 324–334. [doi:10.1016/j.agee.2005.07.011](https://doi.org/10.1016/j.agee.2005.07.011)
@@ -51,8 +53,6 @@ The panel reads data that is open and needs no account; it does not read a farm'
 <a id="ref-MW1997a"></a>McMaster, G. S. and Wilhelm, W. W. (1997). Growing degree-days: one equation, two interpretations. *Agricultural and Forest Meteorology*, 87(4), 291–300. [doi:10.1016/s0168-1923(97)00027-0](https://doi.org/10.1016/s0168-1923(97)00027-0)
 
 <a id="ref-Mul2013a"></a>Mulla, D. J. (2013). Twenty five years of remote sensing in precision agriculture: Key advances and remaining knowledge gaps. *Biosystems Engineering*, 114(4), 358–371. [doi:10.1016/j.biosystemseng.2012.08.009](https://doi.org/10.1016/j.biosystemseng.2012.08.009)
-
-<a id="ref-NASA2026b"></a>NASA Langley Research Center (2026). POWER: Prediction Of Worldwide Energy Resources, Daily API. [power.larc.nasa.gov/docs/services/api/temporal/daily](https://power.larc.nasa.gov/docs/services/api/temporal/daily/)
 
 <a id="ref-PSBHK...2021a"></a>Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E. and Rossiter, D. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. *SOIL*, 7(1), 217–240. [doi:10.5194/soil-7-217-2021](https://doi.org/10.5194/soil-7-217-2021)
 

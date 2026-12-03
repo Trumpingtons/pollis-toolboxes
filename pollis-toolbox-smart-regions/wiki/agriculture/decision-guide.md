@@ -8,7 +8,7 @@
 | Which crop follows which on the same land, how often a crop follows itself, and how many crops the land carries over the years? | Crop Rotation | The same, every year from the From Year to the To Year |
 | How did a field's vigour grow and fall through a season, and how much did it vary within the field? | Crop Vigour | Sentinel-2 Level-2A from Earth Search ([Element 84 (2026)](#ref-E2026a)) |
 | Which parts of the field behave alike, to manage them apart, and into how many zones does it divide? | Management Zones | The same scenes, clustered by fuzzy c-means ([Bezdek, Ehrlich and Full (1984)](#ref-BEF1984a)) |
-| Was the season warmer, wetter or harsher than the years 1991 to 2020, month by month? | Growing Season | NASA POWER ([NASA Langley Research Center (2026)](#ref-NASA2026b)) |
+| Was the season warmer, wetter or harsher than the years 1991 to 2020, month by month? | Growing Season | ERA5 ([Hersbach et al. (2020)](#ref-HBBHH...2020a)), through Open-Meteo ([Open-Meteo (2026)](#ref-Ope2026b)) |
 | What are the texture, organic carbon, pH and other properties of the soil under the field down to 2 m? | Soil of the Field | SoilGrids 2.0 ([Poggio et al. (2021)](#ref-PSBHK...2021a)) |
 
 ## Choosing the Place of Precision Agriculture
@@ -43,13 +43,15 @@ The tab Soil of the Field of Precision Agriculture gives SoilGrids' predictions 
 
 <a id="ref-FKSDW...2004a"></a>Fridgen, J. J., Kitchen, N. R., Sudduth, K. A., Drummond, S. T., Wiebold, W. J. and Fraisse, C. W. (2004). Management Zone Analyst (MZA). *Agronomy Journal*, 96(1), 100–108. [doi:10.2134/agronj2004.0100](https://doi.org/10.2134/agronj2004.0100)
 
+<a id="ref-HBBHH...2020a"></a>Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., De Chiara, G., Dahlgren, P., Dee, D., Diamantakis, M., Dragani, R., Flemming, J., Forbes, R., Fuentes, M., Geer, A., Haimberger, L., Healy, S., Hogan, R. J., Hólm, E., Janisková, M., Keeley, S., Laloyaux, P., Lopez, P., Lupu, C., Radnoti, G., de Rosnay, P., Rozum, I., Vamborg, F., Villaume, S. and Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999–2049. [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
+
 <a id="ref-IGN2026c"></a>Institut national de l'information géographique et forestière (2026). Registre parcellaire graphique (RPG). [geoservices.ign.fr/rpg](https://geoservices.ign.fr/rpg)
 
 <a id="ref-MPLDM...2017a"></a>Main-Knorn, M., Pflug, B., Louis, J., Debaecker, V., Müller-Wilm, U. and Gascon, F. (2017). Sen2Cor for Sentinel-2. *Proceedings of SPIE, Image and Signal Processing for Remote Sensing XXIII*, 1042704. [doi:10.1117/12.2278218](https://doi.org/10.1117/12.2278218)
 
 <a id="ref-MW1997a"></a>McMaster, G. S. and Wilhelm, W. W. (1997). Growing degree-days: one equation, two interpretations. *Agricultural and Forest Meteorology*, 87(4), 291–300. [doi:10.1016/s0168-1923(97)00027-0](https://doi.org/10.1016/s0168-1923(97)00027-0)
 
-<a id="ref-NASA2026b"></a>NASA Langley Research Center (2026). POWER: Prediction Of Worldwide Energy Resources, Daily API. [power.larc.nasa.gov/docs/services/api/temporal/daily](https://power.larc.nasa.gov/docs/services/api/temporal/daily/)
+<a id="ref-Ope2026b"></a>Open-Meteo (2026). Historical Weather API. [open-meteo.com/en/docs/historical-weather-api](https://open-meteo.com/en/docs/historical-weather-api)
 
 <a id="ref-PSBHK...2021a"></a>Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E. and Rossiter, D. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. *SOIL*, 7(1), 217–240. [doi:10.5194/soil-7-217-2021](https://doi.org/10.5194/soil-7-217-2021)
 

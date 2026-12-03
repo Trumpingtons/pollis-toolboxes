@@ -1,0 +1,1099 @@
+# Water Resources and Irrigation: a crop's water need and the soil water balance of its root zone by FAO-56 from ERA5
+# and SoilGrids, the Standardised Precipitation Index, and France's groundwater levels, river low flows and
+# water withdrawals from Hub'Eau
+
+[meta]
+title = "Water Resources and Irrigation"
+viewType = "pollis.water"
+defaultModel = "need"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.7"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "water/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "water/overview.md"
+bundled = true
+description = "Water for crops and the water resources of a region from open data: evapotranspiration, the soil water balance, drought, groundwater, low flows and withdrawals"
+
+[[wikis]]
+name = "Diagnostics"
+file = "water/diagnostics.md"
+bundled = true
+description = "The reanalysis cell of ERA5, soil water from SoilGrids, incomplete years, wells and gauges with gaps, validated flows and the status of declared withdrawals"
+
+[[wikis]]
+name = "Decision Guide"
+file = "water/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the crop, its stages, the root depth, the scale of the SPI, the well, the gauge and the radius"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Crop Evapotranspiration"
+file = "water/crop-evapotranspiration.md"
+bundled = true
+description = "The FAO Penman-Monteith reference evapotranspiration and the single crop coefficient of FAO-56"
+
+[[wikis]]
+name = "Soil Water Balance"
+file = "water/soil-water-balance.md"
+bundled = true
+description = "The root zone's water balance of FAO-56, the water stress coefficient, total and readily available water, and Saxton and Rawls's soil water"
+
+[[wikis]]
+name = "Drought Index"
+file = "water/drought-index.md"
+bundled = true
+description = "The Standardised Precipitation Index of McKee, Doesken and Kleist, its time scales, categories and drought events"
+
+[[wikis]]
+name = "Groundwater Trends"
+file = "water/groundwater-trends.md"
+bundled = true
+description = "France's network of groundwater levels, the Mann-Kendall test and Sen's slope"
+
+[[wikis]]
+name = "Low Flows"
+file = "water/low-flows.md"
+bundled = true
+description = "Low-flow indices, the n-day minimum, the QMNA and QMNA5, and the flow-duration curve"
+
+[[wikis]]
+name = "Water Withdrawals"
+file = "water/water-withdrawals.md"
+bundled = true
+description = "France's national register of water withdrawals (BNPE), its uses and sources"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "Zip2024a"
+
+[[references]]
+key = "Ope2026b"
+
+[[references]]
+key = "HBBHH...2020a"
+
+[[references]]
+key = "ISRIC2026a"
+
+[[references]]
+key = "Hub2026b"
+
+[[references]]
+key = "Hub2026c"
+
+[[references]]
+key = "Hub2026d"
+
+[[references]]
+key = "SHW2012a"
+
+[[references]]
+key = "Lan2017a"
+
+[[references]]
+key = "OFB2026a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "APRS1998a"
+
+[[references]]
+key = "SR2006a"
+
+[[references]]
+key = "PSBHK...2021a"
+
+[[references]]
+key = "MDK1993a"
+
+[[references]]
+key = "Tho1958a"
+
+[[references]]
+key = "LS2002a"
+
+[[references]]
+key = "Man1945a"
+
+[[references]]
+key = "Ken1975a"
+
+[[references]]
+key = "Sen1968a"
+
+[[references]]
+key = "HSS1982a"
+
+[[references]]
+key = "Sma2001a"
+
+[[references]]
+key = "VF1994a"
+
+[[faq]]
+question = "How does Crop Water Need compute the water a crop uses?"
+answer = '''
+By FAO-56: the reference evapotranspiration of each day by the FAO Penman-Monteith equation, from ERA5's temperature, dew point, wind, solar radiation and pressure, times the crop coefficient of the day, which follows the crop's four stages. The default crop is grain maize sown on 20 April, with FAO-56's coefficients and stage lengths.
+'''
+wiki = "Crop Evapotranspiration"
+
+[[faq]]
+question = "Where does Soil Water Balance find the water the soil holds?"
+answer = '''
+From SoilGrids' sand, clay and organic carbon at each depth within the Root Depth, turned into the water content at field capacity and at the wilting point by the equations of Saxton and Rawls. Their difference over the root zone is the total available water of FAO-56.
+'''
+wiki = "Soil Water Balance"
+
+[[faq]]
+question = "What does the Standardised Precipitation Index measure?"
+answer = '''
+How unusual the rain of the last months was: the rain of each period of 1, 3, 6 or 12 months is set against a gamma distribution fitted to the same months of 1991 to 2020, and turned into a standard normal value. Zero is the median; -1 or less is moderately dry, -1.5 severely and -2 extremely.
+'''
+wiki = "Drought Index"
+
+[[faq]]
+question = "Which well does Groundwater Levels read when no Well is given?"
+answer = '''
+The well within the Radius that was measured in the last year with the most measurements, from France's network of groundwater levels (ADES) through Hub'Eau. The Next Step Wells Around the Place maps the others, and their codes can be given as the Well.
+'''
+wiki = "Groundwater Trends"
+hidden = true
+
+[[faq]]
+question = "What is the QMNA5 that River Low Flows gives?"
+answer = '''
+The lowest monthly mean flow of a year (QMNA) of dry quinquennial frequency: the QMNA that a year falls below once in five years, a low-flow reference of French water law. The panel reads it from the yearly QMNA of the gauge's complete years by their empirical distribution.
+'''
+wiki = "Low Flows"
+hidden = true
+
+[[faq]]
+question = "Are the withdrawals measured or declared?"
+answer = '''
+Declared: the national register of water withdrawals (BNPE) holds the yearly volumes on which the water agencies and offices charge a fee, so volumes exempt from the fee are not in it, and volumes below 10,000 m³ are seldom known. A volume's status says whether the withdrawal was made; the Next Step Status of the Volumes counts them.
+'''
+wiki = "Water Withdrawals"
+hidden = true
+
+[[models]]
+id = "need"
+label = "Crop Water Need"
+
+[[models]]
+id = "balance"
+label = "Soil Water Balance"
+
+[[models]]
+id = "drought"
+label = "Drought Index"
+
+[[models]]
+id = "groundwater"
+label = "Groundwater Levels"
+
+[[models]]
+id = "lowflows"
+label = "River Low Flows"
+
+[[models]]
+id = "withdrawals"
+label = "Water Withdrawals"
+
+[[bullets]]
+text = "Crop Water Need"
+detail = "The reference evapotranspiration of each day by FAO Penman-Monteith from ERA5, the crop coefficient of each stage, and the crop's water use against the rain, beside 1991 to 2020"
+
+[[bullets]]
+text = "Soil Water Balance"
+detail = "The root zone's water from SoilGrids by Saxton and Rawls, its daily balance by FAO-56, the days of stress without irrigation and the irrigation that would avoid them"
+
+[[bullets]]
+text = "Drought Index"
+detail = "The Standardised Precipitation Index of 1, 3, 6 or 12 months from ERA5's rain since 1981, against 1991 to 2020, with the dry spells"
+
+[[bullets]]
+text = "Groundwater Levels"
+detail = "The level of a well of France's network from Hub'Eau, its seasons, years and trend by the Mann-Kendall test and Sen's slope"
+
+[[bullets]]
+text = "River Low Flows"
+detail = "The daily flows of a gauge of France from Hub'Eau, its VCN3, VCN10 and QMNA each year, the QMNA5 and the flow-duration curve"
+
+[[bullets]]
+text = "Water Withdrawals"
+detail = "The yearly volumes drawn around the place from the national register of water withdrawals, by use and source, from 2008"
+
+[[decisionRows]]
+task = "Crop Water Need"
+context = "A crop through a season at a place"
+purpose = "How much water the crop uses, stage by stage, and how much more than the rain gives, against 1991 to 2020"
+
+[[decisionRows]]
+task = "Soil Water Balance"
+context = "The root zone of a crop through a season"
+purpose = "When the crop runs short of water without irrigation, and how much irrigation would keep it unstressed"
+
+[[decisionRows]]
+task = "Drought Index"
+context = "The rain of a place, month by month since 1981"
+purpose = "How dry the last months were against 1991 to 2020, and the dry spells of the past"
+
+[[decisionRows]]
+task = "Groundwater Levels"
+context = "A well of France's network near a place"
+purpose = "How the aquifer rises and falls through the year, and whether its level has a trend"
+
+[[decisionRows]]
+task = "River Low Flows"
+context = "A river gauge of France near a place"
+purpose = "How low the river falls each summer, how often, and how this year compares"
+
+[[decisionRows]]
+task = "Water Withdrawals"
+context = "The water works around a place in France"
+purpose = "How much water is drawn each year, for irrigation and other uses, from groundwater or rivers"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder water, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "longitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees: the point whose weather and soil are read, and the centre of the area of the wells, gauges and withdrawals."
+default = "1.6827"
+newRow = true
+
+[[inputs]]
+id = "latitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees. Groundwater Levels, River Low Flows and Water Withdrawals read the data of France."
+default = "48.2278"
+
+[[inputs]]
+id = "sowing"
+label = "Sowing"
+tooltip = "The sowing date: the first day of the crop's initial stage. The season lasts the sum of the four stages."
+default = "2022-04-20"
+models = ["need", "balance"]
+newRow = true
+
+[[inputs]]
+id = "kcIni"
+label = "Kc Initial"
+tooltip = "The crop coefficient of the initial stage; 0.3 for cereals, grain maize among them, in FAO-56."
+default = "0.3"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "kcMid"
+label = "Kc Mid"
+tooltip = "The crop coefficient of the mid-season stage; 1.20 for grain maize in FAO-56."
+default = "1.2"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "kcEnd"
+label = "Kc End"
+tooltip = "The crop coefficient at the end of the late stage; 0.35 for grain maize harvested after drying in the field, in FAO-56."
+default = "0.35"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "initialDays"
+label = "Initial (days)"
+tooltip = "The length of the initial stage, in days; 30 for grain maize sown in April in Spain or California, in FAO-56."
+default = "30"
+models = ["need", "balance"]
+newRow = true
+
+[[inputs]]
+id = "developmentDays"
+label = "Development (days)"
+tooltip = "The length of the development stage, in days; 40 for grain maize sown in April in Spain or California, in FAO-56."
+default = "40"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "midDays"
+label = "Mid-Season (days)"
+tooltip = "The length of the mid-season stage, in days; 50 for grain maize sown in April in Spain or California, in FAO-56."
+default = "50"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "lateDays"
+label = "Late (days)"
+tooltip = "The length of the late stage, in days; 30 for grain maize sown in April in Spain or California, in FAO-56."
+default = "30"
+models = ["need", "balance"]
+
+[[inputs]]
+id = "rootDepth"
+label = "Root Depth (m)"
+tooltip = "The depth of the roots, in m; 1.0 to 1.7 for grain maize in FAO-56."
+default = "1.0"
+models = ["balance"]
+newRow = true
+
+[[inputs]]
+id = "depletionFraction"
+label = "Depletion Fraction"
+tooltip = "The fraction p of the total available water the crop takes up without stress; 0.55 for grain maize in FAO-56."
+default = "0.55"
+models = ["balance"]
+
+[[inputs]]
+id = "scale"
+label = "Scale (months)"
+kind = "select"
+default = "3"
+tooltip = "The months over which the rain is summed: 1 and 3 for the moisture of the soil, 6 and 12 for rivers and groundwater."
+models = ["drought"]
+newRow = true
+
+[[inputs.options]]
+value = "1"
+label = "1"
+
+[[inputs.options]]
+value = "3"
+label = "3"
+
+[[inputs.options]]
+value = "6"
+label = "6"
+
+[[inputs.options]]
+value = "12"
+label = "12"
+
+[[inputs]]
+id = "wellRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square around the place in which the wells are found, in km."
+default = "10"
+models = ["groundwater"]
+newRow = true
+
+[[inputs]]
+id = "well"
+label = "Well"
+tooltip = "The BSS code of a well, such as 03263X0004/FAEP; empty for the well within the Radius measured in the last year with the most measurements."
+default = ""
+models = ["groundwater"]
+
+[[inputs]]
+id = "gaugeRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square around the place in which the river gauges are found, in km."
+default = "30"
+models = ["lowflows"]
+newRow = true
+
+[[inputs]]
+id = "gauge"
+label = "Gauge"
+tooltip = "The code of a gauging station, such as M104161010; empty for the nearest gauge in service with 30 years of flows or more."
+default = ""
+models = ["lowflows"]
+
+[[inputs]]
+id = "withdrawalRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square around the place in which the water works are counted, in km."
+default = "5"
+models = ["withdrawals"]
+newRow = true
+
+[[codeBranches]]
+model = "need"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, sowing = {{longitude}}, {{latitude}}, Date("{{sowing}}")
+kc_values, stage_days = ({{kcIni}}, {{kcMid}}, {{kcEnd}}), ({{initialDays}}, {{developmentDays}}, {{midDays}}, {{lateDays}})  # FAO-56's grain maize by default
+season_days = sum(stage_days)
+harvest = sowing + Day(season_days - 1)
+normal_years = 1991:2020
+era5_daily(con, lon, lat, Date(first(normal_years)), max(harvest, Date(last(normal_years), 12, 31)); folder = place, table = "weather",
+	variables = ("temperature_2m_max", "temperature_2m_min", "dew_point_2m_mean", "wind_speed_10m_mean", "shortwave_radiation_sum", "surface_pressure_mean", "precipitation_sum"))  # the daily weather at the place, from ERA5, kept in the folder
+w = query("SELECT * FROM weather")
+row_at = Dict(d => k for (k, d) in enumerate(w.day))
+function crop_season(start)  # each day of a season from `start`: ET0 by FAO Penman-Monteith, Kc, ETc = Kc ET0, and rain
+	ks = [row_at[start + Day(i - 1)] for i in 1:season_days if haskey(row_at, start + Day(i - 1))]
+	et0 = [any(ismissing, (w.temperature_2m_max[k], w.temperature_2m_min[k], w.dew_point_2m_mean[k], w.wind_speed_10m_mean[k], w.shortwave_radiation_sum[k], w.surface_pressure_mean[k])) ? NaN :
+		reference_et(w.temperature_2m_max[k], w.temperature_2m_min[k], vapour_pressure(w.dew_point_2m_mean[k]), wind_2m(w.wind_speed_10m_mean[k]), w.shortwave_radiation_sum[k];
+			latitude = lat, day = dayofyear(w.day[k]), pressure = w.surface_pressure_mean[k] / 10) for k in ks]
+	kc = [crop_coefficient(i; kc = kc_values, stages = stage_days) for i in eachindex(ks)]
+	(; day = w.day[ks], et0, kc, etc = kc .* et0, rain = coalesce.(w.precipitation_sum[ks], 0.0))
+end
+this_season = crop_season(sowing)
+normals = [crop_season(sowing + Year(y - year(sowing))) for y in normal_years]  # the same days of each year from 1991 to 2020
+in_mm(v) = round(Int, sum(filter(!isnan, v); init = 0.0))
+println("Season from ", sowing, " to ", harvest, " (", season_days, " days) at ", lon, ", ", lat, " (ERA5); Kc ", join(kc_values, " / "), ", stages of ", join(stage_days, ", "), " days")
+println(rpad("month", 9), lpad("ET0 mm", 8), lpad("ETc mm", 8), lpad("rain mm", 9), lpad("ETc-rain", 10), lpad("normal ETc", 12), lpad("normal rain", 13))
+for ym in unique(yearmonth.(this_season.day))
+	ks = [k for k in eachindex(this_season.day) if yearmonth(this_season.day[k]) == ym]
+	normal_etc = mean(in_mm(s.etc[filter(<=(length(s.day)), ks)]) for s in normals)
+	normal_rain = mean(in_mm(s.rain[filter(<=(length(s.day)), ks)]) for s in normals)
+	println(rpad("$(ym[1])-$(lpad(ym[2], 2, '0'))", 9), lpad(in_mm(this_season.et0[ks]), 8), lpad(in_mm(this_season.etc[ks]), 8), lpad(in_mm(this_season.rain[ks]), 9),
+		lpad(in_mm(this_season.etc[ks]) - in_mm(this_season.rain[ks]), 10), lpad(round(Int, normal_etc), 12), lpad(round(Int, normal_rain), 13))
+end
+deficits = [in_mm(s.etc) - in_mm(s.rain) for s in normals]
+println("Whole season: ET0 ", in_mm(this_season.et0), " mm, crop water use ETc ", in_mm(this_season.etc), " mm, rain ", in_mm(this_season.rain), " mm, ETc less rain ", in_mm(this_season.etc) - in_mm(this_season.rain),
+	" mm (normal ", round(Int, mean(deficits)), " mm; ", count(<(in_mm(this_season.etc) - in_mm(this_season.rain)), deficits), " of ", length(deficits), " normal years lower)")
+'''
+
+[[codeBranches]]
+model = "balance"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, sowing = {{longitude}}, {{latitude}}, Date("{{sowing}}")
+kc_values, stage_days = ({{kcIni}}, {{kcMid}}, {{kcEnd}}), ({{initialDays}}, {{developmentDays}}, {{midDays}}, {{lateDays}})  # FAO-56's grain maize by default
+root_depth, depletion_fraction = {{rootDepth}}, {{depletionFraction}}
+season_days = sum(stage_days)
+harvest = sowing + Day(season_days - 1)
+normal_years = 1991:2020
+era5_daily(con, lon, lat, Date(first(normal_years)), max(harvest, Date(last(normal_years), 12, 31)); folder = place, table = "weather",
+	variables = ("temperature_2m_max", "temperature_2m_min", "dew_point_2m_mean", "wind_speed_10m_mean", "shortwave_radiation_sum", "surface_pressure_mean", "precipitation_sum"))  # the daily weather at the place, from ERA5, kept in the folder
+w = query("SELECT * FROM weather")
+row_at = Dict(d => k for (k, d) in enumerate(w.day))
+function crop_season(start)  # each day of a season from `start`: ET0 by FAO Penman-Monteith, Kc, ETc = Kc ET0, and rain
+	ks = [row_at[start + Day(i - 1)] for i in 1:season_days if haskey(row_at, start + Day(i - 1))]
+	et0 = [any(ismissing, (w.temperature_2m_max[k], w.temperature_2m_min[k], w.dew_point_2m_mean[k], w.wind_speed_10m_mean[k], w.shortwave_radiation_sum[k], w.surface_pressure_mean[k])) ? 0.0 :
+		reference_et(w.temperature_2m_max[k], w.temperature_2m_min[k], vapour_pressure(w.dew_point_2m_mean[k]), wind_2m(w.wind_speed_10m_mean[k]), w.shortwave_radiation_sum[k];
+			latitude = lat, day = dayofyear(w.day[k]), pressure = w.surface_pressure_mean[k] / 10) for k in ks]
+	kc = [crop_coefficient(i; kc = kc_values, stages = stage_days) for i in eachindex(ks)]
+	(; day = w.day[ks], et0, kc, etc = kc .* et0, rain = coalesce.(w.precipitation_sum[ks], 0.0))
+end
+soilgrids(con, around(lon, lat, 125); properties = ("sand", "clay", "soc"), folder = joinpath(place, "soilgrids"), table = "soil")  # SoilGrids 2.0 within 125 m of the place
+sg = query("SELECT property, depth, mean FROM soil")
+soil_value(p, d) = only(sg.mean[k] for k in eachindex(sg.mean) if sg.property[k] == p && sg.depth[k] == d)
+layers = map(unique(sg.depth)) do d  # each depth of SoilGrids: its water at field capacity and wilting point, and the mm of it within the roots
+	top, bottom = parse.(Int, split(replace(d, "cm" => ""), "-"))
+	held = available_water(soil_value("sand", d) / 100, soil_value("clay", d) / 100, 1.724 * soil_value("soc", d) / 10)  # organic matter taken as 1.724 times organic carbon
+	within = 10 * clamp(min(bottom, 100root_depth) - top, 0, bottom - top)  # mm of the layer within the root depth
+	(; depth = d, sand = soil_value("sand", d), clay = soil_value("clay", d), held..., mm = (held.field_capacity - held.wilting_point) * within)
+end
+taw = sum(l.mm for l in layers)  # the total available water of the root zone, mm
+this_season = crop_season(sowing)
+dry = soil_water_balance(this_season.rain, this_season.et0, this_season.kc; taw, p = depletion_fraction)  # without irrigation, from field capacity at sowing
+watered = soil_water_balance(this_season.rain, this_season.et0, this_season.kc; taw, p = depletion_fraction, irrigate = true)
+println("Season from ", sowing, " to ", harvest, " at ", lon, ", ", lat, "; root zone of ", root_depth, " m: total available water ", round(taw; digits = 1), " mm, readily available ",
+	round(depletion_fraction * taw; digits = 1), " mm (p = ", depletion_fraction, ")")
+println("Without irrigation: ", count(<(1), dry.ks), " days of water stress, Ks down to ", round(minimum(dry.ks); digits = 2), "; actual evapotranspiration ", round(Int, sum(dry.eta)), " of ",
+	round(Int, sum(this_season.etc)), " mm (", round(100 * sum(dry.eta) / sum(this_season.etc); digits = 1), "%); ", round(Int, sum(dry.percolation)), " mm drained below the roots")
+println("With irrigation at the readily available water: ", count(>(0), watered.irrigation), " irrigations, ", round(Int, sum(watered.irrigation)), " mm (",
+	round(Int, 10 * sum(watered.irrigation)), " m³/ha); ", round(Int, sum(watered.percolation)), " mm drained")
+println(rpad("month", 9), lpad("rain mm", 9), lpad("ETc mm", 8), lpad("ETa dry", 9), lpad("stress days", 13), lpad("irrigation mm", 15))
+for ym in unique(yearmonth.(this_season.day))
+	ks = [k for k in eachindex(this_season.day) if yearmonth(this_season.day[k]) == ym]
+	println(rpad("$(ym[1])-$(lpad(ym[2], 2, '0'))", 9), lpad(round(Int, sum(this_season.rain[ks])), 9), lpad(round(Int, sum(this_season.etc[ks])), 8), lpad(round(Int, sum(dry.eta[ks])), 9),
+		lpad(count(<(1), dry.ks[ks]), 13), lpad(round(Int, sum(watered.irrigation[ks])), 15))
+end
+needs = [sum(soil_water_balance(s.rain, s.et0, s.kc; taw, p = depletion_fraction, irrigate = true).irrigation) for s in crop_season.(sowing .+ Year.(normal_years .- year(sowing)))]
+println("Irrigation the same season would have needed in 1991-2020: median ", round(Int, median(needs)), " mm, from ", round(Int, minimum(needs)), " to ", round(Int, maximum(needs)),
+	" mm; ", count(<(sum(watered.irrigation)), needs), " of ", length(needs), " years less than this season")
+'''
+
+[[codeBranches]]
+model = "drought"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, months_summed = {{longitude}}, {{latitude}}, {{scale}}
+last_day = lastdayofmonth(today() - Day(10) - Month(1))  # the last month that ended 10 days ago or more, as ERA5 comes a few days behind
+era5_daily(con, lon, lat, Date(1981), last_day; variables = ("precipitation_sum",), folder = place, table = "rain")  # the daily rain at the place since 1981, from ERA5
+monthly = query("SELECT year(day) AS y, month(day) AS m, sum(precipitation_sum) AS total, count(precipitation_sum) AS days FROM rain GROUP BY ALL ORDER BY y, m")
+base_years = (1991 - 1981 + 1):(2020 - 1981 + 1)  # the years 1991 to 2020, by their place in the series
+index = precipitation_spi(monthly.total, months_summed; first_month = 1, years = base_years)
+spi_class(v) = isnan(v) ? "-" : v >= 2 ? "extremely wet" : v >= 1.5 ? "very wet" : v >= 1 ? "moderately wet" : v > -1 ? "near normal" : v > -1.5 ? "moderately dry" : v > -2 ? "severely dry" : "extremely dry"
+normal_total(m) = mean(monthly.total[k] for k in eachindex(monthly.m) if monthly.m[k] == m && 1991 <= monthly.y[k] <= 2020)
+println("SPI of ", months_summed, " month", months_summed == 1 ? "" : "s", " at ", lon, ", ", lat, " from ERA5's rain, ", monthly.y[1], " to ", last_day, ", fitted on 1991-2020")
+println(rpad("month", 9), lpad("rain mm", 9), lpad("normal", 8), lpad("SPI", 7), "  class")
+foreach(k -> println(rpad("$(monthly.y[k])-$(lpad(monthly.m[k], 2, '0'))", 9), lpad(round(Int, monthly.total[k]), 9), lpad(round(Int, normal_total(monthly.m[k])), 8),
+	lpad(round(index[k]; digits = 2), 7), "  ", spi_class(index[k])), max(1, length(index) - 23):length(index))
+spells = let found = [], k = 1  # McKee's drought events: SPI negative throughout, reaching -1 or less
+	while k <= length(index)
+		if !isnan(index[k]) && index[k] < 0
+			j = k
+			while j < length(index) && index[j + 1] < 0
+				j += 1
+			end
+			minimum(index[k:j]) <= -1 && push!(found, (from = k, to = j, months = j - k + 1, lowest = minimum(index[k:j]), magnitude = -sum(index[k:j])))
+			k = j + 1
+		else
+			k += 1
+		end
+	end
+	found
+end
+println(length(spells), " dry spells since ", monthly.y[1], " (SPI below 0 throughout and -1 or less at its lowest); the longest lasted ", maximum(s.months for s in spells; init = 0), " months")
+'''
+
+[[codeBranches]]
+model = "groundwater"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius = {{longitude}}, {{latitude}}, 1000 * {{wellRadiusKm}}
+groundwater_wells(con, around(lon, lat, radius); folder = place)  # the wells of France's network of groundwater levels, from Hub'Eau
+well = String(strip("{{well}}"))
+if isempty(well)  # the well measured in the last year with the most measurements
+	chosen = query("SELECT code FROM wells WHERE last >= ? ORDER BY measurements DESC LIMIT 1", [today() - Day(365)]).code
+	isempty(chosen) && error("No well within $(radius / 1000) km measured in the last year: widen the Radius")
+	well = only(chosen)
+end
+about = query("SELECT *, 111.2 * sqrt(((lon - ?) * cos(radians(?)))^2 + (lat - ?)^2) AS km FROM wells WHERE code = ?", [lon, lat, lat, well])  # km by an equirectangular approximation, close enough over a few tens of km
+groundwater_levels(con, well; folder = place)  # its levels, ten years at a time, kept in the folder
+lv = query("SELECT day, level, depth FROM levels WHERE level IS NOT NULL")
+years_seen = query("SELECT year(day) AS y, count(*) AS days, avg(level) AS mean, min(level) AS low, max(level) AS high FROM levels WHERE level IS NOT NULL GROUP BY y ORDER BY y")
+full = [k for k in eachindex(years_seen.y) if years_seen.days[k] >= 300]  # years measured on 300 days or more
+mk = mann_kendall(years_seen.mean[full])
+sen_trend = sens_slope(years_seen.y[full], years_seen.mean[full])
+month_mean(m) = mean(lv.level[k] for k in eachindex(lv.day) if month(lv.day[k]) == m)
+println("Well ", well, isempty(about.code) ? "" : ", $(about.name[1]), $(about.commune[1]), $(round(about.km[1]; digits = 1)) km from the place; aquifer: $(coalesce(about.aquifer[1], "-"))")
+println(length(lv.day), " days measured from ", first(lv.day), " to ", last(lv.day), "; level from ", minimum(lv.level), " to ", maximum(lv.level), " m NGF; last ", last(lv.level), " m (",
+	round(last(lv.depth); digits = 2), " m below the measuring mark), against ", round(month_mean(month(last(lv.day))); digits = 2), " m on average in its month")
+println("Mean level by month: ", join(("$(monthabbr(m)) $(round(month_mean(m); digits = 2))" for m in 1:12), ", "))
+println(rpad("year", 6), lpad("days", 6), lpad("mean m", 9), lpad("lowest", 9), lpad("highest", 9), lpad("range", 7))
+foreach(k -> println(rpad(years_seen.y[k], 6), lpad(years_seen.days[k], 6), lpad(round(years_seen.mean[k]; digits = 2), 9), lpad(years_seen.low[k], 9), lpad(years_seen.high[k], 9),
+	lpad(round(years_seen.high[k] - years_seen.low[k]; digits = 2), 7)), max(1, length(years_seen.y) - 14):length(years_seen.y))
+println("Trend of the yearly mean over ", length(full), " years measured on 300 days or more: Sen's slope ", round(100sen_trend; digits = 1), " cm a year; Mann-Kendall S = ", mk.s,
+	", Z = ", round(mk.z; digits = 2), ", p = ", round(mk.p; digits = 3))
+'''
+
+[[codeBranches]]
+model = "lowflows"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius = {{longitude}}, {{latitude}}, 1000 * {{gaugeRadiusKm}}
+river_gauges(con, around(lon, lat, radius); folder = place)  # the river gauges of France, from Hub'Eau
+gauge = String(strip("{{gauge}}"))
+if isempty(gauge)  # the nearest gauge in service with 30 years of flows or more
+	chosen = query("SELECT code FROM gauges WHERE in_service AND opened <= ? ORDER BY 111.2 * sqrt(((lon - ?) * cos(radians(?)))^2 + (lat - ?)^2) LIMIT 1", [today() - Year(30), lon, lat, lat]).code
+	isempty(chosen) && error("No gauge in service with 30 years of flows within $(radius / 1000) km: widen the Radius")
+	gauge = only(chosen)
+end
+about = query("SELECT *, 111.2 * sqrt(((lon - ?) * cos(radians(?)))^2 + (lat - ?)^2) AS km FROM gauges WHERE code = ?", [lon, lat, lat, gauge])  # km by an equirectangular approximation, close enough over a few tens of km
+river_flows(con, gauge; folder = place)  # its daily mean flows, ten years at a time, kept in the folder
+fl = query("SELECT day, flow FROM flows")
+lows = low_flows(fl.day, fl.flow)  # VCN3, VCN10 and QMNA of each complete year
+fdc = flow_duration(fl.flow)
+exceeded(share) = fdc.flow[findfirst(>=(share), fdc.exceedance)]  # the flow equalled or exceeded that share of the time
+mean_flow = mean(skipmissing(fl.flow))
+qmna5 = dry_quantile(lows.qmna, 5)
+println("Gauge ", gauge, isempty(about.code) ? "" : ", $(about.name[1]), $(round(about.km[1]; digits = 1)) km from the place", "; flows from ", first(fl.day), " to ", last(fl.day),
+	", ", length(lows.year), " complete years")
+println("Mean flow ", round(mean_flow; digits = 3), " m³/s; exceeded 50% of the time ", round(exceeded(0.5); digits = 3), ", 90% ", round(exceeded(0.9); digits = 3), ", 95% ",
+	round(exceeded(0.95); digits = 3), " m³/s; QMNA5 ", round(qmna5; digits = 3), " m³/s (a tenth of the mean flow: ", round(mean_flow / 10; digits = 3), ")")
+println(rpad("year", 6), lpad("VCN3", 8), lpad("VCN10", 8), lpad("QMNA", 8), "  month  vs QMNA5")
+foreach(k -> println(rpad(lows.year[k], 6), lpad(round(lows.vcn3[k]; digits = 3), 8), lpad(round(lows.vcn10[k]; digits = 3), 8), lpad(round(lows.qmna[k]; digits = 3), 8), "  ",
+	rpad(monthabbr(lows.month[k]), 7), lows.qmna[k] < qmna5 ? "below" : ""), max(1, length(lows.year) - 14):length(lows.year))
+mk = mann_kendall(lows.vcn10)
+println("Trend of VCN10: Sen's slope ", round(1000 * sens_slope(lows.year, lows.vcn10); digits = 2), " l/s a year; Mann-Kendall Z = ", round(mk.z; digits = 2), ", p = ", round(mk.p; digits = 3))
+'''
+
+[[codeBranches]]
+model = "withdrawals"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+DBInterface.execute(con, "LOAD spatial")  # DuckDB's spatial extension
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "water"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius = {{longitude}}, {{latitude}}, 1000 * {{withdrawalRadiusKm}}
+water_withdrawals(con, around(lon, lat, radius); folder = place)  # the yearly volumes of the water works around the place, from the BNPE through Hub'Eau
+uses = query("SELECT use, source, count(DISTINCT work) AS works, sum(volume) AS m3 FROM withdrawals GROUP BY ALL ORDER BY m3 DESC")
+by_year = query("""SELECT year, sum(volume) FILTER (WHERE use = 'irrigation') AS irrigation, sum(volume) FILTER (WHERE use = 'drinking water') AS drinking,
+	sum(volume) FILTER (WHERE use NOT IN ('irrigation', 'drinking water')) AS other, sum(volume) AS total, count(DISTINCT work) AS works FROM withdrawals GROUP BY year ORDER BY year""")
+thousand(v) = ismissing(v) ? "-" : string(round(Int, v / 1000))
+println(length(unique(query("SELECT work FROM withdrawals").work)), " water works within ", radius / 1000, " km of ", lon, ", ", lat, ", ", first(by_year.year), " to ", last(by_year.year))
+println(rpad("use", 18), rpad("source", 15), lpad("works", 7), lpad("1000 m³, all years", 20))
+foreach(k -> println(rpad(uses.use[k], 18), rpad(uses.source[k], 15), lpad(uses.works[k], 7), lpad(thousand(uses.m3[k]), 20)), eachindex(uses.use))
+println(rpad("year", 6), lpad("irrigation", 12), lpad("drinking", 10), lpad("other", 8), lpad("total", 9), lpad("works", 7), "   in 1000 m³")
+foreach(k -> println(rpad(by_year.year[k], 6), lpad(thousand(by_year.irrigation[k]), 12), lpad(thousand(by_year.drinking[k]), 10), lpad(thousand(by_year.other[k]), 8),
+	lpad(thousand(by_year.total[k]), 9), lpad(by_year.works[k], 7)), eachindex(by_year.year))
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "need-chart"
+label = "Water Use Through the Season"
+desc = "The reference evapotranspiration, the crop's water use and the rain of each day, with the crop coefficient"
+models = ["need"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Water Use from $(sowing), mm a Day")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["ET0", "ETc", "rain", "Kc"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(this_season.day))],
+	yAxis = [ECharts.Axis(_type = "value", name = "mm"), ECharts.Axis(_type = "value", name = "Kc", min = 0, max = 2)],
+	series = [ECharts.XYSeries(name = "ET0", _type = "line", showSymbol = false, data = round.(this_season.et0; digits = 2)),
+	ECharts.XYSeries(name = "ETc", _type = "line", showSymbol = false, data = round.(this_season.etc; digits = 2)),
+	ECharts.XYSeries(name = "rain", _type = "bar", data = round.(this_season.rain; digits = 1)),
+	ECharts.XYSeries(name = "Kc", _type = "line", showSymbol = false, yAxisIndex = 1, data = round.(this_season.kc; digits = 3))])
+'''
+
+[[actionGroups.actions]]
+id = "need-normal"
+label = "Need Against the Normal"
+desc = "The crop's water use less the rain, summed from sowing, this season and in 1991 to 2020"
+models = ["need"]
+code = '''
+using ECharts
+
+n_days = minimum(length(s.day) for s in [this_season; normals])
+deficit_sums = reduce(hcat, [cumsum(replace(s.etc[1:n_days], NaN => 0.0) .- s.rain[1:n_days]) for s in normals])
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "ETc Less Rain from $(sowing), mm")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["this season", "normal", "lowest", "highest"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(this_season.day[1:n_days]))],
+	yAxis = [ECharts.Axis(_type = "value", name = "mm")],
+	series = [ECharts.XYSeries(name = "this season", _type = "line", showSymbol = false, data = round.(cumsum(replace(this_season.etc[1:n_days], NaN => 0.0) .- this_season.rain[1:n_days]); digits = 1)),
+	ECharts.XYSeries(name = "normal", _type = "line", showSymbol = false, data = round.(vec(mean(deficit_sums; dims = 2)); digits = 1)),
+	ECharts.XYSeries(name = "lowest", _type = "line", showSymbol = false, data = round.(vec(minimum(deficit_sums; dims = 2)); digits = 1)),
+	ECharts.XYSeries(name = "highest", _type = "line", showSymbol = false, data = round.(vec(maximum(deficit_sums; dims = 2)); digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "balance-chart"
+label = "Depletion of the Root Zone"
+desc = "The depletion of the root zone each day without and with irrigation, against the readily and total available water"
+models = ["balance"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Depletion of the Root Zone, mm")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["without irrigation", "with irrigation", "readily available", "total available"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(this_season.day))], yAxis = [ECharts.Axis(_type = "value", name = "mm", inverse = true)],
+	series = [ECharts.XYSeries(name = "without irrigation", _type = "line", showSymbol = false, data = round.(dry.depletion; digits = 1)),
+	ECharts.XYSeries(name = "with irrigation", _type = "line", showSymbol = false, data = round.(watered.depletion; digits = 1)),
+	ECharts.XYSeries(name = "readily available", _type = "line", showSymbol = false, data = fill(round(depletion_fraction * taw; digits = 1), length(this_season.day))),
+	ECharts.XYSeries(name = "total available", _type = "line", showSymbol = false, data = fill(round(taw; digits = 1), length(this_season.day)))])
+'''
+
+[[actionGroups.actions]]
+id = "drought-chart"
+label = "SPI Since 1981"
+desc = "The index of every month since 1981, below 0 drier than the median of 1991 to 2020"
+models = ["drought"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "SPI of $(months_summed) Month$(months_summed == 1 ? "" : "s")")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = ["$(monthly.y[k])-$(lpad(monthly.m[k], 2, '0'))" for k in eachindex(index)])], yAxis = [ECharts.Axis(_type = "value", min = -4, max = 4)],
+	series = [ECharts.XYSeries(name = "SPI", _type = "bar", data = [isnan(v) ? nothing : round(v; digits = 2) for v in index])])
+'''
+
+[[actionGroups.actions]]
+id = "groundwater-chart"
+label = "Level Through the Years"
+desc = "The level of the well on every day measured, in m above the French levelling datum"
+models = ["groundwater"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Well $(well): Level, m NGF")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(lv.day))], yAxis = [ECharts.Axis(_type = "value", scale = true, name = "m")],
+	series = [ECharts.XYSeries(name = "level", _type = "line", showSymbol = false, data = lv.level)])
+'''
+
+[[actionGroups.actions]]
+id = "groundwater-map"
+label = "Wells Around the Place"
+desc = "The wells within the Radius on a map, coloured by the number of measurements; click a well for its code, years and aquifer"
+models = ["groundwater"]
+code = '''
+shown = joinpath(place, "wells-$(lon)-$(lat).geojson")
+DBInterface.execute(con, "COPY (SELECT code, name, commune, first, last, measurements, aquifer, ST_Point(lon, lat) AS geom FROM wells) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+display(Pollis.webmap(Pollis.layer(shown; name = "Wells", column = "measurements", opacity = 0.9); title = "Wells of the Network of Groundwater Levels"))
+'''
+
+[[actionGroups.actions]]
+id = "lowflows-chart"
+label = "Low Flows Year by Year"
+desc = "The VCN3, VCN10 and QMNA of each complete year, with the QMNA5"
+models = ["lowflows"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Gauge $(gauge): Low Flows, m³/s")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["VCN3", "VCN10", "QMNA", "QMNA5"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(lows.year))],
+	yAxis = [ECharts.Axis(_type = "value", name = "m³/s")], series = [ECharts.XYSeries(name = "VCN3", _type = "line", data = round.(lows.vcn3; digits = 3)),
+	ECharts.XYSeries(name = "VCN10", _type = "line", data = round.(lows.vcn10; digits = 3)), ECharts.XYSeries(name = "QMNA", _type = "line", data = round.(lows.qmna; digits = 3)),
+	ECharts.XYSeries(name = "QMNA5", _type = "line", showSymbol = false, data = fill(round(qmna5; digits = 3), length(lows.year)))])
+'''
+
+[[actionGroups.actions]]
+id = "lowflows-duration"
+label = "Flow-Duration Curve"
+desc = "The share of time each flow was equalled or exceeded, on a logarithmic scale of flow"
+models = ["lowflows"]
+code = '''
+using ECharts
+
+shown_points = unique(round.(Int, range(1, length(fdc.flow); length = 500)))
+EChart(ec_width = 800, ec_height = 440, title = [ECharts.Title(text = "Gauge $(gauge): Flow-Duration Curve")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "value", name = "% of time exceeded", min = 0, max = 100)], yAxis = [ECharts.Axis(_type = "log", name = "m³/s")],
+	series = [ECharts.XYSeries(name = "flow", _type = "line", showSymbol = false, data = [[round(100 * fdc.exceedance[i]; digits = 2), max(fdc.flow[i], 0.001)] for i in shown_points])])
+'''
+
+[[actionGroups.actions]]
+id = "withdrawals-chart"
+label = "Volumes by Use"
+desc = "The volume drawn each year for irrigation, drinking water and other uses"
+models = ["withdrawals"]
+code = '''
+using ECharts
+
+EChart(ec_width = 860, ec_height = 440, title = [ECharts.Title(text = "Water Drawn Within $(radius / 1000) km, 1000 m³")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["irrigation", "drinking water", "other"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(by_year.year))],
+	yAxis = [ECharts.Axis(_type = "value", name = "1000 m³")],
+	series = [ECharts.XYSeries(name = n, _type = "bar", stack = "uses", data = [ismissing(v) ? 0 : round(Int, v / 1000) for v in c]) for (n, c) in
+	(("irrigation", by_year.irrigation), ("drinking water", by_year.drinking), ("other", by_year.other))])
+'''
+
+[[actionGroups.actions]]
+id = "withdrawals-map"
+label = "Works on the Map"
+desc = "The water works coloured by their use, with the volume of their last year; click a work for its name, source and volume"
+models = ["withdrawals"]
+code = '''
+shown = joinpath(place, "works-$(lon)-$(lat).geojson")
+DBInterface.execute(con, """COPY (SELECT work, any_value(name) AS name, any_value(use) AS use, any_value(source) AS source, arg_max(volume, year) AS volume, max(year) AS year,
+	ST_Point(any_value(lon), any_value(lat)) AS geom FROM withdrawals GROUP BY work) TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')""")
+display(Pollis.webmap(Pollis.layer(shown; name = "Water works", column = "use", opacity = 0.9); title = "Water Works Within $(radius / 1000) km"))
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "need-gaps"
+label = "Days Without Weather"
+desc = "The days of the season and of the normal years without a value of ERA5, and the size of its cells"
+models = ["need"]
+code = '''
+println("Days of the season: ", length(this_season.day), " of ", season_days, "; without a reference evapotranspiration: ", count(isnan, this_season.et0),
+	"; in the normal years: ", sum(count(isnan, s.et0) for s in normals))
+println("ERA5 is a reanalysis of about 31 km, read on a grid of 0.25°: the weather of the region, not of the field; its wind at 10 m is brought to 2 m by FAO-56's equation 47")
+'''
+
+[[actionGroups.actions]]
+id = "balance-layers"
+label = "Water Held by Each Layer"
+desc = "The sand, clay, water at field capacity and wilting point of each depth of SoilGrids, and the mm of it within the roots"
+models = ["balance"]
+code = '''
+println(rpad("depth", 11), lpad("sand %", 8), lpad("clay %", 8), lpad("FC", 7), lpad("WP", 7), lpad("mm in roots", 13))
+foreach(l -> println(rpad(l.depth, 11), lpad(round(l.sand; digits = 1), 8), lpad(round(l.clay; digits = 1), 8), lpad(round(l.field_capacity; digits = 3), 7), lpad(round(l.wilting_point; digits = 3), 7),
+	lpad(round(l.mm; digits = 1), 13)), layers)
+println("The mean of SoilGrids' cells of 250 m within 125 m of the place; water contents at field capacity (FC) and the wilting point (WP) by Saxton and Rawls (2006), as volume fractions")
+'''
+
+[[actionGroups.actions]]
+id = "drought-gaps"
+label = "Months of Rain"
+desc = "The months with days missing in ERA5's rain, and the months the index cannot be computed for"
+models = ["drought"]
+code = '''
+short = [k for k in eachindex(monthly.m) if monthly.days[k] < daysinmonth(Date(monthly.y[k], monthly.m[k]))]
+println(length(monthly.m), " months from ", monthly.y[1], "-", lpad(monthly.m[1], 2, '0'), "; months with days missing: ", isempty(short) ? "none" : join(("$(monthly.y[k])-$(lpad(monthly.m[k], 2, '0'))" for k in short), ", "))
+println("Months without an index (the first ", months_summed - 1, " of the series): ", count(isnan, index))
+println("ERA5's rain is that of a reanalysis of about 31 km, read on a grid of 0.25°: the rain of the region, not of a rain gauge")
+'''
+
+[[actionGroups.actions]]
+id = "groundwater-gaps"
+label = "Gaps in the Record"
+desc = "The years measured on fewer than 300 days, and the longest gaps between measurements"
+models = ["groundwater"]
+code = '''
+thin = [k for k in eachindex(years_seen.y) if years_seen.days[k] < 300]
+println("Years measured on fewer than 300 days, left out of the trend: ", isempty(thin) ? "none" : join(("$(years_seen.y[k]) ($(years_seen.days[k]))" for k in thin), ", "))
+gaps = sort([(Dates.value(lv.day[k + 1] - lv.day[k]), lv.day[k], lv.day[k + 1]) for k in 1:length(lv.day)-1]; rev = true)[1:min(5, end)]
+println("The longest gaps between measurements:")
+foreach(g -> println("  ", g[1], " days, from ", g[2], " to ", g[3]), gaps)
+'''
+
+[[actionGroups.actions]]
+id = "lowflows-gaps"
+label = "Years Left Out and Status"
+desc = "The years without a flow on every day, and the share of flows validated"
+models = ["lowflows"]
+code = '''
+status = query("SELECT status, count(*) AS n FROM flows GROUP BY ALL ORDER BY n DESC")
+left_out = setdiff(unique(year.(fl.day)), lows.year)
+println("Years without a flow on every day, left out of the low flows: ", isempty(left_out) ? "none" : join(left_out, ", "))
+foreach(k -> println("  ", rpad(coalesce(status.status[k], "-"), 28), lpad(status.n[k], 7), " days"), eachindex(status.n))
+'''
+
+[[actionGroups.actions]]
+id = "withdrawals-status"
+label = "Status of the Volumes"
+desc = "The volumes by the status of the withdrawal, and the works that report in some years only"
+models = ["withdrawals"]
+code = '''
+status = query("SELECT status, count(*) AS n, sum(volume) AS m3 FROM withdrawals GROUP BY ALL ORDER BY n DESC")
+foreach(k -> println(rpad(coalesce(status.status[k], "-"), 28), lpad(status.n[k], 7), " volumes, ", thousand(status.m3[k]), " thousand m³"), eachindex(status.n))
+years_of = query("SELECT work, count(*) AS n FROM withdrawals GROUP BY work")
+println(count(<(length(by_year.year)), years_of.n), " of ", length(years_of.work), " works have a volume in fewer than the ", length(by_year.year), " years")
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "need-stages"
+label = "Water Use by Stage"
+desc = "The dates of the four stages, and the reference evapotranspiration, crop water use and rain of each"
+models = ["need"]
+code = '''
+stage_names = ("initial", "development", "mid-season", "late")
+ends = cumsum(collect(stage_days))
+println(rpad("stage", 13), rpad("from", 12), rpad("to", 12), lpad("ET0 mm", 8), lpad("ETc mm", 8), lpad("rain mm", 9))
+for (s, (a, b)) in enumerate(zip([1; ends[1:end-1] .+ 1], ends))
+	ks = a:min(b, length(this_season.day))
+	println(rpad(stage_names[s], 13), rpad(this_season.day[first(ks)], 12), rpad(this_season.day[last(ks)], 12), lpad(in_mm(this_season.et0[ks]), 8), lpad(in_mm(this_season.etc[ks]), 8), lpad(in_mm(this_season.rain[ks]), 9))
+end
+'''
+
+[[actionGroups.actions]]
+id = "balance-dates"
+label = "Irrigation Dates"
+desc = "Each day the root zone reached the readily available water, and the water it took to refill it"
+models = ["balance"]
+code = '''
+given = findall(>(0), watered.irrigation)
+foreach(k -> println(this_season.day[k], "  ", lpad(round(watered.irrigation[k]; digits = 1), 6), " mm"), given)
+println(length(given), " irrigations, ", round(Int, sum(watered.irrigation)), " mm in all; first ", isempty(given) ? "-" : this_season.day[first(given)])
+'''
+
+[[actionGroups.actions]]
+id = "drought-spells"
+label = "Dry Spells"
+desc = "Every dry spell since 1981: its months, lowest index and magnitude, the longest first"
+models = ["drought"]
+code = '''
+month_name(k) = "$(monthly.y[k])-$(lpad(monthly.m[k], 2, '0'))"
+println(rpad("from", 9), rpad("to", 9), lpad("months", 8), lpad("lowest", 8), lpad("magnitude", 11))
+foreach(s -> println(rpad(month_name(s.from), 9), rpad(month_name(s.to), 9), lpad(s.months, 8), lpad(round(s.lowest; digits = 2), 8), lpad(round(s.magnitude; digits = 2), 11)),
+	sort(spells; by = s -> s.months, rev = true))
+'''
+
+[[actionGroups.actions]]
+id = "drought-scales"
+label = "Four Scales Side by Side"
+desc = "The index of 1, 3, 6 and 12 months for the last twelve months"
+models = ["drought"]
+code = '''
+scales = Dict(s => precipitation_spi(monthly.total, s; first_month = 1, years = base_years) for s in (1, 3, 6, 12))
+println(rpad("month", 9), lpad("SPI-1", 7), lpad("SPI-3", 7), lpad("SPI-6", 7), lpad("SPI-12", 8))
+foreach(k -> println(rpad("$(monthly.y[k])-$(lpad(monthly.m[k], 2, '0'))", 9), lpad(round(scales[1][k]; digits = 2), 7), lpad(round(scales[3][k]; digits = 2), 7),
+	lpad(round(scales[6][k]; digits = 2), 7), lpad(round(scales[12][k]; digits = 2), 8)), max(1, length(index) - 11):length(index))
+'''
+
+[[actionGroups.actions]]
+id = "groundwater-months"
+label = "Trend Month by Month"
+desc = "The Mann-Kendall test and Sen's slope of the mean level of each calendar month, over the years"
+models = ["groundwater"]
+code = '''
+by_month = query("SELECT month(day) AS m, year(day) AS y, avg(level) AS mean, count(*) AS days FROM levels WHERE level IS NOT NULL GROUP BY ALL HAVING count(*) >= 20 ORDER BY m, y")
+println(rpad("month", 7), lpad("years", 7), lpad("Sen cm/year", 13), lpad("Z", 7), lpad("p", 8))
+for m in 1:12
+	ks = findall(==(m), by_month.m)
+	length(ks) >= 5 || continue
+	t = mann_kendall(by_month.mean[ks])
+	println(rpad(monthabbr(m), 7), lpad(length(ks), 7), lpad(round(100 * sens_slope(by_month.y[ks], by_month.mean[ks]); digits = 1), 13), lpad(round(t.z; digits = 2), 7), lpad(round(t.p; digits = 3), 8))
+end
+'''
+
+[[actionGroups.actions]]
+id = "lowflows-driest"
+label = "Driest Years"
+desc = "The ten years of lowest QMNA, with the VCN3 and the month of the lowest flow"
+models = ["lowflows"]
+code = '''
+println(rpad("year", 6), lpad("QMNA", 8), lpad("VCN3", 8), "  month")
+foreach(k -> println(rpad(lows.year[k], 6), lpad(round(lows.qmna[k]; digits = 3), 8), lpad(round(lows.vcn3[k]; digits = 3), 8), "  ", monthabbr(lows.month[k])), sortperm(lows.qmna)[1:min(10, end)])
+'''
+
+[[actionGroups.actions]]
+id = "withdrawals-rain"
+label = "Irrigation and the Summer's Rain"
+desc = "The volume drawn for irrigation each year beside the rain of April to September at the place, from ERA5"
+models = ["withdrawals"]
+code = '''
+era5_daily(con, lon, lat, Date(first(by_year.year)), Date(last(by_year.year), 12, 31); variables = ("precipitation_sum",), folder = place, table = "summer_rain")
+summer = query("SELECT year(day) AS year, sum(precipitation_sum) AS mm FROM summer_rain WHERE month(day) BETWEEN 4 AND 9 GROUP BY ALL ORDER BY year")
+paired = [(by_year.irrigation[k], summer.mm[findfirst(==(by_year.year[k]), summer.year)]) for k in eachindex(by_year.year) if !ismissing(by_year.irrigation[k])]
+println(rpad("year", 6), lpad("irrigation 1000 m³", 20), lpad("rain Apr-Sep mm", 17))
+foreach(k -> println(rpad(by_year.year[k], 6), lpad(thousand(by_year.irrigation[k]), 20), lpad(round(Int, summer.mm[findfirst(==(by_year.year[k]), summer.year)]), 17)), eachindex(by_year.year))
+println("Correlation of the yearly irrigation volume with the rain of April to September: ", round(cor(first.(paired), last.(paired)); digits = 2), " over ", length(paired), " years")
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "need-save"
+label = "Save the Season"
+desc = "The reference evapotranspiration, crop coefficient, crop water use and rain of each day, as a CSV file in the folder water"
+models = ["need"]
+code = '''
+saved = joinpath(place, "need-$(sowing)-$(lon)-$(lat).csv")
+open(saved, "w") do io
+	println(io, "day,et0,kc,etc,rain")
+	foreach(k -> println(io, this_season.day[k], ",", round(this_season.et0[k]; digits = 3), ",", round(this_season.kc[k]; digits = 4), ",", round(this_season.etc[k]; digits = 3), ",",
+		this_season.rain[k]), eachindex(this_season.day))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "balance-save"
+label = "Save the Balance"
+desc = "The depletion, stress coefficient, actual evapotranspiration, drainage and irrigation of each day, as a CSV file in the folder water"
+models = ["balance"]
+code = '''
+saved = joinpath(place, "balance-$(sowing)-$(lon)-$(lat).csv")
+open(saved, "w") do io
+	println(io, "day,rain,etc,depletion_dry,ks_dry,eta_dry,drained_dry,depletion_irrigated,irrigation")
+	foreach(k -> println(io, this_season.day[k], ",", this_season.rain[k], ",", round(this_season.etc[k]; digits = 3), ",", round(dry.depletion[k]; digits = 2), ",", round(dry.ks[k]; digits = 3), ",",
+		round(dry.eta[k]; digits = 3), ",", round(dry.percolation[k]; digits = 2), ",", round(watered.depletion[k]; digits = 2), ",", round(watered.irrigation[k]; digits = 2)), eachindex(this_season.day))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "drought-save"
+label = "Save the Index"
+desc = "The rain and index of every month, as a CSV file in the folder water"
+models = ["drought"]
+code = '''
+saved = joinpath(place, "spi-$(months_summed)-$(lon)-$(lat).csv")
+open(saved, "w") do io
+	println(io, "year,month,rain,spi")
+	foreach(k -> println(io, monthly.y[k], ",", monthly.m[k], ",", round(monthly.total[k]; digits = 2), ",", isnan(index[k]) ? "" : round(index[k]; digits = 4)), eachindex(index))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "groundwater-save"
+label = "Save the Levels"
+desc = "The level and depth of the water on every day measured, as a CSV file in the folder water"
+models = ["groundwater"]
+code = '''
+saved = joinpath(place, "levels-$(replace(well, "/" => "-")).csv")
+DBInterface.execute(con, "COPY (SELECT day, level, depth FROM levels ORDER BY day) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "lowflows-save"
+label = "Save the Low Flows"
+desc = "The VCN3, VCN10, QMNA and its month of each complete year, as a CSV file in the folder water"
+models = ["lowflows"]
+code = '''
+saved = joinpath(place, "lowflows-$(gauge).csv")
+open(saved, "w") do io
+	println(io, "year,vcn3,vcn10,qmna,month")
+	foreach(k -> println(io, lows.year[k], ",", lows.vcn3[k], ",", lows.vcn10[k], ",", lows.qmna[k], ",", lows.month[k]), eachindex(lows.year))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "withdrawals-save"
+label = "Save the Withdrawals"
+desc = "The volume of each work and year with its use and source, as a CSV file in the folder water"
+models = ["withdrawals"]
+code = '''
+saved = joinpath(place, "withdrawals-$(lon)-$(lat)-$(radius / 1000)km.csv")
+DBInterface.execute(con, "COPY (SELECT work, name, commune, lon, lat, year, volume, use, source, status FROM withdrawals ORDER BY work, year) TO '$(saved)' (HEADER)")
+println("Saved ", saved)
+'''
