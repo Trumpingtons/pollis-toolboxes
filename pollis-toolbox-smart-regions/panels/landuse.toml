@@ -1,0 +1,1001 @@
+# Land Use and Spatial Planning: the growth of an urban centre of the GHS Urban Centre Database from 1975 to 2030, its
+# land use efficiency (SDG 11.3.1), a cellular automaton of urban growth calibrated on the 100 m grids of built-up
+# surface of the Global Human Settlement Layer, the mix of land uses of OpenStreetMap, and the density of the buildings
+# of Overture Maps by Berghauser Pont and Haupt's Spacematrix
+
+[meta]
+title = "Land Use and Spatial Planning"
+viewType = "pollis.landuse"
+defaultModel = "growth"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "landuse/factsheet.md"
+bundled = true
+description = "One-page reference: the five tabs, their data, the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "landuse/overview.md"
+bundled = true
+description = "Urban growth, land use efficiency, growth simulation, land-use mix and building density in spatial planning, and what the panel computes"
+
+[[wikis]]
+name = "Diagnostics"
+file = "landuse/diagnostics.md"
+bundled = true
+description = "Names of urban centres, values beyond the range of the database, interpolated epochs, the level of built-up surface, overlapping land uses and buildings without heights"
+
+[[wikis]]
+name = "Decision Guide"
+file = "landuse/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the city, the place, the epochs, the level of built-up surface, the cells and the storey height"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Urban Growth"
+file = "landuse/urban-growth.md"
+bundled = true
+description = "The GHS Urban Centre Database: urban centres, their built-up surface, volume and population from 1975 to 2030"
+
+[[wikis]]
+name = "Land Use Efficiency"
+file = "landuse/land-use-efficiency.md"
+bundled = true
+description = "SDG indicator 11.3.1: the land consumption rate, the population growth rate and their ratio, and how to read them"
+
+[[wikis]]
+name = "Growth Simulation"
+file = "landuse/growth-simulation.md"
+bundled = true
+description = "Cellular automata of urban growth, calibration by logistic regression, and validation by the figure of merit"
+
+[[wikis]]
+name = "Land Use Mix"
+file = "landuse/land-use-mix.md"
+bundled = true
+description = "The land use of OpenStreetMap and the entropy index of land-use mix"
+
+[[wikis]]
+name = "Building Density"
+file = "landuse/building-density.md"
+bundled = true
+description = "The buildings of Overture Maps and the Spacematrix measures: FSI, GSI, L and OSR"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "MMFSG...2024a"
+
+[[references]]
+key = "MMFSK...2024a"
+
+[[references]]
+key = "PP2023a"
+
+[[references]]
+key = "EC2024a"
+
+[[references]]
+key = "UNH2025a"
+
+[[references]]
+key = "OMF2026a"
+
+[[references]]
+key = "OSMWC2026b"
+
+[[references]]
+key = "HW2008a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "MPFCK2019a"
+
+[[references]]
+key = "WE1993a"
+
+[[references]]
+key = "CHG1997a"
+
+[[references]]
+key = "Wu2002a"
+
+[[references]]
+key = "PBCCD...2008a"
+
+[[references]]
+key = "CK1997a"
+
+[[references]]
+key = "SMR2013a"
+
+[[references]]
+key = "BH2010a"
+
+[[faq]]
+question = "What is an urban centre of the GHS Urban Centre Database?"
+answer = '''
+A cluster of grid cells of 1 km² with a density of at least 1,500 inhabitants per km² and at least 50,000 inhabitants in all, delineated for 2025. The database gives each centre's built-up surface, volume and population at every epoch from 1975 to 2030 within that extent of 2025.
+'''
+wiki = "Urban Growth"
+
+[[faq]]
+question = "What does a land use efficiency above 1 mean?"
+answer = '''
+SDG indicator 11.3.1 divides the land consumption rate by the population growth rate. When both are positive, a ratio above 1 means the built-up area grew faster than the population. When the population falls, the ratio is negative and is read from the two rates separately.
+'''
+wiki = "Land Use Efficiency"
+
+[[faq]]
+question = "How is the cellular automaton of Growth Simulation calibrated and checked?"
+answer = '''
+A logistic regression on the cells not built at the first epoch gives the odds of their being built at the second from the share of their built neighbours and their distance from the place. From the second epoch, the automaton builds as many cells as were built by the third, and the figure of merit compares the cells it built with those observed.
+'''
+wiki = "Growth Simulation"
+
+[[faq]]
+question = "What is the entropy index of land-use mix?"
+answer = '''
+Minus the sum, over the land uses, of each use's share of the area times the logarithm of that share, divided by the logarithm of the number of uses: 0 when one use takes all the area and 1 when all the uses have equal areas.
+'''
+wiki = "Land Use Mix"
+hidden = true
+
+[[faq]]
+question = "What are FSI, GSI, L and OSR?"
+answer = '''
+The measures of density of Berghauser Pont and Haupt's Spacematrix: the floor space index, the floor area over the plan area; the ground space index, the footprint over the plan area; L, their ratio, the mean number of storeys; and the open space ratio, the unbuilt ground over the floor area.
+'''
+wiki = "Building Density"
+hidden = true
+
+[[faq]]
+question = "Which epochs of the GHSL built-up grid are observed by satellite?"
+answer = '''
+The GHSL Data Package 2023 gives Landsat for the epochs 1975, 1990, 2000 and 2014, and a Sentinel-2 composite for 2018. The other epochs are interpolated, and 2025 and 2030 extrapolated.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[models]]
+id = "growth"
+label = "Urban Growth"
+
+[[models]]
+id = "efficiency"
+label = "Land Use Efficiency"
+
+[[models]]
+id = "automaton"
+label = "Growth Simulation"
+
+[[models]]
+id = "mix"
+label = "Land Use Mix"
+
+[[models]]
+id = "density"
+label = "Building Density"
+
+[[bullets]]
+text = "Urban Growth"
+detail = "The population, built-up surface and volume of an urban centre of the GHS Urban Centre Database at every epoch from 1975 to 2030, and the built-up area and volume a person"
+
+[[bullets]]
+text = "Land Use Efficiency"
+detail = "The land consumption rate, population growth rate and their ratio, SDG indicator 11.3.1, of an urban centre for each period, from the GHS Urban Centre Database"
+
+[[bullets]]
+text = "Growth Simulation"
+detail = "A cellular automaton calibrated on the 100 m grids of built-up surface of the Global Human Settlement Layer, checked against a later epoch by the figure of merit"
+
+[[bullets]]
+text = "Land Use Mix"
+detail = "The residential, commercial, retail and industrial land use of OpenStreetMap around a place, and the entropy index of their mix in each cell of a grid"
+
+[[bullets]]
+text = "Building Density"
+detail = "The floor space index, ground space index, storeys and open space ratio of the buildings of Overture Maps in each cell of a grid around a place"
+
+[[decisionRows]]
+task = "Urban Growth"
+context = "An urban centre of the world"
+purpose = "How its population, built-up area and built volume changed from 1975, and how they are projected to 2030"
+
+[[decisionRows]]
+task = "Land Use Efficiency"
+context = "An urban centre of the world"
+purpose = "Whether its built-up area grew faster or slower than its population, period by period, as SDG 11.3.1 measures it"
+
+[[decisionRows]]
+task = "Growth Simulation"
+context = "The built-up land around a place, epoch by epoch"
+purpose = "Which cells become built, as a cellular automaton calibrated on past growth predicts them, and how well it predicts a later epoch"
+
+[[decisionRows]]
+task = "Land Use Mix"
+context = "The land use of a part of a city"
+purpose = "How mixed its residential, commercial, retail and industrial land is, cell by cell"
+
+[[decisionRows]]
+task = "Building Density"
+context = "The buildings of a part of a city"
+purpose = "How dense and how tall it is built, cell by cell, by the measures of the Spacematrix"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the downloads are kept, in a folder landuse, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "city"
+label = "City"
+tooltip = "The name of the urban centre as the GHS Urban Centre Database writes it, in English: Vienna, Bologna, Paris, Kraków, Lyon. Centres of the Country lists them."
+default = "Vienna"
+models = ["growth", "efficiency"]
+newRow = true
+
+[[inputs]]
+id = "country"
+label = "Country"
+tooltip = "The country of the urban centre, in English: Austria, Italy, France, Poland."
+default = "Austria"
+models = ["growth", "efficiency"]
+
+[[inputs]]
+id = "longitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees: the centre of the grid."
+default = "16.3725"
+models = ["automaton", "mix", "density"]
+newRow = true
+
+[[inputs]]
+id = "latitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "48.2083"
+models = ["automaton", "mix", "density"]
+
+[[inputs]]
+id = "radiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square of cells of 100 m, in km: 15 gives 301 × 301 cells."
+default = "15"
+models = ["automaton"]
+newRow = true
+
+[[inputs]]
+id = "fromEpoch"
+label = "From Epoch"
+kind = "select"
+default = "1990"
+tooltip = "The first epoch of the calibration. Landsat observes 1975, 1990 and 2000; the other epochs are interpolated."
+models = ["automaton"]
+
+[[inputs.options]]
+value = "1975"
+label = "1975"
+
+[[inputs.options]]
+value = "1990"
+label = "1990"
+
+[[inputs.options]]
+value = "2000"
+label = "2000"
+
+[[inputs.options]]
+value = "2010"
+label = "2010"
+
+[[inputs]]
+id = "toEpoch"
+label = "To Epoch"
+kind = "select"
+default = "2000"
+tooltip = "The second epoch of the calibration, and the start of the simulation."
+models = ["automaton"]
+
+[[inputs.options]]
+value = "1990"
+label = "1990"
+
+[[inputs.options]]
+value = "2000"
+label = "2000"
+
+[[inputs.options]]
+value = "2010"
+label = "2010"
+
+[[inputs.options]]
+value = "2015"
+label = "2015"
+
+[[inputs]]
+id = "checkEpoch"
+label = "Check Epoch"
+kind = "select"
+default = "2020"
+tooltip = "The epoch the simulation is checked against. 2015 is near the Landsat observation of 2014, 2020 near the Sentinel-2 composite of 2018."
+models = ["automaton"]
+
+[[inputs.options]]
+value = "2010"
+label = "2010"
+
+[[inputs.options]]
+value = "2015"
+label = "2015"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs]]
+id = "builtFrom"
+label = "Built From"
+kind = "select"
+default = "20"
+tooltip = "The share of a cell of 100 m covered by built-up surface from which the cell counts as built."
+models = ["automaton"]
+newRow = true
+
+[[inputs.options]]
+value = "10"
+label = "10%"
+
+[[inputs.options]]
+value = "20"
+label = "20%"
+
+[[inputs.options]]
+value = "50"
+label = "50%"
+
+[[inputs]]
+id = "neighbours"
+label = "Neighbourhood"
+kind = "select"
+default = "2"
+tooltip = "How many cells each way around a cell make its neighbourhood: 1 gives 3 × 3 cells, 2 gives 5 × 5, 3 gives 7 × 7."
+models = ["automaton"]
+
+[[inputs.options]]
+value = "1"
+label = "3 × 3"
+
+[[inputs.options]]
+value = "2"
+label = "5 × 5"
+
+[[inputs.options]]
+value = "3"
+label = "7 × 7"
+
+[[inputs]]
+id = "distance"
+label = "Distance (m)"
+tooltip = "The half side of the square around the place, in metres."
+default = "2000"
+models = ["mix"]
+newRow = true
+
+[[inputs]]
+id = "mixCell"
+label = "Cell (m)"
+tooltip = "The side of a cell of the grid, in metres."
+default = "250"
+models = ["mix"]
+
+[[inputs]]
+id = "densityDistance"
+label = "Distance (m)"
+tooltip = "The radius of the circle of buildings read around the place, in metres; the cells lie wholly within it."
+default = "800"
+models = ["density"]
+newRow = true
+
+[[inputs]]
+id = "densityCell"
+label = "Cell (m)"
+tooltip = "The side of a cell of the grid, in metres: its plan area."
+default = "100"
+models = ["density"]
+
+[[inputs]]
+id = "storey"
+label = "Storey Height (m)"
+tooltip = "The height of a storey, in metres, for buildings with a height and no number of floors."
+default = "3"
+models = ["density"]
+
+[[codeBranches]]
+model = "growth"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landuse"))  # where the downloads are kept, and the Next Steps save their files
+city, country = raw"{{city}}", raw"{{country}}"
+ghsl_centres(con, "GHSL"; folder = place, table = "centres")  # the urban centres of the world, with their built-up surface, volume and population from 1975 to 2030
+epochs = 1975:5:2030
+DBInterface.execute(con, "CREATE OR REPLACE TABLE growth AS " * join(["""SELECT ID_UC_G0 AS id, GC_UCN_MAI_2025 AS name, GC_CNT_GAD_2025 AS country, $(e) AS year,
+	TRY_CAST(GH_POP_TOT_$(e) AS DOUBLE) AS population, TRY_CAST(GH_BUS_TOT_$(e) AS DOUBLE) / 1e6 AS built_km2, TRY_CAST(GH_BUS_RES_$(e) AS DOUBLE) / 1e6 AS residential_km2,
+	TRY_CAST(GH_BUV_TOT_$(e) AS DOUBLE) AS volume_m3 FROM centres""" for e in epochs], " UNION ALL "))  # a row for each centre and epoch
+ids = query("SELECT DISTINCT id FROM growth WHERE name = ? AND country = ?", [city, country]).id
+length(ids) == 1 || error(isempty(ids) ? "No urban centre $(city) in $(country): Centres of the Country lists them" : "$(length(ids)) urban centres named $(city) in $(country): Centres of the Country lists them with their ids")
+centre_id = only(ids)
+g = query("SELECT * FROM growth WHERE id = ? ORDER BY year", [centre_id])
+println(city, ", ", country, ", urban centre ", centre_id, " of the GHS Urban Centre Database 2025, within its extent of 2025")
+println(rpad("year", 6), lpad("population", 12), lpad("built-up km²", 14), lpad("residential %", 15), lpad("m² a person", 13), lpad("m³ a person", 13))
+foreach(k -> println(rpad(string(g.year[k], g.year[k] > 2020 ? "*" : ""), 6), lpad(round(Int, g.population[k]), 12), lpad(round(g.built_km2[k]; digits = 2), 14),
+	lpad(round(100 * g.residential_km2[k] / g.built_km2[k]; digits = 1), 15), lpad(round(1e6 * g.built_km2[k] / g.population[k]; digits = 1), 13),
+	lpad(round(g.volume_m3[k] / g.population[k]; digits = 1), 13)), eachindex(g.year))
+println("* projected by the Global Human Settlement Layer")
+'''
+
+[[codeBranches]]
+model = "efficiency"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landuse"))  # where the downloads are kept, and the Next Steps save their files
+city, country = raw"{{city}}", raw"{{country}}"
+ghsl_centres(con, "SDG"; folder = place, table = "sdg")  # the land use efficiency of every urban centre, SDG 11.3.1
+periods = [("1975-1980", "1975_1980", "1975_1980"), ("1980-1990", "1980_1990", "1980_1990"), ("1990-2000", "2000_1990", "1990_2000"), ("2000-2010", "2000_2010", "2000_2010"),
+	("2010-2020", "2010_2020", "2010_2020"), ("2020-2030", "2020_2030", "2020_2030"), ("1975-2020", "1975_2020", "1975_2020"), ("1990-2020", "1990_2020", "1990_2020"), ("2000-2020", "2000_2020", "2000_2020")]  # the period, and the suffixes of its columns as the database names them: of the two rates, and of their ratio
+DBInterface.execute(con, "CREATE OR REPLACE TABLE efficiency AS " * join(["""SELECT ID_UC_G0 AS id, GC_UCN_MAI_2025 AS name, GC_CNT_GAD_2025 AS country, '$(label)' AS period,
+	TRY_CAST(SD_LUE_LCR_$(rates) AS DOUBLE) AS lcr, TRY_CAST(SD_LUE_PGR_$(rates) AS DOUBLE) AS pgr, SD_LUE_LPR_$(ratio) AS ratio FROM sdg""" for (label, rates, ratio) in periods], " UNION ALL "))  # a row for each centre and period
+ids = query("SELECT DISTINCT id FROM efficiency WHERE name = ? AND country = ?", [city, country]).id
+length(ids) == 1 || error(isempty(ids) ? "No urban centre $(city) in $(country): Centres of the Country lists them" : "$(length(ids)) urban centres named $(city) in $(country): Centres of the Country lists them with their ids")
+centre_id = only(ids)
+f = query("SELECT * FROM efficiency WHERE id = ?", [centre_id])
+ratio_text(x) = ismissing(x) ? "-" : (v = tryparse(Float64, x); v === nothing ? x : string(round(v; digits = 2)))  # the ratio, or >5 and <-5 as the database writes them
+function growth_reading(lcr, pgr)  # what the two rates say together
+	(ismissing(lcr) || ismissing(pgr)) && return "-"
+	lcr >= 0 && pgr > 0 && return lcr > pgr ? "built-up grew faster than population" : "population grew faster than built-up"
+	lcr > 0 && pgr <= 0 && return "built-up grew, population did not"
+	lcr <= 0 && pgr < 0 && return "both fell"
+	return "population grew, built-up did not"
+end
+println(city, ", ", country, ", urban centre ", centre_id, ": land use efficiency, SDG 11.3.1, from the GHS Urban Centre Database 2025")
+println(rpad("period", 11), lpad("land consumption %/yr", 23), lpad("population growth %/yr", 24), lpad("ratio", 9), "   reading")
+foreach(k -> println(rpad(f.period[k], 11), lpad(ismissing(f.lcr[k]) ? "-" : string(round(100 * f.lcr[k]; digits = 2)), 23), lpad(ismissing(f.pgr[k]) ? "-" : string(round(100 * f.pgr[k]; digits = 2)), 24),
+	lpad(ratio_text(f.ratio[k]), 9), "   ", growth_reading(f.lcr[k], f.pgr[k])), eachindex(f.period))
+println("Ratio: land consumption rate / population growth rate; the database writes ratios beyond ±5 as >5 and <-5")
+'''
+
+[[codeBranches]]
+model = "automaton"
+code = '''
+using SmartRegions, ArchGDAL, Statistics
+
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landuse"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, radius = {{longitude}}, {{latitude}}, 1000 * {{radiusKm}}
+from_epoch, to_epoch, check_epoch = {{fromEpoch}}, {{toEpoch}}, {{checkEpoch}}
+from_epoch < to_epoch < check_epoch || error("The epochs must follow each other: From Epoch, To Epoch, Check Epoch")
+built_level, neighbours = 100 * {{builtFrom}}, {{neighbours}}  # the m² of built-up surface, of the 10,000 m² of a cell, from which it counts as built; the cells each way of its neighbourhood
+grids = Dict(e => ghsl_grid("BUILT_S", e, lon, lat; radius, folder = place) for e in (from_epoch, to_epoch, check_epoch))  # the built-up surface of each cell of 100 m, from the GHSL
+built = Dict(e => grids[e].values .>= built_level for e in keys(grids))
+model = growth_model(built[from_epoch], built[to_epoch]; radius = neighbours)  # the odds of a cell being built, from its built neighbours and its distance from the place
+new_cells = count(built[check_epoch] .& .!built[to_epoch])
+simulated = grow_built(built[to_epoch], model, new_cells; steps = div(check_epoch - to_epoch, 5))  # as many cells built as were observed, in steps of 5 years
+agreement = figure_of_merit(built[to_epoch], built[check_epoch], simulated)
+open_cells = count(.!built[to_epoch])
+chance_hits = new_cells^2 / open_cells  # the mean hits of the same cells built at random
+println(size(built[to_epoch], 1), " × ", size(built[to_epoch], 2), " cells of 100 m around ", lon, ", ", lat, "; built from ", {{builtFrom}}, "% built-up surface")
+println("Built cells: ", join(["$(e) $(count(built[e]))" for e in sort(collect(keys(built)))], ", "))
+println("Calibration ", from_epoch, " to ", to_epoch, ": ", model.converted, " of ", model.candidates, " cells not built were built")
+foreach(k -> println("  ", rpad(model.names[k], 32), lpad(round(model.coefficients[k]; digits = 4), 10)), eachindex(model.names))
+println("Simulation ", to_epoch, " to ", check_epoch, ": ", new_cells, " cells built, against those observed")
+println("  hits ", agreement.hits, ", misses ", agreement.misses, ", false alarms ", agreement.false_alarms)
+println("  figure of merit ", round(100 * agreement.figure_of_merit; digits = 1), "%, producer's accuracy ", round(100 * agreement.producers; digits = 1), "%, user's accuracy ", round(100 * agreement.users; digits = 1), "%")
+println("  the same cells built at random: figure of merit ", round(100 * chance_hits / (2 * new_cells - chance_hits); digits = 1), "% on average")
+'''
+
+[[codeBranches]]
+model = "mix"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landuse"))  # where the downloads are kept, and the Next Steps save their files
+lon, lat, distance, side = {{longitude}}, {{latitude}}, {{distance}}, {{mixCell}}
+uses = ["residential", "commercial", "retail", "industrial"]  # the land uses of the mix
+osm_file = joinpath(place, "landuse-$(lon)-$(lat)-$(distance).osm")
+isfile(osm_file) || osm_overpass(around(lon, lat, distance), "landuse"; file = osm_file)  # the land use of OpenStreetMap around the place, from the Overpass API, kept in the folder landuse
+osm_read(con, osm_file, "landuse"; folder = place, table = "landuse")
+utm = utmzone(lon, lat)
+DBInterface.execute(con, "CREATE OR REPLACE TABLE areas AS SELECT value AS use, ST_Transform(geom, 'EPSG:4326', '$(utm)') AS shape FROM landuse WHERE ST_GeometryType(geom) IN ('POLYGON', 'MULTIPOLYGON')")
+centre = only(Tables.rowtable(query("SELECT ST_X(p) AS x, ST_Y(p) AS y FROM (SELECT ST_Transform(ST_Point($(lon), $(lat)), 'EPSG:4326', '$(utm)') AS p)")))
+n = ceil(Int, distance / side)
+DBInterface.execute(con, """CREATE OR REPLACE TABLE cells AS SELECT a.i, b.j, ST_MakeEnvelope($(centre.x) + a.i * $(side), $(centre.y) + b.j * $(side), $(centre.x) + (a.i + 1) * $(side), $(centre.y) + (b.j + 1) * $(side)) AS square
+	FROM range($(-n), $(n)) a(i), range($(-n), $(n)) b(j)""")  # a grid of square cells around the place, in metres of its UTM zone
+DBInterface.execute(con, """CREATE OR REPLACE TABLE cell_uses AS SELECT c.i, c.j, a.use, sum(ST_Area(ST_Intersection(a.shape, c.square))) AS m2
+	FROM cells c JOIN areas a ON ST_Intersects(a.shape, c.square) WHERE a.use IN ('$(join(uses, "', '"))') GROUP BY ALL HAVING m2 > 0""")
+cu = query("SELECT * FROM cell_uses")
+grid = sort(unique(zip(cu.i, cu.j)))
+area_of(i, j, u) = sum((cu.m2[k] for k in eachindex(cu.m2) if cu.i[k] == i && cu.j[k] == j && cu.use[k] == u); init = 0.0)
+columns_table(con, "mix", (; i = first.(grid), j = last.(grid), (Symbol(u) => [area_of(i, j, u) for (i, j) in grid] for u in uses)...,
+	entropy = [land_use_mix([area_of(i, j, u) for u in uses]) for (i, j) in grid]))  # the table mix: the m² of each use and the entropy of each cell with any of them
+mx = query("SELECT * FROM mix")
+totals = [sum(getproperty(mx, Symbol(u))) for u in uses]
+println("Land use of OpenStreetMap within ", distance, " m of ", lon, ", ", lat, ", in cells of ", side, " m")
+foreach(k -> println("  ", rpad(uses[k], 14), lpad(round(totals[k] / 1e6; digits = 3), 9), " km²", lpad(round(100 * totals[k] / sum(totals); digits = 1), 8), "%"), eachindex(uses))
+println("Entropy of the whole square: ", round(land_use_mix(totals); digits = 3))
+println(length(mx.i), " cells of ", (2n)^2, " with any of the four uses; their entropy: mean ", round(mean(mx.entropy); digits = 3), ", median ", round(median(mx.entropy); digits = 3))
+println("  cells of one use: ", count(==(0), mx.entropy), "; entropy above 0.5: ", count(>(0.5), mx.entropy))
+'''
+
+[[codeBranches]]
+model = "density"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "LOAD httpfs", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first, and files over HTTPS
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landuse"))  # where the Next Steps save their files
+lon, lat, distance, side, storey = {{longitude}}, {{latitude}}, {{densityDistance}}, {{densityCell}}, {{storey}}
+overture(con, "building"; within = (lon, lat, distance), columns = "id, height, num_floors", table = "buildings")  # the buildings of Overture Maps whose centres lie within the distance
+utm = utmzone(lon, lat)
+DBInterface.execute(con, """CREATE OR REPLACE TABLE footprints AS SELECT id, height, num_floors, dataset,
+	coalesce(num_floors, CASE WHEN height IS NOT NULL THEN greatest(1, round(height / $(storey))) END) AS floors, ST_Transform(geom, 'EPSG:4326', '$(utm)') AS shape
+	FROM buildings WHERE ST_GeometryType(geom) IN ('POLYGON', 'MULTIPOLYGON')""")  # the floors of each building: its number of floors, else its height in storeys, rounded
+centre = only(Tables.rowtable(query("SELECT ST_X(p) AS x, ST_Y(p) AS y FROM (SELECT ST_Transform(ST_Point($(lon), $(lat)), 'EPSG:4326', '$(utm)') AS p)")))
+n = floor(Int, distance / side)
+DBInterface.execute(con, """CREATE OR REPLACE TABLE plots AS SELECT a.i, b.j, ST_MakeEnvelope($(centre.x) + a.i * $(side), $(centre.y) + b.j * $(side), $(centre.x) + (a.i + 1) * $(side), $(centre.y) + (b.j + 1) * $(side)) AS square
+	FROM range($(-n), $(n)) a(i), range($(-n), $(n)) b(j) WHERE greatest(abs(a.i), abs(a.i + 1)) ^ 2 + greatest(abs(b.j), abs(b.j + 1)) ^ 2 <= $((distance / side)^2)""")  # the cells wholly within the circle
+DBInterface.execute(con, """CREATE OR REPLACE TABLE plot_floors AS SELECT p.i, p.j, sum(ST_Area(ST_Intersection(f.shape, p.square))) AS footprint,
+	sum(ST_Area(ST_Intersection(f.shape, p.square)) * f.floors) AS floor_area, sum(ST_Area(ST_Intersection(f.shape, p.square))) FILTER (WHERE f.floors IS NULL) AS unknown
+	FROM plots p LEFT JOIN footprints f ON ST_Intersects(f.shape, p.square) GROUP BY ALL ORDER BY p.i, p.j""")
+pf = query("SELECT * FROM plot_floors")
+plan = side^2
+measures = [spacematrix(coalesce(pf.footprint[k], 0.0), coalesce(pf.floor_area[k], 0.0), plan) for k in eachindex(pf.i)]
+columns_table(con, "density", (; i = pf.i, j = pf.j, footprint = coalesce.(pf.footprint, 0.0), floor_area = coalesce.(pf.floor_area, 0.0), unknown = coalesce.(pf.unknown, 0.0),
+	fsi = getfield.(measures, :fsi), gsi = getfield.(measures, :gsi), l = getfield.(measures, :l), osr = getfield.(measures, :osr)))  # the table density, a row for each cell
+b = query("SELECT count(*) AS n, count(height) AS h, count(num_floors) AS f, count(*) FILTER (WHERE floors IS NULL) AS neither FROM footprints")
+whole = spacematrix(sum(coalesce.(pf.footprint, 0.0)), sum(coalesce.(pf.floor_area, 0.0)), plan * length(pf.i))
+println(b.n[1], " buildings of Overture Maps within ", distance, " m of ", lon, ", ", lat, ": ", b.f[1], " with a number of floors, ", b.h[1], " with a height, ", b.neither[1], " with neither")
+println(length(pf.i), " cells of ", side, " m wholly within the circle; footprint without floors: ", round(100 * sum(coalesce.(pf.unknown, 0.0)) / max(sum(coalesce.(pf.footprint, 0.0)), 1); digits = 1), "% of the footprint")
+println("All the cells together: FSI ", round(whole.fsi; digits = 2), ", GSI ", round(whole.gsi; digits = 2), ", L ", round(whole.l; digits = 1), ", OSR ", round(whole.osr; digits = 2))
+fsi = filter(isfinite, getfield.(measures, :fsi)); gsi = filter(isfinite, getfield.(measures, :gsi))
+println("Cells: FSI quartiles ", join(round.(quantile(fsi, [0.25, 0.5, 0.75]); digits = 2), ", "), "; GSI quartiles ", join(round.(quantile(gsi, [0.25, 0.5, 0.75]); digits = 2), ", "))
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "growth-chart"
+label = "Growth Through the Epochs"
+desc = "The population, built-up area and built volume of the urban centre at each epoch, as indexes with 1975 at 100, drawn with ECharts"
+models = ["growth"]
+code = '''
+using ECharts
+
+index_of(x) = round.(100 .* x ./ x[1]; digits = 1)
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "$(city): Growth Since 1975 (1975 = 100)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["population", "built-up area", "built volume"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(g.year))],
+	yAxis = [ECharts.Axis(_type = "value", scale = true)], series = [ECharts.XYSeries(name = "population", _type = "line", data = index_of(g.population)),
+	ECharts.XYSeries(name = "built-up area", _type = "line", data = index_of(g.built_km2)), ECharts.XYSeries(name = "built volume", _type = "line", data = index_of(g.volume_m3))])
+'''
+
+[[actionGroups.actions]]
+id = "efficiency-chart"
+label = "Rates by Period"
+desc = "The land consumption rate and the population growth rate of the urban centre in each period, side by side, drawn with ECharts"
+models = ["efficiency"]
+code = '''
+using ECharts
+
+EChart(ec_width = 820, ec_height = 420, title = [ECharts.Title(text = "$(city): Land Consumption and Population Growth, % a Year")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["land consumption", "population growth"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = f.period)],
+	yAxis = [ECharts.Axis(_type = "value", name = "% a year")], series = [ECharts.XYSeries(name = "land consumption", _type = "bar", data = [ismissing(x) ? nothing : round(100x; digits = 3) for x in f.lcr]),
+	ECharts.XYSeries(name = "population growth", _type = "bar", data = [ismissing(x) ? nothing : round(100x; digits = 3) for x in f.pgr])])
+'''
+
+[[actionGroups.actions]]
+id = "automaton-map"
+label = "Agreement Map"
+desc = "The cells built at the To Epoch, and the hits, misses and false alarms of the simulation at the Check Epoch, drawn with ECharts, north up"
+models = ["automaton"]
+code = '''
+using ECharts
+
+cell_state = [built[to_epoch][i, j] ? 1 : simulated[i, j] && built[check_epoch][i, j] ? 2 : built[check_epoch][i, j] ? 3 : simulated[i, j] ? 4 : 0 for i in axes(simulated, 1), j in axes(simulated, 2)]
+rows, cols = size(cell_state)
+cells = [[j - 1, rows - i, cell_state[i, j]] for i in 1:rows, j in 1:cols if cell_state[i, j] > 0]  # column, row from the south, state
+EChart(ec_width = 760, ec_height = 760, title = [ECharts.Title(text = "Simulation of $(check_epoch) from $(to_epoch)")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(1:cols), show = false)], yAxis = [ECharts.Axis(_type = "category", data = string.(1:rows), show = false)],
+	visualMap = ECharts.VisualMap(_type = "piecewise", orient = "horizontal", left = "center", bottom = "0%",
+		pieces = [Dict("value" => 1, "label" => "built at $(to_epoch)", "color" => "#9e9e9e"), Dict("value" => 2, "label" => "hit", "color" => "#2e7d32"),
+			Dict("value" => 3, "label" => "miss", "color" => "#1565c0"), Dict("value" => 4, "label" => "false alarm", "color" => "#c62828")]),
+	series = [ECharts.HeatmapSeries(name = "cells", data = cells)])
+'''
+
+[[actionGroups.actions]]
+id = "mix-map"
+label = "Mix Map"
+desc = "The entropy of the land-use mix of each cell, drawn with ECharts, north up"
+models = ["mix"]
+code = '''
+using ECharts
+
+cells = [[mx.i[k] + n, mx.j[k] + n, round(mx.entropy[k]; digits = 3)] for k in eachindex(mx.i)]  # column, row from the south, entropy
+EChart(ec_width = 720, ec_height = 720, title = [ECharts.Title(text = "Land-Use Mix in Cells of $(side) m")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(side .* (-n:n-1)), name = "m east")], yAxis = [ECharts.Axis(_type = "category", data = string.(side .* (-n:n-1)), name = "m north")],
+	visualMap = ECharts.VisualMap(min = 0, max = 1, calculable = true, orient = "vertical", right = "1%", top = "middle", inRange = Dict("color" => ["#f7fbff", "#6baed6", "#08306b"])),
+	series = [ECharts.HeatmapSeries(name = "entropy", data = cells)])
+'''
+
+[[actionGroups.actions]]
+id = "density-map"
+label = "Density Map"
+desc = "The floor space index of each cell, drawn with ECharts, north up"
+models = ["density"]
+code = '''
+using ECharts
+
+dm = query("SELECT i, j, fsi FROM density")
+cells = [[dm.i[k] + n, dm.j[k] + n, round(dm.fsi[k]; digits = 2)] for k in eachindex(dm.i)]  # column, row from the south, FSI
+EChart(ec_width = 720, ec_height = 720, title = [ECharts.Title(text = "Floor Space Index in Cells of $(side) m")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(side .* (-n:n-1)), name = "m east")], yAxis = [ECharts.Axis(_type = "category", data = string.(side .* (-n:n-1)), name = "m north")],
+	visualMap = ECharts.VisualMap(min = 0, max = ceil(maximum(dm.fsi)), calculable = true, orient = "vertical", right = "1%", top = "middle", inRange = Dict("color" => ["#fff5eb", "#fd8d3c", "#7f2704"])),
+	series = [ECharts.HeatmapSeries(name = "FSI", data = cells)])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "growth-centres"
+label = "Centres of the Country"
+desc = "The urban centres of the Country with their ids and their population and built-up area in 2025, the largest first, to choose the City"
+models = ["growth"]
+code = '''
+cc = query("SELECT id, name, population, built_km2 FROM growth WHERE country = ? AND year = 2025 ORDER BY population DESC", [country])
+println(length(cc.id), " urban centres in ", country, " in 2025")
+println(rpad("id", 8), rpad("name", 30), lpad("population", 12), lpad("built-up km²", 14))
+foreach(k -> println(rpad(cc.id[k], 8), rpad(cc.name[k], 30), lpad(round(Int, cc.population[k]), 12), lpad(round(cc.built_km2[k]; digits = 1), 14)), eachindex(cc.id))
+'''
+
+[[actionGroups.actions]]
+id = "efficiency-beyond"
+label = "Values Beyond ±5"
+desc = "The periods of the urban centre whose ratio the database writes as >5 or <-5, with the two rates, and how many such ratios the centres of the Country have"
+models = ["efficiency"]
+code = '''
+beyond = [k for k in eachindex(f.period) if !ismissing(f.ratio[k]) && tryparse(Float64, f.ratio[k]) === nothing]
+println(isempty(beyond) ? "No ratio of $(city) beyond ±5" : "Ratios of $(city) beyond ±5:")
+foreach(k -> println("  ", rpad(f.period[k], 11), rpad(f.ratio[k], 5), " land consumption ", round(100 * f.lcr[k]; digits = 3), "%/yr, population growth ", round(100 * f.pgr[k]; digits = 3), "%/yr"), beyond)
+cb = query("SELECT period, count(*) AS centres, count(*) FILTER (WHERE TRY_CAST(ratio AS DOUBLE) IS NULL) AS beyond FROM efficiency WHERE country = ? GROUP BY 1 ORDER BY 1", [country])
+println("Centres of ", country, " with a ratio beyond ±5, by period:")
+foreach(k -> println("  ", rpad(cb.period[k], 11), cb.beyond[k], " of ", cb.centres[k]), eachindex(cb.period))
+'''
+
+[[actionGroups.actions]]
+id = "automaton-grids"
+label = "Grid Check"
+desc = "The built cells of each epoch, the cells built at one epoch and not at a later one, and the cells within 5 points of the level of Built From"
+models = ["automaton"]
+code = '''
+epochs_read = sort(collect(keys(grids)))
+println("Cells of 100 m: ", length(grids[to_epoch].values), "; built-up surface over the square, km²: ", join(["$(e) $(round(sum(grids[e].values) / 1e6; digits = 1))" for e in epochs_read], ", "))
+foreach(((a, b),) -> println("Built at ", a, " and not at ", b, ": ", count(built[a] .& .!built[b]), " cells"), zip(epochs_read[1:end-1], epochs_read[2:end]))
+foreach(e -> println("Within 5 points of the level at ", e, ": ", count(abs.(grids[e].values .- built_level) .<= 500), " cells"), epochs_read)
+println("Cells with no built-up surface at ", check_epoch, ": ", count(==(0), grids[check_epoch].values))
+'''
+
+[[actionGroups.actions]]
+id = "mix-uses"
+label = "Land Uses Read"
+desc = "Every land use of OpenStreetMap read around the place, with its polygons and area, the four of the mix marked, and the overlap of their polygons"
+models = ["mix"]
+code = '''
+lu = query("SELECT use, count(*) AS n, sum(ST_Area(shape)) / 1e6 AS km2 FROM areas GROUP BY 1 ORDER BY 3 DESC")
+println(rpad("land use", 22), lpad("polygons", 10), lpad("km²", 10))
+foreach(k -> println(rpad(lu.use[k], 22), lpad(lu.n[k], 10), lpad(round(lu.km2[k]; digits = 3), 10), lu.use[k] in uses ? "  in the mix" : ""), eachindex(lu.use))
+other = query("SELECT ST_GeometryType(geom) AS kind, count(*) AS n FROM landuse WHERE ST_GeometryType(geom) NOT IN ('POLYGON', 'MULTIPOLYGON') GROUP BY 1")
+println("Features that are not polygons, left out: ", isempty(other.n) ? "none" : join(["$(other.kind[k]) $(other.n[k])" for k in eachindex(other.n)], ", "))
+ov = query("SELECT sum(ST_Area(shape)) / 1e6 AS summed, ST_Area(ST_Union_Agg(shape)) / 1e6 AS united FROM areas WHERE use IN ('$(join(uses, "', '"))')")
+println("Polygons of the mix: ", round(ov.summed[1]; digits = 3), " km² summed, ", round(ov.united[1]; digits = 3), " km² once overlaps are counted once")
+'''
+
+[[actionGroups.actions]]
+id = "density-heights"
+label = "Heights Check"
+desc = "The buildings and their footprint by where their floors come from: a number of floors, a height, or neither, and by the dataset of Overture Maps they come from"
+models = ["density"]
+code = '''
+hc = query("""SELECT CASE WHEN num_floors IS NOT NULL THEN 'number of floors' WHEN height IS NOT NULL THEN 'height' ELSE 'neither' END AS source, count(*) AS n,
+	sum(ST_Area(shape)) AS m2 FROM footprints GROUP BY 1 ORDER BY 2 DESC""")
+println(rpad("floors from", 20), lpad("buildings", 11), lpad("footprint %", 13))
+foreach(k -> println(rpad(hc.source[k], 20), lpad(hc.n[k], 11), lpad(round(100 * hc.m2[k] / sum(hc.m2); digits = 1), 13)), eachindex(hc.n))
+ds = query("SELECT dataset, count(*) AS n, count(height) AS with_height FROM footprints GROUP BY 1 ORDER BY 2 DESC")
+foreach(k -> println(rpad(ds.dataset[k], 28), ds.n[k], " buildings, ", ds.with_height[k], " with a height"), eachindex(ds.n))
+'''
+
+[[actionGroups]]
+id = "predict"
+label = "Predict"
+
+[[actionGroups.actions]]
+id = "automaton-ahead"
+label = "Growth Ahead"
+desc = "The automaton refitted on the To and Check Epochs and run on from the Check Epoch for two steps of five years, at the pace of the cells built between them"
+models = ["automaton"]
+code = '''
+recent = growth_model(built[to_epoch], built[check_epoch]; radius = neighbours)
+pace = round(Int, 5 * new_cells / (check_epoch - to_epoch))  # the cells built in five years, as between the To and Check Epochs
+ahead = grow_built(built[check_epoch], recent, 2 * pace; steps = 2)
+println("Built cells at ", check_epoch, ": ", count(built[check_epoch]), "; ", pace, " cells built every five years, as from ", to_epoch, " to ", check_epoch)
+println("Built cells at ", check_epoch + 10, ", by the automaton: ", count(ahead), ", ", round(count(ahead) / 100; digits = 1), " km²")
+println("Coefficients of ", to_epoch, " to ", check_epoch, ": ", join(["$(recent.names[k]) $(round(recent.coefficients[k]; digits = 4))" for k in eachindex(recent.names)], ", "))
+'''
+
+[[actionGroups]]
+id = "compare"
+label = "Compare"
+
+[[actionGroups.actions]]
+id = "growth-country"
+label = "Cities of the Country"
+desc = "The 15 largest urban centres of the Country in 2020: population, built-up area a person and the growth of population and of built-up area since 1975"
+models = ["growth"]
+code = '''
+cg = query("""SELECT a.id, a.name, a.population, 1e6 * a.built_km2 / a.population AS per_person, 100 * (a.population / b.population - 1) AS pop_growth, 100 * (a.built_km2 / b.built_km2 - 1) AS built_growth
+	FROM growth a JOIN growth b ON a.id = b.id AND b.year = 1975 WHERE a.country = ? AND a.year = 2020 ORDER BY a.population DESC LIMIT 15""", [country])
+println(rpad("name", 28), lpad("population 2020", 17), lpad("m² a person", 13), lpad("population since 1975 %", 25), lpad("built-up since 1975 %", 23))
+foreach(k -> println(rpad(cg.name[k], 28), lpad(round(Int, cg.population[k]), 17), lpad(round(cg.per_person[k]; digits = 1), 13), lpad(round(cg.pop_growth[k]; digits = 1), 25),
+	lpad(round(cg.built_growth[k]; digits = 1), 23), cg.id[k] == centre_id ? "  <" : ""), eachindex(cg.id))
+'''
+
+[[actionGroups.actions]]
+id = "efficiency-country"
+label = "Cities of the Country"
+desc = "The land consumption rate, population growth rate and ratio of 2000-2020 of every urban centre of the Country, the lowest land consumption first"
+models = ["efficiency"]
+code = '''
+ce = query("SELECT id, name, lcr, pgr, ratio FROM efficiency WHERE country = ? AND period = '2000-2020' ORDER BY lcr", [country])
+println("Urban centres of ", country, ", 2000-2020")
+println(rpad("name", 28), lpad("land consumption %/yr", 23), lpad("population growth %/yr", 24), lpad("ratio", 9))
+foreach(k -> println(rpad(ce.name[k], 28), lpad(ismissing(ce.lcr[k]) ? "-" : string(round(100 * ce.lcr[k]; digits = 2)), 23), lpad(ismissing(ce.pgr[k]) ? "-" : string(round(100 * ce.pgr[k]; digits = 2)), 24),
+	lpad(ratio_text(ce.ratio[k]), 9), ce.id[k] == centre_id ? "  <" : ""), eachindex(ce.id))
+'''
+
+[[actionGroups.actions]]
+id = "automaton-neighbours"
+label = "Neighbourhoods"
+desc = "The figure of merit of the simulation with neighbourhoods of 3 × 3, 5 × 5 and 7 × 7 cells, each calibrated anew"
+models = ["automaton"]
+code = '''
+println(rpad("neighbourhood", 15), lpad("figure of merit %", 19), lpad("hits", 8))
+for r_cells in 1:3
+	m_r = growth_model(built[from_epoch], built[to_epoch]; radius = r_cells)
+	a_r = figure_of_merit(built[to_epoch], built[check_epoch], grow_built(built[to_epoch], m_r, new_cells; steps = div(check_epoch - to_epoch, 5)))
+	println(rpad("$(2r_cells + 1) × $(2r_cells + 1)", 15), lpad(round(100 * a_r.figure_of_merit; digits = 1), 19), lpad(a_r.hits, 8))
+end
+'''
+
+[[actionGroups.actions]]
+id = "mix-rings"
+label = "Mix by Distance"
+desc = "The area of each use and the mean entropy of the cells in rings of 500 m from the place"
+models = ["mix"]
+code = '''
+ring_of(i, j) = floor(Int, hypot((i + 0.5) * side, (j + 0.5) * side) / 500)
+ring_numbers = ring_of.(mx.i, mx.j)
+println(rpad("ring, m", 12), lpad("cells", 7), lpad("mean entropy", 14), join(lpad.(uses, 14)))
+for r_ring in sort(unique(ring_numbers))
+	k = findall(==(r_ring), ring_numbers)
+	println(rpad("$(500r_ring)-$(500(r_ring + 1))", 12), lpad(length(k), 7), lpad(round(mean(mx.entropy[k]); digits = 3), 14), join(lpad.([round(sum(getproperty(mx, Symbol(u))[k]) / 1e4; digits = 1) for u in uses], 14)))
+end
+println("Areas of the uses in hectares")
+'''
+
+[[actionGroups.actions]]
+id = "density-storeys"
+label = "Storey Heights"
+desc = "The floor space index of all the cells together with storeys of 2.8, 3, 3.3 and 3.6 m for the buildings with a height and no number of floors"
+models = ["density"]
+code = '''
+for h in (2.8, 3.0, 3.3, 3.6)
+	fa = only(query("""SELECT sum(ST_Area(ST_Intersection(f.shape, p.square)) * coalesce(f.num_floors, CASE WHEN f.height IS NOT NULL THEN greatest(1, round(f.height / $(h))) END)) AS fa
+		FROM plots p JOIN footprints f ON ST_Intersects(f.shape, p.square)""").fa)
+	println("storey of ", rpad("$(h) m", 7), ": FSI ", round(coalesce(fa, 0.0) / (plan * length(pf.i)); digits = 3))
+end
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "growth-volume"
+label = "Volume and Height"
+desc = "The built volume a person at each epoch, and the mean height of the buildings of the urban centre in 2020 beside the median of the centres of the Country"
+models = ["growth"]
+code = '''
+foreach(k -> println(g.year[k], ": ", round(g.volume_m3[k] / g.population[k]; digits = 1), " m³ a person, ", round(g.volume_m3[k] / (1e6 * g.built_km2[k]); digits = 2), " m³ a m² of built-up surface"), eachindex(g.year))
+hh = query("SELECT ID_UC_G0 AS id, TRY_CAST(GH_BUH_AVG_2020 AS DOUBLE) AS height FROM centres WHERE GC_CNT_GAD_2025 = ?", [country])
+println("Mean building height in 2020: ", round(hh.height[findfirst(==(centre_id), hh.id)]; digits = 1), " m; median of the ", length(hh.id), " centres of ", country, ": ", round(median(skipmissing(hh.height)); digits = 1), " m")
+'''
+
+[[actionGroups.actions]]
+id = "efficiency-secondary"
+label = "Built-Up per Person"
+desc = "The secondary indicators of SDG 11.3.1: the built-up area a person at each epoch and the change of the built-up area between epochs"
+models = ["efficiency"]
+code = '''
+ghsl_centres(con, "GHSL"; folder = place, table = "centres")  # the built-up surface and population of each epoch
+sec = Tables.columntable(DBInterface.execute(con, "SELECT " * join(["TRY_CAST(GH_BUS_TOT_$(e) AS DOUBLE) AS b$(e), TRY_CAST(GH_POP_TOT_$(e) AS DOUBLE) AS p$(e)" for e in 1975:5:2030], ", ") * " FROM centres WHERE ID_UC_G0 = ?", [centre_id]))
+println(rpad("year", 6), lpad("m² a person", 13), lpad("change of built-up, km²", 25))
+for e in 1975:5:2030
+	bu, po = only(getproperty(sec, Symbol("b$(e)"))), only(getproperty(sec, Symbol("p$(e)")))
+	println(rpad(e, 6), lpad(round(bu / po; digits = 1), 13), lpad(e == 1975 ? "-" : string(round((bu - only(getproperty(sec, Symbol("b$(e - 5)")))) / 1e6; digits = 2)), 25))
+end
+'''
+
+[[actionGroups.actions]]
+id = "automaton-odds"
+label = "Conversion Probabilities"
+desc = "The probability the calibrated automaton gives a cell not built of being built by the To Epoch, by its share of built neighbours and its distance from the place"
+models = ["automaton"]
+code = '''
+chance(share, km) = 1 / (1 + exp(-(model.coefficients[1] + model.coefficients[2] * share + model.coefficients[3] * km)))
+println(rpad("share of built neighbours", 27), join(lpad.(["$(d) km" for d in (2, 5, 10)], 10)))
+foreach(s -> println(rpad(s, 27), join(lpad.([round(100 * chance(s, d); digits = 2) for d in (2, 5, 10)], 10))), (0.0, 0.25, 0.5, 0.75, 1.0))
+println("Probabilities in %, from ", from_epoch, " to ", to_epoch)
+'''
+
+[[actionGroups.actions]]
+id = "mix-cells"
+label = "Most Mixed Cells"
+desc = "The ten cells of highest entropy, with their position and the area of each use"
+models = ["mix"]
+code = '''
+top = sortperm(mx.entropy; rev = true)[1:min(10, length(mx.entropy))]
+println(rpad("m east", 9), rpad("m north", 9), lpad("entropy", 9), join(lpad.(uses, 14)))
+foreach(k -> println(rpad(mx.i[k] * side, 9), rpad(mx.j[k] * side, 9), lpad(round(mx.entropy[k]; digits = 3), 9), join(lpad.([round(Int, getproperty(mx, Symbol(u))[k]) for u in uses], 14))), top)
+println("Areas in m²; positions are the south-west corners of the cells from the place")
+'''
+
+[[actionGroups.actions]]
+id = "density-spacematrix"
+label = "Spacematrix"
+desc = "Each cell by its ground space index and floor space index, the Spacematrix diagram, coloured by its mean storeys, drawn with ECharts"
+models = ["density"]
+code = '''
+using ECharts
+
+sm = query("SELECT gsi, fsi, l FROM density WHERE gsi > 0")
+EChart(ec_width = 720, ec_height = 560, title = [ECharts.Title(text = "Spacematrix of Cells of $(side) m")], tooltip = ECharts.Tooltip(),
+	xAxis = [ECharts.Axis(_type = "value", name = "GSI", min = 0, max = 1)], yAxis = [ECharts.Axis(_type = "value", name = "FSI", min = 0)],
+	visualMap = ECharts.VisualMap(min = 1, max = ceil(maximum(sm.l)), dimension = "2", calculable = true, orient = "vertical", right = "1%", top = "middle", text = ["L", ""], inRange = Dict("color" => ["#fee8c8", "#e34a33"])),
+	series = [ECharts.XYSeries(_type = "scatter", symbolSize = 6, data = [[round(sm.gsi[k]; digits = 3), round(sm.fsi[k]; digits = 3), round(sm.l[k]; digits = 2)] for k in eachindex(sm.gsi)])])
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "save-growth"
+label = "Save Growth as CSV"
+desc = "The population, built-up area and volume of every urban centre at every epoch, as a CSV file in the folder landuse"
+models = ["growth"]
+code = '''
+file = joinpath(place, "urban-growth.csv")
+DBInterface.execute(con, "COPY (SELECT * FROM growth ORDER BY id, year) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM growth").n), " rows to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-efficiency"
+label = "Save Efficiency as CSV"
+desc = "The land consumption rate, population growth rate and ratio of every urban centre and period, as a CSV file in the folder landuse"
+models = ["efficiency"]
+code = '''
+file = joinpath(place, "land-use-efficiency.csv")
+DBInterface.execute(con, "COPY (SELECT * FROM efficiency ORDER BY id, period) TO '$(file)' (HEADER)")
+println("Wrote ", only(query("SELECT count(*) AS n FROM efficiency").n), " rows to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-simulation"
+label = "Save Simulation as CSV"
+desc = "The cells built after the To Epoch, observed or simulated, with their World Mollweide coordinates, as a CSV file in the folder landuse"
+models = ["automaton"]
+code = '''
+file = joinpath(place, "growth-simulation-$(check_epoch).csv")
+open(file, "w") do io
+	println(io, "x,y,observed,simulated")
+	g0 = grids[to_epoch]
+	for i in axes(simulated, 1), j in axes(simulated, 2)
+		(built[check_epoch][i, j] || simulated[i, j]) && !built[to_epoch][i, j] && println(io, g0.x[j], ",", g0.y[i], ",", Int(built[check_epoch][i, j]), ",", Int(simulated[i, j]))
+	end
+end
+println("Wrote the cells built after ", to_epoch, " to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-mix"
+label = "Save Mix as CSV"
+desc = "The area of each use and the entropy of each cell, as a CSV file in the folder landuse"
+models = ["mix"]
+code = '''
+file = joinpath(place, "land-use-mix.csv")
+DBInterface.execute(con, "COPY (SELECT i * $(side) AS m_east, j * $(side) AS m_north, * EXCLUDE (i, j) FROM mix ORDER BY i, j) TO '$(file)' (HEADER)")
+println("Wrote ", length(mx.i), " cells to ", file)
+'''
+
+[[actionGroups.actions]]
+id = "save-density"
+label = "Save Density as CSV"
+desc = "The footprint, floor area and Spacematrix measures of each cell, as a CSV file in the folder landuse"
+models = ["density"]
+code = '''
+file = joinpath(place, "building-density.csv")
+DBInterface.execute(con, "COPY (SELECT i * $(side) AS m_east, j * $(side) AS m_north, * EXCLUDE (i, j) FROM density ORDER BY i, j) TO '$(file)' (HEADER)")
+println("Wrote ", length(pf.i), " cells to ", file)
+'''
