@@ -108,10 +108,17 @@ detail = ""
 
 [[inputs]]
 id = "data"
+label = "Data"
+tooltip = "Name of a dataset shipped with Extremes.jl, the examples of Coles (2001). The default: the annual maximum sea levels at Port Pirie, South Australia, 1923-1987 (65 years, in metres), the first example of Coles (2001): its shape xi is close to 0 (Gumbel)."
+default = "portpirie"
 models = ["fit"]
-label = "Block maxima series"
-tooltip = "Vector of block maxima (e.g., annual maxima of daily losses), e.g. maxima = [maximum(b) for b in blocks]. The GEV is fitted to this series; with few blocks (under about 50) the shape xi is poorly determined. The default is the annual maximum sea levels at Port Pirie, South Australia, 1923-1987 (65 years, in metres), the first example of Coles (2001), shipped with Extremes.jl: its shape xi is close to 0 (Gumbel)."
-default = "maxima"
+
+[[inputs]]
+id = "column"
+label = "Column"
+tooltip = "Column of the block maxima (e.g. annual maxima of daily losses); with few blocks (under about 50) the shape xi is poorly determined. The default: SeaLevel."
+default = "SeaLevel"
+models = ["fit"]
 
 [[inputs]]
 id = "method"
@@ -179,8 +186,8 @@ default = "500"
 model = "fit"
 code = '''
 using Extremes, Distributions, Statistics
-{{?data=maxima}} maxima = Extremes.dataset("portpirie").SeaLevel  # annual maximum sea levels (m) at Port Pirie, 1923-1987 (Coles 2001). Replace maxima with your own block maxima.
-y = {{data}}  # block maxima, e.g. annual maxima of daily losses
+{{?data=portpirie}} # Example data: annual maximum sea levels (m) at Port Pirie, 1923-1987 (Coles 2001)
+y = Extremes.dataset("{{data}}").{{column}}  # block maxima, e.g. annual maxima of daily losses
 {{?method=mle}} fm = gevfit(y)  # maximum likelihood
 {{?method=pwm}} fm = gevfitpwm(y)  # probability-weighted moments
 {{?method=bayes}} fm = gevfitbayes(y)  # Bayesian (MCMC)
