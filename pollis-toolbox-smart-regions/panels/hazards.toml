@@ -1,0 +1,1392 @@
+# Natural Hazards: the area burned each month, the annual peaks of a river and their return periods, the earthquakes of
+# a region and their magnitudes, the indices of extreme heat and frost, the tropical storms that passed near a place,
+# and the landslides of a region with the rain before them
+
+[meta]
+title = "Natural Hazards"
+viewType = "pollis.hazards"
+defaultModel = "fire"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.11"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "hazards/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the files kept, the attribution of the data and the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "hazards/overview.md"
+bundled = true
+description = "Six natural hazards from open data: wildfire, river floods, earthquakes, extreme temperature, tropical storms and landslides"
+
+[[wikis]]
+name = "Diagnostics"
+file = "hazards/diagnostics.md"
+bundled = true
+description = "Missing months of MODIS, a model's discharge, the completeness of a catalogue, reanalysis temperatures, two winds of a storm, a catalogue from the news"
+
+[[wikis]]
+name = "Decision Guide"
+file = "hazards/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the place, radius, years, catalogue, basin and distribution"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Wildfire"
+file = "hazards/wildfire.md"
+bundled = true
+description = "MODIS's burned area, the date each cell burned, the months it could not map, and burn severity by the differenced Normalized Burn Ratio"
+
+[[wikis]]
+name = "River Floods"
+file = "hazards/river-floods.md"
+bundled = true
+description = "GloFAS's daily discharge, annual maxima, L-moments, the Gumbel and GEV distributions, return periods and plotting positions"
+
+[[wikis]]
+name = "Earthquakes"
+file = "hazards/earthquakes.md"
+bundled = true
+description = "FDSN event services, the Gutenberg-Richter relation, the magnitude of completeness, the b-value and the modified Omori law"
+
+[[wikis]]
+name = "Extreme Temperature"
+file = "hazards/extreme-temperature.md"
+bundled = true
+description = "ERA5's daily temperatures, the indices of the ETCCDI, warm and cold spells, and return levels of the hottest and coldest days"
+
+[[wikis]]
+name = "Tropical Storms"
+file = "hazards/tropical-storms.md"
+bundled = true
+description = "IBTrACS's best tracks, the storms that pass within a distance, the winds of the WMO and of the United States, and the Saffir-Simpson scale"
+
+[[wikis]]
+name = "Landslides"
+file = "hazards/landslides.md"
+bundled = true
+description = "NASA's Global Landslide Catalog, the rain before each landslide, rainfall thresholds, and the frequency ratio of slope classes"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "DDBL2026b"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "GJBR2021a"
+
+[[references]]
+key = "Mic2026a"
+
+[[references]]
+key = "E2026a"
+
+[[references]]
+key = "DDCCF...2012a"
+
+[[references]]
+key = "Ope2026c"
+
+[[references]]
+key = "HZAPS...2020a"
+
+[[references]]
+key = "IFDSN2026a"
+
+[[references]]
+key = "IWG2007a"
+
+[[references]]
+key = "USGS2017a"
+
+[[references]]
+key = "EMSC2026a"
+
+[[references]]
+key = "Ope2026b"
+
+[[references]]
+key = "Zip2024a"
+
+[[references]]
+key = "HBBHH...2020a"
+
+[[references]]
+key = "KDKKS2019a"
+
+[[references]]
+key = "NHC2026a"
+
+[[references]]
+key = "NASA2026c"
+
+[[references]]
+key = "ESAA2022a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "GBRHJ2018a"
+
+[[references]]
+key = "KB2006a"
+
+[[references]]
+key = "ABDKM...2013a"
+
+[[references]]
+key = "Hos1990a"
+
+[[references]]
+key = "HWW1985a"
+
+[[references]]
+key = "Gri1963a"
+
+[[references]]
+key = "Man1945a"
+
+[[references]]
+key = "Sen1968a"
+
+[[references]]
+key = "GR1944a"
+
+[[references]]
+key = "MS2003a"
+
+[[references]]
+key = "SB1982a"
+
+[[references]]
+key = "WW2000a"
+
+[[references]]
+key = "WW2005a"
+
+[[references]]
+key = "Oga1983a"
+
+[[references]]
+key = "UOM1995a"
+
+[[references]]
+key = "NM1965a"
+
+[[references]]
+key = "ZAHJK...2011a"
+
+[[references]]
+key = "KKLDN2010a"
+
+[[references]]
+key = "KAHLL2010a"
+
+[[references]]
+key = "KSZ2015a"
+
+[[references]]
+key = "Cai1980a"
+
+[[references]]
+key = "GPRS2008a"
+
+[[references]]
+key = "BPRLV...2010a"
+
+[[references]]
+key = "LP2007a"
+
+[[references]]
+key = "ZT1987a"
+
+[[faq]]
+question = "Why does Wildfire name months it could not read?"
+answer = '''
+The tab reads MODIS's burned area month by month from the Planetary Computer's catalogue, and the catalogue lacks some months of some tiles. The tab names them, and the area burned in them is not counted; the Next Step Months MODIS Could Not Map gives the cells of each month MODIS itself could not map.
+'''
+wiki = "Wildfire"
+
+[[faq]]
+question = "Why do the Gumbel and GEV fits of River Floods give such different return periods for the largest flood?"
+answer = '''
+The Gumbel distribution has one tail; the generalized extreme-value distribution has a shape parameter that lets the tail be heavier or bounded. With a heavy tail, a peak far above the others is less rare by the GEV than by the Gumbel distribution. The Next Step The Fits Against the Peaks puts both beside the peaks at Gringorten's plotting positions.
+'''
+wiki = "River Floods"
+
+[[faq]]
+question = "What is the magnitude of completeness in Earthquakes?"
+answer = '''
+The magnitude above which the catalogue holds every event of the region; below it some events are missed, and the b-value of the Gutenberg-Richter relation is estimated only from the events of that magnitude or more. The tab finds it by maximum curvature, the magnitude with the most events, plus 0.2.
+'''
+wiki = "Earthquakes"
+
+[[faq]]
+question = "Is the wind of Tropical Storms the wind that blew at the place?"
+answer = '''
+No: it is the strongest wind of the storm at the positions of its track within the Radius, the wind near its centre. The wind at the place depends on how far the place was from the centre and on the size of the storm.
+'''
+wiki = "Tropical Storms"
+hidden = true
+
+[[faq]]
+question = "Why are the rains of Landslides taken at each landslide's own place?"
+answer = '''
+The landslides of a region lie up to the Radius apart, and ERA5's cells are about 31 km across, so the tab reads ERA5's daily rain at the point of each landslide, for the 60 days before it, one request each. The catalogue places most landslides only within some kilometres, which the tab gives as their accuracy.
+'''
+wiki = "Landslides"
+hidden = true
+
+[[faq]]
+question = "Why does Extreme Temperature need years from 1961 to 1990?"
+answer = '''
+The warm and cold spell durations of the ETCCDI count the days above the 90th percentile of the daily highest temperature, or below the 10th of the lowest, of each day of the calendar over a base period, 1961 to 1990, so the years read must include it.
+'''
+wiki = "Extreme Temperature"
+hidden = true
+
+[[faq]]
+question = "What does the dNBR of the Next Step Burn Severity measure?"
+answer = '''
+The difference of the Normalized Burn Ratio, from the near and shortwave infrared, before and after the fire: the more the vegetation burned, the larger it is. Key and Benson give ranges of it for unburned land and for low, moderate-low, moderate-high and high severity, noting that they shift from one pair of scenes to another.
+'''
+wiki = "Wildfire"
+hidden = true
+
+[[models]]
+id = "fire"
+label = "Wildfire"
+
+[[models]]
+id = "flood"
+label = "River Floods"
+
+[[models]]
+id = "quake"
+label = "Earthquakes"
+
+[[models]]
+id = "heat"
+label = "Extreme Heat and Frost"
+
+[[models]]
+id = "storm"
+label = "Tropical Storms"
+
+[[models]]
+id = "landslide"
+label = "Landslides"
+
+[[bullets]]
+text = "Wildfire"
+detail = "The area MODIS saw burned each year and month on cells of 500 m, how often the same land burned, and the burn severity of the largest year from Sentinel-2; Evros, in Greece"
+
+[[bullets]]
+text = "River Floods"
+detail = "The annual peaks of GloFAS's daily discharge, their Gumbel and GEV distributions by L-moments, return levels and the return period of each peak; the Ahr, in Germany"
+
+[[bullets]]
+text = "Earthquakes"
+detail = "The events of an FDSN catalogue around a place: their magnitudes, the magnitude of completeness, the b-value and the decay of the aftershocks; Norcia and Amatrice, in Italy"
+
+[[bullets]]
+text = "Extreme Heat and Frost"
+detail = "ERA5's daily temperatures as the indices of extremes of the ETCCDI, then and now, and the return levels of the hottest and the coldest day of the year; Córdoba, in Andalusia"
+
+[[bullets]]
+text = "Tropical Storms"
+detail = "The storms of IBTrACS whose tracks passed within a distance of a place, their strongest winds there and their category, and how often each came; Beira, in Mozambique"
+
+[[bullets]]
+text = "Landslides"
+detail = "NASA's Global Landslide Catalog around a place: when, why and how precisely, the rain before each landslide from ERA5, a rainfall threshold and the slopes they fell on; Idukki, in Kerala"
+
+[[decisionRows]]
+task = "Wildfire"
+context = "Any place, from 2001, on cells of 500 m"
+purpose = "How much land burns each year and in which months, how often the same land burns, and how severely"
+
+[[decisionRows]]
+task = "River Floods"
+context = "Any river GloFAS models, on its grid of about 5 km"
+purpose = "How large the annual peak of a river is likely to be once in 10, 50 or 100 years, and how rare a past flood was"
+
+[[decisionRows]]
+task = "Earthquakes"
+context = "Any region an FDSN catalogue covers"
+purpose = "How many events of each magnitude, down to which magnitude the catalogue is complete, the b-value, and how aftershocks decay"
+
+[[decisionRows]]
+task = "Extreme Heat and Frost"
+context = "Any place, from 1940, on ERA5's grid of about 31 km"
+purpose = "How hot days, warm nights, frost and spells of heat and cold have changed, and how hot or cold the extreme day of a year can be"
+
+[[decisionRows]]
+task = "Tropical Storms"
+context = "Any place within reach of a basin's storms"
+purpose = "Which storms passed near a place, how strong they were, and how often a storm of each category comes"
+
+[[decisionRows]]
+task = "Landslides"
+context = "Any region with landslides in NASA's catalogue, 1988 to 2017"
+purpose = "When and why landslides happened, how much rain fell before them, and on which slopes"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the data are kept, in a folder hazards, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "wfLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is in Evros, in the north-east of Greece, near the Dadia forest."
+default = "26.05"
+models = ["fire"]
+newRow = true
+
+[[inputs]]
+id = "wfLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "41.0"
+models = ["fire"]
+
+[[inputs]]
+id = "wfRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km."
+default = "30"
+models = ["fire"]
+
+[[inputs]]
+id = "wfFrom"
+label = "From"
+tooltip = "The first year: MODIS's burned area begins in November 2000."
+default = "2001"
+models = ["fire"]
+newRow = true
+
+[[inputs]]
+id = "wfTo"
+label = "To"
+tooltip = "The last year, from From to this year."
+default = "2025"
+models = ["fire"]
+
+[[inputs]]
+id = "rfLongitude"
+label = "Longitude"
+tooltip = "The longitude of a point of the river, in degrees: GloFAS's cell nearest it is read. The example is on the Ahr, in the Rhineland-Palatinate, Germany."
+default = "7.11"
+models = ["flood"]
+newRow = true
+
+[[inputs]]
+id = "rfLatitude"
+label = "Latitude"
+tooltip = "The latitude of the point, in degrees."
+default = "50.53"
+models = ["flood"]
+
+[[inputs]]
+id = "rfYearStart"
+label = "Year Starts In"
+kind = "select"
+default = "1"
+tooltip = "The month a year of the annual peaks starts in: January, the calendar year, or October, a water year from October to September."
+models = ["flood"]
+
+[[inputs.options]]
+value = "1"
+label = "January"
+
+[[inputs.options]]
+value = "10"
+label = "October"
+
+[[inputs]]
+id = "rfFrom"
+label = "From"
+tooltip = "The first year: Open-Meteo's Flood API gives GloFAS from 1984; the years without values are left out."
+default = "1984"
+models = ["flood"]
+newRow = true
+
+[[inputs]]
+id = "rfTo"
+label = "To"
+tooltip = "The last year, from From to last year."
+default = "2025"
+models = ["flood"]
+
+[[inputs]]
+id = "eqLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the circle, in degrees. The example is between Norcia and Amatrice, in central Italy, struck in 2016 and 2017."
+default = "13.2"
+models = ["quake"]
+newRow = true
+
+[[inputs]]
+id = "eqLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the circle, in degrees."
+default = "42.75"
+models = ["quake"]
+
+[[inputs]]
+id = "eqRadiusKm"
+label = "Radius (km)"
+tooltip = "The radius of the circle, in km."
+default = "35"
+models = ["quake"]
+
+[[inputs]]
+id = "eqService"
+label = "Catalogue"
+kind = "select"
+default = "ingv"
+tooltip = "The FDSN event service the events come from."
+models = ["quake"]
+
+[[inputs.options]]
+value = "ingv"
+label = "INGV (Italy)"
+
+[[inputs.options]]
+value = "usgs"
+label = "USGS ComCat (World)"
+
+[[inputs.options]]
+value = "emsc"
+label = "EMSC Seismic Portal (World)"
+
+[[inputs]]
+id = "eqFrom"
+label = "From"
+tooltip = "The first day, as year-month-day."
+default = "2016-08-24"
+models = ["quake"]
+newRow = true
+
+[[inputs]]
+id = "eqTo"
+label = "To"
+tooltip = "The last day, as year-month-day."
+default = "2017-08-23"
+models = ["quake"]
+
+[[inputs]]
+id = "eqMinMagnitude"
+label = "Smallest Magnitude"
+tooltip = "The smallest magnitude asked for; the b-value uses only the events of the magnitude of completeness or more."
+default = "1.5"
+models = ["quake"]
+
+[[inputs]]
+id = "ehLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees. The example is Córdoba, in the valley of the Guadalquivir, Andalusia."
+default = "-4.78"
+models = ["heat"]
+newRow = true
+
+[[inputs]]
+id = "ehLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "37.88"
+models = ["heat"]
+
+[[inputs]]
+id = "ehFrom"
+label = "From"
+tooltip = "The first year, from 1940 to 1961, so that the years include the base period 1961 to 1990."
+default = "1950"
+models = ["heat"]
+newRow = true
+
+[[inputs]]
+id = "ehTo"
+label = "To"
+tooltip = "The last year, from 1990 to last year."
+default = "2025"
+models = ["heat"]
+
+[[inputs]]
+id = "tsBasin"
+label = "Basin"
+kind = "select"
+default = "SI"
+tooltip = "The basin of IBTrACS whose storms are read."
+models = ["storm"]
+newRow = true
+
+[[inputs.options]]
+value = "SI"
+label = "South Indian"
+
+[[inputs.options]]
+value = "NA"
+label = "North Atlantic"
+
+[[inputs.options]]
+value = "EP"
+label = "Eastern North Pacific"
+
+[[inputs.options]]
+value = "WP"
+label = "Western North Pacific"
+
+[[inputs.options]]
+value = "NI"
+label = "North Indian"
+
+[[inputs.options]]
+value = "SP"
+label = "South Pacific"
+
+[[inputs.options]]
+value = "SA"
+label = "South Atlantic"
+
+[[inputs]]
+id = "tsLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees. The example is Beira, on the coast of Mozambique, struck by Cyclone Idai in 2019."
+default = "34.84"
+models = ["storm"]
+
+[[inputs]]
+id = "tsLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "-19.84"
+models = ["storm"]
+
+[[inputs]]
+id = "tsRadiusKm"
+label = "Radius (km)"
+tooltip = "A storm is counted when a position of its track lies within this distance of the place, in km."
+default = "200"
+models = ["storm"]
+newRow = true
+
+[[inputs]]
+id = "tsFrom"
+label = "From"
+tooltip = "The first season of the storms."
+default = "1980"
+models = ["storm"]
+
+[[inputs]]
+id = "tsTo"
+label = "To"
+tooltip = "The last season of the storms."
+default = "2025"
+models = ["storm"]
+
+[[inputs]]
+id = "lsLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the circle, in degrees. The example is Idukki, in the Western Ghats of Kerala, India."
+default = "76.9"
+models = ["landslide"]
+newRow = true
+
+[[inputs]]
+id = "lsLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the circle, in degrees."
+default = "10.1"
+models = ["landslide"]
+
+[[inputs]]
+id = "lsRadiusKm"
+label = "Radius (km)"
+tooltip = "The radius of the circle, in km."
+default = "75"
+models = ["landslide"]
+
+[[codeBranches]]
+model = "fire"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the Sentinel-2 scenes of the Next Step Burn Severity
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, radius, fire_from, fire_to = {{wfLongitude}}, {{wfLatitude}}, 1000 * {{wfRadiusKm}}, {{wfFrom}}, {{wfTo}}
+2001 <= fire_from <= fire_to <= year(today()) || error("From and To are years from 2001 to this year, From first")
+fires = burned_area(lon, lat; from = Date(fire_from), to = Date(fire_to, 12, 31), radius, folder = joinpath(place, "modis"))  # MODIS MCD64A1 on cells of 500 m
+cell_ha = 25  # a cell of 500 m is 25 ha
+fire_years = fire_from:fire_to
+square_ha = length(fires.x) * length(fires.y) * cell_ha
+burned_ha = [count(d -> year(d) == y, fires.day) * cell_ha for y in fire_years]
+println("MODIS burned area (MCD64A1) within ", radius / 1000, " km of ", lon, ", ", lat, ", ", fire_from, " to ", fire_to, ": ", length(fires.months), " months read, ", square_ha, " ha")
+isempty(fires.absent) || println("Months the Planetary Computer lacks, not counted: ", join(Dates.format.(fires.absent, "u yyyy"), ", "))
+println(rpad("year", 6), lpad("burned (ha)", 13), lpad("% of square", 13))
+foreach(k -> println(rpad(fire_years[k], 6), lpad(burned_ha[k], 13), lpad(round(100 * burned_ha[k] / square_ha; digits = 2), 13)), eachindex(fire_years))
+fire_months = [count(d -> month(d) == m, fires.day) * cell_ha for m in 1:12]
+println("Burned in each month, all years (ha): ", join(("$(monthabbr(m)) $(fire_months[m])" for m in 1:12 if fire_months[m] > 0), ", "))
+times_burned = Dict{Int, Int}()  # how many times each cell burned
+foreach(c -> times_burned[c] = get(times_burned, c, 0) + 1, fires.cell)
+println("Burned at least once ", length(times_burned) * cell_ha, " ha (", round(100 * length(times_burned) * cell_ha / square_ha; digits = 1), "% of the square), more than once ",
+	count(>(1), values(times_burned)) * cell_ha, " ha")
+if !isempty(fires.day)
+	worst_year = fire_years[argmax(burned_ha)]
+	worst_days = filter(d -> year(d) == worst_year, fires.day)
+	println("The year that burned most: ", worst_year, ", ", maximum(burned_ha), " ha, from ", minimum(worst_days), " to ", maximum(worst_days))
+end
+'''
+
+[[codeBranches]]
+model = "flood"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the daily discharge
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, flood_from, flood_to, year_start = {{rfLongitude}}, {{rfLatitude}}, {{rfFrom}}, {{rfTo}}, {{rfYearStart}}
+1984 <= flood_from <= flood_to < year(today()) || error("From and To are years from 1984 to last year, From first")
+river_cell = glofas_discharge(con, lon, lat, Date(flood_from), Date(flood_to, 12, 31); folder = joinpath(place, "glofas"))  # GloFAS from Open-Meteo, m³/s
+flow = query("SELECT day, discharge FROM discharge WHERE discharge IS NOT NULL ORDER BY day")
+peaks = annual_maxima(flow.day, flow.discharge; first_month = year_start)  # the largest daily discharge of each year with values on 90% of its days
+length(peaks.years) >= 10 || error("GloFAS gives only ", length(peaks.years), " years here: at least 10 are needed")
+gumbel, gev = gumbel_fit(peaks.values), gev_fit(peaks.values)  # both by L-moments
+println("GloFAS at its cell centred on ", round(river_cell.longitude; digits = 3), ", ", round(river_cell.latitude; digits = 3), ": ", river_cell.days, " days, ",
+	length(peaks.years), " years with a peak, ", first(peaks.years), " to ", last(peaks.years), year_start == 1 ? "" : " (years from October)")
+println("Mean daily discharge ", round(mean(flow.discharge); digits = 1), " m³/s; median annual peak ", round(median(peaks.values); digits = 1), " m³/s")
+println("Gumbel: location ", round(gumbel.location; digits = 1), ", scale ", round(gumbel.scale; digits = 1), "; GEV: location ", round(gev.location; digits = 1), ", scale ",
+	round(gev.scale; digits = 1), ", shape ", round(gev.shape; digits = 3), gev.shape < 0 ? " (a heavy upper tail)" : " (a bounded upper tail)")
+println(rpad("return period (years)", 23), lpad("Gumbel m³/s", 13), lpad("GEV m³/s", 11))
+foreach(T -> println(rpad(T, 23), lpad(round(return_level(gumbel, T); digits = 1), 13), lpad(round(return_level(gev, T); digits = 1), 11)), [2, 5, 10, 20, 50, 100])
+println("The largest peaks, with their return periods (years):")
+for k in sortperm(peaks.values; rev = true)[1:min(5, end)]
+	println("  ", peaks.days[k], "  ", round(peaks.values[k]; digits = 1), " m³/s, Gumbel ", round(return_period(gumbel, peaks.values[k]); sigdigits = 3), ", GEV ",
+		round(return_period(gev, peaks.values[k]); sigdigits = 3))
+end
+'''
+
+[[codeBranches]]
+model = "quake"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the events
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, quake_radius, quake_service, quake_min = {{eqLongitude}}, {{eqLatitude}}, {{eqRadiusKm}}, "{{eqService}}", {{eqMinMagnitude}}
+quake_from, quake_to = Date("{{eqFrom}}"), Date("{{eqTo}}")
+quake_from <= quake_to || error("From is before To")
+quake_count = fdsn_events(con, lon, lat; radius = quake_radius, from = quake_from, to = quake_to, minmagnitude = quake_min, service = quake_service, folder = joinpath(place, "fdsn"))
+quakes = query("SELECT time, magnitude, depth FROM events WHERE magnitude IS NOT NULL ORDER BY time")
+length(quakes.magnitude) >= 50 || error("Only ", length(quakes.magnitude), " events with a magnitude: widen the circle, the days or the magnitudes")
+quake_completeness = completeness_magnitude(quakes.magnitude)  # by maximum curvature, plus 0.2
+gutenberg = b_value(quakes.magnitude; completeness = quake_completeness)  # Aki's maximum likelihood with Utsu's correction
+println(uppercase(quake_service), ", within ", quake_radius, " km of ", lon, ", ", lat, ", ", quake_from, " to ", quake_to, ": ", quake_count, " events of M ", quake_min, " or more")
+magnitude_types = query("SELECT coalesce(magnitude_type, 'not given') AS t, count(*) AS n FROM events GROUP BY ALL ORDER BY n DESC")
+println("Magnitude types: ", join(("$(magnitude_types.t[k]) $(magnitude_types.n[k])" for k in eachindex(magnitude_types.n)), ", "))
+println(rpad("magnitude", 11), lpad("events", 8), lpad("M or more", 11))
+for m in floor(Int, minimum(quakes.magnitude)):floor(Int, maximum(quakes.magnitude))
+	println(rpad("$(m) to $(m + 1)", 11), lpad(count(x -> m <= x < m + 1, quakes.magnitude), 8), lpad(count(>=(m), quakes.magnitude), 11))
+end
+println("Magnitude of completeness ", quake_completeness, "; b-value ", round(gutenberg.b; digits = 2), " ± ", round(gutenberg.sd; digits = 2), ", a-value ", round(gutenberg.a; digits = 2),
+	", from ", gutenberg.n, " events of M ", quake_completeness, " or more")
+println("Depth: median ", round(median(skipmissing(quakes.depth)); digits = 1), " km, 90% shallower than ", round(quantile(collect(skipmissing(quakes.depth)), 0.9); digits = 1), " km")
+largest = query("SELECT time, magnitude, magnitude_type, depth, place, km FROM events WHERE magnitude IS NOT NULL ORDER BY magnitude DESC, time LIMIT 5")
+println("The largest events:")
+foreach(k -> println("  ", largest.time[k], "  M", largest.magnitude[k], " ", largest.magnitude_type[k], ", ", largest.depth[k], " km deep, ", largest.place[k], ", ",
+	round(largest.km[k]; digits = 1), " km away"), eachindex(largest.time))
+'''
+
+[[codeBranches]]
+model = "heat"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the daily temperatures
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, heat_from, heat_to = {{ehLongitude}}, {{ehLatitude}}, {{ehFrom}}, {{ehTo}}
+1940 <= heat_from <= 1961 && 1990 <= heat_to < year(today()) || error("From is a year from 1940 to 1961 and To from 1990 to last year, so that they include 1961 to 1990")
+era5_daily(con, lon, lat, Date(heat_from), Date(heat_to, 12, 31); folder = joinpath(place, "era5"), table = "temperature")  # ERA5 from Open-Meteo, °C
+temperature = query("SELECT day, temperature_2m_max AS tx, temperature_2m_min AS tn FROM temperature ORDER BY day")
+indices = climate_indices(temperature.day, coalesce.(temperature.tx, NaN), coalesce.(temperature.tn, NaN))  # the ETCCDI's, against 1961 to 1990
+hottest_fit, coldest_fit = gev_fit(indices.txx), gev_fit(-indices.tnn)  # the coldest night as the largest of its opposite
+compared_years = min(30, length(indices.years) ÷ 2)
+early_years, late_years = 1:compared_years, (length(indices.years) - compared_years + 1):length(indices.years)
+println("ERA5 at ", lon, ", ", lat, ": ", length(indices.years), " years, ", first(indices.years), " to ", last(indices.years))
+println(rpad("mean of a year", 40), lpad("$(indices.years[first(early_years)])–$(indices.years[last(early_years)])", 12), lpad("$(indices.years[first(late_years)])–$(indices.years[last(late_years)])", 12))
+for (label, values) in (("summer days (TX > 25 °C)", indices.summer_days), ("tropical nights (TN > 20 °C)", indices.tropical_nights), ("frost days (TN < 0 °C)", indices.frost_days),
+		("ice days (TX < 0 °C)", indices.ice_days), ("hottest day, TXx (°C)", indices.txx), ("coldest night, TNn (°C)", indices.tnn),
+		("days of warm spells (WSDI)", indices.warm_spell_days), ("days of cold spells (CSDI)", indices.cold_spell_days))
+	println(rpad(label, 40), lpad(round(mean(values[early_years]); digits = 1), 12), lpad(round(mean(values[late_years]); digits = 1), 12))
+end
+println("Return levels by the GEV distribution (L-moments) of all the years:")
+println(rpad("return period (years)", 23), lpad("TXx °C", 9), lpad("TNn °C", 9))
+foreach(T -> println(rpad(T, 23), lpad(round(return_level(hottest_fit, T); digits = 1), 9), lpad(round(-return_level(coldest_fit, T); digits = 1), 9)), [10, 20, 50, 100])
+hottest, coldest = argmax(indices.txx), argmin(indices.tnn)
+println("The hottest day: ", indices.txx[hottest], " °C in ", indices.years[hottest], "; the coldest night: ", indices.tnn[coldest], " °C in ", indices.years[coldest])
+'''
+
+[[codeBranches]]
+model = "storm"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the tracks of the basin
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, storm_radius, storm_basin, storm_from, storm_to = {{tsLongitude}}, {{tsLatitude}}, {{tsRadiusKm}}, "{{tsBasin}}", {{tsFrom}}, {{tsTo}}
+storm_from <= storm_to || error("From is before To")
+basin_storms = ibtracs(con, storm_basin; folder = joinpath(place, "ibtracs"))  # the best tracks of the basin, every three hours
+storm_count = storms_near(con, lon, lat; radius = storm_radius, from = storm_from, to = storm_to)
+storms = query("SELECT sid, name, season, closest_km, closest_time, usa_wind, wmo_wind, pressure, category, nature FROM storms ORDER BY closest_time")
+storm_seasons = storm_to - storm_from + 1
+category_names = Dict(-1 => "tropical depression", 0 => "tropical storm", 1 => "category 1", 2 => "category 2", 3 => "category 3", 4 => "category 4", 5 => "category 5")
+println("IBTrACS, basin ", storm_basin, " (", basin_storms, " storms): ", storm_count, " passed within ", storm_radius, " km of ", lon, ", ", lat, " in the ", storm_seasons, " seasons ", storm_from, " to ", storm_to)
+println(rpad("strongest within the radius", 32), lpad("storms", 8), lpad("a season", 10), lpad("one in (seasons)", 18))
+for c in -1:5
+	n = count(x -> !ismissing(x) && x >= c, storms.category)
+	n == 0 && continue
+	rate = n / storm_seasons  # storms a season, taken as a Poisson process
+	println(rpad("$(category_names[c])$(c < 5 ? " or more" : "")", 32), lpad(n, 8), lpad(round(rate; digits = 2), 10), lpad(round(1 / (1 - exp(-rate)); digits = 1), 18))
+end
+println("Without a wind of the agencies of the United States: ", count(ismissing, storms.category))
+println("The storms, at their closest:")
+for k in eachindex(storms.sid)
+	wind = ismissing(storms.usa_wind[k]) ? "no US wind" : "$(round(Int, storms.usa_wind[k])) kt, $(category_names[storms.category[k]])"
+	println("  ", storms.season[k], "  ", rpad(storms.name[k], 14), lpad(round(Int, storms.closest_km[k]), 5), " km on ", Date(storms.closest_time[k]), ", ", wind,
+		ismissing(storms.pressure[k]) ? "" : ", $(round(Int, storms.pressure[k])) hPa")
+end
+'''
+
+[[codeBranches]]
+model = "landslide"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the landslides and the rain before them
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "hazards"))  # where the data are kept, and the Next Steps save their files
+lon, lat, slide_radius = {{lsLongitude}}, {{lsLatitude}}, {{lsRadiusKm}}
+slide_count = landslide_catalog(con; folder = joinpath(place, "landslides"), near = (lon, lat, slide_radius))  # NASA's Global Landslide Catalog, 1988 to 2017
+slide_count > 0 || error("NASA's catalogue has no landslide within ", slide_radius, " km of ", lon, ", ", lat)
+slides = query("SELECT id, date, title, accuracy_km, category, trigger, fatalities, longitude, latitude FROM landslides ORDER BY date, id")  # event k of the rain is the k-th
+println("NASA's Global Landslide Catalog: ", slide_count, " landslides within ", slide_radius, " km of ", lon, ", ", lat, ", ", first(slides.date), " to ", last(slides.date), ", ",
+	sum(skipmissing(slides.fatalities); init = 0), " deaths reported")
+counted_by(column) = (c = query("SELECT coalesce(CAST($(column) AS VARCHAR), 'not given') AS v, count(*) AS n FROM landslides GROUP BY ALL ORDER BY n DESC"); join(("$(c.v[k]) $(c.n[k])" for k in eachindex(c.n)), ", "))
+println("Triggers: ", counted_by("trigger"))
+println("Kinds: ", counted_by("category"))
+println("Placed within (km, 0 exact): ", counted_by("accuracy_km"))
+println("By month: ", join(("$(monthabbr(m)) $(count(d -> month(d) == m, slides.date))" for m in 1:12 if any(d -> month(d) == m, slides.date)), ", "))
+era5_before(con, slides.longitude, slides.latitude, slides.date; days = 60, folder = joinpath(place, "era5"), table = "rain_before")  # ERA5's daily rain at each landslide, mm
+rain_sums = query("SELECT event, sum(precipitation_sum) FILTER (lag = 0) AS day0, sum(precipitation_sum) FILTER (lag < 3) AS days3, sum(precipitation_sum) FILTER (lag < 10) AS days10,
+	sum(precipitation_sum) FILTER (lag < 30) AS days30 FROM rain_before GROUP BY event ORDER BY event")
+println("ERA5's rain at each landslide, mm:")
+println(rpad("days before, the day included", 31), lpad("median", 8), lpad("lowest", 8), lpad("highest", 9))
+for (label, values) in (("the day", rain_sums.day0), ("3 days", rain_sums.days3), ("10 days", rain_sums.days10), ("30 days", rain_sums.days30))
+	v = collect(skipmissing(values))
+	println(rpad(label, 31), lpad(round(median(v); digits = 1), 8), lpad(round(minimum(v); digits = 1), 8), lpad(round(maximum(v); digits = 1), 9))
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "fire-years"
+label = "Burned Area by Year"
+desc = "The hectares MODIS saw burned in each year within the square"
+models = ["fire"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Burned Area by Year, ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(fire_years))], yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = "burned", _type = "bar", data = burned_ha)])
+'''
+
+[[actionGroups.actions]]
+id = "fire-map"
+label = "Burned Area on the Map"
+desc = "The cells that burned, coloured by the last year they burned; click one for it"
+models = ["fire"]
+code = '''
+last_burned = zeros(Int, length(fires.y), length(fires.x))
+foreach(k -> last_burned[fires.cell[k]] = max(last_burned[fires.cell[k]], year(fires.day[k])), eachindex(fires.cell))
+shown = joinpath(place, "burned-$(lon)-$(lat)-$(fire_from)-$(fire_to).geojson")
+cell_polygons(shown, last_burned, fires.x, fires.y, fires.epsg; keep = last_burned .> 0)
+display(Pollis.webmap(Pollis.layer(shown; name = "Year last burned", column = "value", opacity = 0.7); title = "Burned Area, $(fire_from) to $(fire_to)"))
+'''
+
+[[actionGroups.actions]]
+id = "flood-peaks"
+label = "Annual Peaks by Year"
+desc = "The largest daily discharge of each year, with the 10-year and 100-year levels of the GEV fit"
+models = ["flood"]
+code = '''
+using ECharts
+
+level_line(name, T) = ECharts.XYSeries(name = name, _type = "line", data = fill(round(return_level(gev, T); digits = 1), length(peaks.years)), symbol = "none")
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Annual Peaks, m³/s")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["peak", "GEV 10 years", "GEV 100 years"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(peaks.years))],
+	yAxis = [ECharts.Axis(_type = "value", name = "m³/s")],
+	series = [ECharts.XYSeries(name = "peak", _type = "bar", data = round.(peaks.values; digits = 1)), level_line("GEV 10 years", 10), level_line("GEV 100 years", 100)])
+'''
+
+[[actionGroups.actions]]
+id = "flood-frequency"
+label = "The Fits Against the Peaks"
+desc = "Each peak at its return period by Gringorten's plotting position, beside the return levels of the Gumbel and GEV fits"
+models = ["flood"]
+code = '''
+using ECharts
+
+peak_periods = empirical_return_period(peaks.values)
+curve_periods = [1.05, 1.2, 1.5, 2, 3, 5, 10, 20, 50, 100, 200, 500]
+EChart(ec_width = 900, ec_height = 460, title = [ECharts.Title(text = "Return Periods of the Annual Peaks")], tooltip = ECharts.Tooltip(trigger = "item"),
+	legend = ECharts.Legend(data = ["peaks (Gringorten)", "Gumbel", "GEV"], right = "5%", top = "8%"),
+	xAxis = [ECharts.Axis(_type = "log", name = "years", min = 1)], yAxis = [ECharts.Axis(_type = "value", name = "m³/s")],
+	series = [ECharts.XYSeries(name = "peaks (Gringorten)", _type = "scatter", data = [[round(peak_periods[k]; digits = 2), round(peaks.values[k]; digits = 1)] for k in eachindex(peaks.values)]),
+	ECharts.XYSeries(name = "Gumbel", _type = "line", symbol = "none", data = [[T, round(return_level(gumbel, T); digits = 1)] for T in curve_periods]),
+	ECharts.XYSeries(name = "GEV", _type = "line", symbol = "none", data = [[T, round(return_level(gev, T); digits = 1)] for T in curve_periods])])
+'''
+
+[[actionGroups.actions]]
+id = "quake-frequency"
+label = "Frequency and Magnitude"
+desc = "The number of events of each magnitude or more, on a logarithmic scale, beside the Gutenberg-Richter line of the b-value"
+models = ["quake"]
+code = '''
+using ECharts
+
+magnitude_steps = round.(collect(minimum(quakes.magnitude):0.1:maximum(quakes.magnitude)); digits = 1)
+at_least = [count(>=(m - 1e-9), quakes.magnitude) for m in magnitude_steps]
+EChart(ec_width = 900, ec_height = 460, title = [ECharts.Title(text = "Events of Each Magnitude or More")], tooltip = ECharts.Tooltip(trigger = "item"),
+	legend = ECharts.Legend(data = ["events", "a − bM"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "value", name = "M", min = floor(Int, minimum(magnitude_steps)))],
+	yAxis = [ECharts.Axis(_type = "log", name = "events")],
+	series = [ECharts.XYSeries(name = "events", _type = "scatter", data = [[magnitude_steps[k], at_least[k]] for k in eachindex(at_least) if at_least[k] > 0]),
+	ECharts.XYSeries(name = "a − bM", _type = "line", symbol = "none", data = [[m, round(10^(gutenberg.a - gutenberg.b * m); sigdigits = 4)] for m in (quake_completeness, maximum(magnitude_steps))])])
+'''
+
+[[actionGroups.actions]]
+id = "quake-map"
+label = "Events on the Map"
+desc = "The events of M 3 or more as points, with their time, magnitude and depth; click one for them"
+models = ["quake"]
+code = '''
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+shown = geojson(con, "SELECT CAST(time AS VARCHAR) AS time, magnitude, magnitude_type, depth, place, ST_Point(longitude, latitude) AS geom FROM events WHERE magnitude >= 3";
+	file = joinpath(place, "events-$(quake_service)-$(lon)-$(lat)-$(quake_from)-$(quake_to).geojson"))
+display(Pollis.webmap(Pollis.layer(shown; name = "Magnitude", column = "magnitude"); title = "Events of M 3 or More"))
+'''
+
+[[actionGroups.actions]]
+id = "heat-extremes"
+label = "The Hottest Day and the Coldest Night by Year"
+desc = "TXx and TNn of each year"
+models = ["heat"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "TXx and TNn by Year, °C")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["TXx", "TNn"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(indices.years))],
+	yAxis = [ECharts.Axis(_type = "value", name = "TXx °C", scale = true), ECharts.Axis(_type = "value", name = "TNn °C", scale = true)],
+	series = [ECharts.XYSeries(name = "TXx", _type = "line", data = indices.txx), ECharts.XYSeries(name = "TNn", _type = "line", yAxisIndex = 1, data = indices.tnn)])
+'''
+
+[[actionGroups.actions]]
+id = "heat-counts"
+label = "Days of Heat and Frost by Year"
+desc = "The summer days, tropical nights, frost days and days of warm spells of each year"
+models = ["heat"]
+code = '''
+using ECharts
+
+count_series = [("summer days", indices.summer_days), ("tropical nights", indices.tropical_nights), ("frost days", indices.frost_days), ("warm spell days", indices.warm_spell_days)]
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Days of Heat and Frost by Year")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = first.(count_series), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(indices.years))],
+	yAxis = [ECharts.Axis(_type = "value", name = "days")], series = [ECharts.XYSeries(name = n, _type = "line", data = v) for (n, v) in count_series])
+'''
+
+[[actionGroups.actions]]
+id = "storm-tracks"
+label = "Tracks on the Map"
+desc = "The tracks of the storms that passed within the radius, coloured by season; click one for its name"
+models = ["storm"]
+code = '''
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+shown = geojson(con, "SELECT t.sid, any_value(t.name) AS name, any_value(t.season) AS season, max(t.usa_wind) AS usa_wind,
+	ST_MakeLine(list(ST_Point(t.longitude, t.latitude) ORDER BY t.time)) AS geom FROM tracks t JOIN storms s USING (sid) GROUP BY t.sid";
+	file = joinpath(place, "tracks-$(storm_basin)-$(lon)-$(lat)-$(storm_radius).geojson"))
+display(Pollis.webmap(Pollis.layer(shown; name = "Season", column = "season"); title = "Storms Within $(storm_radius) km, $(storm_from) to $(storm_to)"))
+'''
+
+[[actionGroups.actions]]
+id = "storm-months"
+label = "Storms by Month"
+desc = "The storms that passed within the radius by the month of their closest approach"
+models = ["storm"]
+code = '''
+using ECharts
+
+EChart(ec_width = 800, ec_height = 420, title = [ECharts.Title(text = "Storms Within $(storm_radius) km by Month")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = monthabbr.(1:12))], yAxis = [ECharts.Axis(_type = "value", name = "storms")],
+	series = [ECharts.XYSeries(name = "storms", _type = "bar", data = [count(t -> month(t) == m, storms.closest_time) for m in 1:12])])
+'''
+
+[[actionGroups.actions]]
+id = "slide-map"
+label = "Landslides on the Map"
+desc = "The landslides as points, with their date, kind, trigger and accuracy; click one for them"
+models = ["landslide"]
+code = '''
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+shown = geojson(con, "SELECT CAST(date AS VARCHAR) AS date, title, category, trigger, accuracy_km, fatalities, ST_Point(longitude, latitude) AS geom FROM landslides";
+	file = joinpath(place, "landslides-$(lon)-$(lat)-$(slide_radius).geojson"))
+display(Pollis.webmap(Pollis.layer(shown; name = "Trigger", column = "trigger"); title = "Landslides Within $(slide_radius) km"))
+'''
+
+[[actionGroups.actions]]
+id = "slide-rain"
+label = "Rain on the Days Before"
+desc = "The median and the upper quartile of ERA5's daily rain at the landslides on each of the 30 days before them"
+models = ["landslide"]
+code = '''
+using ECharts
+
+rain_by_lag = query("SELECT lag, median(precipitation_sum) AS middle, quantile_cont(precipitation_sum, 0.75) AS upper FROM rain_before WHERE lag < 30 GROUP BY lag ORDER BY lag DESC")
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Daily Rain Before the Landslides, mm")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["median", "upper quartile"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", name = "days before", data = string.(rain_by_lag.lag))],
+	yAxis = [ECharts.Axis(_type = "value", name = "mm")],
+	series = [ECharts.XYSeries(name = "median", _type = "bar", data = round.(rain_by_lag.middle; digits = 1)), ECharts.XYSeries(name = "upper quartile", _type = "line", data = round.(rain_by_lag.upper; digits = 1))])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "fire-unmapped"
+label = "Months MODIS Could Not Map"
+desc = "The share of the square MODIS could not map in each month, from too few clear days, and the months the catalogue lacks"
+models = ["fire"]
+code = '''
+square_cells = length(fires.x) * length(fires.y)
+unmapped_share = 100 .* fires.unmapped ./ square_cells
+println("Cells MODIS could not map: on average ", round(mean(unmapped_share); digits = 2), "% of the square a month; ", count(>(1), unmapped_share), " months above 1%")
+foreach(k -> unmapped_share[k] > 1 && println("  ", Dates.format(fires.months[k], "u yyyy"), "  ", round(unmapped_share[k]; digits = 1), "%"), eachindex(fires.months))
+println("Months not in the Planetary Computer's catalogue: ", isempty(fires.absent) ? "none" : join(Dates.format.(fires.absent, "u yyyy"), ", "))
+'''
+
+[[actionGroups.actions]]
+id = "flood-trend"
+label = "Trend in the Annual Peaks"
+desc = "The Mann-Kendall test of a trend in the annual peaks and Sen's slope"
+models = ["flood"]
+code = '''
+peak_trend = mann_kendall(peaks.values)
+peak_slope = sens_slope(Float64.(peaks.years), peaks.values)  # m³/s a year
+println("Mann-Kendall: S ", peak_trend.s, ", Z ", round(peak_trend.z; digits = 2), ", p ", round(peak_trend.p; digits = 3), "; Sen's slope ", round(peak_slope; digits = 2), " m³/s a year")
+println(peak_trend.p < 0.05 ? "A trend at the level of 5%" : "No trend at the level of 5%", " over ", length(peaks.years), " years")
+'''
+
+[[actionGroups.actions]]
+id = "flood-months"
+label = "Month of the Annual Peaks"
+desc = "How many of the annual peaks fell in each month"
+models = ["flood"]
+code = '''
+println("Annual peaks by month: ", join(("$(monthabbr(m)) $(count(d -> month(d) == m, peaks.days))" for m in 1:12 if any(d -> month(d) == m, peaks.days)), ", "))
+println("L-skewness of the peaks ", round(lmoments(peaks.values).t3; digits = 3), " (0.17 for the Gumbel distribution)")
+'''
+
+[[actionGroups.actions]]
+id = "quake-b-time"
+label = "The b-Value Through Time"
+desc = "The magnitude of completeness and the b-value of successive windows of 2,000 events, each half over the one before"
+models = ["quake"]
+code = '''
+window_size = 2000
+length(quakes.magnitude) >= window_size || error("Fewer than ", window_size, " events")
+println(rpad("from", 18), rpad("to", 18), lpad("completeness", 13), lpad("b", 7), lpad("±", 7))
+for first_event in 1:(window_size ÷ 2):(length(quakes.magnitude) - window_size + 1)
+	window = first_event:(first_event + window_size - 1)
+	window_completeness = completeness_magnitude(quakes.magnitude[window])
+	window_b = b_value(quakes.magnitude[window]; completeness = window_completeness)
+	println(rpad(Dates.format(quakes.time[first(window)], "yyyy-mm-dd HH:MM"), 18), rpad(Dates.format(quakes.time[last(window)], "yyyy-mm-dd HH:MM"), 18), lpad(window_completeness, 13), lpad(round(window_b.b; digits = 2), 7), lpad(round(window_b.sd; digits = 2), 7))
+end
+'''
+
+[[actionGroups.actions]]
+id = "heat-trend"
+label = "Trends of the Indices"
+desc = "The Mann-Kendall test and Sen's slope of each index of extremes, by decade"
+models = ["heat"]
+code = '''
+years_float = Float64.(indices.years)
+println(rpad("index", 30), lpad("Sen's slope a decade", 22), lpad("Mann-Kendall p", 16))
+for (label, values) in (("summer days", indices.summer_days), ("tropical nights", indices.tropical_nights), ("frost days", indices.frost_days), ("TXx °C", indices.txx), ("TNn °C", indices.tnn),
+		("warm spell days", indices.warm_spell_days), ("cold spell days", indices.cold_spell_days))
+	println(rpad(label, 30), lpad(round(10 * sens_slope(years_float, Float64.(values)); digits = 2), 22), lpad(round(mann_kendall(Float64.(values)).p; digits = 4), 16))
+end
+'''
+
+[[actionGroups.actions]]
+id = "storm-winds"
+label = "The Winds of the WMO and of the United States"
+desc = "The strongest wind of each storm within the radius from the agency of the WMO, averaged over its own period, beside the 1-minute wind of the United States"
+models = ["storm"]
+code = '''
+storm_agencies = query("SELECT s.name, s.season, s.wmo_wind, s.usa_wind, string_agg(DISTINCT t.wmo_agency, ', ') AS agency FROM storms s JOIN tracks t USING (sid) GROUP BY ALL ORDER BY s.season")
+in_knots(x) = ismissing(x) ? "-" : string(round(Int, x))
+println(rpad("season", 8), rpad("storm", 15), lpad("WMO kt", 8), lpad("US kt", 7), "  agency")
+foreach(k -> println(rpad(storm_agencies.season[k], 8), rpad(storm_agencies.name[k], 15), lpad(in_knots(storm_agencies.wmo_wind[k]), 8), lpad(in_knots(storm_agencies.usa_wind[k]), 7), "  ",
+	coalesce(storm_agencies.agency[k], "-")), eachindex(storm_agencies.name))
+both = [k for k in eachindex(storm_agencies.name) if !ismissing(storm_agencies.wmo_wind[k]) && !ismissing(storm_agencies.usa_wind[k])]
+isempty(both) || println("The WMO's wind over the United States' wind, median of ", length(both), " storms: ", round(median(storm_agencies.wmo_wind[both] ./ storm_agencies.usa_wind[both]); digits = 2))
+'''
+
+[[actionGroups.actions]]
+id = "slide-events"
+label = "Rain Events Cut by the Window"
+desc = "The rainfall event that ended in each landslide, after two dry days, and those that began before the 60 days read"
+models = ["landslide"]
+code = '''
+rain_events = [rain_event(query("SELECT precipitation_sum AS rain FROM rain_before WHERE event = ? ORDER BY day", [k]).rain) for k in eachindex(slides.id)]
+println(rpad("date", 12), rpad("trigger", 17), lpad("days", 6), lpad("mm", 8), "  ")
+foreach(k -> println(rpad(slides.date[k], 12), rpad(coalesce(slides.trigger[k], "not given"), 17), lpad(rain_events[k].duration, 6), lpad(round(rain_events[k].total; digits = 1), 8), "  ",
+	rain_events[k].truncated ? "began before the 60 days" : ""), eachindex(rain_events))
+println(count(e -> e.truncated, rain_events), " of ", length(rain_events), " events began before the 60 days; ", count(e -> e.duration == 0, rain_events), " landslides had no rain in the two days before")
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "fire-severity"
+label = "Burn Severity of the Largest Year"
+desc = "The differenced Normalized Burn Ratio from Sentinel-2, 40 days before the first burn of the year that burned most and 40 days after the last, on cells of 40 m; slow, it reads every clear scene"
+models = ["fire"]
+code = '''
+severity_before, severity_after = (minimum(worst_days) - Day(40), minimum(worst_days) - Day(1)), (maximum(worst_days) + Day(1), maximum(worst_days) + Day(40))
+first(severity_before) >= Date(2015, 6, 27) || error("Earth Search's Sentinel-2 Level-2A scenes begin on 27 June 2015, after the 40 days before the fires of ", worst_year)
+severity = burn_severity(con, lon, lat; before = severity_before, after = severity_after, radius = min(radius, 10000), cell = 40, folder = joinpath(place, "sentinel2"))
+severity_levels = [("enhanced regrowth", -Inf, -0.1), ("unburned", -0.1, 0.1), ("low", 0.1, 0.27), ("moderate-low", 0.27, 0.44), ("moderate-high", 0.44, 0.66), ("high", 0.66, Inf)]
+seen = filter(!isnan, severity.dnbr)
+println("Sentinel-2 within ", min(radius, 10000) / 1000, " km: ", severity.scenes.before, " scenes from ", severity_before[1], " to ", severity_before[2], ", ", severity.scenes.after, " from ",
+	severity_after[1], " to ", severity_after[2], "; ", length(seen), " of ", length(severity.dnbr), " cells seen clearly in both")
+println(rpad("severity (Key and Benson)", 26), lpad("dNBR", 14), lpad("ha", 9), lpad("%", 7))
+for (label, low, high) in severity_levels
+	n = count(x -> low <= x < high, seen)
+	println(rpad(label, 26), lpad("$(low) to $(high)", 14), lpad(round(Int, n * 0.16), 9), lpad(round(100 * n / length(seen); digits = 1), 7))
+end
+severity_shown = joinpath(place, "burn-severity-$(lon)-$(lat)-$(worst_year).geojson")
+cell_polygons(severity_shown, round.(severity.dnbr; digits = 2), severity.x, severity.y, severity.epsg; block = 3, keep = .!isnan.(severity.dnbr) .& (severity.dnbr .>= 0.1))
+display(Pollis.webmap(Pollis.layer(severity_shown; name = "dNBR", column = "value", opacity = 0.7); title = "Burn Severity, $(worst_year)"))
+'''
+
+[[actionGroups.actions]]
+id = "fire-repeat"
+label = "How Often the Same Land Burned"
+desc = "The hectares that burned once, twice and more, and the years between two fires of the same cell"
+models = ["fire"]
+code = '''
+burn_counts = collect(values(times_burned))
+println("Burned once ", count(==(1), burn_counts) * cell_ha, " ha, twice ", count(==(2), burn_counts) * cell_ha, " ha, three times or more ", count(>=(3), burn_counts) * cell_ha, " ha")
+gaps = Float64[]
+for c in keys(times_burned)
+	times_burned[c] > 1 || continue
+	burn_days = sort(fires.day[fires.cell .== c])
+	append!(gaps, Dates.value.(diff(burn_days)) ./ 365.25)
+end
+isempty(gaps) || println("Years between two fires of the same cell: median ", round(median(gaps); digits = 1), ", shortest ", round(minimum(gaps); digits = 1), ", longest ", round(maximum(gaps); digits = 1))
+'''
+
+[[actionGroups.actions]]
+id = "flood-hydrograph"
+label = "The Largest Flood Day by Day"
+desc = "The daily discharge from 10 days before the largest annual peak to 20 days after it"
+models = ["flood"]
+code = '''
+using ECharts
+
+largest_day = peaks.days[argmax(peaks.values)]
+flood_days = query("SELECT day, discharge FROM discharge WHERE day BETWEEN ? AND ? ORDER BY day", [largest_day - Day(10), largest_day + Day(20)])
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Daily Discharge Around $(largest_day), m³/s")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(flood_days.day))], yAxis = [ECharts.Axis(_type = "value", name = "m³/s")],
+	series = [ECharts.XYSeries(name = "discharge", _type = "line", data = round.(coalesce.(flood_days.discharge, NaN); digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "quake-omori"
+label = "Aftershocks of the Largest Event"
+desc = "The modified Omori law fitted by maximum likelihood to the events of M 3 or more in the 30 days after the largest, from a quarter of an hour after it"
+models = ["quake"]
+code = '''
+main_shock = largest.time[1]
+aftershock_days = [Dates.value(t - main_shock) / 86_400_000 for (t, m) in zip(quakes.time, quakes.magnitude) if t > main_shock && m >= 3]
+omori = omori_fit(aftershock_days; start = 0.01, stop = 30)
+println("After the M", largest.magnitude[1], " of ", main_shock, ": ", omori.n, " events of M 3 or more from 0.01 to 30 days")
+println("Modified Omori law: K ", round(omori.K; digits = 1), ", c ", round(omori.c; digits = 4), " days, p ", round(omori.p; digits = 3))
+omori_count(a, b) = omori.K * (abs(1 - omori.p) < 1e-9 ? log((b + omori.c) / (a + omori.c)) : ((b + omori.c)^(1 - omori.p) - (a + omori.c)^(1 - omori.p)) / (1 - omori.p))
+println(rpad("days after", 14), lpad("events", 8), lpad("by the law", 12))
+for (a, b) in ((0.01, 1), (1, 2), (2, 5), (5, 10), (10, 20), (20, 30))
+	println(rpad("$(a) to $(b)", 14), lpad(count(t -> a < t <= b, aftershock_days), 8), lpad(round(omori_count(a, b); digits = 1), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "quake-daily"
+label = "Events per Day"
+desc = "The number of events of each day"
+models = ["quake"]
+code = '''
+using ECharts
+
+quake_days = query("SELECT CAST(time AS DATE) AS day, count(*) AS n FROM events GROUP BY ALL ORDER BY day")
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Events per Day")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(quake_days.day))], yAxis = [ECharts.Axis(_type = "value", name = "events")],
+	series = [ECharts.XYSeries(name = "events", _type = "bar", data = quake_days.n)])
+'''
+
+[[actionGroups.actions]]
+id = "heat-spells"
+label = "The Longest Warm Spells"
+desc = "The ten longest spells of 6 days or more with the highest temperature above its 90th percentile of 1961 to 1990"
+models = ["heat"]
+code = '''
+warm_thresholds = calendar_percentile(temperature.day, coalesce.(temperature.tx, NaN))
+warm_spells = spells(temperature.day, coalesce.(temperature.tx, NaN), warm_thresholds)
+println(length(warm_spells.starts), " warm spells from ", first(indices.years), " to ", last(indices.years))
+println(rpad("from", 12), lpad("days", 6), lpad("hottest °C", 12))
+foreach(k -> println(rpad(warm_spells.starts[k], 12), lpad(warm_spells.lengths[k], 6), lpad(warm_spells.extremes[k], 12)), sortperm(warm_spells.lengths; rev = true)[1:min(10, end)])
+'''
+
+[[actionGroups.actions]]
+id = "heat-halves"
+label = "Return Levels Then and Now"
+desc = "The return levels of TXx and TNn from the GEV fits of the first and of the last 30 years"
+models = ["heat"]
+code = '''
+println(rpad("return period (years)", 23), lpad("TXx then", 10), lpad("TXx now", 10), lpad("TNn then", 10), lpad("TNn now", 10))
+fits = (gev_fit(indices.txx[early_years]), gev_fit(indices.txx[late_years]), gev_fit(-indices.tnn[early_years]), gev_fit(-indices.tnn[late_years]))
+foreach(T -> println(rpad(T, 23), lpad(round(return_level(fits[1], T); digits = 1), 10), lpad(round(return_level(fits[2], T); digits = 1), 10), lpad(round(-return_level(fits[3], T); digits = 1), 10),
+	lpad(round(-return_level(fits[4], T); digits = 1), 10)), [10, 20, 50])
+println("Then ", indices.years[first(early_years)], "–", indices.years[last(early_years)], ", now ", indices.years[first(late_years)], "–", indices.years[last(late_years)], "; °C")
+'''
+
+[[actionGroups.actions]]
+id = "storm-decades"
+label = "Storms per Decade"
+desc = "The storms that passed within the radius in each decade, by their strongest category there"
+models = ["storm"]
+code = '''
+decades = (10 * fld(storm_from, 10)):10:storm_to
+println(rpad("decade", 9), lpad("all", 6), lpad("tropical storm or more", 24), lpad("category 1 or more", 20))
+foreach(d -> println(rpad("$(d)s", 9), lpad(count(s -> d <= s < d + 10, storms.season), 6),
+	lpad(count(k -> d <= storms.season[k] < d + 10 && !ismissing(storms.category[k]) && storms.category[k] >= 0, eachindex(storms.season)), 24),
+	lpad(count(k -> d <= storms.season[k] < d + 10 && !ismissing(storms.category[k]) && storms.category[k] >= 1, eachindex(storms.season)), 20)), decades)
+'''
+
+[[actionGroups.actions]]
+id = "storm-strongest"
+label = "The Strongest Storm Near the Place"
+desc = "The positions of the strongest storm within twice the radius: time, distance, wind and pressure"
+models = ["storm"]
+code = '''
+strongest_sid = storms.sid[argmax(coalesce.(storms.usa_wind, -1.0))]
+strongest_track = query("SELECT time, latitude, longitude, usa_wind, wmo_wind, coalesce(wmo_pressure, usa_pressure) AS pressure, nature,
+	2 * 6371.0088 * asin(sqrt(sin(radians(latitude - ?) / 2) ^ 2 + cos(radians(latitude)) * cos(radians(?)) * sin(radians(longitude - ?) / 2) ^ 2)) AS km
+	FROM tracks WHERE sid = ? ORDER BY time", [lat, lat, lon, strongest_sid])
+println(storms.name[findfirst(==(strongest_sid), storms.sid)], " (", strongest_sid, "), the positions within ", 2storm_radius, " km:")
+println(rpad("time", 21), lpad("km", 6), lpad("US kt", 7), lpad("WMO kt", 8), lpad("hPa", 6), "  nature")
+whole_number(x) = ismissing(x) ? "-" : string(round(Int, x))
+foreach(k -> strongest_track.km[k] <= 2storm_radius && println(rpad(strongest_track.time[k], 21), lpad(round(Int, strongest_track.km[k]), 6), lpad(whole_number(strongest_track.usa_wind[k]), 7),
+	lpad(whole_number(strongest_track.wmo_wind[k]), 8), lpad(whole_number(strongest_track.pressure[k]), 6), "  ", strongest_track.nature[k]), eachindex(strongest_track.time))
+'''
+
+[[actionGroups.actions]]
+id = "slide-threshold"
+label = "A Rainfall Threshold"
+desc = "The power law of the rain of an event against its duration, fitted to the rain events that ended in landslides, and the threshold below which 5% of them lie, by the method of Brunetti et al.; the events cut by the window left out"
+models = ["landslide"]
+code = '''
+using ECharts
+
+whole_events = filter(e -> !e.truncated && e.duration > 0, [rain_event(query("SELECT precipitation_sum AS rain FROM rain_before WHERE event = ? ORDER BY day", [k]).rain) for k in eachindex(slides.id)])
+length(whole_events) >= 3 || error("Only ", length(whole_events), " rain events not cut by the window")
+threshold = power_threshold([e.duration for e in whole_events], [e.total for e in whole_events])
+println("From ", threshold.n, " rain events: E = ", round(threshold.alpha; digits = 1), " D^", round(threshold.gamma; digits = 2), "; the 5% threshold E = ", round(threshold.threshold_alpha; digits = 1),
+	" D^", round(threshold.gamma; digits = 2), " (E in mm, D in days)")
+threshold_days = [1, 2, 5, 10, 20, 40, 60]
+EChart(ec_width = 900, ec_height = 460, title = [ECharts.Title(text = "Rain Events Before the Landslides")], tooltip = ECharts.Tooltip(trigger = "item"),
+	legend = ECharts.Legend(data = ["events", "fit", "5% threshold"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "log", name = "days", min = 1)],
+	yAxis = [ECharts.Axis(_type = "log", name = "mm")],
+	series = [ECharts.XYSeries(name = "events", _type = "scatter", data = [[e.duration, round(e.total; digits = 1)] for e in whole_events]),
+	ECharts.XYSeries(name = "fit", _type = "line", symbol = "none", data = [[d, round(threshold.alpha * d^threshold.gamma; digits = 1)] for d in threshold_days]),
+	ECharts.XYSeries(name = "5% threshold", _type = "line", symbol = "none", data = [[d, round(threshold.threshold_alpha * d^threshold.gamma; digits = 1)] for d in threshold_days])])
+'''
+
+[[actionGroups.actions]]
+id = "slide-slope"
+label = "Slopes of the Landslides"
+desc = "The slope at the landslides placed within 1 km, against the slope of all the land of the circle, as frequency ratios of classes of slope; the Copernicus DEM on cells of 90 m"
+models = ["landslide"]
+code = '''
+using ArchGDAL
+
+slide_terrain = copernicus_dem(lon, lat; radius = 1000 * slide_radius, cell = 90, folder = joinpath(place, "dem"))  # elevation on cells of 90 m of the place's UTM zone
+slide_slopes = terrain_slope(slide_terrain.values, 90)  # degrees
+slope_class(s) = isnan(s) ? 0 : s < 5 ? 1 : s < 10 ? 2 : s < 15 ? 3 : s < 20 ? 4 : s < 30 ? 5 : 6
+slope_labels = ["under 5", "5 to 10", "10 to 15", "15 to 20", "20 to 30", "30 or more"]
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])
+placed = query("SELECT ST_X(p) AS x, ST_Y(p) AS y FROM (SELECT ST_Transform(ST_Point(longitude, latitude), 'EPSG:4326', 'EPSG:$(slide_terrain.epsg)', true) AS p FROM landslides WHERE accuracy_km <= 1)")
+cell_of(x, y) = (round(Int, (first(slide_terrain.y) - y) / 90) + 1, round(Int, (x - first(slide_terrain.x)) / 90) + 1)
+slide_cells = [cell_of(placed.x[k], placed.y[k]) for k in eachindex(placed.x)]
+filter!(c -> checkbounds(Bool, slide_slopes, c...), slide_cells)
+at_slides = [slope_class(slide_slopes[c...]) for c in slide_cells]
+land_classes = [slope_class(s) for s in vec(slide_slopes) if !isnan(s)]
+ratios = frequency_ratio(at_slides, land_classes, 1:6)
+println(length(at_slides), " landslides placed within 1 km; slope on cells of 90 m of the Copernicus DEM")
+println(rpad("slope (degrees)", 17), lpad("landslides", 12), lpad("land %", 9), lpad("frequency ratio", 17))
+foreach(c -> println(rpad(slope_labels[c], 17), lpad(count(==(c), at_slides), 12), lpad(round(100 * count(==(c), land_classes) / length(land_classes); digits = 1), 9), lpad(round(ratios[c]; digits = 2), 17)), 1:6)
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "fire-save"
+label = "Save the Burned Cells"
+desc = "The date each cell burned, with the UTM coordinates of its centre, as a CSV file in the folder hazards"
+models = ["fire"]
+code = '''
+saved = joinpath(place, "burned-cells-$(lon)-$(lat)-$(fire_from)-$(fire_to).csv")
+cells_grid = CartesianIndices((length(fires.y), length(fires.x)))
+open(saved, "w") do io
+	println(io, "day,x,y,epsg")
+	foreach(k -> println(io, fires.day[k], ",", fires.x[cells_grid[fires.cell[k]][2]], ",", fires.y[cells_grid[fires.cell[k]][1]], ",", fires.epsg), eachindex(fires.cell))
+end
+println("Saved ", saved, " (", length(fires.cell), " cells)")
+'''
+
+[[actionGroups.actions]]
+id = "flood-save"
+label = "Save the Annual Peaks"
+desc = "The annual peaks with their dates and return periods, as a CSV file in the folder hazards"
+models = ["flood"]
+code = '''
+saved = joinpath(place, "annual-peaks-$(lon)-$(lat)-$(flood_from)-$(flood_to).csv")
+open(saved, "w") do io
+	println(io, "year,day,discharge,gumbel_years,gev_years,gringorten_years")
+	gringorten_years = empirical_return_period(peaks.values)
+	foreach(k -> println(io, peaks.years[k], ",", peaks.days[k], ",", peaks.values[k], ",", round(return_period(gumbel, peaks.values[k]); digits = 2), ",",
+		round(return_period(gev, peaks.values[k]); digits = 2), ",", round(gringorten_years[k]; digits = 2)), eachindex(peaks.years))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "quake-save"
+label = "Save the Events"
+desc = "The events with their time, place, depth and magnitude, as a CSV file in the folder hazards"
+models = ["quake"]
+code = '''
+saved = joinpath(place, "events-$(quake_service)-$(lon)-$(lat)-$(quake_from)-$(quake_to).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM events ORDER BY time) TO '$(replace(saved, "'" => "''"))' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "heat-save"
+label = "Save the Indices"
+desc = "The indices of extremes of each year, as a CSV file in the folder hazards"
+models = ["heat"]
+code = '''
+saved = joinpath(place, "temperature-indices-$(lon)-$(lat)-$(heat_from)-$(heat_to).csv")
+open(saved, "w") do io
+	println(io, join(keys(indices), ","))
+	foreach(k -> println(io, join((v[k] for v in values(indices)), ",")), eachindex(indices.years))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "storm-save"
+label = "Save the Storms"
+desc = "The storms that passed within the radius, with their closest approach and strongest wind, as a CSV file in the folder hazards"
+models = ["storm"]
+code = '''
+saved = joinpath(place, "storms-$(storm_basin)-$(lon)-$(lat)-$(storm_radius).csv")
+DBInterface.execute(con, "COPY (SELECT * FROM storms ORDER BY closest_time) TO '$(replace(saved, "'" => "''"))' (HEADER)")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "slide-save"
+label = "Save the Landslides with Their Rain"
+desc = "The landslides with ERA5's rain of the day and of the 3, 10 and 30 days before, as a CSV file in the folder hazards"
+models = ["landslide"]
+code = '''
+saved = joinpath(place, "landslides-$(lon)-$(lat)-$(slide_radius).csv")
+DBInterface.execute(con, "COPY (SELECT l.*, r.day0 AS rain_day, r.days3 AS rain_3_days, r.days10 AS rain_10_days, r.days30 AS rain_30_days FROM (SELECT row_number() OVER (ORDER BY date, id) AS event, * FROM landslides) l
+	JOIN (SELECT event, sum(precipitation_sum) FILTER (lag = 0) AS day0, sum(precipitation_sum) FILTER (lag < 3) AS days3, sum(precipitation_sum) FILTER (lag < 10) AS days10,
+	sum(precipitation_sum) FILTER (lag < 30) AS days30 FROM rain_before GROUP BY event) r USING (event) ORDER BY date, id) TO '$(replace(saved, "'" => "''"))' (HEADER)")
+println("Saved ", saved)
+'''
