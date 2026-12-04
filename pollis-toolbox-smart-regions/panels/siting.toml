@@ -1,0 +1,1321 @@
+# Renewable Energy Siting: the yield of fixed and tracking photovoltaic systems, the wind resource and a turbine's output,
+# the land left for solar parks after exclusions, the distance to the power grid, the plants already built, and solar
+# and wind power in one place
+
+[meta]
+title = "Renewable Energy Siting"
+viewType = "pollis.siting"
+defaultModel = "solar"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.10"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "siting/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the files kept, the attribution of the data and the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "siting/overview.md"
+bundled = true
+description = "Where to put solar and wind power: the resource, the land, the grid, the plants already built, and the two sources together"
+
+[[wikis]]
+name = "Diagnostics"
+file = "siting/diagnostics.md"
+bundled = true
+description = "Gross output, reanalysis winds, the power law of shear, the accuracy of the maps, OpenStreetMap's gaps, the edge of the square"
+
+[[wikis]]
+name = "Decision Guide"
+file = "siting/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the place, years, losses, turbine, thresholds and share of solar"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Solar Yield"
+file = "siting/solar-yield.md"
+bundled = true
+description = "PVGIS's hourly radiation, the output of 1 kWp, system losses, the best slope, and single-axis and two-axis trackers"
+
+[[wikis]]
+name = "Wind Resource"
+file = "siting/wind-resource.md"
+bundled = true
+description = "ERA5's hourly wind, the Weibull distribution by maximum likelihood and by moments, wind power density, shear and power curves"
+
+[[wikis]]
+name = "Suitable Land"
+file = "siting/suitable-land.md"
+bundled = true
+description = "Exclusions of land cover, slope, distance from built-up land and protected areas, patches of a minimum size, and land per MW"
+
+[[wikis]]
+name = "Distance to the Grid"
+file = "siting/grid-distance.md"
+bundled = true
+description = "OpenStreetMap's power lines and substations, their voltages, and the exact Euclidean distance transform"
+
+[[wikis]]
+name = "Existing Plants"
+file = "siting/existing-plants.md"
+bundled = true
+description = "OpenStreetMap's power plants and generators, their sources, output and areas, and the land a plant takes per MW"
+
+[[wikis]]
+name = "Complementarity"
+file = "siting/complementarity.md"
+bundled = true
+description = "Solar and wind output hour by hour in one place, their correlation over hours, days and months, and a combined profile"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "DDBL2026b"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "ECJRC2026a"
+
+[[references]]
+key = "HMG2012a"
+
+[[references]]
+key = "Zip2024a"
+
+[[references]]
+key = "Ope2026b"
+
+[[references]]
+key = "HBBHH...2020a"
+
+[[references]]
+key = "Duf2020a"
+
+[[references]]
+key = "BCDMS...2019a"
+
+[[references]]
+key = "ESAA2022a"
+
+[[references]]
+key = "ZVDDB...2022a"
+
+[[references]]
+key = "HW2008a"
+
+[[references]]
+key = "OSMF2026b"
+
+[[references]]
+key = "Olb2026a"
+
+[[references]]
+key = "OSMWC2026b"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "JHMG1978a"
+
+[[references]]
+key = "SL2000a"
+
+[[references]]
+key = "PH1978a"
+
+[[references]]
+key = "ZT1987a"
+
+[[references]]
+key = "FH2012a"
+
+[[references]]
+key = "OCDMH2013a"
+
+[[references]]
+key = "RNTSZ...2019a"
+
+[[references]]
+key = "JCKGB2020a"
+
+[[faq]]
+question = "Why does Solar Yield give three mountings?"
+answer = '''
+PVGIS computes the output of modules fixed at a slope and azimuth, of modules turning about one axis, and of modules following the sun about two axes. The tab Solar Yield gives the output of each from the same hours of radiation, and the Next Step Gain of Tracking by Month how much each tracker adds in each month.
+'''
+wiki = "Solar Yield"
+
+[[faq]]
+question = "Is the capacity factor of Wind Resource what a wind farm would produce?"
+answer = '''
+No: it is gross, the turbine's power curve applied to ERA5's hourly speeds raised to the hub by a power law, with no losses for wakes, availability or the electrical system, and no correction for the density of the air.
+'''
+wiki = "Diagnostics"
+
+[[faq]]
+question = "What does Suitable Land leave out?"
+answer = '''
+The cells of ESA WorldCover outside the Land Allowed, those steeper than the Steepest Slope, those nearer built-up land than From Built-Up, those in OpenStreetMap's protected areas and nature reserves, and what is left in patches under the Smallest Patch. It does not weigh the soil, the owners of the land, the radiation or the distance to the grid; the tabs Solar Yield and Distance to the Grid give the last two.
+'''
+wiki = "Suitable Land"
+
+[[faq]]
+question = "Why does Distance to the Grid count the lines without a voltage only with Any?"
+answer = '''
+A line OpenStreetMap gives no voltage cannot be said to be of 132 kV or more, so the Lowest Voltage leaves it out unless it is Any. The Next Step Lines Without a Voltage gives how many there are and how the distances change when they are counted.
+'''
+wiki = "Distance to the Grid"
+hidden = true
+
+[[faq]]
+question = "Why do some plants of Existing Plants have no area?"
+answer = '''
+OpenStreetMap maps a plant as an area, its outline, or as a relation of its parts; a wind farm is often only a relation of its turbines, which are points, and has no area of its own. The tab gives the hectares of the plants mapped by an outline, and the hectares per MW of those that have both an area and an output.
+'''
+wiki = "Existing Plants"
+hidden = true
+
+[[faq]]
+question = "What does a negative correlation of Solar and Wind Together mean?"
+answer = '''
+That when one source produces more than its mean the other tends to produce less, so that each fills part of the other's gaps: complementarity in time. The tab gives the correlation over hours, days and months, which can differ.
+'''
+wiki = "Complementarity"
+hidden = true
+
+[[faq]]
+question = "Why does Wind Resource fit two Weibull distributions?"
+answer = '''
+Maximum likelihood, iterated as Seguro and Lambert give it, uses every hour; the empirical formula of Justus et al. needs only the mean and the standard deviation of the speeds. The Next Step The Fit Against the Hours compares both with the share of the hours at each speed.
+'''
+wiki = "Wind Resource"
+hidden = true
+
+[[models]]
+id = "solar"
+label = "Solar Yield"
+
+[[models]]
+id = "wind"
+label = "Wind Resource"
+
+[[models]]
+id = "land"
+label = "Suitable Land"
+
+[[models]]
+id = "grid"
+label = "Distance to the Grid"
+
+[[models]]
+id = "plants"
+label = "Existing Plants"
+
+[[models]]
+id = "hybrid"
+label = "Solar and Wind Together"
+
+[[bullets]]
+text = "Solar Yield"
+detail = "The yearly and monthly output of 1 kWp from PVGIS's hourly radiation, fixed at the best slope, on a single-axis tracker and on a two-axis tracker; near Ouarzazate, in Morocco"
+
+[[bullets]]
+text = "Wind Resource"
+detail = "ERA5's hourly wind at 100 m: the Weibull distribution, the power density, the winds by direction, and a turbine's capacity factor from its power curve; Caithness, in Scotland"
+
+[[bullets]]
+text = "Suitable Land"
+detail = "The land left for solar parks after excluding land cover, steep slopes, the surroundings of built-up land, protected areas and small patches, and the MW it could hold; Daimiel, in La Mancha"
+
+[[bullets]]
+text = "Distance to the Grid"
+detail = "OpenStreetMap's power lines and substations by voltage, and the distance from each cell of 100 m to the nearest; De Aar, in South Africa's Northern Cape"
+
+[[bullets]]
+text = "Existing Plants"
+detail = "OpenStreetMap's power plants and generators by source: their number, capacity, area and hectares per MW; Ringkøbing, in Jutland"
+
+[[bullets]]
+text = "Solar and Wind Together"
+detail = "The hourly output of solar and wind power in the same place, their correlation over hours, days and months, and the output of a mix of both; south Connemara, in the west of Ireland"
+
+[[decisionRows]]
+task = "Solar Yield"
+context = "Any place PVGIS covers, from 2005 to 2023"
+purpose = "How much 1 kWp produces in a year and in each month, and how much a tracker adds"
+
+[[decisionRows]]
+task = "Wind Resource"
+context = "Any place, from 1940, on ERA5's grid of about 31 km"
+purpose = "How strong and steady the wind is, where it comes from, and the capacity factor of a turbine"
+
+[[decisionRows]]
+task = "Suitable Land"
+context = "Any place, on cells of 30 m"
+purpose = "How much land is left for solar parks once the land that cannot or should not hold one is set aside"
+
+[[decisionRows]]
+task = "Distance to the Grid"
+context = "Any place OpenStreetMap maps the grid of, on cells of 100 m"
+purpose = "How far each piece of land is from a line or substation of a given voltage"
+
+[[decisionRows]]
+task = "Existing Plants"
+context = "Any place OpenStreetMap maps the plants of"
+purpose = "What is already built, of which source and capacity, and how much land it takes per MW"
+
+[[decisionRows]]
+task = "Solar and Wind Together"
+context = "Any place, from 2005 to 2023"
+purpose = "Whether solar and wind power fill each other's gaps, and how a mix of the two behaves hour by hour"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the data are kept, in a folder siting, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "syLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees. The example is near the Noor Ouarzazate solar complex, Morocco."
+default = "-6.87"
+models = ["solar"]
+newRow = true
+
+[[inputs]]
+id = "syLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "31.05"
+models = ["solar"]
+
+[[inputs]]
+id = "syLoss"
+label = "System Losses (%)"
+tooltip = "The losses of the whole system, in per cent of the output of the modules."
+default = "14"
+models = ["solar"]
+
+[[inputs]]
+id = "syFrom"
+label = "From"
+tooltip = "The first year: PVGIS's hourly data are of 2005 to 2023."
+default = "2014"
+models = ["solar"]
+newRow = true
+
+[[inputs]]
+id = "syTo"
+label = "To"
+tooltip = "The last year, from From to 2023."
+default = "2023"
+models = ["solar"]
+
+[[inputs]]
+id = "wrLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees. The example is in Caithness, Scotland, among its wind farms."
+default = "-3.40"
+models = ["wind"]
+newRow = true
+
+[[inputs]]
+id = "wrLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "58.45"
+models = ["wind"]
+
+[[inputs]]
+id = "wrTurbine"
+label = "Turbine"
+kind = "select"
+default = "IEA_Reference_3.4MW_130"
+tooltip = "The turbine whose power curve gives the output, from NREL's turbine models, at the height of its own hub."
+models = ["wind"]
+
+[[inputs.options]]
+value = "IEA_Reference_3.4MW_130"
+label = "IEA Wind 3.4 MW, rotor 130 m"
+
+[[inputs.options]]
+value = "2020ATB_NREL_Reference_4MW_150"
+label = "NREL 4 MW, rotor 150 m"
+
+[[inputs.options]]
+value = "2020ATB_NREL_Reference_5.5MW_175"
+label = "NREL 5.5 MW, rotor 175 m"
+
+[[inputs.options]]
+value = "2020ATB_NREL_Reference_7MW_200"
+label = "NREL 7 MW, rotor 200 m"
+
+[[inputs.options]]
+value = "DOE_GE_1.5MW_77"
+label = "GE 1.5 MW, rotor 77 m"
+
+[[inputs.options]]
+value = "VestasV82_1.65MW_82"
+label = "Vestas V82, 1.65 MW"
+
+[[inputs.options]]
+value = "VestasV47_660kW_47"
+label = "Vestas V47, 660 kW"
+
+[[inputs]]
+id = "wrFrom"
+label = "From"
+tooltip = "The first year of ERA5's hours: from 1940."
+default = "2015"
+models = ["wind"]
+newRow = true
+
+[[inputs]]
+id = "wrTo"
+label = "To"
+tooltip = "The last year, a whole year past."
+default = "2024"
+models = ["wind"]
+
+[[inputs]]
+id = "slLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is Daimiel, in La Mancha, Spain, beside the national park of the Tablas de Daimiel."
+default = "-3.60"
+models = ["land"]
+newRow = true
+
+[[inputs]]
+id = "slLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "39.15"
+models = ["land"]
+
+[[inputs]]
+id = "slRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km, read on cells of 30 m: 15 km is a million cells."
+default = "15"
+models = ["land"]
+
+[[inputs]]
+id = "slLand"
+label = "Land Allowed"
+kind = "select"
+default = "crops"
+tooltip = "The classes of ESA WorldCover a solar park may take. Tree cover, built-up land, water, wetlands, snow and ice, mangroves, and moss and lichen are always left out."
+models = ["land"]
+newRow = true
+
+[[inputs.options]]
+value = "crops"
+label = "Shrubs, Grass, Crops and Bare Ground"
+
+[[inputs.options]]
+value = "nocrops"
+label = "Shrubs, Grass and Bare Ground"
+
+[[inputs]]
+id = "slSlope"
+label = "Steepest Slope (°)"
+tooltip = "The steepest slope a cell may have, in degrees, from the Copernicus DEM."
+default = "5"
+models = ["land"]
+
+[[inputs]]
+id = "slBuilt"
+label = "From Built-Up (m)"
+tooltip = "The least distance from built-up land in WorldCover, in metres."
+default = "500"
+models = ["land"]
+
+[[inputs]]
+id = "slPatch"
+label = "Smallest Patch (ha)"
+tooltip = "The smallest patch of land left that counts, in hectares."
+default = "10"
+models = ["land"]
+newRow = true
+
+[[inputs]]
+id = "slDensity"
+label = "Hectares per MW"
+tooltip = "The land a solar park takes per MW. Ong et al. found a total area of 8.9 acres per MW, about 3.6 ha, capacity-weighted over the solar plants of the United States they studied."
+default = "3.6"
+models = ["land"]
+
+[[inputs]]
+id = "gdLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is De Aar, in South Africa's Northern Cape, among solar and wind farms."
+default = "24.01"
+models = ["grid"]
+newRow = true
+
+[[inputs]]
+id = "gdLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "-30.65"
+models = ["grid"]
+
+[[inputs]]
+id = "gdRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km, read on cells of 100 m."
+default = "30"
+models = ["grid"]
+
+[[inputs]]
+id = "gdVoltage"
+label = "Lowest Voltage"
+kind = "select"
+default = "132"
+tooltip = "The lines and substations counted: those of this voltage or more, or all of them, those without a voltage included."
+models = ["grid"]
+
+[[inputs.options]]
+value = "0"
+label = "Any"
+
+[[inputs.options]]
+value = "66"
+label = "66 kV"
+
+[[inputs.options]]
+value = "132"
+label = "132 kV"
+
+[[inputs.options]]
+value = "220"
+label = "220 kV"
+
+[[inputs.options]]
+value = "400"
+label = "400 kV"
+
+[[inputs]]
+id = "epLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is Ringkøbing, in the west of Jutland, Denmark."
+default = "8.35"
+models = ["plants"]
+newRow = true
+
+[[inputs]]
+id = "epLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "56.0"
+models = ["plants"]
+
+[[inputs]]
+id = "epRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km."
+default = "20"
+models = ["plants"]
+
+[[inputs]]
+id = "swLongitude"
+label = "Longitude"
+tooltip = "The longitude of the place, in degrees. The example is in south Connemara, on Galway Bay, in the west of Ireland."
+default = "-9.50"
+models = ["hybrid"]
+newRow = true
+
+[[inputs]]
+id = "swLatitude"
+label = "Latitude"
+tooltip = "The latitude of the place, in degrees."
+default = "53.30"
+models = ["hybrid"]
+
+[[inputs]]
+id = "swShare"
+label = "Share of Solar (%)"
+tooltip = "The share of solar in the capacity of the mix, in per cent; the rest is wind."
+default = "50"
+models = ["hybrid"]
+
+[[inputs]]
+id = "swTurbine"
+label = "Turbine"
+kind = "select"
+default = "IEA_Reference_3.4MW_130"
+tooltip = "The turbine whose power curve gives the wind output, at the height of its own hub."
+models = ["hybrid"]
+newRow = true
+
+[[inputs.options]]
+value = "IEA_Reference_3.4MW_130"
+label = "IEA Wind 3.4 MW, rotor 130 m"
+
+[[inputs.options]]
+value = "2020ATB_NREL_Reference_4MW_150"
+label = "NREL 4 MW, rotor 150 m"
+
+[[inputs.options]]
+value = "2020ATB_NREL_Reference_5.5MW_175"
+label = "NREL 5.5 MW, rotor 175 m"
+
+[[inputs.options]]
+value = "DOE_GE_1.5MW_77"
+label = "GE 1.5 MW, rotor 77 m"
+
+[[inputs]]
+id = "swFrom"
+label = "From"
+tooltip = "The first year: PVGIS's hourly data are of 2005 to 2023."
+default = "2019"
+models = ["hybrid"]
+
+[[inputs]]
+id = "swTo"
+label = "To"
+tooltip = "The last year, from From to 2023."
+default = "2023"
+models = ["hybrid"]
+
+[[codeBranches]]
+model = "solar"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the hourly output of each mounting
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, system_loss, pv_from, pv_to = {{syLongitude}}, {{syLatitude}}, {{syLoss}}, {{syFrom}}, {{syTo}}
+2005 <= pv_from <= pv_to <= 2023 || error("From and To are years from 2005 to 2023, From first")
+pv_mountings = ["fixed", "single-axis", "two-axis"]
+pv_tables = Dict(m => "pv_" * replace(m, "-" => "_") for m in pv_mountings)
+pv_systems = Dict(m => pvgis_series(con, lon, lat; mounting = m, loss = system_loss, from = pv_from, to = pv_to, folder = joinpath(place, "pvgis"), table = pv_tables[m]) for m in pv_mountings)
+pv_years = pv_to - pv_from + 1
+fixed_system = pv_systems["fixed"]
+println("PVGIS (", fixed_system.database, ") at ", lon, ", ", lat, ", ", pv_from, " to ", pv_to, ": 1 kWp of crystalline silicon with ", system_loss, "% of system losses")
+println("Fixed at the best slope of ", fixed_system.slope, " degrees and azimuth ", fixed_system.azimuth, " (0 south, 90 west, -90 east)")
+println(rpad("mounting", 13), lpad("kWh a year", 12), lpad("capacity factor %", 19), lpad("over fixed %", 14))
+for m in pv_mountings
+	capacity_factor = only(query("SELECT avg(power) AS cf FROM $(pv_tables[m])").cf)  # the mean output of 1 kW over every hour
+	println(rpad(m, 13), lpad(round(Int, pv_systems[m].yearly), 12), lpad(round(100 * capacity_factor; digits = 1), 19), lpad(round(100 * (pv_systems[m].yearly / fixed_system.yearly - 1); digits = 1), 14))
+end
+pv_monthly = Dict(m => query("SELECT month(time) AS month, sum(power) / $(pv_years) AS kwh FROM $(pv_tables[m]) GROUP BY ALL ORDER BY month").kwh for m in pv_mountings)
+println("Mean output of each month, kWh:")
+println(rpad("month", 7), join(lpad(m, 13) for m in pv_mountings))
+foreach(k -> println(rpad(monthabbr(k), 7), join(lpad(round(Int, pv_monthly[m][k]), 13) for m in pv_mountings)), 1:12)
+'''
+
+[[codeBranches]]
+model = "wind"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the hourly wind
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, wind_from, wind_to, turbine_name = {{wrLongitude}}, {{wrLatitude}}, {{wrFrom}}, {{wrTo}}, "{{wrTurbine}}"
+1940 <= wind_from <= wind_to < year(today()) || error("From and To are years from 1940 to last year, From first")
+era5_hourly(con, lon, lat, Date(wind_from, 1, 1), Date(wind_to, 12, 31); folder = joinpath(place, "era5"), table = "wind_hourly")  # ERA5 from Open-Meteo, in m/s
+wind_rows = query("SELECT time, wind_speed_10m, wind_speed_100m, wind_direction_100m FROM wind_hourly WHERE wind_speed_10m IS NOT NULL AND wind_speed_100m IS NOT NULL AND wind_direction_100m IS NOT NULL")
+speed_10, speed_100 = Float64.(wind_rows.wind_speed_10m), Float64.(wind_rows.wind_speed_100m)
+weibull_ml, weibull_moments = weibull_fit(speed_100), weibull_fit(speed_100; method = :moments)
+shear_exponent = log(mean(speed_100) / mean(speed_10)) / log(100 / 10)  # the power law between 10 m and 100 m
+turbine = turbine_curve(turbine_name; folder = joinpath(place, "turbines"))  # NREL's turbine models
+speed_hub = speed_100 .* (turbine.hub / 100)^shear_exponent
+turbine_kw = turbine_output(speed_hub, turbine)
+wind_cf = mean(turbine_kw) / turbine.rated
+println("ERA5 at ", lon, ", ", lat, ", ", wind_from, " to ", wind_to, ": ", length(speed_100), " hours")
+println("At 100 m: mean speed ", round(mean(speed_100); digits = 2), " m/s; Weibull by maximum likelihood k = ", round(weibull_ml.k; digits = 2), ", c = ", round(weibull_ml.c; digits = 2),
+	" m/s; by moments k = ", round(weibull_moments.k; digits = 2), ", c = ", round(weibull_moments.c; digits = 2), " m/s")
+println("Wind power density at 100 m (air of 1.225 kg/m³): ", round(Int, wind_power_density(speed_100)), " W/m² from the hours, ", round(Int, wind_power_density(weibull_ml.k, weibull_ml.c)),
+	" W/m² from the Weibull fit")
+println("Mean speed at 10 m ", round(mean(speed_10); digits = 2), " m/s; shear exponent ", round(shear_exponent; digits = 3), "; at the hub, ", turbine.hub, " m, ", round(mean(speed_hub); digits = 2), " m/s")
+println(turbine.name, " (", turbine.rated, " kW, rotor ", turbine.rotor, " m, cut-in ", turbine.cut_in, " and cut-out ", turbine.cut_out, " m/s): gross capacity factor ",
+	round(100 * wind_cf; digits = 1), "%, ", round(Int, mean(turbine_kw) * 8760 / 1000), " MWh a year")
+println("Hours with no output ", round(100 * mean(turbine_kw .== 0); digits = 1), "%, at rated power ", round(100 * mean(turbine_kw .>= turbine.rated); digits = 1), "%")
+wind_by_direction = wind_sectors(speed_100, Float64.(wind_rows.wind_direction_100m))  # 12 sectors of 30 degrees, where the wind comes from
+strongest = sortperm(wind_by_direction.share; rev = true)[1:3]
+println("Most frequent directions at 100 m: ", join(("$(round(Int, wind_by_direction.centre[s])) degrees $(round(wind_by_direction.share[s]; digits = 1))% at $(round(wind_by_direction.mean_speed[s]; digits = 1)) m/s" for s in strongest), "; "))
+'''
+
+[[codeBranches]]
+model = "land"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the protected areas
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, radius = {{slLongitude}}, {{slLatitude}}, 1000 * {{slRadiusKm}}
+land_allowed, max_slope, min_built_distance, min_patch_ha, ha_per_mw = "{{slLand}}", {{slSlope}}, {{slBuilt}}, {{slPatch}}, {{slDensity}}
+terrain = copernicus_dem(lon, lat; radius, folder = joinpath(place, "dem"))  # elevation on cells of 30 m of the place's UTM zone
+land_map = land_cover("worldcover", lon, lat; year = 2021, radius, cell = 30, folder = place)  # ESA WorldCover 2021 on the same cells
+terrain_slopes = terrain_slope(terrain.values, 30)  # degrees, NaN on the edge of the square
+allowed_classes = land_allowed == "crops" ? [20, 30, 40, 60] : [20, 30, 60]  # shrubland, grassland, cropland, bare or sparse vegetation
+osm_protected(con, around(lon, lat, radius); folder = joinpath(place, "osm"))  # OpenStreetMap's protected areas and nature reserves
+protected_cells = burned_cells(con, "SELECT geom FROM protected", terrain.x, terrain.y, terrain.epsg)
+built_distance = distance_to(land_map.values .== 50; cell = 30)  # metres to the nearest built-up cell
+cell_ha = 0.09  # a cell of 30 m is 0.09 ha
+exclusions = [("land cover not allowed", in.(land_map.values, Ref(allowed_classes))), ("slope above $(max_slope) degrees", terrain_slopes .<= max_slope),
+	("within $(min_built_distance) m of built-up land", built_distance .>= min_built_distance), ("protected", .!protected_cells)]
+land_left = trues(size(land_map.values))
+println("Land for solar parks within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(Int, length(land_left) * cell_ha), " ha on cells of 30 m")
+println(rpad("excluded", 36), lpad("removed (ha)", 14), lpad("left (ha)", 12), lpad("left %", 9))
+for (label, kept) in exclusions
+	removed = count(land_left .& .!kept)
+	land_left .&= kept
+	println(rpad(label, 36), lpad(round(Int, removed * cell_ha), 14), lpad(round(Int, count(land_left) * cell_ha), 12), lpad(round(100 * mean(land_left); digits = 1), 9))
+end
+patch_labels = patches(land_left)  # patches by the rule of eight neighbours
+patch_ha = zeros(maximum(patch_labels; init = 0))
+foreach(l -> l > 0 && (patch_ha[l] += cell_ha), patch_labels)
+suitable = land_left .& [l > 0 && patch_ha[l] >= min_patch_ha for l in patch_labels]
+println(rpad("in patches under $(min_patch_ha) ha", 36), lpad(round(Int, count(land_left .& .!suitable) * cell_ha), 14), lpad(round(Int, count(suitable) * cell_ha), 12), lpad(round(100 * mean(suitable); digits = 1), 9))
+kept_patches = count(>=(min_patch_ha), patch_ha)
+println("Suitable: ", round(Int, count(suitable) * cell_ha), " ha in ", kept_patches, kept_patches == 1 ? " patch" : " patches", ", the largest ", round(Int, maximum(patch_ha; init = 0.0)), " ha; at ", ha_per_mw,
+	" ha per MW, room for ", round(Int, count(suitable) * cell_ha / ha_per_mw), " MW")
+protected_areas = query("SELECT name, round(hectares) AS ha FROM protected")
+println("Protected areas: ", isempty(protected_areas.ha) ? "none in OpenStreetMap" : join(("$(coalesce(protected_areas.name[k], "unnamed")) ($(round(Int, protected_areas.ha[k])) ha)" for k in eachindex(protected_areas.ha)), "; "))
+'''
+
+[[codeBranches]]
+model = "grid"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the power network
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, radius, lowest_kv = {{gdLongitude}}, {{gdLatitude}}, 1000 * {{gdRadiusKm}}, {{gdVoltage}}
+power_counts = osm_power(con, around(lon, lat, radius); folder = joinpath(place, "osm"))  # OpenStreetMap's lines, substations, plants and generators
+grid_cells = utm_grid(lon, lat; radius, cell = 100)  # cells of 100 m of the place's UTM zone
+counted = "coalesce(voltage, 0) >= $(lowest_kv)"
+line_cells = burned_cells(con, "SELECT geom FROM power_lines WHERE $(counted)", grid_cells.x, grid_cells.y, grid_cells.epsg)
+substation_cells = burned_cells(con, "SELECT geom FROM substations WHERE $(counted)", grid_cells.x, grid_cells.y, grid_cells.epsg; touched = true)
+km_to_line, km_to_substation = distance_to(line_cells; cell = 0.1), distance_to(substation_cells; cell = 0.1)  # km from the centre of each cell
+println("OpenStreetMap within ", radius / 1000, " km of ", lon, ", ", lat, ": ", power_counts.lines, " lines, ", power_counts.substations, " substations, ", power_counts.plants, " plants")
+by_voltage = query("SELECT round(voltage) AS kv, count(*) AS n, sum(km) AS km FROM power_lines GROUP BY ALL ORDER BY kv DESC NULLS LAST")
+println("Lines by voltage: ", join(("$(ismissing(by_voltage.kv[k]) ? "not tagged" : string(round(Int, by_voltage.kv[k]), " kV")) $(round(Int, by_voltage.km[k])) km" for k in eachindex(by_voltage.n)), ", "))
+substation_voltages = query("SELECT round(voltage) AS kv, count(*) AS n FROM substations GROUP BY ALL ORDER BY kv DESC NULLS LAST")
+println("Substations by voltage: ", join(("$(ismissing(substation_voltages.kv[k]) ? "not tagged" : string(round(Int, substation_voltages.kv[k]), " kV")) $(substation_voltages.n[k])" for k in eachindex(substation_voltages.n)), ", "))
+voltage_text = lowest_kv == 0 ? "any voltage" : "$(lowest_kv) kV or more"
+println("Distance from each cell of 100 m to the nearest line or substation of ", voltage_text, ":")
+println(rpad("", 14), lpad("median km", 11), lpad("90% within", 12), join(lpad("<= $(d) km", 10) for d in (1, 2, 5, 10, 20)))
+for (label, km) in (("line", km_to_line), ("substation", km_to_substation))
+	if all(isinf, km)
+		println(rpad(label, 14), "none in the square")
+		continue
+	end
+	println(rpad(label, 14), lpad(round(median(km); digits = 1), 11), lpad(round(quantile(vec(km), 0.9); digits = 1), 12), join(lpad(string(round(100 * mean(km .<= d); digits = 1), "%"), 10) for d in (1, 2, 5, 10, 20)))
+end
+'''
+
+[[codeBranches]]
+model = "plants"
+code = '''
+using DuckDB, Tables, SmartRegions
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the power network
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, radius = {{epLongitude}}, {{epLatitude}}, 1000 * {{epRadiusKm}}
+power_counts = osm_power(con, around(lon, lat, radius); folder = joinpath(place, "osm"))  # OpenStreetMap's lines, substations, plants and generators
+println("OpenStreetMap within ", radius / 1000, " km of ", lon, ", ", lat, ": ", power_counts.plants, " plants and ", power_counts.generators, " generators")
+plant_sources = query("""SELECT coalesce(source, 'not tagged') AS source, count(*) AS plants, count(mw) AS with_mw, sum(mw) AS mw, count(hectares) AS with_area, sum(hectares) AS ha,
+	sum(hectares) FILTER (WHERE mw > 0) / sum(mw) FILTER (WHERE hectares IS NOT NULL) AS ha_per_mw FROM power_plants GROUP BY ALL ORDER BY plants DESC""")
+shown_number(v; digits = 1) = ismissing(v) ? "" : digits == 0 ? string(round(Int, v)) : string(round(v; digits))
+println(rpad("plants by source", 22), lpad("plants", 8), lpad("with MW", 9), lpad("MW", 9), lpad("with area", 11), lpad("ha", 9), lpad("ha per MW", 11))
+foreach(k -> println(rpad(plant_sources.source[k], 22), lpad(plant_sources.plants[k], 8), lpad(plant_sources.with_mw[k], 9), lpad(shown_number(plant_sources.mw[k]), 9),
+	lpad(plant_sources.with_area[k], 11), lpad(shown_number(plant_sources.ha[k]; digits = 0), 9), lpad(shown_number(plant_sources.ha_per_mw[k]; digits = 2), 11)), eachindex(plant_sources.source))
+generator_sources = query("""SELECT coalesce(source, 'not tagged') AS source, count(*) AS generators, count(mw) AS with_mw, sum(mw) AS mw, median(mw) AS median_mw
+	FROM generators GROUP BY ALL ORDER BY generators DESC""")
+println(rpad("generators by source", 22), lpad("number", 8), lpad("with MW", 9), lpad("MW", 9), lpad("median MW", 11))
+foreach(k -> println(rpad(generator_sources.source[k], 22), lpad(generator_sources.generators[k], 8), lpad(generator_sources.with_mw[k], 9), lpad(shown_number(generator_sources.mw[k]), 9),
+	lpad(shown_number(generator_sources.median_mw[k]; digits = 2), 11)), eachindex(generator_sources.source))
+'''
+
+[[codeBranches]]
+model = "hybrid"
+code = '''
+using DuckDB, Tables, SmartRegions, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the hourly solar output and wind
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "siting"))  # where the data are kept, and the Next Steps save their files
+lon, lat, mix_from, mix_to, mix_turbine, solar_share = {{swLongitude}}, {{swLatitude}}, {{swFrom}}, {{swTo}}, "{{swTurbine}}", {{swShare}} / 100
+2005 <= mix_from <= mix_to <= 2023 || error("From and To are years from 2005 to 2023, From first")
+0 <= solar_share <= 1 || error("Share of Solar is from 0 to 100")
+mix_pv = pvgis_series(con, lon, lat; from = mix_from, to = mix_to, folder = joinpath(place, "pvgis"), table = "mix_solar")  # fixed at the best slope, 14% of losses
+era5_hourly(con, lon, lat, Date(mix_from, 1, 1), Date(mix_to, 12, 31); variables = ("wind_speed_10m", "wind_speed_100m"), folder = joinpath(place, "era5"), table = "mix_wind")
+mix_curve = turbine_curve(mix_turbine; folder = joinpath(place, "turbines"))
+mix_hours = query("""SELECT w.time, s.power AS solar, w.wind_speed_10m AS v10, w.wind_speed_100m AS v100 FROM mix_wind w JOIN mix_solar s ON date_trunc('hour', s.time) = w.time
+	WHERE w.wind_speed_10m IS NOT NULL AND w.wind_speed_100m IS NOT NULL ORDER BY w.time""")
+mix_shear = log(mean(mix_hours.v100) / mean(mix_hours.v10)) / log(100 / 10)  # the power law between 10 m and 100 m
+solar_cf = Float64.(mix_hours.solar)  # the output of 1 kWp, in kW
+wind_cf_hourly = turbine_output(Float64.(mix_hours.v100) .* (mix_curve.hub / 100)^mix_shear, mix_curve) ./ mix_curve.rated
+mix_cf = solar_share .* solar_cf .+ (1 - solar_share) .* wind_cf_hourly
+function mean_by(group_keys, values)  # the mean of the values of each key, the keys in order
+	groups = Dict{eltype(group_keys), Vector{Float64}}()
+	foreach((k, v) -> push!(get!(groups, k, Float64[]), v), group_keys, values)
+	ordered = sort(collect(keys(groups)))
+	return ordered, [mean(groups[k]) for k in ordered]
+end
+day_keys, month_keys = Date.(mix_hours.time), yearmonth.(mix_hours.time)
+println("At ", lon, ", ", lat, ", ", mix_from, " to ", mix_to, ": ", length(solar_cf), " hours of PVGIS (fixed at ", mix_pv.slope, " degrees) and ERA5, ", mix_curve.name, " at ", mix_curve.hub, " m")
+println("Capacity factor: solar ", round(100 * mean(solar_cf); digits = 1), "%, wind ", round(100 * mean(wind_cf_hourly); digits = 1), "%, mix of ", round(Int, 100 * solar_share), "% solar ",
+	round(100 * mean(mix_cf); digits = 1), "%")
+println("Correlation of solar and wind: hourly ", round(cor(solar_cf, wind_cf_hourly); digits = 3), ", daily ", round(cor(last(mean_by(day_keys, solar_cf)), last(mean_by(day_keys, wind_cf_hourly))); digits = 3),
+	", monthly ", round(cor(last(mean_by(month_keys, solar_cf)), last(mean_by(month_keys, wind_cf_hourly))); digits = 3))
+println(rpad("", 8), lpad("mean %", 9), lpad("std. dev. %", 13), lpad("hours under 10%", 17), lpad("days under 10%", 16))
+for (label, series) in (("solar", solar_cf), ("wind", wind_cf_hourly), ("mix", mix_cf))
+	daily = last(mean_by(day_keys, series))
+	println(rpad(label, 8), lpad(round(100 * mean(series); digits = 1), 9), lpad(round(100 * std(series); digits = 1), 13), lpad(string(round(100 * mean(series .< 0.1); digits = 1), "%"), 17),
+		lpad(string(round(100 * mean(daily .< 0.1); digits = 1), "%"), 16))
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "solar-months"
+label = "Output by Month"
+desc = "The mean output of 1 kWp in each month, fixed, on a single-axis tracker and on a two-axis tracker"
+models = ["solar"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Output of 1 kWp by Month, kWh")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = pv_mountings, right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = monthabbr.(1:12))], yAxis = [ECharts.Axis(_type = "value", name = "kWh")],
+	series = [ECharts.XYSeries(name = m, _type = "bar", data = round.(Int, pv_monthly[m])) for m in pv_mountings])
+'''
+
+[[actionGroups.actions]]
+id = "solar-day"
+label = "An Average Day in June and December"
+desc = "The mean output of 1 kWp at each hour of the day, in UTC, fixed and on a two-axis tracker, in June and in December"
+models = ["solar"]
+code = '''
+using ECharts
+
+day_hours(m, month) = query("SELECT hour(time) AS h, avg(power) AS kw FROM $(pv_tables[m]) WHERE month(time) = ? GROUP BY ALL ORDER BY h", [month]).kw
+day_series = [(m, month) for month in (6, 12) for m in ("fixed", "two-axis")]
+day_names = ["$(m), $(monthname(month))" for (m, month) in day_series]
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "An Average Day, kW per kWp")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = day_names, right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", name = "hour (UTC)", data = string.(0:23))], yAxis = [ECharts.Axis(_type = "value", name = "kW")],
+	series = [ECharts.XYSeries(name = day_names[k], _type = "line", data = round.(day_hours(day_series[k]...); digits = 3)) for k in eachindex(day_series)])
+'''
+
+[[actionGroups.actions]]
+id = "wind-histogram"
+label = "Speeds and the Weibull Fit"
+desc = "The share of the hours at each speed at 100 m, by steps of 1 m/s, with the shares of the two Weibull fits"
+models = ["wind"]
+code = '''
+using ECharts
+
+speed_bins = 0:29
+observed_share = [100 * count(v -> b <= v < b + 1, speed_100) / length(speed_100) for b in speed_bins]
+weibull_share(w) = [100 * (exp(-(b / w.c)^w.k) - exp(-((b + 1) / w.c)^w.k)) for b in speed_bins]  # the probability of each step
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Wind Speed at 100 m, % of the Hours")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["hours", "maximum likelihood", "moments"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", name = "m/s", data = string.(speed_bins))],
+	yAxis = [ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = "hours", _type = "bar", data = round.(observed_share; digits = 2)), ECharts.XYSeries(name = "maximum likelihood", _type = "line", data = round.(weibull_share(weibull_ml); digits = 2)),
+	ECharts.XYSeries(name = "moments", _type = "line", data = round.(weibull_share(weibull_moments); digits = 2))])
+'''
+
+[[actionGroups.actions]]
+id = "wind-directions"
+label = "Wind by Direction"
+desc = "The share of the hours from each of 12 sectors of 30 degrees, where the wind at 100 m comes from"
+models = ["wind"]
+code = '''
+using ECharts
+
+EChart(ec_width = 800, ec_height = 420, title = [ECharts.Title(text = "Where the Wind Comes From, % of the Hours")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", name = "degrees from north", data = string.(round.(Int, wind_by_direction.centre)))], yAxis = [ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = "hours", _type = "bar", data = round.(wind_by_direction.share; digits = 1))])
+'''
+
+[[actionGroups.actions]]
+id = "land-map"
+label = "Suitable Land on the Map"
+desc = "The cells of the square, in blocks of the most common class: suitable, or the first exclusion that removes them; click a block for it"
+models = ["land"]
+code = '''
+land_codes = fill(6, size(suitable))
+land_codes[land_left .& .!suitable] .= 5
+for k in length(exclusions):-1:1  # the first exclusion that removes a cell names it
+	land_codes[.!last(exclusions[k])] .= k
+end
+land_labels = [[k => first(exclusions[k]) for k in eachindex(exclusions)]; 5 => "in patches under $(min_patch_ha) ha"; 6 => "suitable"]
+shown = joinpath(place, "suitable-land-$(lon)-$(lat).geojson")
+cell_polygons(shown, land_codes, land_map.x, land_map.y, land_map.epsg; block = cld(length(land_map.x), 120), labels = land_labels)
+display(Pollis.webmap(Pollis.layer(shown; name = "Land for solar parks", column = "class", opacity = 0.7); title = "Suitable Land"))
+'''
+
+[[actionGroups.actions]]
+id = "land-steps"
+label = "What Each Exclusion Removes"
+desc = "The hectares left after each exclusion, in the order of the tab"
+models = ["land"]
+code = '''
+using ECharts
+
+steps_left, after_steps = trues(size(suitable)), Int[]
+foreach(e -> (steps_left .&= last(e); push!(after_steps, round(Int, count(steps_left) * cell_ha))), exclusions)
+step_names = ["the square"; ["no " * first(e) for e in exclusions]; "patches of $(min_patch_ha) ha"]
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Land Left after Each Exclusion, ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = step_names)], yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = "left", _type = "bar", data = [round(Int, length(suitable) * cell_ha); after_steps; round(Int, count(suitable) * cell_ha)])])
+'''
+
+[[actionGroups.actions]]
+id = "grid-map"
+label = "The Grid on the Map"
+desc = "OpenStreetMap's power lines coloured by voltage, and its substations; click one for its tags"
+models = ["grid"]
+code = '''
+lines_shown = geojson(con, "SELECT kind, voltage, circuits, round(km, 2) AS km, geom FROM power_lines"; file = joinpath(place, "power-lines-$(lon)-$(lat).geojson"))
+substations_shown = geojson(con, "SELECT name, voltage, kind, geom FROM substations"; file = joinpath(place, "substations-$(lon)-$(lat).geojson"))
+display(Pollis.webmap(Pollis.layer(lines_shown; name = "Lines, kV", column = "voltage"), Pollis.layer(substations_shown; name = "Substations", color = "#e15759", opacity = 0.8); title = "The Power Grid"))
+'''
+
+[[actionGroups.actions]]
+id = "grid-distance-map"
+label = "Distance to a Substation on the Map"
+desc = "The distance from each cell to the nearest substation of the Lowest Voltage or more, in blocks of their mean, in km"
+models = ["grid"]
+code = '''
+all(isinf, km_to_substation) && error("No substation of $(voltage_text) in the square")
+shown = joinpath(place, "substation-distance-$(lon)-$(lat)-$(lowest_kv).geojson")
+cell_polygons(shown, km_to_substation, grid_cells.x, grid_cells.y, grid_cells.epsg; block = cld(length(grid_cells.x), 120))
+display(Pollis.webmap(Pollis.layer(shown; name = "km to a substation of $(voltage_text)", column = "value", opacity = 0.7); title = "Distance to a Substation"))
+'''
+
+[[actionGroups.actions]]
+id = "plants-map"
+label = "Plants on the Map"
+desc = "OpenStreetMap's power plants and generators, coloured by source; click one for its tags"
+models = ["plants"]
+code = '''
+plants_shown = geojson(con, "SELECT source, mw, name, round(hectares, 1) AS hectares, start_date, geom FROM power_plants"; file = joinpath(place, "plants-$(lon)-$(lat).geojson"))
+generators_shown = geojson(con, "SELECT source, method, mw, start_date, geom FROM generators"; file = joinpath(place, "generators-$(lon)-$(lat).geojson"))
+display(Pollis.webmap(Pollis.layer(plants_shown; name = "Plants", column = "source", opacity = 0.5), Pollis.layer(generators_shown; name = "Generators", column = "source"); title = "Power Plants and Generators"))
+'''
+
+[[actionGroups.actions]]
+id = "plants-chart"
+label = "Capacity by Source"
+desc = "The MW tagged on the plants and on the generators of each source"
+models = ["plants"]
+code = '''
+using ECharts
+
+capacity_sources = sort(unique([plant_sources.source; generator_sources.source]))
+tagged_mw(t, s) = sum((coalesce(t.mw[k], 0.0) for k in eachindex(t.source) if t.source[k] == s); init = 0.0)
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Capacity Tagged by Source, MW")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["plants", "generators"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = capacity_sources)], yAxis = [ECharts.Axis(_type = "value", name = "MW")],
+	series = [ECharts.XYSeries(name = "plants", _type = "bar", data = [round(tagged_mw(plant_sources, s); digits = 1) for s in capacity_sources]),
+	ECharts.XYSeries(name = "generators", _type = "bar", data = [round(tagged_mw(generator_sources, s); digits = 1) for s in capacity_sources])])
+'''
+
+[[actionGroups.actions]]
+id = "hybrid-months"
+label = "Month by Month"
+desc = "The capacity factor of solar, wind and the mix in each month of the year"
+models = ["hybrid"]
+code = '''
+using ECharts
+
+calendar_months = month.(mix_hours.time)
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Capacity Factor by Month, %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["solar", "wind", "mix"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = monthabbr.(1:12))], yAxis = [ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = n, _type = "line", data = round.(100 .* last(mean_by(calendar_months, s)); digits = 1)) for (n, s) in (("solar", solar_cf), ("wind", wind_cf_hourly), ("mix", mix_cf))])
+'''
+
+[[actionGroups.actions]]
+id = "hybrid-day"
+label = "The Average Day"
+desc = "The capacity factor of solar, wind and the mix at each hour of the day, in UTC, over the whole year"
+models = ["hybrid"]
+code = '''
+using ECharts
+
+clock_hours = hour.(mix_hours.time)
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "An Average Day, Capacity Factor %")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["solar", "wind", "mix"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", name = "hour (UTC)", data = string.(0:23))], yAxis = [ECharts.Axis(_type = "value", name = "%")],
+	series = [ECharts.XYSeries(name = n, _type = "line", data = round.(100 .* last(mean_by(clock_hours, s)); digits = 1)) for (n, s) in (("solar", solar_cf), ("wind", wind_cf_hourly), ("mix", mix_cf))])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "solar-years"
+label = "Year by Year"
+desc = "The output of 1 kWp in each year for each mounting, and how far it is from the mean"
+models = ["solar"]
+code = '''
+pv_by_year = Dict(m => query("SELECT year(time) AS y, sum(power) AS kwh FROM $(pv_tables[m]) GROUP BY ALL ORDER BY y") for m in pv_mountings)
+println(rpad("year", 6), join(lpad(m, 13) for m in pv_mountings), lpad("fixed vs mean %", 17))
+for k in eachindex(pv_by_year["fixed"].y)
+	println(rpad(pv_by_year["fixed"].y[k], 6), join(lpad(round(Int, pv_by_year[m].kwh[k]), 13) for m in pv_mountings), lpad(round(100 * (pv_by_year["fixed"].kwh[k] / fixed_system.yearly - 1); digits = 1), 17))
+end
+println("Fixed: the lowest year ", round(Int, minimum(pv_by_year["fixed"].kwh)), " kWh, the highest ", round(Int, maximum(pv_by_year["fixed"].kwh)), " kWh")
+'''
+
+[[actionGroups.actions]]
+id = "wind-fit"
+label = "The Fit Against the Hours"
+desc = "The share of the hours in steps of 2 m/s against the two Weibull fits, and the wind power density of the hours against that of the fits"
+models = ["wind"]
+code = '''
+fit_share(w, a, b) = 100 * (exp(-(a / w.c)^w.k) - exp(-(b / w.c)^w.k))
+println(rpad("m/s", 9), lpad("hours %", 10), lpad("likelihood %", 14), lpad("moments %", 11))
+for a in 0:2:24
+	println(rpad("$(a)-$(a + 2)", 9), lpad(round(100 * count(v -> a <= v < a + 2, speed_100) / length(speed_100); digits = 2), 10), lpad(round(fit_share(weibull_ml, a, a + 2); digits = 2), 14),
+		lpad(round(fit_share(weibull_moments, a, a + 2); digits = 2), 11))
+end
+println("Wind power density: hours ", round(Int, wind_power_density(speed_100)), ", likelihood ", round(Int, wind_power_density(weibull_ml.k, weibull_ml.c)), ", moments ",
+	round(Int, wind_power_density(weibull_moments.k, weibull_moments.c)), " W/m²")
+println("Calm hours (0 m/s), left out of the fits: ", count(==(0), speed_100))
+'''
+
+[[actionGroups.actions]]
+id = "land-alone"
+label = "Each Exclusion Alone"
+desc = "The hectares each exclusion removes on its own, and those it alone removes, that no other exclusion would"
+models = ["land"]
+code = '''
+println(rpad("exclusion", 36), lpad("on its own (ha)", 17), lpad("it alone (ha)", 15))
+for (k, (label, kept)) in enumerate(exclusions)
+	others_keep = reduce(.&, (last(exclusions[j]) for j in eachindex(exclusions) if j != k))
+	println(rpad(label, 36), lpad(round(Int, count(.!kept) * cell_ha), 17), lpad(round(Int, count(.!kept .& others_keep) * cell_ha), 15))
+end
+println("Cells without a slope (the edge of the square, or no elevation): ", count(isnan, terrain_slopes), "; without a class in WorldCover: ", count(==(0), land_map.values))
+'''
+
+[[actionGroups.actions]]
+id = "grid-untagged"
+label = "Lines Without a Voltage"
+desc = "The lines and substations OpenStreetMap gives no voltage, and the distances when they are counted"
+models = ["grid"]
+code = '''
+untagged = query("SELECT count(*) AS n, coalesce(sum(km), 0) AS km FROM power_lines WHERE voltage IS NULL")
+println("Lines without a voltage: ", only(untagged.n), ", ", round(only(untagged.km); digits = 1), " km; substations without one: ", only(query("SELECT count(*) AS n FROM substations WHERE voltage IS NULL").n))
+any_line = distance_to(burned_cells(con, "SELECT geom FROM power_lines", grid_cells.x, grid_cells.y, grid_cells.epsg); cell = 0.1)
+any_substation = distance_to(burned_cells(con, "SELECT geom FROM substations", grid_cells.x, grid_cells.y, grid_cells.epsg; touched = true); cell = 0.1)
+shown_median(km) = all(isinf, km) ? "none" : string(round(median(km); digits = 1), " km")
+println("Median distance to a line: ", shown_median(km_to_line), " of ", voltage_text, ", ", shown_median(any_line), " counting every line")
+println("Median distance to a substation: ", shown_median(km_to_substation), " of ", voltage_text, ", ", shown_median(any_substation), " counting every substation")
+'''
+
+[[actionGroups.actions]]
+id = "plants-gaps"
+label = "What the Tags Leave Out"
+desc = "The plants without a source, an output or an area, and the MW of the generators of each source against that of its plants"
+models = ["plants"]
+code = '''
+gaps = query("SELECT count(*) FILTER (WHERE source IS NULL) AS no_source, count(*) FILTER (WHERE mw IS NULL) AS no_mw, count(*) FILTER (WHERE hectares IS NULL) AS no_area FROM power_plants")
+println("Plants without a source: ", only(gaps.no_source), "; without an output in MW: ", only(gaps.no_mw), "; without an area: ", only(gaps.no_area))
+generators_out = query("SELECT count(*) AS n FROM generators WHERE mw IS NULL")
+println("Generators without an output in MW: ", only(generators_out.n), " of ", power_counts.generators)
+tagged_mw(t, s) = sum((coalesce(t.mw[k], 0.0) for k in eachindex(t.source) if t.source[k] == s); init = 0.0)
+println(rpad("source", 22), lpad("plants MW", 11), lpad("generators MW", 15))
+for s in sort(unique([plant_sources.source; generator_sources.source]))
+	tagged_mw(plant_sources, s) + tagged_mw(generator_sources, s) > 0 && println(rpad(s, 22), lpad(round(tagged_mw(plant_sources, s); digits = 1), 11), lpad(round(tagged_mw(generator_sources, s); digits = 1), 15))
+end
+'''
+
+[[actionGroups.actions]]
+id = "hybrid-correlation"
+label = "Correlation Month by Month"
+desc = "The correlation of the hourly and daily output of solar and wind within each month of the year"
+models = ["hybrid"]
+code = '''
+println(rpad("month", 7), lpad("hourly", 9), lpad("daily", 9))
+for m in 1:12
+	in_month = month.(mix_hours.time) .== m
+	daily_solar, daily_wind = last(mean_by(day_keys[in_month], solar_cf[in_month])), last(mean_by(day_keys[in_month], wind_cf_hourly[in_month]))
+	println(rpad(monthabbr(m), 7), lpad(round(cor(solar_cf[in_month], wind_cf_hourly[in_month]); digits = 3), 9), lpad(round(cor(daily_solar, daily_wind); digits = 3), 9))
+end
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "solar-gain"
+label = "Gain of Tracking by Month"
+desc = "How much more a single-axis and a two-axis tracker produce than the fixed mounting in each month, in per cent"
+models = ["solar"]
+code = '''
+println(rpad("month", 7), lpad("single-axis %", 15), lpad("two-axis %", 12))
+foreach(k -> println(rpad(monthabbr(k), 7), lpad(round(100 * (pv_monthly["single-axis"][k] / pv_monthly["fixed"][k] - 1); digits = 1), 15),
+	lpad(round(100 * (pv_monthly["two-axis"][k] / pv_monthly["fixed"][k] - 1); digits = 1), 12)), 1:12)
+'''
+
+[[actionGroups.actions]]
+id = "wind-months"
+label = "Output by Month"
+desc = "The mean speed at the hub and the gross capacity factor of the turbine in each month of the year, and in each year"
+models = ["wind"]
+code = '''
+wind_months, wind_years = month.(wind_rows.time), year.(wind_rows.time)
+println(rpad("month", 7), lpad("hub m/s", 9), lpad("capacity factor %", 19))
+foreach(m -> println(rpad(monthabbr(m), 7), lpad(round(mean(speed_hub[wind_months .== m]); digits = 2), 9), lpad(round(100 * mean(turbine_kw[wind_months .== m]) / turbine.rated; digits = 1), 19)), 1:12)
+println(rpad("year", 7), lpad("hub m/s", 9), lpad("capacity factor %", 19))
+foreach(y -> println(rpad(y, 7), lpad(round(mean(speed_hub[wind_years .== y]); digits = 2), 9), lpad(round(100 * mean(turbine_kw[wind_years .== y]) / turbine.rated; digits = 1), 19)), wind_from:wind_to)
+'''
+
+[[actionGroups.actions]]
+id = "wind-turbines"
+label = "Every Turbine Here"
+desc = "The gross capacity factor and yearly output of each turbine of NREL's turbine models offered, each at the height of its own hub"
+models = ["wind"]
+code = '''
+println(rpad("turbine", 34), lpad("kW", 7), lpad("hub m", 7), lpad("hub m/s", 9), lpad("capacity factor %", 19), lpad("MWh a year", 12))
+for name in TURBINES
+	other = turbine_curve(name; folder = joinpath(place, "turbines"))
+	other_speed = speed_100 .* (other.hub / 100)^shear_exponent
+	other_kw = turbine_output(other_speed, other)
+	println(rpad(name, 34), lpad(round(Int, other.rated), 7), lpad(round(Int, other.hub), 7), lpad(round(mean(other_speed); digits = 2), 9), lpad(round(100 * mean(other_kw) / other.rated; digits = 1), 19),
+		lpad(round(Int, mean(other_kw) * 8760 / 1000), 12))
+end
+'''
+
+[[actionGroups.actions]]
+id = "land-slope"
+label = "Suitable Land by Steepest Slope"
+desc = "The suitable hectares and the MW they could hold with the Steepest Slope from 1 to 15 degrees, the other exclusions as they are"
+models = ["land"]
+code = '''
+function in_large_patches(mask)  # the cells of the patches of Smallest Patch or more
+	labels = patches(mask)
+	areas = zeros(maximum(labels; init = 0))
+	foreach(l -> l > 0 && (areas[l] += cell_ha), labels)
+	return mask .& [l > 0 && areas[l] >= min_patch_ha for l in labels]
+end
+other_exclusions = reduce(.&, (last(e) for e in exclusions[[1, 3, 4]]))
+println(rpad("steepest slope", 16), lpad("suitable (ha)", 15), lpad("MW", 9))
+for s in (1, 2, 3, 5, 7, 10, 15)
+	kept = in_large_patches(other_exclusions .& (terrain_slopes .<= s))
+	println(rpad(s == 1 ? "1 degree" : "$(s) degrees", 16), lpad(round(Int, count(kept) * cell_ha), 15), lpad(round(Int, count(kept) * cell_ha / ha_per_mw), 9))
+end
+'''
+
+[[actionGroups.actions]]
+id = "land-classes"
+label = "Suitable Land by Class"
+desc = "The suitable hectares by their class in ESA WorldCover, and the patches by size"
+models = ["land"]
+code = '''
+println(rpad("class", 28), lpad("suitable (ha)", 15))
+for (code, name) in WORLDCOVER_CLASSES
+	n = count(suitable .& (land_map.values .== code))
+	n > 0 && println(rpad(name, 28), lpad(round(Int, n * cell_ha), 15))
+end
+kept_areas = filter(>=(min_patch_ha), patch_ha)
+for (a, b) in ((min_patch_ha, 100), (100, 1000), (1000, Inf))
+	in_size = filter(h -> a <= h < b, kept_areas)
+	println("Patches of ", a, b == Inf ? " ha or more" : " to $(b) ha", ": ", length(in_size), ", ", round(Int, sum(in_size; init = 0.0)), " ha")
+end
+'''
+
+[[actionGroups.actions]]
+id = "grid-plants"
+label = "Plants and Their Nearest Substation"
+desc = "Each power plant in the square, with its source and output, and the distance from its centre to the centre of the nearest substation of the Lowest Voltage or more"
+models = ["grid"]
+code = '''
+centre_sql(table) = "SELECT *, ST_Point2D(ST_X(ST_Centroid(geom)), ST_Y(ST_Centroid(geom))) AS centre FROM $(table)"  # longitude and latitude
+plant_distances = query("""SELECT p.name, p.source, p.mw, min(ST_Distance_Spheroid(p.centre, s.centre)) / 1000 AS km FROM ($(centre_sql("power_plants"))) p, ($(centre_sql("substations"))) s
+	WHERE coalesce(s.voltage, 0) >= $(lowest_kv) GROUP BY p.osm_id, p.name, p.source, p.mw ORDER BY km""")
+isempty(plant_distances.km) && error("No plant, or no substation of $(voltage_text), in the square")
+println(rpad("plant", 48), rpad("source", 10), lpad("MW", 8), lpad("km", 7))
+foreach(k -> println(rpad(first(coalesce(plant_distances.name[k], "unnamed"), 46), 48), rpad(coalesce(plant_distances.source[k], ""), 10), lpad(ismissing(plant_distances.mw[k]) ? "" : string(round(plant_distances.mw[k]; digits = 1)), 8),
+	lpad(round(plant_distances.km[k]; digits = 1), 7)), eachindex(plant_distances.km))
+'''
+
+[[actionGroups.actions]]
+id = "plants-years"
+label = "Plants by Start Year"
+desc = "The plants and generators by the year of their tag start_date (its first four digits), and their MW"
+models = ["plants"]
+code = '''
+started = query("""SELECT 'plants' AS what, TRY_CAST(nullif(regexp_extract(start_date, '[0-9]{4}'), '') AS INTEGER) AS y, count(*) AS n, sum(mw) AS mw FROM power_plants GROUP BY ALL
+	UNION ALL SELECT 'generators', TRY_CAST(nullif(regexp_extract(start_date, '[0-9]{4}'), '') AS INTEGER), count(*), sum(mw) FROM generators GROUP BY ALL ORDER BY what DESC, y NULLS LAST""")
+println(rpad("", 12), rpad("year", 12), lpad("number", 8), lpad("MW", 9))
+foreach(k -> println(rpad(started.what[k], 12), rpad(ismissing(started.y[k]) ? "not tagged" : string(started.y[k]), 12), lpad(started.n[k], 8), lpad(ismissing(started.mw[k]) ? "" : string(round(started.mw[k]; digits = 1)), 9)),
+	eachindex(started.n))
+'''
+
+[[actionGroups.actions]]
+id = "plants-largest"
+label = "Largest Plants"
+desc = "The ten plants of the largest output, with their source, area and hectares per MW"
+models = ["plants"]
+code = '''
+largest = query("SELECT coalesce(name, 'unnamed') AS name, source, mw, hectares, hectares / mw AS ha_per_mw FROM power_plants WHERE mw > 0 ORDER BY mw DESC LIMIT 10")
+println(rpad("plant", 44), rpad("source", 10), lpad("MW", 8), lpad("ha", 8), lpad("ha per MW", 11))
+foreach(k -> println(rpad(first(largest.name[k], 42), 44), rpad(coalesce(largest.source[k], ""), 10), lpad(round(largest.mw[k]; digits = 1), 8), lpad(shown_number(largest.hectares[k]; digits = 0), 8),
+	lpad(shown_number(largest.ha_per_mw[k]; digits = 2), 11)), eachindex(largest.mw))
+'''
+
+[[actionGroups.actions]]
+id = "hybrid-shares"
+label = "Every Share of Solar"
+desc = "The capacity factor, standard deviation, and hours and days under 10% of the mix for each share of solar from 0 to 100%"
+models = ["hybrid"]
+code = '''
+println(rpad("solar %", 9), lpad("mean %", 9), lpad("std. dev. %", 13), lpad("hours under 10%", 17), lpad("days under 10%", 16))
+for share in 0:0.1:1
+	shared = share .* solar_cf .+ (1 - share) .* wind_cf_hourly
+	println(rpad(round(Int, 100 * share), 9), lpad(round(100 * mean(shared); digits = 1), 9), lpad(round(100 * std(shared); digits = 1), 13), lpad(round(100 * mean(shared .< 0.1); digits = 1), 17),
+		lpad(round(100 * mean(last(mean_by(day_keys, shared)) .< 0.1); digits = 1), 16))
+end
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "solar-save"
+label = "Save the Hourly Output"
+desc = "The hourly output of 1 kWp of each mounting, as a CSV file in the folder siting"
+models = ["solar"]
+code = '''
+saved = joinpath(place, "pv-$(lon)-$(lat)-$(pv_from)-$(pv_to).csv")
+DBInterface.execute(con, """COPY (SELECT f.time, f.power AS fixed_kw, s.power AS single_axis_kw, t.power AS two_axis_kw FROM pv_fixed f JOIN pv_single_axis s USING (time) JOIN pv_two_axis t USING (time)
+	ORDER BY f.time) TO '$(saved)' (HEADER)""")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "wind-save"
+label = "Save the Hourly Wind and Output"
+desc = "ERA5's hourly speeds and direction, the speed at the hub and the turbine's output, as a CSV file in the folder siting"
+models = ["wind"]
+code = '''
+saved = joinpath(place, "wind-$(lon)-$(lat)-$(wind_from)-$(wind_to)-$(turbine_name).csv")
+open(saved, "w") do io
+	println(io, "time,speed_10m,speed_100m,direction_100m,speed_hub,output_kw")
+	foreach(k -> println(io, wind_rows.time[k], ",", speed_10[k], ",", speed_100[k], ",", wind_rows.wind_direction_100m[k], ",", round(speed_hub[k]; digits = 3), ",", round(turbine_kw[k]; digits = 1)), eachindex(speed_100))
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "land-save"
+label = "Save the Suitable Land"
+desc = "A GeoTIFF of the cells: 1 to 4 the first exclusion that removes them, 5 in small patches, 6 suitable, in the folder siting"
+models = ["land"]
+code = '''
+saved_codes = fill(UInt8(6), size(suitable))
+saved_codes[land_left .& .!suitable] .= 5
+foreach(k -> saved_codes[.!last(exclusions[k])] .= k, length(exclusions):-1:1)
+saved = joinpath(place, "suitable-land-$(lon)-$(lat).tif")
+ArchGDAL.create(saved; driver = ArchGDAL.getdriver("GTiff"), width = length(land_map.x), height = length(land_map.y), nbands = 1, dtype = UInt8) do dataset
+	ArchGDAL.write!(dataset, permutedims(saved_codes), 1)
+	ArchGDAL.setgeotransform!(dataset, [first(land_map.x) - 15, 30.0, 0.0, first(land_map.y) + 15, 0.0, -30.0])
+	ArchGDAL.setproj!(dataset, ArchGDAL.toWKT(ArchGDAL.importEPSG(land_map.epsg)))
+end
+println("Saved ", saved, ": ", join(("$(k) $(first(exclusions[k]))" for k in eachindex(exclusions)), ", "), ", 5 in patches under ", min_patch_ha, " ha, 6 suitable")
+'''
+
+[[actionGroups.actions]]
+id = "grid-save"
+label = "Save the Distances"
+desc = "A GeoTIFF of two bands, the km from each cell to the nearest line and to the nearest substation, in the folder siting"
+models = ["grid"]
+code = '''
+saved = joinpath(place, "grid-distance-$(lon)-$(lat)-$(lowest_kv).tif")
+ArchGDAL.create(saved; driver = ArchGDAL.getdriver("GTiff"), width = length(grid_cells.x), height = length(grid_cells.y), nbands = 2, dtype = Float32) do dataset
+	foreach(((b, km),) -> ArchGDAL.write!(dataset, permutedims(Float32.(km)), b), enumerate((km_to_line, km_to_substation)))
+	ArchGDAL.setgeotransform!(dataset, [first(grid_cells.x) - 50, 100.0, 0.0, first(grid_cells.y) + 50, 0.0, -100.0])
+	ArchGDAL.setproj!(dataset, ArchGDAL.toWKT(ArchGDAL.importEPSG(grid_cells.epsg)))
+end
+println("Saved ", saved, ": band 1 the km to a line, band 2 to a substation, of ", voltage_text)
+'''
+
+[[actionGroups.actions]]
+id = "plants-save"
+label = "Save the Plants"
+desc = "The plants and the generators with their tags, as two GeoJSON files in the folder siting"
+models = ["plants"]
+code = '''
+plants_saved = geojson(con, "SELECT osm_id, source, mw, name, hectares, start_date, geom FROM power_plants"; file = joinpath(place, "plants-$(lon)-$(lat).geojson"))
+generators_saved = geojson(con, "SELECT osm_id, source, method, mw, start_date, geom FROM generators"; file = joinpath(place, "generators-$(lon)-$(lat).geojson"))
+println("Saved ", plants_saved, " and ", generators_saved)
+'''
+
+[[actionGroups.actions]]
+id = "hybrid-save"
+label = "Save the Hourly Series"
+desc = "The hourly capacity factor of solar, wind and the mix, as a CSV file in the folder siting"
+models = ["hybrid"]
+code = '''
+saved = joinpath(place, "solar-wind-$(lon)-$(lat)-$(mix_from)-$(mix_to).csv")
+open(saved, "w") do io
+	println(io, "time,solar,wind,mix")
+	foreach(k -> println(io, mix_hours.time[k], ",", round(solar_cf[k]; digits = 4), ",", round(wind_cf_hourly[k]; digits = 4), ",", round(mix_cf[k]; digits = 4)), eachindex(mix_cf))
+end
+println("Saved ", saved, " (mix of ", round(Int, 100 * solar_share), "% solar)")
+'''
