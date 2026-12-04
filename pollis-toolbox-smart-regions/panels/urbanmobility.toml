@@ -385,7 +385,7 @@ models = ["transit"]
 [[inputs]]
 id = "targetHeadway"
 label = "Target Headway (Minutes)"
-tooltip = "The minutes between departures that Fleet for a Target Headway plans for each route."
+tooltip = "The minutes between departures that Fleet for a Target Headway plans for each route, and that Frequent Routes counts the routes against."
 default = "10"
 models = ["transit"]
 
@@ -945,12 +945,13 @@ foreach(k -> println(rpad(first(f.route[k], 9), 10), rpad(f.mode[k], 8), lpad(f.
 [[actionGroups.actions]]
 id = "frequent-routes"
 label = "Frequent Routes"
-desc = "The routes that leave every 10 minutes or more often at the peak, in the busier direction, and their share of the trips of the day"
+desc = "The routes that leave every Target Headway minutes or more often at the peak, in the busier direction, and their share of the trips of the day"
 models = ["transit"]
 code = '''
-f = query("SELECT mode, count(*) AS routes, CAST(sum(trips) AS INTEGER) AS trips FROM service WHERE headway <= 10 GROUP BY mode ORDER BY trips DESC")
+frequent = {{targetHeadway}}
+f = query("SELECT mode, count(*) AS routes, CAST(sum(trips) AS INTEGER) AS trips FROM service WHERE headway <= ? GROUP BY mode ORDER BY trips DESC", [frequent])
 all_trips = only(query("SELECT CAST(sum(trips) AS INTEGER) AS n FROM service").n)
-println("Routes every 10 minutes or better from ", from, ":00 to ", to, ":00: ", sum(f.routes; init = 0), ", with ", round(100 * sum(f.trips; init = 0) / all_trips; digits = 1), "% of the trips of the day")
+println("Routes every ", frequent, " minutes or better from ", from, ":00 to ", to, ":00: ", sum(f.routes; init = 0), ", with ", round(100 * sum(f.trips; init = 0) / all_trips; digits = 1), "% of the trips of the day")
 foreach(k -> println("  ", rpad(f.mode[k], 12), f.routes[k], " routes, ", f.trips[k], " trips"), eachindex(f.mode))
 '''
 
