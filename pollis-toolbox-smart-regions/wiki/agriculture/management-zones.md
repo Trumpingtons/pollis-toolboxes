@@ -36,7 +36,7 @@ A zone found from a whole season may differ from its neighbours on some dates an
 
 <a id="ref-FKSDW...2004a"></a>Fridgen, J. J., Kitchen, N. R., Sudduth, K. A., Drummond, S. T., Wiebold, W. J. and Fraisse, C. W. (2004). Management Zone Analyst (MZA). *Agronomy Journal*, 96(1), 100–108. [doi:10.2134/agronj2004.0100](https://doi.org/10.2134/agronj2004.0100)
 
-<a id="ref-Tuc1979a"></a>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment*, 8(2), 127––150. [doi:10.1016/0034-4257(79)90013-0](https://doi.org/10.1016/0034-4257(79)90013-0)
+<a id="ref-Tuc1979a"></a>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment*, 8(2), 127–150. [doi:10.1016/0034-4257(79)90013-0](https://doi.org/10.1016/0034-4257(79)90013-0)
 
 <a id="ref-ZWW2002a"></a>Zhang, N., Wang, M. and Wang, N. (2002). Precision agriculture—a worldwide overview. *Computers and Electronics in Agriculture*, 36(2-3), 113–132. [doi:10.1016/s0168-1699(02)00096-0](https://doi.org/10.1016/s0168-1699(02)00096-0)
 

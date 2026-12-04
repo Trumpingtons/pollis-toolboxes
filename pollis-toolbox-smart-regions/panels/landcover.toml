@@ -1,0 +1,1257 @@
+# Land Cover Change: annual maps of land cover and the components of their change, Hansen's forest loss, the changes of
+# CORINE Land Cover in Europe, the fragmentation of a forest, the change of vegetation between two seasons of Sentinel-2,
+# and the agreement of two maps of the same year
+
+[meta]
+title = "Land Cover Change"
+viewType = "pollis.landcover"
+defaultModel = "accounts"
+decisionFirstColumn = "Tab"
+
+[[packages]]
+name = "SmartRegions.jl"
+github = "https://github.com/Trumpingtons/SmartRegions.jl"
+minimum = "0.4.9"
+
+[[packages]]
+name = "ArchGDAL.jl"
+github = "https://github.com/yeesian/ArchGDAL.jl"
+
+[[packages]]
+name = "DuckDB.jl"
+github = "https://github.com/duckdb/DuckDB.jl"
+
+[[packages]]
+name = "Tables.jl"
+github = "https://github.com/JuliaData/Tables.jl"
+
+# Further packages the examples use: checked by the install indicator, not listed on the Powered-by line
+[requires]
+packages = ["ECharts.jl"]
+
+[[wikis]]
+name = "Factsheet"
+file = "landcover/factsheet.md"
+bundled = true
+description = "One-page reference: the six tabs, their data, the files kept, the attribution of the data and the Next Steps"
+
+[[wikis]]
+name = "Overview"
+file = "landcover/overview.md"
+bundled = true
+description = "Maps of land cover and their change, change detection, the components of change, forest loss, CORINE, fragmentation, the NDVI and map comparison"
+
+[[wikis]]
+name = "Diagnostics"
+file = "landcover/diagnostics.md"
+bundled = true
+description = "The accuracy of the maps, areas from pixels, loss that includes harvests, years mapped differently, CORINE's 5 ha, classes that do not match, the edge of the square, clouds and seasons"
+
+[[wikis]]
+name = "Decision Guide"
+file = "landcover/decision-guide.md"
+bundled = true
+description = "Which tab answers which question, and how to choose the place, radius, years, canopy cover, period, seasons and thresholds"
+
+[[wikis]]
+separator = true
+label = "Methods"
+
+[[wikis]]
+name = "Land Cover Accounts"
+file = "landcover/land-cover-accounts.md"
+bundled = true
+description = "Impact Observatory's annual maps, the cross-tabulation of two years, and the gain, loss, net change and swap of each class"
+
+[[wikis]]
+name = "Forest Loss"
+file = "landcover/forest-loss.md"
+bundled = true
+description = "Hansen's Global Forest Change: the tree cover of 2000, the year of loss, the gain to 2012, and a relative indicator of trends"
+
+[[wikis]]
+name = "CORINE Land Cover Flows"
+file = "landcover/corine-flows.md"
+bundled = true
+description = "CORINE Land Cover: its classes and minimum mapping units, its layers of change, and the land taken by artificial surfaces"
+
+[[wikis]]
+name = "Landscape Metrics"
+file = "landcover/landscape-metrics.md"
+bundled = true
+description = "FRAGSTATS's metrics: patches by eight neighbours, the largest patch index, edge density, and Jaeger's effective mesh size"
+
+[[wikis]]
+name = "Recent Change"
+file = "landcover/recent-change.md"
+bundled = true
+description = "Change detection by image differencing, the NDVI, Sentinel-2 Level-2A scenes, the median of the clear days, greening and loss"
+
+[[wikis]]
+name = "Map Agreement"
+file = "landcover/map-agreement.md"
+bundled = true
+description = "Two maps of the same year on common classes, beyond Kappa, quantity and allocation disagreement, and accuracy against a reference"
+
+[[references]]
+separator = true
+label = "Software"
+
+[[references]]
+key = "RM2026a"
+
+[[references]]
+key = "DDBL2026b"
+
+[[references]]
+key = "Qui2023c"
+
+[[references]]
+key = "Ng2026a"
+
+[[references]]
+key = "Zwi2026a"
+
+[[references]]
+separator = true
+label = "Data and Documentation"
+
+[[references]]
+key = "IME2026a"
+
+[[references]]
+key = "KKSMM...2021a"
+
+[[references]]
+key = "ZVDDB...2022a"
+
+[[references]]
+key = "HPMHT...2013a"
+
+[[references]]
+key = "Glo2025a"
+
+[[references]]
+key = "EEA2019a"
+
+[[references]]
+key = "FSHJ2016a"
+
+[[references]]
+key = "DDCCF...2012a"
+
+[[references]]
+key = "MPLDM...2017a"
+
+[[references]]
+key = "E2026a"
+
+[[references]]
+separator = true
+label = "Original Papers"
+
+[[references]]
+key = "PSM2004a"
+
+[[references]]
+key = "PM2011a"
+
+[[references]]
+key = "MM1995a"
+
+[[references]]
+key = "Jae2000a"
+
+[[references]]
+key = "Tuc1979a"
+
+[[references]]
+key = "Sin1989a"
+
+[[references]]
+key = "LMBM2004a"
+
+[[references]]
+key = "OFHSW...2014a"
+
+[[faq]]
+question = "What do the gain, loss, net change and swap of Land Cover Accounts mean?"
+answer = '''
+For each class, after Pontius, Shusas and McEachern: the gain is the cells of the last year's class that were another class in the first year, the loss the cells of the first year's class that became another, the net change the difference between them, and the swap twice the smaller of the two, a change of place of a class with no change of its area. A class with a large swap and no net change moved without growing or shrinking.
+'''
+wiki = "Land Cover Accounts"
+
+[[faq]]
+question = "Does Forest Loss count only deforestation?"
+answer = '''
+No: Global Forest Change maps forest loss as a stand-replacement disturbance, a change from forest to a non-forest state, whatever its cause. A plantation felled to be replanted, a forest felled by a storm or burnt, and a forest cleared for crops are all loss; the forest that grew back after 2012 is not counted, since the gain covers 2000 to 2012 only.
+'''
+wiki = "Forest Loss"
+
+[[faq]]
+question = "Which of the two maps of Map Agreement is right?"
+answer = '''
+Map Agreement does not say: it measures how far the two maps agree and whether they differ in the area of each class (quantity) or in where they put it (allocation). The accuracy of a map is assessed against a reference classification more accurate than the map, on a probability sample of the land.
+'''
+wiki = "Map Agreement"
+
+[[faq]]
+question = "Why can a cell of Land Cover Accounts change class and come back the next year?"
+answer = '''
+Each of Impact Observatory's maps has an assessed average accuracy of over 75%, so some cells are misclassified each year, and an error of one year appears as a change and its return. The Next Step Changes That Come and Go gives the cells that changed and came back to their class.
+'''
+wiki = "Diagnostics"
+hidden = true
+
+[[faq]]
+question = "Why does CORINE Land Cover Flows miss small changes?"
+answer = '''
+CORINE Land Cover's change layers have a minimum mapping unit of 5 ha, and its status layers one of 25 ha, so a change smaller than 5 ha is not mapped. The parts of polygons cut by the edge of the square can be smaller; the Next Step Changes by Size gives the polygons by size.
+'''
+wiki = "CORINE Land Cover Flows"
+hidden = true
+
+[[faq]]
+question = "What is the effective mesh size of Forest Fragmentation?"
+answer = '''
+Jaeger's measure of fragmentation: the probability that two points chosen at random in the square lie in the same patch of forest, times the area of the square, which is the area of forest reachable from a point chosen at random without leaving the forest.
+'''
+wiki = "Landscape Metrics"
+hidden = true
+
+[[faq]]
+question = "Why does Recent Change compare the same months of two years?"
+answer = '''
+The NDVI follows the photosynthetically active vegetation, which rises and falls with the season. Comparing the same months keeps the season the same, so that the change of NDVI follows a change of the land rather than of the season; a fallow field or a wet year can still change it.
+'''
+wiki = "Recent Change"
+hidden = true
+
+[[models]]
+id = "accounts"
+label = "Land Cover Accounts"
+
+[[models]]
+id = "forest"
+label = "Forest Loss"
+
+[[models]]
+id = "corine"
+label = "CORINE Land Cover Flows"
+
+[[models]]
+id = "fragmentation"
+label = "Forest Fragmentation"
+
+[[models]]
+id = "recent"
+label = "Recent Change"
+
+[[models]]
+id = "agreement"
+label = "Map Agreement"
+
+[[bullets]]
+text = "Land Cover Accounts"
+detail = "The hectares of each class in Impact Observatory's annual maps of 10 m from 2017 to 2023, and each class's gain, loss, net change and swap between two years; Sinop, in Mato Grosso"
+
+[[bullets]]
+text = "Forest Loss"
+detail = "The forest of 2000 in Hansen's Global Forest Change and the hectares lost each year to 2024, with the gain of 2000 to 2012; the Landes forest, storm Klaus and the fires of 2022"
+
+[[bullets]]
+text = "CORINE Land Cover Flows"
+detail = "The changes of CORINE Land Cover from 1990 to 2018 in Europe, period by period, by what the land was and what it became, with the land taken by artificial surfaces; Almería"
+
+[[bullets]]
+text = "Forest Fragmentation"
+detail = "The patches of a forest in 2000 and in a later year: their number, mean size, the largest patch, the edge density and the effective mesh size; Riau, in Sumatra"
+
+[[bullets]]
+text = "Recent Change"
+detail = "The median NDVI of the same months of two years from Sentinel-2, and the hectares that greened or lost vegetation; the new farms of East Owainat, in Egypt's Western Desert"
+
+[[bullets]]
+text = "Map Agreement"
+detail = "ESA WorldCover against Impact Observatory for the same year on eight common classes: their agreement and the disagreement of quantity and of allocation; Nakuru, in Kenya"
+
+[[decisionRows]]
+task = "Land Cover Accounts"
+context = "Any place, from 2017 to 2023, on cells of 10 m"
+purpose = "How much of each class there is each year, and how much each gained, lost and swapped between two years"
+
+[[decisionRows]]
+task = "Forest Loss"
+context = "Any place, from 2001 to 2024, on cells of 30 m"
+purpose = "How much forest there was in 2000, how much was lost each year, and in which years"
+
+[[decisionRows]]
+task = "CORINE Land Cover Flows"
+context = "A place in Europe, from 1990 to 2018, in changes of 5 ha or more"
+purpose = "What the land changed from and to in each period, and how much was taken by artificial surfaces"
+
+[[decisionRows]]
+task = "Forest Fragmentation"
+context = "Any place's forest in 2000 and a later year"
+purpose = "Whether the forest was broken into more, smaller and more isolated patches"
+
+[[decisionRows]]
+task = "Recent Change"
+context = "Any place, the same months of two years since 2017, on cells of 10 m"
+purpose = "Where vegetation appeared or disappeared, including changes the yearly maps have not reached"
+
+[[decisionRows]]
+task = "Map Agreement"
+context = "Any place, two maps of 10 m of 2020 or 2021"
+purpose = "How far two maps of the same year agree, and whether they differ in quantity or in where they put each class"
+
+[[inputs]]
+id = "folder"
+label = "Folder"
+tooltip = "Where the maps are kept, in a folder landcover, and where the Next Steps save their files: data/examples of the open Pollis Cabinet, otherwise in Pollis's own folder."
+default = "~/.pollis/data/examples"
+folder = "data/examples"
+chooseFolder = false
+
+[[inputs]]
+id = "accLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is Sinop, a town of the soy frontier of Mato Grosso, Brazil."
+default = "-55.50"
+models = ["accounts"]
+newRow = true
+
+[[inputs]]
+id = "accLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "-11.86"
+models = ["accounts"]
+
+[[inputs]]
+id = "accRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km. Each year reads the cells of 10 m of the square: 10 km is 4 million cells."
+default = "10"
+models = ["accounts"]
+
+[[inputs]]
+id = "accFrom"
+label = "From"
+kind = "select"
+default = "2017"
+tooltip = "The first year of the accounts: Impact Observatory's maps are of 2017 to 2023."
+models = ["accounts"]
+
+[[inputs.options]]
+value = "2017"
+label = "2017"
+
+[[inputs.options]]
+value = "2018"
+label = "2018"
+
+[[inputs.options]]
+value = "2019"
+label = "2019"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[inputs.options]]
+value = "2022"
+label = "2022"
+
+[[inputs]]
+id = "accTo"
+label = "To"
+kind = "select"
+default = "2023"
+tooltip = "The last year of the accounts, after From."
+models = ["accounts"]
+
+[[inputs.options]]
+value = "2018"
+label = "2018"
+
+[[inputs.options]]
+value = "2019"
+label = "2019"
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[inputs.options]]
+value = "2022"
+label = "2022"
+
+[[inputs.options]]
+value = "2023"
+label = "2023"
+
+[[inputs]]
+id = "frLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is in the Landes forest of Gascony, France, between the pines felled by storm Klaus in 2009 and those burnt at Landiras in 2022."
+default = "-0.55"
+models = ["forest"]
+newRow = true
+
+[[inputs]]
+id = "frLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "44.45"
+models = ["forest"]
+
+[[inputs]]
+id = "frRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km, read on cells of 30 m."
+default = "20"
+models = ["forest"]
+
+[[inputs]]
+id = "canopy"
+label = "Canopy Cover (%)"
+tooltip = "The canopy cover of 2000, in per cent, from which a cell counts as forest. The Next Step Forest by Canopy Threshold gives the forest and its loss at other thresholds."
+default = "30"
+models = ["forest"]
+
+[[inputs]]
+id = "clLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees, in the countries CORINE Land Cover covers. The example is the Campo de Dalías, west of Almería, Spain, covered by greenhouses."
+default = "-2.80"
+models = ["corine"]
+newRow = true
+
+[[inputs]]
+id = "clLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "36.75"
+models = ["corine"]
+
+[[inputs]]
+id = "clRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km."
+default = "10"
+models = ["corine"]
+
+[[inputs]]
+id = "clPeriod"
+label = "Period"
+kind = "select"
+default = "2012-2018"
+tooltip = "The period whose largest changes are listed one by one; the tab sums every period."
+models = ["corine"]
+
+[[inputs.options]]
+value = "1990-2000"
+label = "1990-2000"
+
+[[inputs.options]]
+value = "2000-2006"
+label = "2000-2006"
+
+[[inputs.options]]
+value = "2006-2012"
+label = "2006-2012"
+
+[[inputs.options]]
+value = "2012-2018"
+label = "2012-2018"
+
+[[inputs]]
+id = "fgLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is in Riau, Sumatra, Indonesia, east of Pekanbaru."
+default = "102.2"
+models = ["fragmentation"]
+newRow = true
+
+[[inputs]]
+id = "fgLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "0.2"
+models = ["fragmentation"]
+
+[[inputs]]
+id = "fgRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km, read on cells of 30 m."
+default = "15"
+models = ["fragmentation"]
+
+[[inputs]]
+id = "fgCanopy"
+label = "Canopy Cover (%)"
+tooltip = "The canopy cover of 2000, in per cent, from which a cell counts as forest."
+default = "30"
+models = ["fragmentation"]
+
+[[inputs]]
+id = "fgYear"
+label = "Compare With"
+tooltip = "The later year, 2001 to 2024: the forest of 2000 without the cells lost up to the end of it."
+default = "2024"
+models = ["fragmentation"]
+
+[[inputs]]
+id = "rcLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is in East Owainat, in Egypt's Western Desert, where farms under centre pivots spread after 2017."
+default = "27.98"
+models = ["recent"]
+newRow = true
+
+[[inputs]]
+id = "rcLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "22.37"
+models = ["recent"]
+
+[[inputs]]
+id = "rcRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km. Every scene of the months is read for the square: the first run of 5 km takes a few minutes."
+default = "5"
+models = ["recent"]
+
+[[inputs]]
+id = "rcBefore"
+label = "First Year"
+tooltip = "The year of the first season, 2017 or later, when Sentinel-2's Level-2A scenes cover the world."
+default = "2017"
+models = ["recent"]
+newRow = true
+
+[[inputs]]
+id = "rcAfter"
+label = "Second Year"
+tooltip = "The year of the second season."
+default = "2025"
+models = ["recent"]
+
+[[inputs]]
+id = "rcFromMonth"
+label = "From Month"
+tooltip = "The first month of the season, 1 to 12, the same in both years."
+default = "1"
+models = ["recent"]
+
+[[inputs]]
+id = "rcToMonth"
+label = "To Month"
+tooltip = "The last month of the season, from From Month to 12."
+default = "3"
+models = ["recent"]
+
+[[inputs]]
+id = "rcVegetated"
+label = "Vegetated NDVI"
+tooltip = "The median NDVI from which a cell counts as vegetated in a season."
+default = "0.3"
+models = ["recent"]
+newRow = true
+
+[[inputs]]
+id = "rcChange"
+label = "Change of NDVI"
+tooltip = "The rise or fall of the median NDVI from the first season to the second from which a cell counts as greened or as having lost vegetation."
+default = "0.2"
+models = ["recent"]
+
+[[inputs]]
+id = "agLongitude"
+label = "Longitude"
+tooltip = "The longitude of the centre of the square, in degrees. The example is Nakuru, in Kenya's Rift Valley, with its lake, farms and the town."
+default = "36.07"
+models = ["agreement"]
+newRow = true
+
+[[inputs]]
+id = "agLatitude"
+label = "Latitude"
+tooltip = "The latitude of the centre of the square, in degrees."
+default = "-0.30"
+models = ["agreement"]
+
+[[inputs]]
+id = "agRadiusKm"
+label = "Radius (km)"
+tooltip = "The half side of the square, in km."
+default = "10"
+models = ["agreement"]
+
+[[inputs]]
+id = "agYear"
+label = "Year"
+kind = "select"
+default = "2021"
+tooltip = "The year of both maps: ESA WorldCover has maps of 2020 and 2021."
+models = ["agreement"]
+
+[[inputs.options]]
+value = "2020"
+label = "2020"
+
+[[inputs.options]]
+value = "2021"
+label = "2021"
+
+[[codeBranches]]
+model = "accounts"
+code = '''
+using SmartRegions, ArchGDAL, Statistics
+
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the maps are kept, and the Next Steps save their files
+lon, lat, radius, first_year, last_year = {{accLongitude}}, {{accLatitude}}, 1000 * {{accRadiusKm}}, {{accFrom}}, {{accTo}}
+first_year < last_year || error("From comes before To: Impact Observatory's maps are of 2017 to 2023")
+yearly_maps = Dict(y => land_cover("io", lon, lat; year = y, radius, folder = place) for y in first_year:last_year)  # each year's map, cells of 10 m in the place's UTM zone
+class_codes, class_names = first.(IO_CLASSES), last.(IO_CLASSES)
+cell_ha = 0.01  # a cell of 10 m is 0.01 ha
+println("Impact Observatory's land cover within ", radius / 1000, " km of ", lon, ", ", lat, ", in ha:")
+println(rpad("class", 20), join(lpad(y, 9) for y in first_year:last_year))
+for (code, name) in IO_CLASSES
+	println(rpad(name, 20), join(lpad(round(Int, count(==(code), yearly_maps[y].values) * cell_ha), 9) for y in first_year:last_year))
+end
+println(rpad("no data or clouds", 20), join(lpad(round(Int, count(v -> !(v in class_codes), yearly_maps[y].values) * cell_ha), 9) for y in first_year:last_year))
+change_table = cross_tabulation(yearly_maps[first_year].values, yearly_maps[last_year].values; classes = class_codes)  # rows the first year, columns the last
+components = change_components(change_table.counts)  # Pontius, Shusas and McEachern's persistence, gain, loss, net change and swap
+println("From ", first_year, " to ", last_year, ", in ha:")
+println(rpad("class", 20), lpad("persisted", 11), lpad("gain", 9), lpad("loss", 9), lpad("net", 9), lpad("swap", 9))
+for k in eachindex(class_codes)
+	components.persistence[k] + components.gain[k] + components.loss[k] == 0 && continue
+	println(rpad(class_names[k], 20), join(lpad(round(Int, v * cell_ha), w) for (v, w) in zip((components.persistence[k], components.gain[k], components.loss[k],
+		components.net[k], components.swap[k]), (11, 9, 9, 9, 9))))
+end
+println("Changed: ", round(Int, sum(components.gain) * cell_ha), " ha, ", round(100 * sum(components.gain) / sum(change_table.counts); digits = 1), "% of the cells with a class in both years")
+largest_changes = sort([(change_table.counts[a, b], a, b) for a in eachindex(class_codes), b in eachindex(class_codes) if a != b && change_table.counts[a, b] > 0]; rev = true)
+println("Largest transitions: ", join(("$(class_names[a]) to $(class_names[b]) $(round(Int, n * cell_ha)) ha" for (n, a, b) in first(largest_changes, 6)), "; "))
+'''
+
+[[codeBranches]]
+model = "forest"
+code = '''
+using SmartRegions, ArchGDAL, Statistics
+
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the maps are kept, and the Next Steps save their files
+lon, lat, radius, canopy = {{frLongitude}}, {{frLatitude}}, 1000 * {{frRadiusKm}}, {{canopy}}
+forest_layers = forest_change(lon, lat; radius, folder = place)  # Hansen's Global Forest Change on cells of 30 m: canopy cover of 2000, year of loss, gain
+pixel_ha = 0.09  # a cell of 30 m is 0.09 ha
+forest_2000 = forest_layers.treecover .>= canopy
+loss_years = 2001:2024
+lost_ha = [count(forest_2000 .& (forest_layers.lossyear .== y - 2000)) * pixel_ha for y in loss_years]
+forest_ha = sum(forest_2000) * pixel_ha
+println("Global Forest Change within ", radius / 1000, " km of ", lon, ", ", lat, ": forest of 2000 (canopy cover of ", canopy, "% or more) ", round(Int, forest_ha), " ha, ",
+	round(100 * mean(forest_2000); digits = 1), "% of the square")
+println(rpad("year", 6), lpad("lost (ha)", 11), lpad("% of 2000", 11), lpad("since 2001", 12))
+foreach(k -> println(rpad(loss_years[k], 6), lpad(round(Int, lost_ha[k]), 11), lpad(round(100 * lost_ha[k] / forest_ha; digits = 2), 11), lpad(round(Int, sum(lost_ha[1:k])), 12)), eachindex(loss_years))
+heaviest = argmax(lost_ha)
+println("Lost from 2001 to 2024: ", round(Int, sum(lost_ha)), " ha, ", round(100 * sum(lost_ha) / forest_ha; digits = 1), "% of the forest of 2000; the heaviest year ", loss_years[heaviest],
+	" with ", round(Int, lost_ha[heaviest]), " ha")
+println("Gained from 2000 to 2012: ", round(Int, count(forest_layers.gain) * pixel_ha), " ha; lost outside the forest of 2000 (canopy below ", canopy, "%): ",
+	round(Int, count(.!forest_2000 .& (forest_layers.lossyear .> 0)) * pixel_ha), " ha")
+'''
+
+[[codeBranches]]
+model = "corine"
+code = '''
+using DuckDB, Tables, SmartRegions
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database
+foreach(sql -> DBInterface.execute(con, sql), ["LOAD spatial", "SET geometry_always_xy = true"])  # DuckDB's spatial extension, with longitude first
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the answers are kept, and the Next Steps save their files
+lon, lat, radius, detail_period = {{clLongitude}}, {{clLatitude}}, 1000 * {{clRadiusKm}}, "{{clPeriod}}"
+clc_box = around(lon, lat, radius)
+clc_periods = [(1990, 2000), (2000, 2006), (2006, 2012), (2012, 2018)]
+for (a, b) in clc_periods  # the change layers of each period, from the European Environment Agency's map services
+	corine_changes(con, clc_box; period = (a, b), folder = joinpath(place, "corine"), table = "changes_$(a)_$(b)")
+end
+DBInterface.execute(con, "CREATE OR REPLACE TABLE clc_changes AS " * join(("SELECT '$(a)-$(b)' AS period, before, after, hectares, geom FROM changes_$(a)_$(b)" for (a, b) in clc_periods), " UNION ALL "))
+foreach(y -> corine(con, clc_box; year = y, folder = joinpath(place, "corine"), table = "clc_$(y)"), (1990, 2018))  # the land cover of the first and last years
+level_names, class_names = Dict(CORINE_LEVEL1), Dict(CORINE_CLASSES)
+clc_state = query("""SELECT l, sum(ha) FILTER (WHERE y = 1990) AS ha_1990, sum(ha) FILTER (WHERE y = 2018) AS ha_2018 FROM (SELECT 1990 AS y, left(code, 1) AS l, hectares AS ha FROM clc_1990
+	UNION ALL SELECT 2018, left(code, 1), hectares FROM clc_2018) GROUP BY l ORDER BY l""")
+println("CORINE Land Cover within ", radius / 1000, " km of ", lon, ", ", lat, ", in ha:")
+println(rpad("first level", 32), lpad("1990", 10), lpad("2018", 10))
+foreach(k -> println(rpad(get(level_names, clc_state.l[k], clc_state.l[k]), 32), lpad(round(Int, coalesce(clc_state.ha_1990[k], 0)), 10), lpad(round(Int, coalesce(clc_state.ha_2018[k], 0)), 10)), eachindex(clc_state.l))
+clc_flows = query("""SELECT period, sum(hectares) AS changed, sum(hectares) FILTER (WHERE left(after, 1) = '1' AND left(before, 1) <> '1') AS land_take,
+	sum(hectares) FILTER (WHERE left(after, 1) = '1' AND left(before, 1) = '1') AS within_artificial, sum(hectares) FILTER (WHERE left(before, 1) = '2' AND left(after, 1) = '2') AS within_agriculture,
+	sum(hectares) FILTER (WHERE left(before, 1) = '3' AND left(after, 1) = '2') AS to_agriculture, sum(hectares) FILTER (WHERE left(before, 1) = '2' AND left(after, 1) = '3') AS from_agriculture,
+	sum(hectares) FILTER (WHERE left(before, 1) = '3' AND left(after, 1) = '3') AS within_forest FROM clc_changes GROUP BY period ORDER BY period""")
+println("Changes of 5 ha or more, in ha:")
+println(rpad("period", 11), lpad("changed", 9), lpad("land take", 11), lpad("artif.", 8), lpad("agric.", 8), lpad("to agric.", 11), lpad("from agric.", 12), lpad("forest", 8))
+show_ha(v) = ismissing(v) ? "0" : string(round(Int, v))
+foreach(k -> println(rpad(clc_flows.period[k], 11), join(lpad(show_ha(getproperty(clc_flows, c)[k]), w) for (c, w) in zip((:changed, :land_take, :within_artificial, :within_agriculture,
+	:to_agriculture, :from_agriculture, :within_forest), (9, 11, 8, 8, 11, 12, 8)))), eachindex(clc_flows.period))
+clc_detail = query("SELECT before, after, count(*) AS polygons, sum(hectares) AS ha FROM clc_changes WHERE period = ? GROUP BY ALL ORDER BY ha DESC LIMIT 10", [detail_period])
+println("Largest changes of ", detail_period, ":")
+foreach(k -> println("  ", get(class_names, clc_detail.before[k], clc_detail.before[k]), " to ", get(class_names, clc_detail.after[k], clc_detail.after[k]), ": ", round(Int, clc_detail.ha[k]),
+	" ha in ", clc_detail.polygons[k], clc_detail.polygons[k] == 1 ? " polygon" : " polygons"), eachindex(clc_detail.before))
+'''
+
+[[codeBranches]]
+model = "fragmentation"
+code = '''
+using SmartRegions, ArchGDAL, Statistics
+
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the maps are kept, and the Next Steps save their files
+lon, lat, radius, frag_canopy, frag_year = {{fgLongitude}}, {{fgLatitude}}, 1000 * {{fgRadiusKm}}, {{fgCanopy}}, {{fgYear}}
+2001 <= frag_year <= 2024 || error("Compare With is a year from 2001 to 2024")
+frag_layers = forest_change(lon, lat; radius, folder = place)  # Hansen's Global Forest Change on cells of 30 m
+forest_start = frag_layers.treecover .>= frag_canopy  # the forest of 2000
+forest_then(y) = forest_start .& ((frag_layers.lossyear .== 0) .| (frag_layers.lossyear .> y - 2000))  # without the cells lost up to the end of year y
+forest_end = forest_then(frag_year)
+metrics_start, metrics_end = landscape_metrics(forest_start; cell = 30), landscape_metrics(forest_end; cell = 30)  # patches by the rule of eight neighbours
+println("Forest (canopy cover of ", frag_canopy, "% or more in 2000) within ", radius / 1000, " km of ", lon, ", ", lat, ", on cells of 30 m:")
+println(rpad("measure", 34), lpad("2000", 12), lpad(frag_year, 12))
+for (label, key, digits) in [("forest (ha)", :area, 0), ("patches", :patches, 0), ("mean patch area (ha)", :mean_area, 2), ("largest patch index (%)", :largest, 2),
+		("edge density (m/ha)", :edge_density, 2), ("effective mesh size (ha)", :mesh, 1)]
+	shown_value(m) = digits == 0 ? round(Int, getproperty(m, key)) : round(getproperty(m, key); digits)
+	println(rpad(label, 34), lpad(shown_value(metrics_start), 12), lpad(shown_value(metrics_end), 12))
+end
+println("Forest lost from 2001 to ", frag_year, ": ", round(Int, (metrics_start.area - metrics_end.area)), " ha, ", round(100 * (1 - metrics_end.area / metrics_start.area); digits = 1), "%; effective mesh size ",
+	round(100 * (1 - metrics_end.mesh / metrics_start.mesh); digits = 1), "% smaller")
+'''
+
+[[codeBranches]]
+model = "recent"
+code = '''
+using DuckDB, Tables, SmartRegions, ArchGDAL, Dates, Statistics
+
+con = DBInterface.connect(DuckDB.DB)  # an in-memory database: the scenes found
+query(sql, params = ()) = Tables.columntable(DBInterface.execute(con, sql, params))
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the composites are kept, and the Next Steps save their files
+lon, lat, radius = {{rcLongitude}}, {{rcLatitude}}, 1000 * {{rcRadiusKm}}
+year_before, year_after, month_from, month_to, ndvi_vegetated, ndvi_change = {{rcBefore}}, {{rcAfter}}, {{rcFromMonth}}, {{rcToMonth}}, {{rcVegetated}}, {{rcChange}}
+season_composite(y, table) = season_ndvi(con, lon, lat; from = Date(y, month_from, 1), to = lastdayofmonth(Date(y, month_to, 1)), radius, folder = joinpath(place, "sentinel2"), table)
+season_before, season_after = season_composite(year_before, "scenes_before"), season_composite(year_after, "scenes_after")  # the median NDVI of the clear views of each cell of 10 m
+ndvi_difference = season_after.ndvi .- season_before.ndvi
+seen_both = .!isnan.(ndvi_difference)
+greened, browned = seen_both .& (ndvi_difference .>= ndvi_change), seen_both .& (ndvi_difference .<= -ndvi_change)
+cell_ha = 0.01  # a cell of 10 m is 0.01 ha
+months_text = "$(monthname(month_from))$(month_to == month_from ? "" : " to " * monthname(month_to))"
+scene_days(table) = only(query("SELECT count(DISTINCT CAST(acquired AS DATE)) AS n FROM $(table)").n)  # a day can bring a scene of each tile of Sentinel-2 over the square
+println("Sentinel-2 within ", radius / 1000, " km of ", lon, ", ", lat, ", ", months_text, ": ", season_before.scenes, " scenes on ", scene_days("scenes_before"), " days in ", year_before,
+	" (a cell seen clearly on a median of ", round(Int, median(season_before.clear)), " days), ", season_after.scenes, " on ", scene_days("scenes_after"), " days in ", year_after, " (", round(Int, median(season_after.clear)), " days)")
+println("Cells seen clearly in both seasons: ", round(100 * mean(seen_both); digits = 1), "%")
+for (label, s) in ((year_before, season_before), (year_after, season_after))
+	seen = filter(!isnan, s.ndvi)
+	println(label, ": median NDVI ", round(median(seen); digits = 3), "; vegetated (NDVI ", ndvi_vegetated, " or more) ", round(Int, count(>=(ndvi_vegetated), seen) * cell_ha), " ha")
+end
+println("Greened (NDVI up by ", ndvi_change, " or more): ", round(Int, count(greened) * cell_ha), " ha; lost vegetation (down by ", ndvi_change, " or more): ", round(Int, count(browned) * cell_ha),
+	" ha; ", round(100 * (count(greened) + count(browned)) / count(seen_both); digits = 1), "% of the cells seen in both")
+'''
+
+[[codeBranches]]
+model = "agreement"
+code = '''
+using SmartRegions, ArchGDAL, Statistics
+
+place = mkpath(joinpath(expanduser(raw"{{folder}}"), "landcover"))  # where the maps are kept, and the Next Steps save their files
+lon, lat, radius, map_year = {{agLongitude}}, {{agLatitude}}, 1000 * {{agRadiusKm}}, {{agYear}}
+io_map = land_cover("io", lon, lat; year = map_year, radius, folder = place)  # Impact Observatory's map, cells of 10 m in the place's UTM zone
+wc_map = land_cover("worldcover", lon, lat; year = map_year, radius, folder = place)  # ESA WorldCover's map, on the same cells
+io_common, wc_common = recoded(io_map.values, IO_COMMON), recoded(wc_map.values, WORLDCOVER_COMMON)  # both on the eight common classes
+two_maps = cross_tabulation(io_common, wc_common; classes = first.(COMMON_CLASSES))  # rows Impact Observatory, columns WorldCover
+measures = map_agreement(two_maps.counts)  # Pontius and Millones's agreement, quantity and allocation disagreement
+cell_ha = 0.01  # a cell of 10 m is 0.01 ha
+println("Impact Observatory and ESA WorldCover, ", map_year, ", within ", radius / 1000, " km of ", lon, ", ", lat, ": ", round(Int, sum(two_maps.counts) * cell_ha), " ha with a class in both")
+println("Agreement ", round(100 * measures.agreement; digits = 1), "%; disagreement of quantity ", round(100 * measures.quantity; digits = 1), "%, of allocation ", round(100 * measures.allocation; digits = 1), "%")
+println(rpad("class", 22), lpad("IO (ha)", 10), lpad("WorldCover", 12), lpad("both", 10))
+for (k, (code, name)) in enumerate(COMMON_CLASSES)
+	sum(two_maps.counts[k, :]) + sum(two_maps.counts[:, k]) == 0 && continue
+	println(rpad(name, 22), lpad(round(Int, sum(two_maps.counts[k, :]) * cell_ha), 10), lpad(round(Int, sum(two_maps.counts[:, k]) * cell_ha), 12), lpad(round(Int, two_maps.counts[k, k] * cell_ha), 10))
+end
+'''
+
+[[actionGroups]]
+id = "visualise"
+label = "Visualise"
+
+[[actionGroups.actions]]
+id = "accounts-chart"
+label = "Area by Class Year by Year"
+desc = "The hectares of each class in each year's map, stacked"
+models = ["accounts"]
+code = '''
+using ECharts
+
+account_years = collect(first_year:last_year)
+EChart(ec_width = 900, ec_height = 440, title = [ECharts.Title(text = "Land Cover by Year, ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = class_names, right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(account_years))], yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = class_names[k], _type = "bar", stack = "all", data = [round(Int, count(==(class_codes[k]), yearly_maps[y].values) * cell_ha) for y in account_years]) for k in eachindex(class_codes)])
+'''
+
+[[actionGroups.actions]]
+id = "accounts-map"
+label = "Changes on the Map"
+desc = "The cells whose class changed from the first year to the last, in blocks of the most common transition; click a block for it"
+models = ["accounts"]
+code = '''
+first_map, last_map = yearly_maps[first_year], yearly_maps[last_year]
+changed_cells = (first_map.values .!= last_map.values) .& in.(first_map.values, Ref(class_codes)) .& in.(last_map.values, Ref(class_codes))
+transition_codes = Int.(first_map.values) .* 100 .+ Int.(last_map.values)
+transition_names = [a * 100 + b => "$(na) to $(nb)" for (a, na) in IO_CLASSES for (b, nb) in IO_CLASSES if a != b]
+shown = joinpath(place, "changes-$(lon)-$(lat)-$(first_year)-$(last_year).geojson")
+cell_polygons(shown, transition_codes, last_map.x, last_map.y, last_map.epsg; block = cld(length(last_map.x), 120), keep = changed_cells, labels = transition_names)
+display(Pollis.webmap(Pollis.layer(shown; name = "Changes from $(first_year) to $(last_year)", column = "class", opacity = 0.8); title = "Land Cover Changes"))
+'''
+
+[[actionGroups.actions]]
+id = "forest-chart"
+label = "Loss Year by Year"
+desc = "The hectares of the forest of 2000 lost in each year from 2001 to 2024"
+models = ["forest"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Forest Lost Each Year, ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	xAxis = [ECharts.Axis(_type = "category", data = string.(loss_years))], yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = "lost", _type = "bar", data = round.(Int, lost_ha))])
+'''
+
+[[actionGroups.actions]]
+id = "forest-map"
+label = "Loss on the Map"
+desc = "The forest of 2000 that was lost, in blocks coloured by the most common year of loss; click a block for its year"
+models = ["forest"]
+code = '''
+shown = joinpath(place, "forest-loss-$(lon)-$(lat)-$(canopy).geojson")
+cell_polygons(shown, forest_layers.lossyear .+ 2000, forest_layers.x, forest_layers.y, forest_layers.epsg; block = cld(length(forest_layers.x), 120),
+	keep = forest_2000 .& (forest_layers.lossyear .> 0))
+display(Pollis.webmap(Pollis.layer(shown; name = "Year of loss", column = "value", opacity = 0.8); title = "Forest Lost From 2001 to 2024"))
+'''
+
+[[actionGroups.actions]]
+id = "corine-chart"
+label = "Changes by What the Land Became"
+desc = "The hectares changed in each period, by the class of the first level the land became"
+models = ["corine"]
+code = '''
+using ECharts
+
+became = query("SELECT period, left(after, 1) AS l, sum(hectares) AS ha FROM clc_changes GROUP BY ALL")
+period_names = ["$(a)-$(b)" for (a, b) in clc_periods]
+became_ha(p, l) = sum((became.ha[k] for k in eachindex(became.l) if became.period[k] == p && became.l[k] == l); init = 0.0)
+EChart(ec_width = 900, ec_height = 440, title = [ECharts.Title(text = "CORINE Changes by What the Land Became, ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = last.(CORINE_LEVEL1), right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = period_names)], yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = n, _type = "bar", stack = "all", data = [round(Int, became_ha(p, l)) for p in period_names]) for (l, n) in CORINE_LEVEL1])
+'''
+
+[[actionGroups.actions]]
+id = "corine-map"
+label = "Changes on the Map"
+desc = "The polygons that changed in the Period, coloured by what they were and became at the first level; click one for its classes"
+models = ["corine"]
+code = '''
+shown = joinpath(place, "corine-changes-$(lon)-$(lat)-$(detail_period).geojson")
+level_cases = join(("WHEN '$(l)' THEN '$(n)'" for (l, n) in CORINE_LEVEL1), " ")
+DBInterface.execute(con, """COPY (SELECT period, before, after, round(hectares, 1) AS hectares, (CASE left(before, 1) $(level_cases) END) || ' to ' || (CASE left(after, 1) $(level_cases) END) AS change, geom
+	FROM clc_changes WHERE period = '$(detail_period)') TO '$(shown)' (FORMAT GDAL, DRIVER 'GeoJSON')""")
+display(Pollis.webmap(Pollis.layer(shown; name = "Changes of $(detail_period)", column = "change", opacity = 0.7); title = "CORINE Land Cover Changes"))
+'''
+
+[[actionGroups.actions]]
+id = "fragmentation-map"
+label = "Forest Then and Now"
+desc = "The forest of 2000, in blocks: standing in the later year, or lost by then"
+models = ["fragmentation"]
+code = '''
+forest_status = ifelse.(forest_end, 2, 1)
+shown = joinpath(place, "forest-status-$(lon)-$(lat)-$(frag_year).geojson")
+cell_polygons(shown, forest_status, frag_layers.x, frag_layers.y, frag_layers.epsg; block = cld(length(frag_layers.x), 120), keep = forest_start,
+	labels = [1 => "lost by $(frag_year)", 2 => "standing in $(frag_year)"])
+display(Pollis.webmap(Pollis.layer(shown; name = "Forest of 2000", column = "class", opacity = 0.8); title = "Forest of 2000 and of $(frag_year)"))
+'''
+
+[[actionGroups.actions]]
+id = "fragmentation-chart"
+label = "Patches by Size"
+desc = "The number of patches in each class of size, in 2000 and in the later year"
+models = ["fragmentation"]
+code = '''
+using ECharts
+
+size_edges = [0, 1, 10, 100, 1000, Inf]
+size_names = ["under 1 ha", "1-10 ha", "10-100 ha", "100-1000 ha", "1000 ha or more"]
+function patch_sizes(mask)
+	label = patches(mask)
+	counted = zeros(Int, maximum(label; init = 0))
+	foreach(l -> l > 0 && (counted[l] += 1), label)
+	return counted .* 0.09  # hectares
+end
+sizes_start, sizes_end = patch_sizes(forest_start), patch_sizes(forest_end)
+in_size(s, k) = count(a -> size_edges[k] <= a < size_edges[k + 1], s)
+EChart(ec_width = 800, ec_height = 420, title = [ECharts.Title(text = "Forest Patches by Size")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["2000", string(frag_year)], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = size_names)], yAxis = [ECharts.Axis(_type = "value", name = "patches")],
+	series = [ECharts.XYSeries(name = "2000", _type = "bar", data = [in_size(sizes_start, k) for k in eachindex(size_names)]),
+	ECharts.XYSeries(name = string(frag_year), _type = "bar", data = [in_size(sizes_end, k) for k in eachindex(size_names)])])
+'''
+
+[[actionGroups.actions]]
+id = "recent-map"
+label = "NDVI Change on the Map"
+desc = "The cells that greened or lost vegetation, in blocks coloured by their mean change of NDVI; click a block for it"
+models = ["recent"]
+code = '''
+shown = joinpath(place, "ndvi-change-$(lon)-$(lat)-$(year_before)-$(year_after).geojson")
+cell_polygons(shown, ndvi_difference, season_after.x, season_after.y, season_after.epsg; block = cld(length(season_after.x), 120), keep = greened .| browned)
+display(Pollis.webmap(Pollis.layer(shown; name = "Change of NDVI", column = "value", opacity = 0.8); title = "NDVI from $(year_before) to $(year_after), $(months_text)"))
+'''
+
+[[actionGroups.actions]]
+id = "recent-chart"
+label = "NDVI of the Two Seasons"
+desc = "The hectares at each value of the median NDVI, in steps of 0.05, in the two seasons"
+models = ["recent"]
+code = '''
+using ECharts
+
+ndvi_bins = -0.2:0.05:0.95
+bin_ha(s) = [round(Int, count(v -> !isnan(v) && b <= v < b + 0.05, s.ndvi) * cell_ha) for b in ndvi_bins]
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Median NDVI of $(months_text), ha")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = [string(year_before), string(year_after)], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = string.(round.(ndvi_bins; digits = 2)))],
+	yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = string(year_before), _type = "bar", data = bin_ha(season_before)), ECharts.XYSeries(name = string(year_after), _type = "bar", data = bin_ha(season_after))])
+'''
+
+[[actionGroups.actions]]
+id = "agreement-map"
+label = "Where the Maps Disagree"
+desc = "The cells the two maps put in different classes, in blocks of the most common pair; click a block for it"
+models = ["agreement"]
+code = '''
+pair_codes = io_common .* 10 .+ wc_common
+pair_names = [a * 10 + b => "IO $(na), WorldCover $(nb)" for (a, na) in COMMON_CLASSES for (b, nb) in COMMON_CLASSES if a != b]
+shown = joinpath(place, "disagreement-$(lon)-$(lat)-$(map_year).geojson")
+cell_polygons(shown, pair_codes, io_map.x, io_map.y, io_map.epsg; block = cld(length(io_map.x), 120), keep = (io_common .!= wc_common) .& (io_common .> 0) .& (wc_common .> 0), labels = pair_names)
+display(Pollis.webmap(Pollis.layer(shown; name = "Disagreement", column = "class", opacity = 0.8); title = "Where Impact Observatory and WorldCover Disagree, $(map_year)"))
+'''
+
+[[actionGroups.actions]]
+id = "agreement-chart"
+label = "Class Areas in the Two Maps"
+desc = "The hectares of each common class in each map"
+models = ["agreement"]
+code = '''
+using ECharts
+
+EChart(ec_width = 900, ec_height = 420, title = [ECharts.Title(text = "Class Areas, ha, $(map_year)")], tooltip = ECharts.Tooltip(trigger = "axis"),
+	legend = ECharts.Legend(data = ["Impact Observatory", "WorldCover"], right = "5%", top = "8%"), xAxis = [ECharts.Axis(_type = "category", data = last.(COMMON_CLASSES))],
+	yAxis = [ECharts.Axis(_type = "value", name = "ha")],
+	series = [ECharts.XYSeries(name = "Impact Observatory", _type = "bar", data = round.(Int, vec(sum(two_maps.counts; dims = 2)) .* cell_ha)),
+	ECharts.XYSeries(name = "WorldCover", _type = "bar", data = round.(Int, vec(sum(two_maps.counts; dims = 1)) .* cell_ha))])
+'''
+
+[[actionGroups]]
+id = "diagnose"
+label = "Diagnose"
+
+[[actionGroups.actions]]
+id = "accounts-flicker"
+label = "Changes That Come and Go"
+desc = "The cells by the number of times their class changed from year to year, and those that changed and came back to their first class"
+models = ["accounts"]
+code = '''
+account_years = collect(first_year:last_year)
+classed = reduce(.&, (in.(yearly_maps[y].values, Ref(class_codes)) for y in account_years))  # cells with a class in every year
+switches = sum(yearly_maps[account_years[k]].values .!= yearly_maps[account_years[k + 1]].values for k in 1:length(account_years) - 1)
+came_back = classed .& (yearly_maps[first_year].values .== yearly_maps[last_year].values) .& (switches .> 0)
+println("Cells with a class in every year from ", first_year, " to ", last_year, ": ", round(Int, count(classed) * cell_ha), " ha")
+foreach(n -> println("  changed ", n, n == 1 ? " time: " : " times: ", round(Int, count(classed .& (switches .== n)) * cell_ha), " ha"), 0:length(account_years) - 1)
+println("Changed and came back to their class of ", first_year, ": ", round(Int, count(came_back) * cell_ha), " ha, against ", round(Int, sum(components.gain) * cell_ha),
+	" ha changed from ", first_year, " to ", last_year)
+'''
+
+[[actionGroups.actions]]
+id = "accounts-nodata"
+label = "Cells Without a Class"
+desc = "The hectares of each year's map without data or under clouds, which the accounts leave out"
+models = ["accounts"]
+code = '''
+println(rpad("year", 6), lpad("no data (ha)", 14), lpad("clouds (ha)", 13), lpad("% of square", 13))
+for y in first_year:last_year
+	v = yearly_maps[y].values
+	println(rpad(y, 6), lpad(round(Int, count(==(0), v) * cell_ha), 14), lpad(round(Int, count(==(10), v) * cell_ha), 13), lpad(round(100 * count(x -> x == 0 || x == 10, v) / length(v); digits = 2), 13))
+end
+'''
+
+[[actionGroups.actions]]
+id = "forest-canopy"
+label = "Forest by Canopy Threshold"
+desc = "The forest of 2000 and the forest lost from 2001 to 2024 at canopy covers of 10% to 75%"
+models = ["forest"]
+code = '''
+println(rpad("canopy", 9), lpad("forest 2000 (ha)", 18), lpad("lost (ha)", 12), lpad("% lost", 9))
+for threshold in (10, 15, 20, 25, 30, 50, 75)
+	f = forest_layers.treecover .>= threshold
+	lost = count(f .& (forest_layers.lossyear .> 0))
+	println(rpad("$(threshold)%", 9), lpad(round(Int, count(f) * pixel_ha), 18), lpad(round(Int, lost * pixel_ha), 12), lpad(round(100 * lost / max(count(f), 1); digits = 1), 9))
+end
+'''
+
+[[actionGroups.actions]]
+id = "corine-sizes"
+label = "Changes by Size"
+desc = "The changed polygons and their hectares by size, within the square; those cut by its edge can be below 5 ha"
+models = ["corine"]
+code = '''
+by_size = query("""SELECT CASE WHEN hectares < 5 THEN 'under 5 ha' WHEN hectares < 10 THEN '5-10 ha' WHEN hectares < 25 THEN '10-25 ha' WHEN hectares < 100 THEN '25-100 ha' ELSE '100 ha or more' END AS size,
+	min(hectares) AS smallest, count(*) AS polygons, sum(hectares) AS ha FROM clc_changes GROUP BY ALL ORDER BY smallest""")
+println(rpad("size", 16), lpad("polygons", 10), lpad("ha", 10))
+foreach(k -> println(rpad(by_size.size[k], 16), lpad(by_size.polygons[k], 10), lpad(round(Int, by_size.ha[k]), 10)), eachindex(by_size.size))
+'''
+
+[[actionGroups.actions]]
+id = "fragmentation-edge"
+label = "Patches at the Edge of the Square"
+desc = "The patches that touch the edge of the square, whose true size the square cuts, in 2000 and in the later year"
+models = ["fragmentation"]
+code = '''
+for (label, mask) in (("2000", forest_start), (string(frag_year), forest_end))
+	numbered = patches(mask)
+	edge_labels = setdiff(unique([numbered[1, :]; numbered[end, :]; numbered[:, 1]; numbered[:, end]]), 0)
+	at_edge = count(in(Set(edge_labels)), numbered)
+	println(label, ": ", length(edge_labels), " of ", maximum(numbered; init = 0), " patches touch the edge, holding ", round(Int, at_edge * 0.09), " ha, ",
+		round(100 * at_edge / max(count(mask), 1); digits = 1), "% of the forest")
+end
+'''
+
+[[actionGroups.actions]]
+id = "recent-scenes"
+label = "Scenes and Clear Views"
+desc = "The scenes of each season by day, with their tile and cloud, and the cells by the number of days they were seen clearly"
+models = ["recent"]
+code = '''
+for (label, table, s) in ((year_before, "scenes_before", season_before), (year_after, "scenes_after", season_after))
+	scenes_found = query("""SELECT CAST(acquired AS DATE) AS day, string_agg(split_part(id, '_', 2) || ' ' || round(cloud, 1) || '%', ', ' ORDER BY id) AS tiles
+		FROM $(table) GROUP BY day ORDER BY day""")  # the tile of Sentinel-2's grid and the cloud of the whole scene
+	println(label, ":")
+	foreach(k -> println("  ", scenes_found.day[k], ": ", scenes_found.tiles[k]), eachindex(scenes_found.day))
+	println("  cells never seen clearly ", round(100 * count(==(0), s.clear) / length(s.clear); digits = 2), "%, on 1 to 3 days ", round(100 * count(c -> 1 <= c <= 3, s.clear) / length(s.clear); digits = 2),
+		"%; fewest days ", minimum(s.clear), ", most ", maximum(s.clear))
+end
+'''
+
+[[actionGroups.actions]]
+id = "agreement-table"
+label = "Cross-Tabulation of the Two Maps"
+desc = "The hectares of each class of Impact Observatory (rows) in each class of WorldCover (columns)"
+models = ["agreement"]
+code = '''
+short_names = [first(n, 10) for n in last.(COMMON_CLASSES)]
+println(rpad("IO \\ WorldCover", 22), join(lpad(n, 12) for n in short_names))
+for (k, name) in enumerate(last.(COMMON_CLASSES))
+	println(rpad(name, 22), join(lpad(round(Int, two_maps.counts[k, j] * cell_ha), 12) for j in eachindex(short_names)))
+end
+'''
+
+[[actionGroups]]
+id = "interpret"
+label = "Interpret"
+
+[[actionGroups.actions]]
+id = "accounts-pairs"
+label = "Change Year by Year"
+desc = "The hectares that changed between each year and the next, and the largest transition of each pair"
+models = ["accounts"]
+code = '''
+println(rpad("years", 12), lpad("changed (ha)", 14), "   largest transition")
+for y in first_year:last_year - 1
+	pair = cross_tabulation(yearly_maps[y].values, yearly_maps[y + 1].values; classes = class_codes)
+	moves = [(pair.counts[a, b], a, b) for a in eachindex(class_codes), b in eachindex(class_codes) if a != b]
+	moved, a, b = maximum(moves)
+	println(rpad("$(y)-$(y + 1)", 12), lpad(round(Int, sum(first.(moves)) * cell_ha), 14), "   ", class_names[a], " to ", class_names[b], " ", round(Int, moved * cell_ha), " ha")
+end
+'''
+
+[[actionGroups.actions]]
+id = "forest-periods"
+label = "Loss by Period"
+desc = "The forest lost in each period of five years, and the yearly rate as a share of the forest left at the start of the period"
+models = ["forest"]
+code = '''
+println(rpad("period", 12), lpad("lost (ha)", 11), lpad("left at start (ha)", 20), lpad("% a year", 10))
+for (a, b) in ((2001, 2005), (2006, 2010), (2011, 2015), (2016, 2020), (2021, 2024))
+	left_at_start = forest_ha - sum(lost_ha[1:a - 2001]; init = 0.0)
+	lost = sum(lost_ha[a - 2000:b - 2000])
+	println(rpad("$(a)-$(b)", 12), lpad(round(Int, lost), 11), lpad(round(Int, left_at_start), 20), lpad(round(100 * lost / left_at_start / (b - a + 1); digits = 2), 10))
+end
+'''
+
+[[actionGroups.actions]]
+id = "corine-landtake"
+label = "Land Take by What Was Taken"
+desc = "The hectares that became artificial surfaces from 1990 to 2018, by the class they were and the class they became"
+models = ["corine"]
+code = '''
+taken = query("SELECT before, after, sum(hectares) AS ha FROM clc_changes WHERE left(after, 1) = '1' AND left(before, 1) <> '1' GROUP BY ALL ORDER BY ha DESC")
+println("Land taken by artificial surfaces from 1990 to 2018: ", round(Int, sum(taken.ha; init = 0.0)), " ha")
+for (title, column) in (("Taken from", :before), ("Became", :after))
+	totals = Dict{String, Float64}()
+	foreach(k -> totals[getproperty(taken, column)[k]] = get(totals, getproperty(taken, column)[k], 0.0) + taken.ha[k], eachindex(taken.ha))
+	println(title, ":")
+	foreach(((c, h),) -> println("  ", get(class_names, c, c), ": ", round(Int, h), " ha"), sort(collect(totals); by = last, rev = true))
+end
+'''
+
+[[actionGroups.actions]]
+id = "fragmentation-years"
+label = "Measures Every Five Years"
+desc = "The forest, its patches, largest patch index, edge density and effective mesh size in 2000, 2005, 2010, 2015, 2020 and 2024"
+models = ["fragmentation"]
+code = '''
+println(rpad("year", 6), lpad("forest (ha)", 13), lpad("patches", 9), lpad("largest %", 11), lpad("edge m/ha", 11), lpad("mesh (ha)", 11))
+for y in (2000, 2005, 2010, 2015, 2020, 2024)
+	m = landscape_metrics(y == 2000 ? forest_start : forest_then(y); cell = 30)
+	println(rpad(y, 6), lpad(round(Int, m.area), 13), lpad(m.patches, 9), lpad(round(m.largest; digits = 2), 11), lpad(round(m.edge_density; digits = 1), 11), lpad(round(m.mesh; digits = 1), 11))
+end
+'''
+
+[[actionGroups.actions]]
+id = "recent-before"
+label = "What Was There Before"
+desc = "The cells that greened or lost vegetation by their class in Impact Observatory's map of the first year, or of the nearest year it has"
+models = ["recent"]
+code = '''
+class_year = clamp(year_before, 2017, 2023)
+earlier_map = land_cover("io", lon, lat; year = class_year, radius, folder = place)  # the same cells of 10 m
+println("Class in Impact Observatory's map of ", class_year, ", in ha:")
+println(rpad("class", 20), lpad("greened", 10), lpad("lost vegetation", 17))
+for (code, name) in IO_CLASSES
+	greened_cells, browned_cells = count(greened .& (earlier_map.values .== code)), count(browned .& (earlier_map.values .== code))
+	greened_cells + browned_cells > 0 && println(rpad(name, 20), lpad(round(Int, greened_cells * cell_ha), 10), lpad(round(Int, browned_cells * cell_ha), 17))
+end
+'''
+
+[[actionGroups.actions]]
+id = "agreement-classes"
+label = "Disagreement by Class"
+desc = "Each class's share of the disagreement of quantity and of allocation, in per cent of the cells"
+models = ["agreement"]
+code = '''
+println(rpad("class", 22), lpad("quantity %", 12), lpad("allocation %", 14), lpad("IO larger", 11))
+for (k, name) in enumerate(last.(COMMON_CLASSES))
+	measures.class_quantity[k] + measures.class_allocation[k] > 0 || continue
+	println(rpad(name, 22), lpad(round(100 * measures.class_quantity[k] / 2; digits = 2), 12), lpad(round(100 * measures.class_allocation[k] / 2; digits = 2), 14),
+		lpad(sum(two_maps.counts[k, :]) > sum(two_maps.counts[:, k]) ? "yes" : "no", 11))
+end
+println("Total", " "^17, lpad(round(100 * measures.quantity; digits = 2), 12), lpad(round(100 * measures.allocation; digits = 2), 14))
+'''
+
+[[actionGroups]]
+id = "export"
+label = "Export"
+
+[[actionGroups.actions]]
+id = "accounts-save"
+label = "Save the Accounts"
+desc = "The hectares of each class in each year, and the transitions from the first year to the last, as CSV files in the folder landcover"
+models = ["accounts"]
+code = '''
+saved = joinpath(place, "accounts-$(lon)-$(lat)-$(first_year)-$(last_year).csv")
+open(saved, "w") do io
+	println(io, "class,", join(first_year:last_year, ","))
+	foreach(((code, name),) -> println(io, name, ",", join((round(count(==(code), yearly_maps[y].values) * cell_ha; digits = 2) for y in first_year:last_year), ",")), IO_CLASSES)
+end
+transitions_saved = joinpath(place, "transitions-$(lon)-$(lat)-$(first_year)-$(last_year).csv")
+open(transitions_saved, "w") do io
+	println(io, "from,to,hectares")
+	for a in eachindex(class_codes), b in eachindex(class_codes)
+		change_table.counts[a, b] > 0 && println(io, class_names[a], ",", class_names[b], ",", round(change_table.counts[a, b] * cell_ha; digits = 2))
+	end
+end
+println("Saved ", saved, " and ", transitions_saved)
+'''
+
+[[actionGroups.actions]]
+id = "forest-save"
+label = "Save the Loss"
+desc = "The forest of 2000 and the hectares lost each year, as a CSV file in the folder landcover"
+models = ["forest"]
+code = '''
+saved = joinpath(place, "forest-loss-$(lon)-$(lat)-$(canopy).csv")
+open(saved, "w") do io
+	println(io, "year,lost_ha,share_of_2000")
+	foreach(k -> println(io, loss_years[k], ",", round(lost_ha[k]; digits = 2), ",", round(lost_ha[k] / forest_ha; digits = 6)), eachindex(loss_years))
+end
+println("Saved ", saved, " (forest of 2000: ", round(forest_ha; digits = 2), " ha)")
+'''
+
+[[actionGroups.actions]]
+id = "corine-save"
+label = "Save the Changes"
+desc = "The changed polygons of every period with their classes and hectares, as a GeoJSON file in the folder landcover"
+models = ["corine"]
+code = '''
+saved = joinpath(place, "corine-changes-$(lon)-$(lat).geojson")
+DBInterface.execute(con, "COPY (SELECT period, before, after, round(hectares, 2) AS hectares, geom FROM clc_changes) TO '$(saved)' (FORMAT GDAL, DRIVER 'GeoJSON')")
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "fragmentation-save"
+label = "Save the Measures"
+desc = "The measures of the forest every five years and in the later year, as a CSV file in the folder landcover"
+models = ["fragmentation"]
+code = '''
+saved = joinpath(place, "fragmentation-$(lon)-$(lat)-$(frag_canopy).csv")
+open(saved, "w") do io
+	println(io, "year,area_ha,patches,mean_area_ha,largest_patch_index,edge_density_m_ha,effective_mesh_ha")
+	for y in sort(unique([2000, 2005, 2010, 2015, 2020, 2024, frag_year]))
+		m = landscape_metrics(y == 2000 ? forest_start : forest_then(y); cell = 30)
+		println(io, y, ",", round(m.area; digits = 2), ",", m.patches, ",", round(m.mean_area; digits = 4), ",", round(m.largest; digits = 4), ",", round(m.edge_density; digits = 4), ",", round(m.mesh; digits = 4))
+	end
+end
+println("Saved ", saved)
+'''
+
+[[actionGroups.actions]]
+id = "recent-save"
+label = "Save the Change of NDVI"
+desc = "The median NDVI of the two seasons and its change, as a GeoTIFF of three bands in the folder landcover"
+models = ["recent"]
+code = '''
+saved = joinpath(place, "ndvi-$(lon)-$(lat)-$(year_before)-$(year_after).tif")
+grid_size = length(season_after.x)
+ArchGDAL.create(saved; driver = ArchGDAL.getdriver("GTiff"), width = grid_size, height = grid_size, nbands = 3, dtype = Float32) do dataset
+	foreach(((b, m),) -> ArchGDAL.write!(dataset, permutedims(Float32.(m)), b), enumerate((season_before.ndvi, season_after.ndvi, ndvi_difference)))
+	ArchGDAL.setgeotransform!(dataset, [first(season_after.x) - 5, 10.0, 0.0, first(season_after.y) + 5, 0.0, -10.0])
+	ArchGDAL.setproj!(dataset, ArchGDAL.toWKT(ArchGDAL.importEPSG(season_after.epsg)))
+end
+println("Saved ", saved, ": band 1 the NDVI of ", year_before, ", band 2 of ", year_after, ", band 3 the change")
+'''
+
+[[actionGroups.actions]]
+id = "agreement-save"
+label = "Save the Cross-Tabulation"
+desc = "The hectares of each pair of classes of the two maps, as a CSV file in the folder landcover"
+models = ["agreement"]
+code = '''
+saved = joinpath(place, "agreement-$(lon)-$(lat)-$(map_year).csv")
+open(saved, "w") do io
+	println(io, "impact_observatory,worldcover,hectares")
+	for a in eachindex(COMMON_CLASSES), b in eachindex(COMMON_CLASSES)
+		two_maps.counts[a, b] > 0 && println(io, last(COMMON_CLASSES[a]), ",", last(COMMON_CLASSES[b]), ",", round(two_maps.counts[a, b] * cell_ha; digits = 2))
+	end
+end
+println("Saved ", saved)
+'''
