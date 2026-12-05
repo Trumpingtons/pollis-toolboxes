@@ -15,7 +15,8 @@
 //   - a pull request changes one toolbox folder only, and nothing else but the README.md of this repository
 //   - the folder is named like its package.json, pollis-toolbox-<name>
 //   - package.json has a name, a display name, a description, a version, a publisher, an author and a
-//     license, and contributes pollisToolboxes only: a toolbox has no code
+//     license, and contributes pollisToolboxes only, with at most pollisViews, its View of Pollis, a .json file of
+//     the toolbox: a toolbox has no code
 //   - the version is 0.1.0 for a new toolbox, and higher than the one on <ref> for a changed one
 //   - the toolbox ids, panel ids and commands are not used by another toolbox, and every panel's TOML exists
 //   - only text, notebook and image files (.toml .md .json .ipynb .txt .png .svg), each at most 1 MB,
@@ -64,6 +65,7 @@ interface ToolboxManifest {
 			readonly courses?: readonly { readonly title?: string; readonly url?: string }[];
 			readonly games?: readonly { readonly folder?: string }[];
 		}[];
+		readonly pollisViews?: readonly { readonly path?: string }[];
 	};
 }
 
@@ -175,8 +177,15 @@ function checkToolbox(folder: string, base: string | undefined, validator: strin
 		error('package.json has "main", "browser", "scripts" or "dependencies": a toolbox has no code');
 	}
 	const contributions = Object.keys(manifest.contributes ?? {});
-	if (contributions.some(name => name !== 'pollisToolboxes')) {
-		error(`package.json contributes ${contributions.filter(name => name !== 'pollisToolboxes').join(', ')}: a toolbox contributes pollisToolboxes only`);
+	const allowed = new Set(['pollisToolboxes', 'pollisViews']);
+	if (contributions.some(name => !allowed.has(name))) {
+		error(`package.json contributes ${contributions.filter(name => !allowed.has(name)).join(', ')}: a toolbox contributes pollisToolboxes only, and pollisViews, its View of Pollis`);
+	}
+	for (const view of manifest.contributes?.pollisViews ?? []) {
+		const file = typeof view.path === 'string' ? path.join(ROOT, folder, view.path) : undefined;
+		if (!file || !file.startsWith(path.join(ROOT, folder) + path.sep) || path.extname(file) !== '.json' || !fs.existsSync(file)) {
+			error(`the View ${String(view.path)} must be a .json file of the toolbox`);
+		}
 	}
 	const toolboxes = manifest.contributes?.pollisToolboxes ?? [];
 	if (!toolboxes.length) {
