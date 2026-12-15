@@ -2,7 +2,7 @@
   "name": "pollis-toolbox-econometrics",
   "displayName": "Finance Toolbox",
   "description": "Pollis Finance Toolbox: volatility measurement from daily and intraday prices, high-frequency covariance, ARIMAX models, GARCH-type, stochastic volatility and regime switching models, point processes, Bayesian asset-pricing factor models, portfolio optimisation, loss risk measures, extreme value analysis, and simulated limit order book markets.",
-  "version": "0.1.24",
+  "version": "0.1.25",
   "publisher": "pollis",
   "author": "Pollis",
   "license": "AGPL-3.0",
@@ -24,7 +24,10 @@
         "courses": [
           {
             "title": "Financial Risk Forecasting",
-            "url": "https://financialriskforecasting.com/notebook/"
+            "url": "https://financialriskforecasting.com/notebook/",
+            "description": "Notes that accompany the book Financial Risk Forecasting, with implementations in three languages, R, Python and Julia, shown side by side.",
+            "authors": ["Jon Danielsson"],
+            "licences": [{ "name": "CC BY-NC-ND 4.0", "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/" }]
           }
         ],
         "documents": [

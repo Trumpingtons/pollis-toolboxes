@@ -62,7 +62,7 @@ interface ToolboxManifest {
 			readonly panels?: readonly { readonly id?: string; readonly command?: string; readonly data?: string }[];
 			readonly documents?: readonly { readonly title?: string; readonly source?: string }[];
 			readonly texts?: readonly Readonly<Record<string, unknown>>[];
-			readonly courses?: readonly { readonly title?: string; readonly url?: string }[];
+			readonly courses?: readonly { readonly title?: string; readonly url?: string; readonly authors?: unknown; readonly licences?: readonly { readonly name?: string; readonly url?: string }[]; readonly github?: string }[];
 			readonly games?: readonly { readonly folder?: string }[];
 		}[];
 		readonly pollisViews?: readonly { readonly path?: string }[];
@@ -276,10 +276,21 @@ function checkToolbox(folder: string, base: string | undefined, validator: strin
 				error(`the text ${name} needs its "year" and its "size" in MB`);
 			}
 		}
-		// The notebook courses of Help > Notebook Courses: web pages Pollis opens in its internal browser
+		// The notebook courses of Help > Courses and Guides: web pages Pollis opens in its internal browser, with what About
+		// These Courses and Guides says of them
 		for (const course of toolbox.courses ?? []) {
+			const name = course.title ?? 'of ' + (toolbox.id ?? 'a toolbox');
 			if (!course.title || !course.url?.startsWith('https://')) {
-				error(`the course ${course.title ?? 'of ' + (toolbox.id ?? 'a toolbox')} needs a "title" and an https "url"`);
+				error(`the course ${name} needs a "title" and an https "url"`);
+			}
+			if (course.authors !== undefined && (!Array.isArray(course.authors) || !course.authors.every(author => typeof author === 'string' && author))) {
+				error(`the "authors" of the course ${name} must be a list of names`);
+			}
+			if ((course.licences ?? []).some(licence => !licence.name || !licence.url?.startsWith('https://'))) {
+				error(`each licence of the course ${name} needs a "name" and an https "url"`);
+			}
+			if (course.github !== undefined && !course.github.startsWith('https://')) {
+				error(`the "github" of the course ${name} must be an https link`);
 			}
 		}
 		// The Simulation Games cases: folders with case.toml and model.jl

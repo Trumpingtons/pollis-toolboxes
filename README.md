@@ -75,18 +75,22 @@ A toolbox can add texts to the Knowledge Base of Pollis (**Compose > Knowledge f
 
 ## Notebook courses
 
-A toolbox can add notebook courses to **Help > Notebook Courses** of Pollis: courses of its field taught in notebooks, on their authors' sites, which Pollis opens in its internal browser. They are in the menu while the toolbox is installed, after the courses Pollis has itself, by their titles. Each toolbox entry of `pollisToolboxes` lists its courses:
+A toolbox can add notebook courses to **Help > Courses and Guides** of Pollis: courses of its field taught in notebooks, on their authors' sites, which Pollis opens in its internal browser. They are in the menu while the toolbox is installed, after the courses and guides Pollis has itself, by their titles, and **About These Courses and Guides**, the last item of the menu, thanks their authors with what the toolbox says of each. Each toolbox entry of `pollisToolboxes` lists its courses:
 
 ```json
 "courses": [
   {
     "title": "QuantEcon Julia Lectures (Jupyter)",
-    "url": "https://julia.quantecon.org"
+    "url": "https://julia.quantecon.org",
+    "description": "Lectures on quantitative economic modeling; the language instruction is Julia.",
+    "authors": ["Jesse Perla", "Thomas J. Sargent", "John Stachurski"],
+    "licences": [{ "name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }],
+    "github": "https://github.com/QuantEcon/lecture-julia.myst"
   }
 ]
 ```
 
-`title` is the menu item, with the kind of the course's notebooks in parentheses when its title does not say it, and `url` the https link to the course's page.
+`title` is the menu item, with the kind of the course's notebooks in parentheses when its title does not say it, and `url` the https link to the course's page. The others are for About These Courses and Guides, and each is optional: `description`, what the course is, as its authors describe it; `authors`, as they name themselves; `licences`, each a licence as its authors state it, with what it covers, and the https link to its text; `github`, the https link to its repository; and `lastBuilt`, when its website was last built, as the website says. The page shows only what is given; take each from the course's own pages.
 
 ## Simulation Games cases
 

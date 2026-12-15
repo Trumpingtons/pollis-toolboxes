@@ -2,7 +2,7 @@
   "name": "pollis-toolbox-economics",
   "displayName": "Economics Toolbox",
   "description": "Pollis Economics Toolbox: business cycle filters, discrete-time stochastic volatility models, DSGE models, VAR/VECM systems, heterogeneous-agent models, continuous-time macro-finance and game theory.",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "publisher": "pollis",
   "author": "Pollis",
   "license": "AGPL-3.0",
@@ -24,7 +24,11 @@
         "courses": [
           {
             "title": "QuantEcon Julia Lectures (Jupyter)",
-            "url": "https://julia.quantecon.org"
+            "url": "https://julia.quantecon.org",
+            "description": "Lectures on quantitative economic modeling; the language instruction is Julia.",
+            "authors": ["Jesse Perla", "Thomas J. Sargent", "John Stachurski"],
+            "licences": [{ "name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }],
+            "github": "https://github.com/QuantEcon/lecture-julia.myst"
           }
         ],
         "documents": [
