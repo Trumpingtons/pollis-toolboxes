@@ -32,7 +32,7 @@ Pollis, and Julia on the facilitator's computer. The players need only Pollis.
 
 ## Icon
 
-The icon's photo, a business meeting, by Direct Media, from [StockSnap](https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM), is in the public domain (CC0 1.0), with the Pollis logo added in its upper left corner.
+The icon's photo, a business meeting, by Direct Media, from [StockSnap](https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM), is in the public domain (CC0 1.0), with a die added in its upper left corner.
 
 ## License
 
