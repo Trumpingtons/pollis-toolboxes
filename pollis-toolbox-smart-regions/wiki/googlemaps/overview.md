@@ -14,7 +14,7 @@ The panel needs a Maps Demo Key, a key Google gives at no cost, without billing 
 
 ## Google Maps Beside the Other Maps of the Smart Regions Toolbox
 
-The Google Maps Platform Terms of Service forbid using Google's maps with or near a non-Google map in an application ([Google (2026e)](#ref-Goo2026e)). The panel therefore never draws a Google map on the same page as the OpenStreetMap base maps, the Copernicus imagery or Mapillary's coverage of the other panels, and never links a Google map to them: each Google map has its page. The terms also forbid caching Google's maps and creating content from them, such as tracing buildings from satellite images. For work that measures, traces or saves, the toolbox's OpenStreetMap Base Maps, Copernicus Imagery Layers and file panels serve; Google Maps serves for looking.
+The Google Maps Platform Terms of Service forbid using Google's maps with or near a non-Google map in an application ([Google (2026e)](#ref-Goo2026e)). The panel therefore never draws a Google map on the same page as the OpenStreetMap base maps, the Copernicus imagery or Mapillary's coverage of the other panels, and never links a Google map to them: each Google map has its page. The terms also forbid caching Google's maps and creating content from them, such as tracing buildings from satellite images. For work that measures, traces or saves, Interactive Maps, in Explore, and the toolbox's Copernicus Imagery Layers and file panels serve; Google Maps serves for looking.
 
 ## References
 

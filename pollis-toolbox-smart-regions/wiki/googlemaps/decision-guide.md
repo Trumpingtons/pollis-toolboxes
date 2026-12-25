@@ -11,9 +11,9 @@
 
 The three tabs share their Next Steps: features on the Data layer, a colour by column, a size check, and two map types side by side. A first look at an unfamiliar place usually starts with Every Map Type, which opens all four 2D maps of it at once. For the heights of buildings and the shape of the land seen at an angle, Google Photorealistic 3D Maps shows Google's photorealistic 3D imagery of the place, on pages of its own.
 
-## Google Maps, OpenStreetMap Base Maps or Copernicus Imagery Layers
+## Google Maps, Interactive Maps or Copernicus Imagery Layers
 
-The three panels of Maps and Layers that show base maps serve different work. The Google Maps Platform Terms of Service forbid caching, scraping and downloading Google's maps, creating content from them, such as traced buildings or roads, and using them with or near a non-Google map ([Google (2026e)](#ref-Goo2026e)). The Google Maps panel therefore serves for looking at a place, on its own pages. OpenStreetMap Base Maps draws open map data that can be combined with other layers on one map, and Copernicus Imagery Layers draws open satellite products whose values the toolbox's Next Steps read. Work that measures, traces, combines layers or saves images belongs to those panels and to the files of the toolbox.
+Three panels that show base maps serve different work: Google Maps and Copernicus Imagery Layers, in Maps and Layers, and Interactive Maps, in Explore. The Google Maps Platform Terms of Service forbid caching, scraping and downloading Google's maps, creating content from them, such as traced buildings or roads, and using them with or near a non-Google map ([Google (2026e)](#ref-Goo2026e)). The Google Maps panel therefore serves for looking at a place, on its own pages. Interactive Maps draws OpenStreetMap's open map data that can be combined with other layers on one map, and Copernicus Imagery Layers draws open satellite products whose values the toolbox's Next Steps read. Work that measures, traces, combines layers or saves images belongs to those panels and to the files of the toolbox.
 
 ## The Maps Demo Key or a Standard Key
 

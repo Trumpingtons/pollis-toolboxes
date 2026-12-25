@@ -13,7 +13,7 @@ All four tabs share the Next Step Orbit the Place, which turns the camera once a
 
 ## Google Photorealistic 3D Maps, Google Maps or the 3D Data of the Toolbox
 
-Google Photorealistic 3D Maps and Google Maps show the same places: the first in 3D from a camera at an angle, the second from above, on road, satellite and terrain maps. The Google Maps Platform Terms of Service forbid measuring, tracing or saving Google's imagery and showing it beside a non-Google map ([Google (2026e)](#ref-Goo2026e)), so both panels serve for looking. Heights drawn in Your Features come from the data drawn, not from Google's imagery. Work that measures buildings, terrain or point clouds, or combines layers on one map, belongs to the open data panels of the toolbox, such as City Objects and 3D, Lidar and 3D Scans, and OpenStreetMap Base Map.
+Google Photorealistic 3D Maps and Google Maps show the same places: the first in 3D from a camera at an angle, the second from above, on road, satellite and terrain maps. The Google Maps Platform Terms of Service forbid measuring, tracing or saving Google's imagery and showing it beside a non-Google map ([Google (2026e)](#ref-Goo2026e)), so both panels serve for looking. Heights drawn in Your Features come from the data drawn, not from Google's imagery. Work that measures buildings, terrain or point clouds, or combines layers on one map, belongs to the open data panels of the toolbox, such as those of City Objects and 3D, and to Interactive Maps, in Explore.
 
 ## How Many Map Loads Each Step of Google Photorealistic 3D Maps Uses
 

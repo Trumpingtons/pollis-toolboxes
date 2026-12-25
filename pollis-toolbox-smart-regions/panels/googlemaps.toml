@@ -70,7 +70,7 @@ description = "A refused key, the daily limit reached, features that do not show
 name = "Decision Guide"
 file = "googlemaps/decision-guide.md"
 bundled = true
-description = "Which tab, and when to use Google Maps, Google Photorealistic 3D Maps, OpenStreetMap Base Map or Copernicus Imagery Layers"
+description = "Which tab, and when to use Google Maps, Google Photorealistic 3D Maps, Interactive Maps or Copernicus Imagery Layers"
 
 [[references]]
 separator = true
