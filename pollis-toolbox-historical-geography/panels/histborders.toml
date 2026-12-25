@@ -201,6 +201,7 @@ id = "box"
 label = "Box"
 tooltip = "The area mapped, as west, south, east, north in degrees. The default is Europe."
 default = "-12, 34, 45, 72"
+map = "area"
 
 [[inputs]]
 id = "units"
@@ -248,6 +249,7 @@ id = "place"
 label = "Place"
 tooltip = "A point as longitude, latitude, for History of a Place. The default is Bologna."
 default = "11.3426, 44.4938"
+map = "place"
 
 [[codeBranches]]
 model = "*"

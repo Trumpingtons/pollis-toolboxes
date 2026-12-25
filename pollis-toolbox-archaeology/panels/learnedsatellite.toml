@@ -246,6 +246,7 @@ label = "Area (W, S, E, N)"
 when = "method=forest"
 tooltip = "The area, as west, south, east, north in degrees of longitude and latitude. The default is the Berkshire Downs, south-west of Oxford, 18 by 11 km, with four hillforts. Each scene is read for this area only, so a larger area takes longer."
 default = "-1.66, 51.52, -1.40, 51.62"
+map = "area"
 
 [[steps.inputs]]
 id = "enkiBox"
@@ -253,6 +254,7 @@ label = "Area (W, S, E, N)"
 when = "method!=forest"
 tooltip = "The area, as west, south, east, north in degrees of longitude and latitude. The default is around Tell Brak, in the Khabur basin of north-eastern Syria, 12.5 by 12 km, with ten placemarks named Tell. Enki reads a cell of 350 m in about a quarter of a second, so a larger area takes longer: the default has about 1,200 cells."
 default = "41.02, 36.66, 41.16, 36.77"
+map = "area"
 
 [[steps.inputs]]
 id = "firstYear"

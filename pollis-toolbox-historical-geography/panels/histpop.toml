@@ -272,6 +272,7 @@ id = "box"
 label = "Box"
 tooltip = "The area mapped, as west, south, east, north in degrees. The default is Europe; the whole world is -180, -90, 180, 90."
 default = "-12, 34, 45, 72"
+map = "area"
 
 [[inputs]]
 id = "smallest"
@@ -324,6 +325,7 @@ id = "place"
 label = "Place"
 tooltip = "A point as longitude, latitude, for History of a Place and Two Sources. The default is Bologna."
 default = "11.3426, 44.4938"
+map = "place"
 
 [[codeBranches]]
 model = "*"

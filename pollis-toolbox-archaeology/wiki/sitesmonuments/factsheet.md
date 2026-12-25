@@ -40,7 +40,7 @@
 
 | Map | Drawn by | Key |
 |---|---|---|
-| Free Map | `Pollis.webmap`, with OpenFreeMap's map of OpenStreetMap's data, drawn by MapLibre GL JS | None |
+| Free Map | `Pollis.webmap`, with OpenStreetMap's map, or OpenFreeMap's of the same data, drawn by MapLibre GL JS or Leaflet | None |
 | Google Roadmap, Google Satellite, Google Satellite with Labels | `googlemap` of SmartRegions.jl, with the Maps JavaScript API, on a page in Pollis's browser | Google Maps key |
 | Esri World Imagery | `Pollis.webmap`, with Esri's World Imagery as tiles under the sites | ArcGIS key |
 

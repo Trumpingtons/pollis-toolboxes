@@ -275,9 +275,11 @@ label = "Custom"
 [[inputs]]
 id = "box"
 label = "Custom Box"
-tooltip = "With Example Area set to Custom: the west, south, east and north edges of the box in degrees of longitude and latitude, separated by commas."
+tooltip = "The west, south, east and north edges of the box in degrees of longitude and latitude, separated by commas."
 default = "11.1, 44.3, 11.6, 44.7"
 models = ["live", "track"]
+when = "area=custom"
+map = "area"
 
 [[inputs]]
 id = "airport"

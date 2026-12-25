@@ -10,7 +10,7 @@ A map of Sites and Monuments shows the sites of the register within the Box, eac
 
 ## How Does Sites and Monuments Draw the Sites on Google Maps and Other Maps?
 
-The Map input of Sites and Monuments chooses what the sites are drawn on. Google Roadmap, Google Satellite and Google Satellite with Labels draw them on Google's map types with the Maps JavaScript API, on a page of its own in Pollis's browser, with the user's Google Maps key ([Google (2026a)](#ref-Goo2026a)). In Google's Photorealistic 3D Maps, a Next Step, shows the sites near the Place in 3D with the same key ([Google (2026b)](#ref-Goo2026b)). Esri World Imagery draws them over Esri's imagery with the user's ArcGIS key ([Esri (2026)](#ref-Esr2026a)). Free Map draws them on OpenFreeMap's map of OpenStreetMap's data, with MapLibre GL JS, without a key ([Ero (2026)](#ref-Ero2026a); [MapLibre Contributors (2026)](#ref-MLC2026a)).
+The Map input of Sites and Monuments chooses what the sites are drawn on. Google Roadmap, Google Satellite and Google Satellite with Labels draw them on Google's map types with the Maps JavaScript API, on a page of its own in Pollis's browser, with the user's Google Maps key ([Google (2026a)](#ref-Goo2026a)). In Google's Photorealistic 3D Maps, a Next Step, shows the sites near the Place in 3D with the same key ([Google (2026b)](#ref-Goo2026b)). Esri World Imagery draws them over Esri's imagery with the user's ArcGIS key ([Esri (2026)](#ref-Esr2026a)). Free Map draws them on OpenStreetMap's map, or on OpenFreeMap's of the same data, with MapLibre GL JS or Leaflet, without a key ([Ero (2026)](#ref-Ero2026a); [MapLibre Contributors (2026)](#ref-MLC2026a)).
 
 ## How Do the Sites of Sites and Monuments Reach Google Earth and Other Software?
 

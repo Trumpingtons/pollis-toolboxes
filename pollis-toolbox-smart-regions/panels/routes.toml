@@ -282,6 +282,7 @@ tooltip = "The area of the network, as west, south, east and north in degrees of
 default = "0.105, 52.188, 0.145, 52.216"
 when = "city=custom"
 newRow = true
+map = "area"
 
 [[inputs]]
 id = "origin"
@@ -290,6 +291,7 @@ tooltip = "The starting point, as longitude, latitude in degrees."
 default = "0.13772, 52.19411"
 models = ["route", "reach"]
 when = "city=custom"
+map = "place"
 
 [[inputs]]
 id = "destination"
@@ -298,6 +300,7 @@ tooltip = "The end point, as longitude, latitude in degrees."
 default = "0.11654, 52.20478"
 models = ["route"]
 when = "city=custom"
+map = "place"
 
 [[inputs]]
 id = "places"

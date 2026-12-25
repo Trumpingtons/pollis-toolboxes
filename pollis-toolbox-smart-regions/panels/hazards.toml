@@ -399,6 +399,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "41.0"
 models = ["fire"]
+map = "place"
+mapInputs = ["wfLongitude", "wfLatitude"]
 
 [[inputs]]
 id = "wfRadiusKm"
@@ -436,6 +438,8 @@ label = "Latitude"
 tooltip = "The latitude of the point, in degrees."
 default = "50.53"
 models = ["flood"]
+map = "place"
+mapInputs = ["rfLongitude", "rfLatitude"]
 
 [[inputs]]
 id = "rfYearStart"
@@ -482,6 +486,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the circle, in degrees."
 default = "42.75"
 models = ["quake"]
+map = "place"
+mapInputs = ["eqLongitude", "eqLatitude"]
 
 [[inputs]]
 id = "eqRadiusKm"
@@ -546,6 +552,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "37.88"
 models = ["heat"]
+map = "place"
+mapInputs = ["ehLongitude", "ehLatitude"]
 
 [[inputs]]
 id = "ehFrom"
@@ -612,6 +620,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "-19.84"
 models = ["storm"]
+map = "place"
+mapInputs = ["tsLongitude", "tsLatitude"]
 
 [[inputs]]
 id = "tsRadiusKm"
@@ -649,6 +659,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the circle, in degrees."
 default = "10.1"
 models = ["landslide"]
+map = "place"
+mapInputs = ["lsLongitude", "lsLatitude"]
 
 [[inputs]]
 id = "lsRadiusKm"

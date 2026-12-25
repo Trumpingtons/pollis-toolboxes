@@ -9,7 +9,7 @@ The Sentinel-2 cloudless mosaics of EOX IT Services, known as EOxCloudless, are 
 | Input | What it sets |
 |---|---|
 | Year | The year of the mosaic, from 2016 to the latest the service has |
-| Style | The base map, whose labels are drawn over the mosaic |
+| Base Map | OpenStreetMap's own map, which the mosaic covers, or a style of OpenFreeMap, whose names are drawn over the mosaic |
 | Place Name, Longitude, Latitude, Zoom | The place the map opens on, and how far in |
 | Box Side (km) | The square around the place that Save as GeoTIFF writes |
 | Folder | Where Save as GeoTIFF writes |

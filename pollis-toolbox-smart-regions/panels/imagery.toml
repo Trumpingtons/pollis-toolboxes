@@ -255,30 +255,34 @@ purpose = "Measure sealed soil, tree cover, grassland or water in a place, at a 
 
 [[inputs]]
 id = "style"
-label = "Style"
-tooltip = "The base map's style, from OpenFreeMap, whose labels are drawn over the layer: Positron is light grey; Bright and Liberty show roads, water, parks and buildings in colour; Dark and Fiord are dark."
+label = "Base Map"
+tooltip = "OpenStreetMap is the map of openstreetmap.org, a picture, which the layer covers. The others are OpenFreeMap's, of the same data, whose names are drawn over the layer: Positron is light grey; Bright and Liberty show roads, water, parks and buildings in colour; Dark and Fiord are dark."
 kind = "select"
-default = "positron"
+default = "openstreetmap"
+
+[[inputs.options]]
+value = "openstreetmap"
+label = "OpenStreetMap"
 
 [[inputs.options]]
 value = "positron"
-label = "Positron"
+label = "Positron (OpenFreeMap)"
 
 [[inputs.options]]
 value = "bright"
-label = "Bright"
+label = "Bright (OpenFreeMap)"
 
 [[inputs.options]]
 value = "liberty"
-label = "Liberty"
+label = "Liberty (OpenFreeMap)"
 
 [[inputs.options]]
 value = "dark"
-label = "Dark"
+label = "Dark (OpenFreeMap)"
 
 [[inputs.options]]
 value = "fiord"
-label = "Fiord"
+label = "Fiord (OpenFreeMap)"
 
 [[inputs]]
 id = "folder"
@@ -412,6 +416,8 @@ id = "lat"
 label = "Latitude"
 tooltip = "Latitude of the centre of the map, in degrees on WGS 84: negative south of the equator."
 default = "44.4939"
+map = "place"
+mapInputs = ["lon", "lat"]
 
 [[inputs]]
 id = "zoom"
@@ -456,7 +462,9 @@ headers = ["User-Agent" => "Pollis (https://pollis.org)"]  # how the Next Steps 
 {{?model=hrl}} legend = product in ("Grassland", "WaterWetness") ? "$(wms)?request=GetLegendGraphic&version=1.3.0&format=image/png&layer=0" : nothing  # the classes; the two densities run from 0 to 100 %
 {{?model=hrl}} attribution = "$(layer_names[product]) 2018, European Environment Agency, Copernicus Land Monitoring Service"
 {{?model=hrl}} shown = Pollis.tiles(url; name = layer_names[product] * (legend === nothing ? " 2018, 0 to 100 %" : " 2018"), opacity = {{opacity}}, legend = legend, attribution = attribution)
-display(Pollis.webmap(shown; style = "{{style}}", center = center, zoom = zoom))  # the layer under the base map's labels, on a page in Pollis's browser
+{{?style=openstreetmap}} base = (;)  # the base map: OpenStreetMap's own
+{{?style!=openstreetmap}} base = (; style = "{{style}}")  # the base map: a style of OpenFreeMap, whose names are drawn over the layer
+display(Pollis.webmap(shown; base..., center = center, zoom = zoom))  # on a page in Pollis's browser
 '''
 
 # Next Steps action groups
@@ -470,7 +478,7 @@ label = "Three Zoom Levels"
 desc = "The layer three zoom levels out, at the zoom given, and three levels in: each level shows half the width of the one before"
 code = '''
 for z in (max(zoom - 3, 0), zoom, zoom + 3)
-	display(Pollis.webmap(shown; style = "{{style}}", center = center, zoom = z, title = "{{placeName}}, zoom $(z)"))
+	display(Pollis.webmap(shown; base..., center = center, zoom = z, title = "{{placeName}}, zoom $(z)"))
 end
 '''
 
@@ -482,7 +490,7 @@ models = ["corine", "hrl"]
 code = '''
 imagery = Pollis.tiles("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2018_3857/default/g/{z}/{y}/{x}.jpg"; name = "Sentinel-2 Cloudless 2018", maxzoom = 17,
 	attribution = "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2018)")
-display(Pollis.webmap(imagery, shown; style = "{{style}}", center = center, zoom = zoom, title = "{{placeName}} over the Sentinel-2 mosaic of 2018"))
+display(Pollis.webmap(imagery, shown; base..., center = center, zoom = zoom, title = "{{placeName}} over the Sentinel-2 mosaic of 2018"))
 '''
 
 [[actionGroups]]
@@ -560,7 +568,7 @@ code = '''
 {{?model=corine}} then = Pollis.tiles(replace(url, "CLC$(year)" => "CLC$(other)"); name = "CORINE Land Cover $(other)", opacity = {{opacity}}, legend = legend,
 {{?model=corine}} 	attribution = replace(attribution, string(year) => string(other)))
 for (layer, y) in sort([(shown, year), (then, other)], by = last)
-	display(Pollis.webmap(layer; style = "{{style}}", center = center, zoom = zoom, title = "{{placeName}}, $(y)"))
+	display(Pollis.webmap(layer; base..., center = center, zoom = zoom, title = "{{placeName}}, $(y)"))
 end
 '''
 
@@ -593,7 +601,7 @@ if found
 	end
 	layer = joinpath(mktempdir(), "changes.geojson")
 	DBInterface.execute(con, "COPY (SELECT change, hectares, geom FROM changes) TO '$(layer)' (FORMAT GDAL, DRIVER 'GeoJSON')")
-	display(Pollis.webmap(Pollis.layer(layer; name = "Changes 2012 to 2018", column = "change", opacity = 0.8); style = "{{style}}", center = center, zoom = zoom))
+	display(Pollis.webmap(Pollis.layer(layer; name = "Changes 2012 to 2018", column = "change", opacity = 0.8); base..., center = center, zoom = zoom))
 end
 '''
 
@@ -606,7 +614,7 @@ code = '''
 for p in ("ImperviousnessDensity", "TreeCoverDensity", "Grassland", "WaterWetness")
 	other = Pollis.tiles(replace(url, "HRL_$(product)_2018" => "HRL_$(p)_2018"); name = layer_names[p] * " 2018", opacity = {{opacity}},
 		attribution = "$(layer_names[p]) 2018, European Environment Agency, Copernicus Land Monitoring Service")
-	display(Pollis.webmap(other; style = "{{style}}", center = center, zoom = zoom, title = layer_names[p]))
+	display(Pollis.webmap(other; base..., center = center, zoom = zoom, title = layer_names[p]))
 end
 '''
 
@@ -687,7 +695,7 @@ for i in eachindex(shares.class)
 end
 layer = joinpath(mktempdir(), "cover.geojson")
 DBInterface.execute(con, "COPY (SELECT class, geom FROM cover) TO '$(layer)' (FORMAT GDAL, DRIVER 'GeoJSON')")
-display(Pollis.webmap(Pollis.layer(layer; name = "CORINE Land Cover $(year)", column = "class", opacity = {{opacity}}); style = "{{style}}"))
+display(Pollis.webmap(Pollis.layer(layer; name = "CORINE Land Cover $(year)", column = "class", opacity = {{opacity}}); base...))
 '''
 
 [[actionGroups.actions]]

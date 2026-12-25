@@ -261,6 +261,8 @@ id = "lat"
 label = "Latitude"
 tooltip = "Latitude of the point, in degrees on WGS 84: negative south of the equator."
 default = "52.3731"
+map = "place"
+mapInputs = ["lon", "lat"]
 
 [[inputs]]
 id = "radius"

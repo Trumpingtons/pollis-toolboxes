@@ -404,6 +404,7 @@ tooltip = "The starting point, as longitude, latitude in degrees; the example is
 default = "2.37352, 48.84432"
 models = ["micro"]
 newRow = true
+map = "place"
 
 [[inputs]]
 id = "destination"
@@ -411,6 +412,7 @@ label = "Destination"
 tooltip = "The end point, as longitude, latitude in degrees; the example is the Centre Pompidou."
 default = "2.35224, 48.86064"
 models = ["micro"]
+map = "place"
 
 [[inputs]]
 id = "bike"

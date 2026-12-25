@@ -290,6 +290,8 @@ label = "Latitude"
 tooltip = "Latitude of the centre of the map, in degrees on WGS 84: negative south of the equator."
 default = "41.8902"
 when = "place=own"
+map = "place"
+mapInputs = ["lon", "lat"]
 
 [[inputs]]
 id = "labels"

@@ -342,6 +342,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the area, in degrees."
 default = "26.38"
 models = ["rai"]
+map = "place"
+mapInputs = ["raiLongitude", "raiLatitude"]
 
 [[inputs]]
 id = "raiRadiusKm"
@@ -371,6 +373,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the area, in degrees."
 default = "-42.58"
 models = ["services"]
+map = "place"
+mapInputs = ["svcLongitude", "svcLatitude"]
 
 [[inputs]]
 id = "svcRadiusKm"
@@ -408,6 +412,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the area, in degrees."
 default = "39.19"
 models = ["transit"]
+map = "place"
+mapInputs = ["trLongitude", "trLatitude"]
 
 [[inputs]]
 id = "trRadiusKm"
@@ -489,6 +495,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "44.3240"
 models = ["mobile"]
+map = "place"
+mapInputs = ["mbLongitude", "mbLatitude"]
 
 [[inputs]]
 id = "mbRadiusKm"
@@ -511,6 +519,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the area, in degrees."
 default = "-30.51"
 models = ["speeds"]
+map = "place"
+mapInputs = ["spLongitude", "spLatitude"]
 
 [[inputs]]
 id = "spRadiusKm"

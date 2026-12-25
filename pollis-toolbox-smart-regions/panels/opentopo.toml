@@ -264,6 +264,7 @@ label = "Area (W, S, E, N)"
 tooltip = "The area as west, south, east and north, in degrees of longitude and latitude: by default, part of Silicon Valley."
 default = "-122.20, 37.30, -122.00, 37.45"
 newRow = true
+map = "area"
 
 [[inputs]]
 id = "product"

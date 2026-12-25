@@ -21,7 +21,7 @@ Imperviousness Density also exists for 2006, 2009, 2012 and 2015, with change la
 |---|---|
 | Layer | Imperviousness Density, Tree Cover Density, Grassland, or Water and Wetness |
 | Opacity | From 0, transparent, to 1, opaque: below 1 the base map shows through |
-| Style | The base map, whose labels are drawn over the layer |
+| Base Map | OpenStreetMap's own map, which the layer covers, or a style of OpenFreeMap, whose names are drawn over the layer |
 | Place Name, Longitude, Latitude, Zoom | The place the map opens on, and how far in |
 | Box Side (km) | The square around the place that the Next Steps measure and save |
 

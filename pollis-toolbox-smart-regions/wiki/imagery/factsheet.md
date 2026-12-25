@@ -10,7 +10,7 @@
 | **Tabs** | Sentinel-2 Mosaic, CORINE Land Cover, High-Resolution |
 | **Services** | EOX's WMTS for the mosaics; the European Environment Agency's ArcGIS map and image services, and WMS, for the rest |
 | **Output** | An interactive map on a page in Pollis's browser, or in a notebook output, with the layer's legend and attribution |
-| **Key choices** | The year or layer, the opacity, the base map's style, and the side of the box the Next Steps measure |
+| **Key choices** | The year or layer, the opacity, the base map, and the side of the box the Next Steps measure |
 
 ## How Does the Copernicus Imagery Layers Panel Draw a Layer?
 

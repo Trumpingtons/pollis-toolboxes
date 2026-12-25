@@ -327,6 +327,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "-11.86"
 models = ["accounts"]
+map = "place"
+mapInputs = ["accLongitude", "accLatitude"]
 
 [[inputs]]
 id = "accRadiusKm"
@@ -413,6 +415,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "44.45"
 models = ["forest"]
+map = "place"
+mapInputs = ["frLongitude", "frLatitude"]
 
 [[inputs]]
 id = "frRadiusKm"
@@ -442,6 +446,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "36.75"
 models = ["corine"]
+map = "place"
+mapInputs = ["clLongitude", "clLatitude"]
 
 [[inputs]]
 id = "clRadiusKm"
@@ -488,6 +494,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "0.2"
 models = ["fragmentation"]
+map = "place"
+mapInputs = ["fgLongitude", "fgLatitude"]
 
 [[inputs]]
 id = "fgRadiusKm"
@@ -524,6 +532,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "22.37"
 models = ["recent"]
+map = "place"
+mapInputs = ["rcLongitude", "rcLatitude"]
 
 [[inputs]]
 id = "rcRadiusKm"
@@ -590,6 +600,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "-0.30"
 models = ["agreement"]
+map = "place"
+mapInputs = ["agLongitude", "agLatitude"]
 
 [[inputs]]
 id = "agRadiusKm"

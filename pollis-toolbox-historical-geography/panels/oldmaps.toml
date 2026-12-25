@@ -259,6 +259,7 @@ label = "Place"
 tooltip = "The centre of the map, as longitude, latitude. The default is Paris; for Maps of France, a place in France."
 default = "2.3364, 48.8606"
 models = ["france", "allmaps"]
+map = "place"
 
 [[inputs]]
 id = "zoom"
@@ -518,7 +519,7 @@ models = ["france", "allmaps"]
 code = '''
 {{?model=france}}top = Pollis.tiles(old.url; name = "$(old.title), $(old.years)", attribution = old.attribution, maxzoom = old.maxzoom, opacity = 0.5)
 {{?model=allmaps}}top = Pollis.tiles(m.tiles[pick]; name = named(pick), attribution = "Allmaps; $(m.library[pick])", opacity = 0.5)
-display(Pollis.webmap(top; style = "liberty", center = (lon, lat), zoom, title = "Old Map Over Today"))
+display(Pollis.webmap(top; center = (lon, lat), zoom, title = "Old Map Over Today"))
 '''
 
 [[actionGroups.actions]]

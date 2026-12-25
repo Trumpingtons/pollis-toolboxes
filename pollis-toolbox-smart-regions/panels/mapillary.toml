@@ -226,6 +226,7 @@ label = "Area (W, S, E, N)"
 tooltip = "The area as west, south, east and north, in degrees of longitude and latitude: by default, the centre of Amsterdam."
 default = "4.880, 52.365, 4.910, 52.380"
 newRow = true
+map = "area"
 
 [[inputs]]
 id = "fromDay"

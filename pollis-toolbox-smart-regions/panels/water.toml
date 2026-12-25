@@ -326,6 +326,8 @@ id = "latitude"
 label = "Latitude"
 tooltip = "The latitude of the place, in degrees. Groundwater Levels, River Low Flows and Water Withdrawals read the data of France."
 default = "48.2278"
+map = "place"
+mapInputs = ["longitude", "latitude"]
 
 [[inputs]]
 id = "sowing"

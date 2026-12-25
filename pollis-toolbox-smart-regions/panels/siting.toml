@@ -336,6 +336,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "31.05"
 models = ["solar"]
+map = "place"
+mapInputs = ["syLongitude", "syLatitude"]
 
 [[inputs]]
 id = "syLoss"
@@ -373,6 +375,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "58.45"
 models = ["wind"]
+map = "place"
+mapInputs = ["wrLongitude", "wrLatitude"]
 
 [[inputs]]
 id = "wrTurbine"
@@ -439,6 +443,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "39.15"
 models = ["land"]
+map = "place"
+mapInputs = ["slLongitude", "slLatitude"]
 
 [[inputs]]
 id = "slRadiusKm"
@@ -507,6 +513,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "-30.65"
 models = ["grid"]
+map = "place"
+mapInputs = ["gdLongitude", "gdLatitude"]
 
 [[inputs]]
 id = "gdRadiusKm"
@@ -557,6 +565,8 @@ label = "Latitude"
 tooltip = "The latitude of the centre of the square, in degrees."
 default = "56.0"
 models = ["plants"]
+map = "place"
+mapInputs = ["epLongitude", "epLatitude"]
 
 [[inputs]]
 id = "epRadiusKm"
@@ -579,6 +589,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "53.30"
 models = ["hybrid"]
+map = "place"
+mapInputs = ["swLongitude", "swLatitude"]
 
 [[inputs]]
 id = "swShare"

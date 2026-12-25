@@ -314,6 +314,8 @@ id = "latitude"
 label = "Latitude"
 tooltip = "The latitude of the place, in degrees. The parcels are those of France, its overseas regions included."
 default = "48.2278"
+map = "place"
+mapInputs = ["longitude", "latitude"]
 
 [[inputs]]
 id = "parcelYear"

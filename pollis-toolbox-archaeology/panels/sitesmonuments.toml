@@ -227,6 +227,7 @@ label = "Box"
 tooltip = "The area, as west, south, east, north in degrees. The default is the centre of Rome."
 default = "12.40, 41.84, 12.56, 41.94"
 models = ["pleiades"]
+map = "area"
 
 [[inputs]]
 id = "aneBox"
@@ -234,6 +235,7 @@ label = "Box"
 tooltip = "The area, as west, south, east, north in degrees. The default is the Khabur basin around Tell Brak, in north-eastern Syria."
 default = "40.8, 36.5, 41.4, 36.9"
 models = ["ane"]
+map = "area"
 
 [[inputs]]
 id = "kinds"
@@ -289,7 +291,7 @@ id = "basemap"
 label = "Map"
 kind = "select"
 default = "free"
-tooltip = "What the sites are drawn on. Google's maps need a Google Maps key, Esri's imagery an ArcGIS key, set with the keys on the Powered by line; the free map, of OpenStreetMap's data from OpenFreeMap, needs none."
+tooltip = "What the sites are drawn on. Google's maps need a Google Maps key, Esri's imagery an ArcGIS key, set with the keys on the Powered by line; the free map, OpenStreetMap's, needs none."
 newRow = true
 
 [[inputs.options]]
@@ -318,6 +320,7 @@ label = "Place"
 tooltip = "A point as longitude, latitude, for Sites Near the Place and the 3D map. The default is the Forum of Rome."
 default = "12.4853, 41.8925"
 models = ["pleiades"]
+map = "place"
 
 [[inputs]]
 id = "anePlace"
@@ -325,6 +328,7 @@ label = "Place"
 tooltip = "A point as longitude, latitude, for Sites Near the Place and the 3D map. The default is Tell Brak, ancient Nagar."
 default = "41.0579, 36.6673"
 models = ["ane"]
+map = "place"
 
 [[inputs]]
 id = "distance"
@@ -388,7 +392,7 @@ n = only(rows("SELECT count(*) AS n FROM sites").n)
 println(n, " places of ", register, " in the Box")
 
 # draws the rows of a query on the Map, coloured by a column; a click on a site shows its columns
-{{?basemap=free}}draw(sql, column, title) = display(Pollis.webmap(Pollis.layer(geojson(con, sql); name = register, column); style = "liberty", title))
+{{?basemap=free}}draw(sql, column, title) = display(Pollis.webmap(Pollis.layer(geojson(con, sql); name = register, column); title))
 {{?basemap=esri}}haskey(ENV, "ARCGIS_API_KEY") || error("Esri's imagery needs an ArcGIS key: set it with the keys on the Powered by line")
 {{?basemap=esri}}imagery = Pollis.tiles("https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=$(ENV["ARCGIS_API_KEY"])";
 {{?basemap=esri}}	name = "Esri World Imagery", attribution = "Powered by Esri. Esri, Vantor, Earthstar Geographics, and the GIS User Community", maxzoom = 19)
@@ -430,7 +434,7 @@ n = only(rows("SELECT count(*) AS n FROM sites").n)
 println(n, " sites of the ", register, " in the Box")
 
 # draws the rows of a query on the Map, coloured by a column; a click on a site shows its columns
-{{?basemap=free}}draw(sql, column, title) = display(Pollis.webmap(Pollis.layer(geojson(con, sql); name = register, column); style = "liberty", title))
+{{?basemap=free}}draw(sql, column, title) = display(Pollis.webmap(Pollis.layer(geojson(con, sql); name = register, column); title))
 {{?basemap=esri}}haskey(ENV, "ARCGIS_API_KEY") || error("Esri's imagery needs an ArcGIS key: set it with the keys on the Powered by line")
 {{?basemap=esri}}imagery = Pollis.tiles("https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=$(ENV["ARCGIS_API_KEY"])";
 {{?basemap=esri}}	name = "Esri World Imagery", attribution = "Powered by Esri. Esri, Vantor, Earthstar Geographics, and the GIS User Community", maxzoom = 19)

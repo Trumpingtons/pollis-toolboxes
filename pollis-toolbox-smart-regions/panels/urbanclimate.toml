@@ -343,6 +343,8 @@ label = "Latitude"
 tooltip = "The latitude of the place; 53.96 is York."
 default = "53.96"
 models = ["levels"]
+map = "place"
+mapInputs = ["levelsLon", "levelsLat"]
 
 [[inputs]]
 id = "levelsDistance"
@@ -365,6 +367,8 @@ label = "Latitude"
 tooltip = "The latitude of the flow gauge; 51.6157 is Pymmes Brook at Silver Street."
 default = "51.6157"
 models = ["runoff"]
+map = "place"
+mapInputs = ["runoffLon", "runoffLat"]
 
 [[inputs]]
 id = "runoffYear"

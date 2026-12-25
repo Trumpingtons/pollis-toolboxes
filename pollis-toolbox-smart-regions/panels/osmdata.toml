@@ -259,8 +259,9 @@ chooseFolder = false
 [[inputs]]
 id = "bbox"
 label = "Area"
-tooltip = "The area as west, south, east, north, in degrees of longitude and latitude. The default is the historic centre of Bologna."
+tooltip = "The area as west, south, east, north, in degrees of longitude and latitude. Map opens a map to draw it on. The default is the historic centre of Bologna."
 default = "11.32, 44.48, 11.37, 44.51"
+map = "area"
 models = ["overpass"]
 
 [[inputs]]
@@ -269,6 +270,7 @@ label = "Tag"
 tooltip = "The tag of the features, as key=value (amenity=school), or a key alone for every value of the key (amenity)."
 default = "amenity=school"
 models = ["overpass"]
+newRow = true
 
 [[inputs]]
 id = "server"

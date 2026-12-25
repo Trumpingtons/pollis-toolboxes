@@ -307,6 +307,8 @@ label = "Latitude"
 tooltip = "The latitude of the place, in degrees."
 default = "48.2083"
 models = ["automaton", "mix", "density"]
+map = "place"
+mapInputs = ["longitude", "latitude"]
 
 [[inputs]]
 id = "radiusKm"
