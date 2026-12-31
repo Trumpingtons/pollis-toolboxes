@@ -5,6 +5,7 @@
 
 [meta]
 title = "Partial Differential Equations"
+code = "PDES"
 viewType = "pollis.pdes"
 defaultModel = "heat"
 

@@ -2,6 +2,7 @@
 
 [meta]
 title = "Naturalis Historia by Pliny the Elder"
+code = "NATHIS"
 viewType = "pollis.naturalishistoria"
 style = "timeArrow"
 intro = "Find the chapters of the Naturalis Historia of Pliny the Elder, the encyclopedia of the Roman world in 37 books, from the heavens and the earth to animals, plants, medicines, metals and stones: query its English translation by John Bostock and Henry Riley (1855) or its Latin text, edited by Karl Mayhoff, by words, retrieve the chapters found as a table, read a chapter in English and Latin side by side with the words marked, and save the texts. Both texts come from the Perseus Digital Library, downloaded once. A step first runs the steps before it that have not run in the Julia REPL as they are now."

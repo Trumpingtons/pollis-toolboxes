@@ -2,6 +2,7 @@
 
 [meta]
 title = "Meyers Konversations-Lexikon"
+code = "MEYERS"
 viewType = "pollis.meyers"
 style = "timeArrow"
 intro = "Find articles of the fourth edition of Meyers Konversations-Lexikon, the German encyclopedia published in Leipzig by the Bibliographisches Institut from 1885 to 1890 in 16 volumes, and three volumes of supplements after them, with some 19,600 pages and 700 plates and maps: query their text by words, retrieve the articles found as a table with their volumes and pages, read an article with the words marked, beside the scan of its page, and save the texts. The text is German Wikisource's transcription of about 39,000 of its articles, proofread page by page against the scans, not the whole work; its search answers the queries. A step first runs the steps before it that have not run in the Julia REPL as they are now."

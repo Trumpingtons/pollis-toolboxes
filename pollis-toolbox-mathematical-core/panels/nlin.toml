@@ -5,6 +5,7 @@
 
 [meta]
 title = "Nonlinear Systems"
+code = "NLSYS"
 viewType = "pollis.nlin"
 defaultModel = "scalar"
 

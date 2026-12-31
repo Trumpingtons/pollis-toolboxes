@@ -1,6 +1,7 @@
 # Request topic: Practice
 [meta]
 title = "Practice"
+code = "PRACT"
 defaultModel = "ds"
 decisionFirstColumn = "Topic"
 

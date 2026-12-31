@@ -2,6 +2,7 @@
 
 [meta]
 title = "Evans-TCP"
+code = "EVATCP"
 viewType = "pollis.evans"
 style = "timeArrow"
 intro = "Find books, pamphlets and broadsides printed in America from 1640 to 1800 in Evans-TCP, the 5,000 texts of Early American Imprints, Series I: Evans, that the Text Creation Partnership transcribed, all in the public domain: query the TCP's catalogue by words in their titles, authors and subjects and by years, retrieve the works found as a table with their texts, searched for words of their own, read a text with the words marked, and save the texts. The catalogue and the texts come from the TCP's repositories on GitHub, downloaded once. A step first runs the steps before it that have not run in the Julia REPL as they are now."

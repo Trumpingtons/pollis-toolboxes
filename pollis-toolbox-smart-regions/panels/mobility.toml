@@ -4,6 +4,7 @@
 
 [meta]
 title = "Mobility and Flows"
+code = "MOBIL"
 viewType = "pollis.mobility"
 defaultModel = "commuting"
 decisionFirstColumn = "Tab"

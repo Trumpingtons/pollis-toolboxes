@@ -5,6 +5,7 @@
 
 [meta]
 title = "Range-Based Volatility Estimation"
+code = "RVOL"
 viewType = "pollis.rvol"
 defaultModel = "yz"
 

@@ -4,6 +4,7 @@
 
 [meta]
 title = "Spatial Discrete Choice"
+code = "SPCHOI"
 viewType = "pollis.spchoice"
 defaultModel = "probitgmm"
 decisionFirstColumn = "Model"

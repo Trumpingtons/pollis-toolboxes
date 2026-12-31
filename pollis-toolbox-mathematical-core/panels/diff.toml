@@ -3,6 +3,7 @@
 
 [meta]
 title = "Numerical Differentiation"
+code = "NUMDIF"
 viewType = "pollis.diff"
 defaultModel = "fd"
 

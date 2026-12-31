@@ -5,6 +5,7 @@
 
 [meta]
 title = "Neural Network Time-Series Forecasting"
+code = "NNTSF"
 viewType = "pollis.nntsf"
 defaultModel = "lstnet"
 

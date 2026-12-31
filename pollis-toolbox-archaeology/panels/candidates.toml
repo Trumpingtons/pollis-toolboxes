@@ -2,6 +2,7 @@
 
 [meta]
 title = "Candidate Features"
+code = "CANDF"
 viewType = "pollis.candidates"
 defaultModel = "mounds"
 decisionFirstColumn = "Method"

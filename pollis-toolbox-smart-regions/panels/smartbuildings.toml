@@ -5,6 +5,7 @@
 
 [meta]
 title = "Smart Buildings and Energy Grids"
+code = "SMBLD"
 viewType = "pollis.smartbuildings"
 defaultModel = "meters"
 decisionFirstColumn = "Tab"

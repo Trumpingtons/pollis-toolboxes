@@ -2,6 +2,7 @@
 
 [meta]
 title = "Digi"
+code = "DIGI"
 viewType = "pollis.digi"
 style = "timeArrow"
 intro = "Find pages in the newspapers or magazines of Digi, the National Library of Finland's digitised newspapers and magazines in Finnish, Swedish and other languages, from 1771 to 1925 for everyone: query them by words and dates, retrieve the pages found as a table, read a page in full with the words found marked, and save the texts. Digi's search finds the inflected forms of Finnish and Swedish words, and needs no key. A step first runs the steps before it that have not run in the Julia REPL as they are now."

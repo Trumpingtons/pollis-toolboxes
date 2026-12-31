@@ -3,6 +3,7 @@
 
 [meta]
 title = "Copernicus Data Space"
+code = "CDSE"
 viewType = "pollis.cdse"
 defaultModel = "find"
 decisionFirstColumn = "Tab"

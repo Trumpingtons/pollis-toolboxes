@@ -3,6 +3,7 @@
 
 [meta]
 title = "Historical Borders"
+code = "HISBOR"
 viewType = "pollis.histborders"
 defaultModel = "cliopatria"
 decisionFirstColumn = "Source"

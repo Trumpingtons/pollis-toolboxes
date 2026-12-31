@@ -5,6 +5,7 @@
 
 [meta]
 title = "Land Use and Spatial Planning"
+code = "LANDUS"
 viewType = "pollis.landuse"
 defaultModel = "growth"
 decisionFirstColumn = "Tab"

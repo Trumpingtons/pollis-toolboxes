@@ -3,6 +3,7 @@
 
 [meta]
 title = "Shift-Share Designs"
+code = "SHIFTS"
 viewType = "pollis.shiftshare"
 defaultModel = "ssiv"
 decisionFirstColumn = "Model"

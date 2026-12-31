@@ -5,6 +5,7 @@
 
 [meta]
 title = "Continuous-Time Stochastic Volatility Models"
+code = "CTSV"
 viewType = "pollis.ctsv"
 defaultModel = "heston"
 

@@ -3,6 +3,7 @@
 
 [meta]
 title = "High-Frequency Covariance Matrix Estimation"
+code = "HFCOV"
 viewType = "pollis.hfcme"
 defaultModel = "rc"
 

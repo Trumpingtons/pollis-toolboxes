@@ -4,6 +4,7 @@
 
 [meta]
 title = "Precision Agriculture"
+code = "PRECAG"
 viewType = "pollis.agriculture"
 defaultModel = "parcels"
 decisionFirstColumn = "Tab"

@@ -2,6 +2,7 @@
 
 [meta]
 title = "Cyclopaedia by Ephraim Chambers"
+code = "CYCLO"
 viewType = "pollis.cyclopaedia"
 style = "timeArrow"
 intro = "Find the entries of the Cyclopaedia, or, An Universal Dictionary of Arts and Sciences of Ephraim Chambers, the English encyclopedia of 1728 whose translation began the Encyclopédie: query its two volumes by words, in their headwords or their text, retrieve the entries found as a table, read an entry with the words marked, and save the texts. The text is the Internet Archive's reading of the Getty Research Institute's scans, downloaded once: a rough reading, which takes the long s for an f, which the search allows for, and at times mixes the two columns of a page. A step first runs the steps before it that have not run in the Julia REPL as they are now."

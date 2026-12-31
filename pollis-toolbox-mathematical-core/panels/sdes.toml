@@ -3,6 +3,7 @@
 
 [meta]
 title = "Stochastic Differential Equations"
+code = "SDES"
 viewType = "pollis.sdes"
 defaultModel = "ito"
 

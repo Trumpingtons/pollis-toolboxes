@@ -3,6 +3,7 @@
 
 [meta]
 title = "Copernicus Imagery Layers"
+code = "COPIM"
 viewType = "pollis.imagery"
 defaultModel = "sentinel2"
 decisionFirstColumn = "Layer"

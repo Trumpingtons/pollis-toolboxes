@@ -3,6 +3,7 @@
 
 [meta]
 title = "Epigraphy"
+code = "EPIGR"
 viewType = "pollis.epigraphy"
 style = "minimal"
 intro = "The databases, corpora and data sets of inscriptions on stone, metal and other materials, each with its period, size, access and licence, and the Julia code that downloads it where it can be downloaded."

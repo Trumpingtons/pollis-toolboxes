@@ -5,6 +5,7 @@
 
 [meta]
 title = "VAR Models"
+code = "VAR"
 viewType = "pollis.var"
 defaultModel = "var"
 

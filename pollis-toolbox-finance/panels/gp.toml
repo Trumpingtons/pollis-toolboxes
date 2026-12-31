@@ -5,6 +5,7 @@
 
 [meta]
 title = "Generalized Pareto Distribution"
+code = "GPD"
 viewType = "pollis.gp"
 defaultModel = "fit"
 

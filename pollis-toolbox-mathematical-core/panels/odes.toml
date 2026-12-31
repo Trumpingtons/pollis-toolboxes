@@ -5,6 +5,7 @@
 
 [meta]
 title = "Ordinary Differential Equations"
+code = "ODES"
 viewType = "pollis.odes"
 defaultModel = "scalar"
 

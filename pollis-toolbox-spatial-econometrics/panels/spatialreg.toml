@@ -4,6 +4,7 @@
 
 [meta]
 title = "Spatial Lag and Error Models"
+code = "SPLAG"
 viewType = "pollis.spatialreg"
 defaultModel = "ols"
 decisionFirstColumn = "Model"

@@ -3,6 +3,7 @@
 
 [meta]
 title = "Loss Risk Measures"
+code = "LRM"
 viewType = "pollis.lrm"
 defaultModel = "dd"
 

@@ -3,6 +3,7 @@
 
 [meta]
 title = "Spatial Causal Inference"
+code = "SPCAUS"
 viewType = "pollis.spcausal"
 defaultModel = "spdid"
 decisionFirstColumn = "Model"

@@ -3,6 +3,7 @@
 
 [meta]
 title = "Historical Maps"
+code = "HISMAP"
 viewType = "pollis.oldmaps"
 defaultModel = "france"
 decisionFirstColumn = "Tab"

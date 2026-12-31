@@ -1,6 +1,7 @@
 # Request topic: Write an Exercise
 [meta]
 title = "Write an Exercise"
+code = "WREX"
 defaultModel = "computed"
 decisionFirstColumn = "Kind"
 

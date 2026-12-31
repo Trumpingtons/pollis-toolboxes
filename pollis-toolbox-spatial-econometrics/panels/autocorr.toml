@@ -3,6 +3,7 @@
 
 [meta]
 title = "Spatial Autocorrelation"
+code = "SPAUTO"
 viewType = "pollis.autocorr"
 defaultModel = "global"
 decisionFirstColumn = "Statistic"

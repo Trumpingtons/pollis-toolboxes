@@ -2,6 +2,7 @@
 
 [meta]
 title = "Enki on Held-Out Ground"
+code = "ENKI"
 viewType = "pollis.enkiheldout"
 defaultModel = "published"
 decisionFirstColumn = "Tab"

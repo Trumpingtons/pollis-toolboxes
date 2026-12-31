@@ -4,6 +4,7 @@
 
 [meta]
 title = "Renewable Energy Siting"
+code = "RESITE"
 viewType = "pollis.siting"
 defaultModel = "solar"
 decisionFirstColumn = "Tab"

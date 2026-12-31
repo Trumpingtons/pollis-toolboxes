@@ -2,6 +2,7 @@
 
 [meta]
 title = "Encyclopédie"
+code = "ENCYC"
 viewType = "pollis.encyclopedie"
 style = "timeArrow"
 intro = "Find articles of the Encyclopédie, ou dictionnaire raisonné des sciences, des arts et des métiers, edited by Denis Diderot and Jean le Rond d'Alembert from 1751 to 1772, about 74,000 articles in 17 volumes of text: query them by words, and optionally by their class of knowledge and their author, retrieve the articles found as a table, read an article with the words marked, and save the texts. The text is that of the ARTFL Encyclopédie of the University of Chicago, edited by Robert Morrissey and Glenn Roe, whose PhiloLogic service answers the queries, with the authors that Frank Kafker identified. A step first runs the steps before it that have not run in the Julia REPL as they are now."

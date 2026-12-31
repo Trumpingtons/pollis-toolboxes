@@ -3,6 +3,7 @@
 
 [meta]
 title = "Conquests"
+code = "CONQ"
 viewType = "pollis.conquests"
 style = "minimal"
 intro = "The battles and campaigns of a conqueror, from the first to the last, over the realms of their years."

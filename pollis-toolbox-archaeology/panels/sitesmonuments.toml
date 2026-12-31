@@ -4,6 +4,7 @@
 
 [meta]
 title = "Sites and Monuments"
+code = "SITMON"
 viewType = "pollis.sitesmonuments"
 defaultModel = "pleiades"
 decisionFirstColumn = "Register"

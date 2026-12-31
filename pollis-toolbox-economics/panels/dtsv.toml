@@ -5,6 +5,7 @@
 
 [meta]
 title = "Discrete-Time Stochastic Volatility Models"
+code = "DTSV"
 viewType = "pollis.dtsv"
 defaultModel = "basic"
 

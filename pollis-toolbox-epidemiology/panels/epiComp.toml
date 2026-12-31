@@ -5,6 +5,7 @@
 
 [meta]
 title = "Compartmental Models"
+code = "EPICOM"
 viewType = "pollis.epi-comp"
 defaultModel = "sir"
 

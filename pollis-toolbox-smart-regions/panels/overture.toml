@@ -3,6 +3,7 @@
 
 [meta]
 title = "Overture Maps Data"
+code = "OVERT"
 viewType = "pollis.overture"
 defaultModel = "places"
 decisionFirstColumn = "Theme"

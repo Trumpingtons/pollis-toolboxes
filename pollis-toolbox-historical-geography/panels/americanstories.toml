@@ -2,6 +2,7 @@
 
 [meta]
 title = "American Stories"
+code = "AMSTOR"
 viewType = "pollis.americanstories"
 style = "timeArrow"
 intro = "Find articles in American Stories, the text of the American newspapers of Chronicling America, 1774 to 1963, read article by article with their headlines and bylines by Dell and nine coauthors (2023): download the years you need once, query them by words and dates, retrieve the articles found as a table, read an article with the words of the query marked, and save the texts. American Stories has no search service: its years are archives on Hugging Face, from a few MB for the 1770s to 7.6 GB for 1910, and Julia searches the archives downloaded. A step first runs the steps before it that have not run in the Julia REPL as they are now."

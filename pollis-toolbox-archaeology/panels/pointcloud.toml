@@ -2,6 +2,7 @@
 
 [meta]
 title = "Terrain Model from Point Cloud"
+code = "TERPC"
 viewType = "pollis.pointcloud"
 style = "timeArrow"
 intro = "Make a bare-earth terrain model from a lidar point cloud: read the points of a survey, keep or find its ground, fill the cells without ground, see where the model stands on few ground points, and save it as the Terrain Model of the other panels of Archaeological Prospection. A step first runs the steps before it that have not run in the Julia REPL as they are now, so a new distance does not read the points again."

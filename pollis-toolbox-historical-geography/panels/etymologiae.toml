@@ -2,6 +2,7 @@
 
 [meta]
 title = "Etymologiae by Isidore of Seville"
+code = "ETYM"
 viewType = "pollis.etymologiae"
 style = "timeArrow"
 intro = "Find the sections of the Etymologiae of Isidore of Seville, the encyclopedia of the early Middle Ages in 20 books, written about 630, which explains each thing by the origin of its name, from grammar and medicine to animals, stones, ships and tools: query its Latin text, as Wallace Lindsay edited it in 1911, by words, retrieve the sections found as a table, read a section in its chapter with the words marked, and save the texts. The text comes from Bill Thayer's LacusCurtius, a page each book, downloaded once. A step first runs the steps before it that have not run in the Julia REPL as they are now."

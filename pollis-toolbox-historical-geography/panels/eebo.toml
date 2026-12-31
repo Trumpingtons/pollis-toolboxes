@@ -2,6 +2,7 @@
 
 [meta]
 title = "EEBO-TCP"
+code = "EEBO"
 viewType = "pollis.eebo"
 style = "timeArrow"
 intro = "Find books printed in England and in English from 1473 to 1700 in EEBO-TCP, the 60,000 texts of Early English Books Online that the Text Creation Partnership transcribed, all in the public domain since 2020: query the TCP's catalogue by words in their titles, authors and subjects and by years, retrieve the works found as a table with their texts, searched for words of their own, read a text with the words marked, and save the texts. The catalogue and the texts come from the TCP's repositories on GitHub, downloaded once. A step first runs the steps before it that have not run in the Julia REPL as they are now."

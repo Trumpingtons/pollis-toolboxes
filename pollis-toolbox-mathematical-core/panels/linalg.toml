@@ -5,6 +5,7 @@
 
 [meta]
 title = "Linear Algebra"
+code = "LINALG"
 viewType = "pollis.linalg"
 defaultModel = "solve"
 

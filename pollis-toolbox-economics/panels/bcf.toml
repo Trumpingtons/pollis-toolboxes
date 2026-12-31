@@ -5,6 +5,7 @@
 
 [meta]
 title = "Business Cycle Filters"
+code = "BCF"
 viewType = "pollis.bcf"
 defaultModel = "hp"
 

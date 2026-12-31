@@ -4,6 +4,7 @@
 
 [meta]
 title = "Spatial Panel Data"
+code = "SPPAN"
 viewType = "pollis.sppanel"
 defaultModel = "sarfe"
 decisionFirstColumn = "Model"

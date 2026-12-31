@@ -4,6 +4,7 @@
 
 [meta]
 title = "Google Photorealistic 3D Maps"
+code = "GOOG3D"
 viewType = "pollis.google3d"
 defaultModel = "view"
 decisionFirstColumn = "Tab"

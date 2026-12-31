@@ -2,6 +2,7 @@
 
 [meta]
 title = "Learned Detection in Satellite Images"
+code = "LDSAT"
 viewType = "pollis.learnedsatellite"
 style = "timeArrow"
 intro = "Find archaeological sites in satellite images with a model trained on sites already known: a random forest on a composite of Sentinel-2, or Enki, a network trained on tells of the Ancient Near East, on imagery of 1 m. A step first runs the steps before it that have not run in the Julia REPL as they are now, so a new threshold does not train the model again."

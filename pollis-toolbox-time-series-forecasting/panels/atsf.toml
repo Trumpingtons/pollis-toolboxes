@@ -5,6 +5,7 @@
 
 [meta]
 title = "Advanced Time-Series Forecasting"
+code = "ATSF"
 viewType = "pollis.atsf"
 defaultModel = "bats"
 

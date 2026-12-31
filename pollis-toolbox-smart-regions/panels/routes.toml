@@ -4,6 +4,7 @@
 
 [meta]
 title = "Route and Network Analysis"
+code = "ROUTES"
 viewType = "pollis.routes"
 defaultModel = "route"
 decisionFirstColumn = "Tab"

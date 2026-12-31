@@ -4,6 +4,7 @@
 
 [meta]
 title = "Spatio-Temporal Forecasting"
+code = "STFC"
 viewType = "pollis.stforecast"
 defaultModel = "star"
 decisionFirstColumn = "Model"

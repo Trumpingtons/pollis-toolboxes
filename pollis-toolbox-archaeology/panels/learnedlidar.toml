@@ -2,6 +2,7 @@
 
 [meta]
 title = "Learned Detection in Lidar"
+code = "LDLID"
 viewType = "pollis.learnedlidar"
 style = "timeArrow"
 intro = "Find archaeological features in a lidar terrain model with trained neural networks, from the terrain model to the features saved for a GIS. A step first runs the steps before it that have not run in the Julia REPL as they are now, so a new threshold does not run the network again."

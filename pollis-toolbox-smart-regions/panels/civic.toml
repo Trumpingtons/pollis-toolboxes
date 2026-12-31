@@ -5,6 +5,7 @@
 
 [meta]
 title = "Access to Public Services and Citizen Engagement"
+code = "CIVIC"
 viewType = "pollis.civic"
 defaultModel = "requests"
 decisionFirstColumn = "Tab"

@@ -5,6 +5,7 @@
 
 [meta]
 title = "Urban Mobility and Traffic"
+code = "URBMOB"
 viewType = "pollis.urbanmobility"
 defaultModel = "flow"
 decisionFirstColumn = "Tab"

@@ -2,6 +2,7 @@
 
 [meta]
 title = "Project Gutenberg"
+code = "GUTEN"
 viewType = "pollis.gutenberg"
 style = "timeArrow"
 intro = "Find books in Project Gutenberg, the 75,000 books in the public domain in the United States that its volunteers have transcribed since 1971, most of them printed before 1930: query its catalogue by words in their titles, authors, subjects and bookshelves, by language and by the years of their authors, retrieve the books found as a table with their texts, searched for words of their own, read a text with the words marked, and save the texts. The catalogue and the texts come from the mirror of the Project Gutenberg Literary Archive Foundation, downloaded once. A step first runs the steps before it that have not run in the Julia REPL as they are now."

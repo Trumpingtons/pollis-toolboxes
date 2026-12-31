@@ -5,6 +5,7 @@
 
 [meta]
 title = "Regime Switching Models"
+code = "RSM"
 viewType = "pollis.rsm"
 defaultModel = "msm"
 

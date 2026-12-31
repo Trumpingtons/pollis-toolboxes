@@ -3,6 +3,7 @@
 
 [meta]
 title = "Trading Agents"
+code = "TRADAG"
 viewType = "pollis.trad"
 defaultModel = "agents"
 

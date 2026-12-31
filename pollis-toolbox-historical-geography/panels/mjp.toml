@@ -2,6 +2,7 @@
 
 [meta]
 title = "Modernist Journals Project"
+code = "MJP"
 viewType = "pollis.mjp"
 style = "timeArrow"
 intro = "Find issues of the magazines of the Modernist Journals Project, about 2,000 issues of 57 English and American magazines from 1890 to 1922, The New Age, Poetry, The Crisis, The Egoist, The Little Review and Blast among them: query them by words and dates, retrieve what is found as a table, read an issue with the words of the query marked, and save the texts. The Brown Digital Repository's search needs no key; the issues are in the public domain in the United States. A step first runs the steps before it that have not run in the Julia REPL as they are now."

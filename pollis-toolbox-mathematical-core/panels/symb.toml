@@ -5,6 +5,7 @@
 
 [meta]
 title = "Symbolic Math"
+code = "SYMB"
 viewType = "pollis.symb"
 defaultModel = "alg"
 

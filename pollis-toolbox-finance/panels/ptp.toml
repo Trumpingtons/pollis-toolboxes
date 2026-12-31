@@ -5,6 +5,7 @@
 
 [meta]
 title = "Model Point Processes"
+code = "MODPP"
 viewType = "pollis.ptp"
 defaultModel = "poisson"
 

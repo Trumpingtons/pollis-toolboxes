@@ -4,6 +4,7 @@
 
 [meta]
 title = "Inference on Contact Networks"
+code = "EPICON"
 viewType = "pollis.epiContacts"
 defaultModel = "risk"
 

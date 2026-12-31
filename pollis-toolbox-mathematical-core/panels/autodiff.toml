@@ -3,6 +3,7 @@
 
 [meta]
 title = "Automatic Differentiation"
+code = "AUTODI"
 viewType = "pollis.autodiff"
 defaultModel = "deriv"
 

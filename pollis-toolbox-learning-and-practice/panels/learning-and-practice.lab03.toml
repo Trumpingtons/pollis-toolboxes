@@ -1,6 +1,7 @@
 # Lab Course 03 of Data-Driven Decisions: Computational Lab Series, a page in the Time Arrow style: one step a lab
 [meta]
 title = "Enterprise Valuation: From Discounted Cash Flows to Stochastic Simulation"
+code = "LABVAL"
 style = "timeArrow"
 intro = "Course 03 confronts the central challenge of corporate finance: valuation under endogenous financing, structural debt tax shields and stochastic cash-flow uncertainty. Students move from deterministic textbook WACC models, to circularity-free Capital Cash Flow and APV frameworks, to Monte Carlo simulation with endogenous financial distress, and finally to real options and structural credit pricing."
 

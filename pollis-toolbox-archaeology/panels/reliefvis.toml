@@ -2,6 +2,7 @@
 
 [meta]
 title = "Relief Visualisation"
+code = "RELVIS"
 viewType = "pollis.reliefvis"
 defaultModel = "lrm"
 decisionFirstColumn = "Visualisation"

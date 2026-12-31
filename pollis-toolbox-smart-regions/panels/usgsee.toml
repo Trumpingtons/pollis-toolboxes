@@ -3,6 +3,7 @@
 
 [meta]
 title = "USGS EarthExplorer"
+code = "USGSEE"
 viewType = "pollis.usgsee"
 defaultModel = "find"
 decisionFirstColumn = "Tab"

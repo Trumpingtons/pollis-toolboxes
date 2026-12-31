@@ -4,6 +4,7 @@
 
 [meta]
 title = "Branching Processes"
+code = "EPIBR"
 viewType = "pollis.epiBranch"
 defaultModel = "contain"
 

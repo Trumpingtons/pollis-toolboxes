@@ -3,6 +3,7 @@
 
 [meta]
 title = "Mapillary Street-Level Imagery"
+code = "MAPILL"
 viewType = "pollis.mapillary"
 defaultModel = "coverage"
 decisionFirstColumn = "Tab"

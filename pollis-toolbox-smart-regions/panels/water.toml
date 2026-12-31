@@ -4,6 +4,7 @@
 
 [meta]
 title = "Water Resources and Irrigation"
+code = "WATER"
 viewType = "pollis.water"
 defaultModel = "need"
 decisionFirstColumn = "Tab"

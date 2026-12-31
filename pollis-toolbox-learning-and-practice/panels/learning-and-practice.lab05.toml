@@ -1,6 +1,7 @@
 # Lab Course 05 of Data-Driven Decisions: Computational Lab Series, a page in the Time Arrow style: one step a lab
 [meta]
 title = "Operations, Pricing & Supply Chain Optimization: From Classical Inventory Rules to Decision-Focused Learning"
+code = "LABOPS"
 style = "timeArrow"
 intro = "Course 05 closes the loop from statistical estimation to downstream operational optimization. Students learn why minimizing a symmetric forecast error (RMSE or MAE) often produces suboptimal business decisions, progressing from classical stochastic inventory policies, to network routing and robust optimization, to dynamic pricing under censored demand, and finally to end-to-end “Predict-then-Optimize” and Decision-Focused Learning."
 

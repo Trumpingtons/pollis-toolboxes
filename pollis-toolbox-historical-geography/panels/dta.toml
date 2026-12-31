@@ -2,6 +2,7 @@
 
 [meta]
 title = "Deutsches Textarchiv"
+code = "DTA"
 viewType = "pollis.dta"
 style = "timeArrow"
 intro = "Find works in the Deutsches Textarchiv (DTA) of the Berlin-Brandenburg Academy of Sciences and Humanities, 5,500 German books, journals and newspapers from the sixteenth to the early twentieth century, transcribed in full, its core corpus of 1,500 works chosen to represent their time: download its texts by century, in their spelling made modern or as printed, query them by words, years and category, retrieve the works found as a table, read a text with the words marked, and save the texts. The DTA's search does not take requests from programs, so Julia searches the texts downloaded. A step first runs the steps before it that have not run in the Julia REPL as they are now."

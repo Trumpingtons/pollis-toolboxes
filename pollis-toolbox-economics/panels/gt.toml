@@ -5,6 +5,7 @@
 
 [meta]
 title = "Game Theory"
+code = "GAMET"
 viewType = "pollis.gt"
 defaultModel = "normal"
 

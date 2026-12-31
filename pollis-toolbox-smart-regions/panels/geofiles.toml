@@ -3,6 +3,7 @@
 
 [meta]
 title = "Geospatial Vector Files"
+code = "GEOVEC"
 viewType = "pollis.geofiles"
 defaultModel = "geojson"
 decisionFirstColumn = "Format"

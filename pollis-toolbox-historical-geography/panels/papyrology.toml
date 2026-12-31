@@ -3,6 +3,7 @@
 
 [meta]
 title = "Papyrology"
+code = "PAPYR"
 viewType = "pollis.papyrology"
 style = "minimal"
 intro = "The texts, catalogues, images and data sets of papyri, ostraca and tablets, each with its period, size, access and licence, and the Julia code that downloads it where it can be downloaded."

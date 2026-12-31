@@ -5,6 +5,7 @@
 
 [meta]
 title = "Fama-MacBeth Regression"
+code = "FAMAC"
 viewType = "pollis.bfmb"
 defaultModel = "bayesian"
 

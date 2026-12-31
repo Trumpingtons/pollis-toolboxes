@@ -2,6 +2,7 @@
 
 [meta]
 title = "Point Cloud Files"
+code = "PCLOUD"
 viewType = "pollis.pointclouds"
 defaultModel = "las"
 decisionFirstColumn = "Format"

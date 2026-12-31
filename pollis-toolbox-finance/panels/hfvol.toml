@@ -3,6 +3,7 @@
 
 [meta]
 title = "High-Frequency Volatility"
+code = "HFVOL"
 viewType = "pollis.hfvol"
 defaultModel = "rv"
 

@@ -5,6 +5,7 @@
 
 [meta]
 title = "Dynamic Stochastic General Equilibrium (DSGE)"
+code = "DSGE"
 viewType = "pollis.dsge"
 defaultModel = "mom"
 

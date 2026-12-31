@@ -2,6 +2,7 @@
 
 [meta]
 title = "Terrain and Elevation Analysis"
+code = "TERRA"
 viewType = "pollis.terrain"
 defaultModel = "slope"
 decisionFirstColumn = "Measure"

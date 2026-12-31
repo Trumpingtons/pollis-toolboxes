@@ -5,6 +5,7 @@
 
 [meta]
 title = "Contagion Models"
+code = "CONTAG"
 viewType = "pollis.cest"
 defaultModel = "rt"
 

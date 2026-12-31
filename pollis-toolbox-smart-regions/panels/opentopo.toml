@@ -3,6 +3,7 @@
 
 [meta]
 title = "OpenTopography"
+code = "OPTOPO"
 viewType = "pollis.opentopo"
 defaultModel = "find"
 decisionFirstColumn = "Tab"

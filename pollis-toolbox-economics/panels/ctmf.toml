@@ -5,6 +5,7 @@
 
 [meta]
 title = "Continuous-Time Macro-Finance"
+code = "CTMF"
 viewType = "pollis.ctmf"
 defaultModel = "main"
 

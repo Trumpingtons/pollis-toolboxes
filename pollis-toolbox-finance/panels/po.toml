@@ -3,6 +3,7 @@
 
 [meta]
 title = "Portfolio Optimisation"
+code = "PORTOP"
 viewType = "pollis.po"
 defaultModel = "mv"
 

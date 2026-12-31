@@ -3,6 +3,7 @@
 
 [meta]
 title = "City Model Files"
+code = "CITYM"
 viewType = "pollis.citymodels"
 defaultModel = "citygml"
 decisionFirstColumn = "Format"

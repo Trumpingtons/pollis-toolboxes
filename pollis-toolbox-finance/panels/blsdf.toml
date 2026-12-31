@@ -5,6 +5,7 @@
 
 [meta]
 title = "Bayesian Linear Stochastic Discount Factor"
+code = "BLSDF"
 viewType = "pollis.blsdf"
 defaultModel = "sdf"
 

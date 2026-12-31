@@ -4,6 +4,7 @@
 
 [meta]
 title = "Coinfection"
+code = "EPICOI"
 viewType = "pollis.epiCoinfection"
 defaultModel = "two"
 

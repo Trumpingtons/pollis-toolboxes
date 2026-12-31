@@ -2,6 +2,7 @@
 
 [meta]
 title = "Yongle Encyclopedia"
+code = "YONGLE"
 viewType = "pollis.yongle"
 style = "timeArrow"
 intro = "Find pages of the Yongle Encyclopedia (永樂大典), the encyclopedia of Ming China completed in 1408, which copied whole works under the characters of its rhymes in 22,877 juan, of which about 800 survive: query their text by words, retrieve the pages found as a table, read a page with the words marked, and save the texts. The text is Chinese Wikisource's transcription of the scans, made by a program and not yet proofread, page by page; its search answers the queries. A step first runs the steps before it that have not run in the Julia REPL as they are now."

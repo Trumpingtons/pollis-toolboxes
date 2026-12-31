@@ -2,6 +2,7 @@
 
 [meta]
 title = "Blue Mountain"
+code = "BLUEM"
 viewType = "pollis.bluemountain"
 style = "timeArrow"
 intro = "Find issues of the magazines of Blue Mountain, Princeton University Library's archive of the avant-garde, about 2,700 issues of 40 magazines from 1853 to the 1930s, in French, German, English, Czech and other languages: download the magazines you need once, query them by words and dates, retrieve the issues found as a table, read an issue with the words of the query marked, and save the texts. Blue Mountain has no search service: its texts are files on GitHub, and Julia searches the magazines downloaded. A step first runs the steps before it that have not run in the Julia REPL as they are now."

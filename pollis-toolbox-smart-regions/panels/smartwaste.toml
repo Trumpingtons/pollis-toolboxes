@@ -5,6 +5,7 @@
 
 [meta]
 title = "Smart Waste and Circular Economy"
+code = "SMWAS"
 viewType = "pollis.smartwaste"
 defaultModel = "bins"
 decisionFirstColumn = "Tab"

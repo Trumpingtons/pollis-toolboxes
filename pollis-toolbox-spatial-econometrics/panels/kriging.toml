@@ -3,6 +3,7 @@
 
 [meta]
 title = "Kriging"
+code = "KRIG"
 viewType = "pollis.kriging"
 defaultModel = "variogram"
 decisionFirstColumn = "Method"

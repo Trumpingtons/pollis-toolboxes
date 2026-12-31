@@ -6,6 +6,7 @@
 
 [meta]
 title = "Spatial Interaction Models"
+code = "SPINT"
 viewType = "pollis.gravity"
 defaultModel = "doubly"
 decisionFirstColumn = "Model"

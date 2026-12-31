@@ -2,6 +2,7 @@
 
 [meta]
 title = "Brockhaus and Efron Encyclopedic Dictionary"
+code = "BROEF"
 viewType = "pollis.brockhausefron"
 style = "timeArrow"
 intro = "Find articles of the Brockhaus and Efron Encyclopedic Dictionary (Энциклопедический словарь Брокгауза и Ефрона), the Russian encyclopedia published in St Petersburg from 1890 to 1907 in 86 half-volumes, from a translation of the German Brockhaus to a work of its own on Russia and its peoples: query their text by words, retrieve the articles found as a table, read an article with the words marked, and save the texts. The text is Russian Wikisource's transcription, in modern spelling, of about 120,000 articles; its search answers the queries. A step first runs the steps before it that have not run in the Julia REPL as they are now."

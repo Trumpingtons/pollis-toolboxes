@@ -5,6 +5,7 @@
 
 [meta]
 title = "Numerical Integration"
+code = "NUMINT"
 viewType = "pollis.integ"
 defaultModel = "def"
 

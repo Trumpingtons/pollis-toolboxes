@@ -2,6 +2,7 @@
 
 [meta]
 title = "Great Soviet Encyclopedia, First Edition"
+code = "GSE1"
 viewType = "pollis.sovietencyclopedia"
 style = "timeArrow"
 intro = "Find articles of the first edition of the Great Soviet Encyclopedia (Большая советская энциклопедия), published in Moscow from 1926 to 1947 in 65 volumes, with a volume on the Soviet Union after them: query their text by words, retrieve the articles found as a table, read an article with the words marked, and save the texts. The text is Russian Wikisource's transcription of about 25,000 of its articles, not the whole work; its search answers the queries. A step first runs the steps before it that have not run in the Julia REPL as they are now."

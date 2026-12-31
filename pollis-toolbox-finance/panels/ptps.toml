@@ -5,6 +5,7 @@
 
 [meta]
 title = "Simulate Point Processes"
+code = "SIMPP"
 viewType = "pollis.ptps"
 defaultModel = "poisson"
 

@@ -5,6 +5,7 @@
 
 [meta]
 title = "Heterogeneous-Agent Models"
+code = "HAM"
 viewType = "pollis.ham"
 defaultModel = "huggett"
 

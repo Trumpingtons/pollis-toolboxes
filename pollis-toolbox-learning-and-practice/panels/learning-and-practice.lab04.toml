@@ -1,6 +1,7 @@
 # Lab Course 04 of Data-Driven Decisions: Computational Lab Series, a page in the Time Arrow style: one step a lab
 [meta]
 title = "Causal Inference & Policy Evaluation: From Natural Experiments to Double Machine Learning"
+code = "LABCAU"
 style = "timeArrow"
 intro = "Course 04 addresses the fundamental question of counterfactual intervention: what happens when we actively change a treatment, price or policy? Students progress from experimental benchmarks and observational selection bias, to quasi-experimental panel designs, to high-dimensional Double/Debiased Machine Learning, and finally to heterogeneous treatment effects and optimal policy learning."
 

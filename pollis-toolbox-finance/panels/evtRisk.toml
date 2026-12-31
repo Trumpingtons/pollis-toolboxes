@@ -5,6 +5,7 @@
 
 [meta]
 title = "Extreme Value Risk Measures"
+code = "EVTRSK"
 viewType = "pollis.evtRisk"
 defaultModel = "rl"
 

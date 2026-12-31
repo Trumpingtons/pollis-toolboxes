@@ -2,6 +2,7 @@
 
 [meta]
 title = "Raster Files"
+code = "RASTER"
 viewType = "pollis.rasterfiles"
 defaultModel = "geotiff"
 decisionFirstColumn = "Format"

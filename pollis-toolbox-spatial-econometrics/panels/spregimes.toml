@@ -4,6 +4,7 @@
 
 [meta]
 title = "Regionalisation and Spatial Regimes"
+code = "SPRGM"
 viewType = "pollis.spregimes"
 defaultModel = "skater"
 decisionFirstColumn = "Model"

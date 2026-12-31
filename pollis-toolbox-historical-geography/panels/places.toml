@@ -3,6 +3,7 @@
 
 [meta]
 title = "Places"
+code = "PLACES"
 viewType = "pollis.places"
 style = "minimal"
 intro = "The places a work names, historical or fictional, each with the passages that name it."

@@ -5,6 +5,7 @@
 
 [meta]
 title = "Urban Climate and Environmental Resilience"
+code = "URBCLI"
 viewType = "pollis.urbanclimate"
 defaultModel = "air"
 decisionFirstColumn = "Tab"

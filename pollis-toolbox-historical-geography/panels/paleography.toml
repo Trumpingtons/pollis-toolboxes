@@ -3,6 +3,7 @@
 
 [meta]
 title = "Paleography"
+code = "PALEO"
 viewType = "pollis.paleography"
 style = "minimal"
 intro = "The digitised manuscripts, catalogues, dictionaries of abbreviations and data sets of transcribed and classified handwriting, each with its period, size, access and licence, and the Julia code that downloads it where it can be downloaded."

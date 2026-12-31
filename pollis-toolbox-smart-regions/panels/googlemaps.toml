@@ -3,6 +3,7 @@
 
 [meta]
 title = "Google Maps"
+code = "GMAPS"
 viewType = "pollis.googlemaps"
 defaultModel = "roadmap"
 decisionFirstColumn = "Map"

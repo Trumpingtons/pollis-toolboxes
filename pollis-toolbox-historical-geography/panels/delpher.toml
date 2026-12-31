@@ -2,6 +2,7 @@
 
 [meta]
 title = "Delpher"
+code = "DELPH"
 viewType = "pollis.delpher"
 style = "timeArrow"
 intro = "Find articles in the newspapers of Delpher, the KB's digitised Dutch newspapers from 1618 to 1995, or issues of its magazines: query them by words and dates, retrieve what is found as a table, read an article or an issue in full with the words of the query marked, and save the texts. The KB's search service needs no key; its texts are open to research. A step first runs the steps before it that have not run in the Julia REPL as they are now."

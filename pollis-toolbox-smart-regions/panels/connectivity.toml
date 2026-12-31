@@ -4,6 +4,7 @@
 
 [meta]
 title = "Rural Accessibility and Connectivity"
+code = "RURACC"
 viewType = "pollis.connectivity"
 defaultModel = "rai"
 decisionFirstColumn = "Tab"

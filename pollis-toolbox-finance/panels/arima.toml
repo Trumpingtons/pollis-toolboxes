@@ -5,6 +5,7 @@
 
 [meta]
 title = "ARIMAX and SARIMA Models"
+code = "ARIMA"
 viewType = "pollis.arima"
 defaultModel = "arima"
 

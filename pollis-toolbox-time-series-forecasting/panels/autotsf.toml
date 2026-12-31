@@ -5,6 +5,7 @@
 
 [meta]
 title = "Automatic Time-Series Forecasting"
+code = "AUTTSF"
 viewType = "pollis.autotsf"
 defaultModel = "arima"
 

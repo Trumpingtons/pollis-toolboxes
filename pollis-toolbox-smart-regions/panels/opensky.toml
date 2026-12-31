@@ -3,6 +3,7 @@
 
 [meta]
 title = "Air Traffic"
+code = "AIRTR"
 viewType = "pollis.opensky"
 defaultModel = "live"
 decisionFirstColumn = "Tab"

@@ -3,6 +3,7 @@
 
 [meta]
 title = "Journeys"
+code = "JOURNY"
 viewType = "pollis.journeys"
 style = "minimal"
 intro = "The stages of a journey, historical or legendary, each with its passage of the source, and the route through them where the source gives their order."

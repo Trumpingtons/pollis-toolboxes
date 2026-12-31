@@ -5,6 +5,7 @@
 
 [meta]
 title = "GARCH-Type Models"
+code = "GARCH"
 viewType = "pollis.vcm"
 defaultModel = "garch"
 

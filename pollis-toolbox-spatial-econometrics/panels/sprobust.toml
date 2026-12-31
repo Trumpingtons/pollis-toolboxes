@@ -5,6 +5,7 @@
 
 [meta]
 title = "Spatial Correlation Robust Inference"
+code = "SPROB"
 viewType = "pollis.sprobust"
 defaultModel = "conley"
 decisionFirstColumn = "Estimator"

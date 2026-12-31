@@ -1,6 +1,7 @@
 # Lab Course 02 of Data-Driven Decisions: Computational Lab Series, a page in the Time Arrow style: one step a lab
 [meta]
 title = "Financial Volatility & Return Predictability: From Parametric GARCH to High-Frequency Limit Order Books"
+code = "LABVOL"
 style = "timeArrow"
 intro = "Course 02 pits classic financial econometrics against modern high-frequency and machine learning models across canonical empirical datasets, moving from daily univariate volatility, to realized high-frequency estimators, to cross-sectional factor asset pricing, and finally to microsecond limit order book dynamics."
 

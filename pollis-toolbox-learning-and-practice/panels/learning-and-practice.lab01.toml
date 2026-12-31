@@ -1,6 +1,7 @@
 # Lab Course 01 of Data-Driven Decisions: Computational Lab Series, a page in the Time Arrow style: one step a lab
 [meta]
 title = "Forecasting: From Univariate Parsimony to Probabilistic Ensembles"
+code = "LABFC"
 style = "timeArrow"
 intro = "This 3-lab sequence moves graduate students systematically from classical univariate parsimony, to global cross-learning and multiple seasonalities, and finally to probabilistic covariate modeling."
 

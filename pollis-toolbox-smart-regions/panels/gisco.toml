@@ -3,6 +3,7 @@
 
 [meta]
 title = "Eurostat GISCO"
+code = "GISCO"
 viewType = "pollis.gisco"
 defaultModel = "nuts"
 decisionFirstColumn = "Units"

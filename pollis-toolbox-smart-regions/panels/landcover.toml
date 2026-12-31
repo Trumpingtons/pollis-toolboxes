@@ -4,6 +4,7 @@
 
 [meta]
 title = "Land Cover Change"
+code = "LCOVER"
 viewType = "pollis.landcover"
 defaultModel = "accounts"
 decisionFirstColumn = "Tab"

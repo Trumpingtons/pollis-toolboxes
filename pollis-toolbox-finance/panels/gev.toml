@@ -5,6 +5,7 @@
 
 [meta]
 title = "Generalized Extreme Value Distribution"
+code = "GEV"
 viewType = "pollis.gev"
 defaultModel = "fit"
 

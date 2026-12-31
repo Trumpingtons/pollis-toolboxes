@@ -2,6 +2,7 @@
 
 [meta]
 title = "ANNO"
+code = "ANNO"
 viewType = "pollis.anno"
 style = "timeArrow"
 intro = "Find issues in ANNO, AustriaN Newspapers Online, the Austrian National Library's digitised newspapers and magazines from 1568 on, most in German, others in the languages of the Habsburg lands: query them by words and dates, retrieve what is found as a table, read an issue with the words of the query marked, and save the texts. ANNO's search needs no key. A step first runs the steps before it that have not run in the Julia REPL as they are now."

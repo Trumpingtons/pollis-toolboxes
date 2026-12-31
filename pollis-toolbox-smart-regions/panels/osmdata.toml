@@ -3,6 +3,7 @@
 
 [meta]
 title = "OpenStreetMap Data"
+code = "OSM"
 viewType = "pollis.osmdata"
 defaultModel = "overpass"
 decisionFirstColumn = "Source"

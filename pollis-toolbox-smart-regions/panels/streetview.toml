@@ -3,6 +3,7 @@
 
 [meta]
 title = "Mapillary Street-Level Viewer"
+code = "MAPVIW"
 viewType = "pollis.streetview"
 defaultModel = "nearest"
 decisionFirstColumn = "Tab"

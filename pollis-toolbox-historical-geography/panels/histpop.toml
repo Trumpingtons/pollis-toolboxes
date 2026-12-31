@@ -4,6 +4,7 @@
 
 [meta]
 title = "Historical Populations"
+code = "HISPOP"
 viewType = "pollis.histpop"
 defaultModel = "buringh"
 decisionFirstColumn = "Source"

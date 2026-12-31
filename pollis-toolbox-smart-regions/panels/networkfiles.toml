@@ -3,6 +3,7 @@
 
 [meta]
 title = "Transport Network Files"
+code = "TNETF"
 viewType = "pollis.networkfiles"
 defaultModel = "gtfs"
 decisionFirstColumn = "Format"

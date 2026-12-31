@@ -2,6 +2,7 @@
 
 [meta]
 title = "Europeana Newspapers"
+code = "EURNEW"
 viewType = "pollis.europeana"
 style = "timeArrow"
 intro = "Find issues in the newspapers of Europeana that have their full text, about a million issues from the libraries of Germany, the Netherlands, Austria, Latvia, Estonia, Finland, Serbia, Poland and Luxembourg: query them by words and dates, retrieve the issues found as a table, read an issue page by page with the words found marked, and save the texts. Europeana's search needs a key: the code uses the demo key Europeana gives for trying its API, and a free key of your own, set on the Powered by line, for more requests. A step first runs the steps before it that have not run in the Julia REPL as they are now."

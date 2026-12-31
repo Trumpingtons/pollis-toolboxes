@@ -3,6 +3,7 @@
 
 [meta]
 title = "Geographically Weighted Regression"
+code = "GWR"
 viewType = "pollis.gwr"
 defaultModel = "gwrfixed"
 decisionFirstColumn = "Model"

@@ -3,6 +3,7 @@
 
 [meta]
 title = "INSPIRE Data"
+code = "INSPIR"
 viewType = "pollis.inspire"
 defaultModel = "find"
 decisionFirstColumn = "Service"

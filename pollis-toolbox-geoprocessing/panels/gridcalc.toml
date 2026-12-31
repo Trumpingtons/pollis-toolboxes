@@ -2,6 +2,7 @@
 
 [meta]
 title = "Grid Calculations"
+code = "GRIDC"
 viewType = "pollis.gridcalc"
 defaultModel = "local"
 decisionFirstColumn = "Operation"
